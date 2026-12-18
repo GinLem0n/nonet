@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Nonet">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Nonet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
@@ -2452,10 +2452,10 @@ html body #nh .nh-grid .die.nhg{opacity:1;position:relative;box-shadow:none!impo
 html body #nh .nh-grid .die.nhg::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none; background:linear-gradient(140deg,var(--rimA) 0%,var(--rimC) 32%,var(--rimC) 68%,var(--rimB) 100%); mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 html body #nh .nh-grid .die.nhg .pip{background:#FFFFFF!important;box-shadow:0 0 1px rgba(0,0,0,.12)!important}
 html body #bgl{display:none!important}
-@keyframes gin-top{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
-@keyframes gin-bot{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
-@keyframes gout-top{to{transform:translateY(-14px);opacity:0}}
-@keyframes gout-bot{to{transform:translateY(14px);opacity:0}}
+@keyframes gin-top{from{transform:translateY(-55vh);opacity:0}to{transform:none;opacity:1}}
+@keyframes gin-bot{from{transform:translateY(55vh);opacity:0}to{transform:none;opacity:1}}
+@keyframes gout-top{to{transform:translateY(-55vh);opacity:0}}
+@keyframes gout-bot{to{transform:translateY(55vh);opacity:0}}
 @keyframes gout-die{to{opacity:0}}
 html body.genter #sbx,html body.genter #z1,html body.genter #chz,html body.genter .cardG{animation:gin-top .46s cubic-bezier(.2,.8,.25,1) both!important}
 html body.genter #z0{animation:gin-bot .46s cubic-bezier(.2,.8,.25,1) both!important}
@@ -7219,7 +7219,7 @@ function toastNext(){
   let h=TQ.shift();if(!h){TQON=false;return}
   /* un avviso può essere girato verso chi sta dall'altra parte del telefono (Versus) */
   let rot=false;if(typeof h==='object'){rot=!!h.rot;h=h.h}
-  TQON=true;const e=$('toast');e.classList.toggle('rot',rot);e.innerHTML=h;e.classList.remove('on','off');e.style.transition='none';{const b=e.querySelector('b');if(b){b.style.fontSize='';const sp=b.parentNode;for(let f=15;f>11&&b.scrollWidth>sp.clientWidth+.5;f-=.5)b.style.fontSize=f+'px'}}{const g=$('grid'),r=g&&g.offsetParent?g.getBoundingClientRect():null,cy=r&&r.height?r.top+r.height/2:innerHeight/2;e.style.top=Math.round(cy-e.offsetHeight/2)+'px'}void e.offsetWidth;e.style.transition='';e.classList.add('on');
+  TQON=true;const e=$('toast');e.classList.toggle('rot',rot);e.innerHTML=h;e.classList.remove('on','off');e.style.transition='none';{const b=e.querySelector('b');if(b){b.style.fontSize='';const sp=b.parentNode;b.style.whiteSpace='';for(let f=15;f>12.5&&b.scrollWidth>sp.clientWidth+.5;f-=.5)b.style.fontSize=f+'px';if(b.scrollWidth>sp.clientWidth+.5){b.style.fontSize='14px';b.style.whiteSpace='normal';b.style.textAlign='center';b.style.lineHeight='1.3'}}}{const g=$('home').classList.contains('show')?$('dgrid'):$('grid'),r=g&&g.offsetParent?g.getBoundingClientRect():null,cy=r&&r.height?r.top+r.height/2:innerHeight/2;e.style.top=Math.round(cy-e.offsetHeight/2)+'px'}void e.offsetWidth;e.style.transition='';e.classList.add('on');
   try{SFX.click()}catch(x){}
   setTimeout(()=>{e.classList.replace('on','off');setTimeout(toastNext,480)},2600);
 }
@@ -7764,7 +7764,16 @@ function diagShow(){
   let d=$('diagov');if(!d){d=document.createElement('div');d.id='diagov';d.style.cssText='position:fixed;inset:auto 12px calc(12px + env(safe-area-inset-bottom)) 12px;z-index:2000;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.88);color:#fff;font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre';d.onclick=()=>d.remove();document.body.appendChild(d)}
   d.textContent='Diagnostica (tocca per chiudere)\n'+L.map(x=>x[0].padEnd(13)+String(x[1])).join('\n');
 }
-var NHM={t:130,b:136,d:58},VSHORT=0;
+var NHM={t:130,b:136,d:58},VSHORT=0,HOMEG=null,GSTD=null,VPX=null;
+/* iPhone, app sulla schermata Home: iOS dà una finestra alta quanto lo schermo meno la barra di stato (es. 793 su 852),
+   ma la disegna dall'alto dello schermo; la barra del tasto Home sta già sotto la finestra, quindi il margine sicuro in basso va azzerato */
+function vpFix(){try{const st=navigator.standalone||matchMedia('(display-mode: standalone)').matches,root=document.documentElement;
+  const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;height:env(safe-area-inset-top);width:0;visibility:hidden';document.body.appendChild(pr);const sat=pr.offsetHeight;pr.remove();
+  const portrait=innerHeight>innerWidth,gap=screen.height-innerHeight,bug=!!(st&&portrait&&sat>20&&Math.abs(gap-sat)<=4);
+  if(bug)root.style.setProperty('--sab','0px');else root.style.removeProperty('--sab');
+}catch(e){}}
+vpFix();addEventListener('resize',vpFix);
+
 /* i nomi nei box dei punteggi che non ci stanno interi passano alla forma breve (Giocatore 1 → G1, Re dei dadi → Re) */
 function nameFit(){const bs=[...document.querySelectorAll('#sbx .sd b')],over=b=>b.scrollWidth>b.clientWidth+1;
   /* prima un corpo un po' più piccolo per entrambi i nomi, poi la forma breve */
@@ -7801,19 +7810,25 @@ function centerGame(){
   let dd=Math.floor(Math.min(W/3.5,112)*4)/4,gw0,gh,t0,tb0,TB,LH,LG;
   /* la home usa la stessa griglia della partita: anche i suoi box sopra e sotto devono starci senza sovrapporsi */
   {const n=$('nh'),t=n&&n.querySelector('.nh-top'),b=n&&n.querySelector('.nh-sel'),d=n&&n.querySelector('.nh-dock'),dots=$('nhDots');
-   if(t&&t.offsetHeight&&b&&b.offsetHeight)NHM={t:t.offsetHeight,b:b.offsetHeight+(dots&&dots.offsetHeight?dots.offsetHeight:0)+14,d:d&&d.offsetHeight?d.offsetHeight:58}}
+   if(t&&t.offsetHeight&&b&&b.offsetHeight){const br=b.getBoundingClientRect(),dr=dots&&dots.offsetHeight?dots.getBoundingClientRect():null;NHM={t:t.offsetHeight,b:Math.round(dr?dr.bottom-br.top:br.height),d:d&&d.offsetHeight?d.offsetHeight:58}}}
   const hm=NHM;
   const meas=()=>{setDD(dd);gw0=oT(gw);gh=gw.offsetHeight;t0=oT(topEl);tb0=oT(botEl)+botEl.offsetHeight;TB=tb0-t0;LH=z0.offsetHeight;LG=oT(z0)-(gw0+gh)};
   meas();
-  for(let k=0;k<30&&(Tmin+TB+8+gh+8+LH+8+52>Db||Tmin+hm.t+8+gh+8+hm.b+12+hm.d>Db||(TUTC&&Tmin+TB+8+gh+8+LH+TUTC>H))&&dd>52;k++){dd-=2;meas()}
-  let G=8,DH=52,target=null;
-  outer:for(let g=Gmax;g>=8;g--)for(const dh of [64,56,52]){
-    const lo=Math.max(Tmin+TB+g,Tmin+hm.t+g),hi=Math.min(Db-dh-8-LH-g-gh,Db-hm.d-12-hm.b-g-gh,TUTC?H-TUTC-LH-g-gh:1e9);
-    if(lo<=hi){G=g;DH=dh;
-      /* il blocco (box sopra, griglia, laboratorio) sta al centro dello spazio sopra il dock, ma la griglia non scende mai sotto il centro dello schermo */
-      const free=(Db-dh-8)-Tmin-(TB+g+gh+g+LH),tc=Tmin+free/2+TB+g;
-      target=Math.round(Math.min(hi,Math.max(lo,Math.min(tc,H/2-gh/2))));break outer}}
-  if(target==null)target=Tmin+TB+G;
+  /* la griglia sta al centro dello schermo visibile, in tutte le schermate; box sopra e sotto si dispongono intorno a distanza G.
+     Se qualcosa non ci sta, i dadi si rimpiccioliscono un poco; G cresce con l'altezza dello schermo */
+  /* area utile: sotto la barra di stato e sopra la barra del tasto Home */
+  const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;height:var(--sat,env(safe-area-inset-top));width:var(--sab,env(safe-area-inset-bottom));visibility:hidden';document.body.appendChild(pr);
+  const vp={top:pr.offsetHeight,bot:H-pr.offsetWidth};pr.remove();const CY=(vp.top+vp.bot)/2;
+  const Gp=Math.max(12,Math.min(24,Math.round(H*.022)));
+  /* lo, hi = posizioni possibili della griglia perché tutti i box (home e partita) ci stiano; si sceglie la più vicina al centro */
+  const lim=(g,dh)=>[Tmin+Math.max(TB,hm.t)+g,Math.min(Db-dh-g-LH-g-gh,Db-hm.d-g-hm.b-g-gh,TUTC?H-TUTC-LH-g-gh:1e9)];
+  const fits=(g,dh)=>{const[l,h]=lim(g,dh);return l<=h};
+  for(let k=0;k<50&&!fits(Gp,52)&&dd>56;k++){dd-=2;meas()}
+  let G=8,DH=52;
+  outer:for(let g=Gp;g>=8;g--)for(const dh of [64,56,52])if(fits(g,dh)){G=g;DH=dh;break outer}
+  const[lo,hi]=lim(G,DH);
+  let target=Math.round(Math.max(lo,Math.min(hi,CY-gh/2)));
+  HOMEG={top:target,G,gh,bot:target+gh+G,dock:target+gh+G+hm.b+G};
   app.style.setProperty('--gmt',Math.round(target-gw0)+'px');
   app.style.setProperty('--tdy',Math.round(target-G-tb0)+'px');
   root.style.setProperty('--bdrop',(G-LG)+'px');
@@ -7826,16 +7841,22 @@ function nhFit(){
   const g=$('grid'),dg=$('dgrid');if(!g||!dg||!$('home').classList.contains('show'))return;
   const r=g.getBoundingClientRect();if(r.width<60)return;
   const cs=getComputedStyle(g),be=getComputedStyle(g,'::before'),d=parseFloat(cs.gridTemplateColumns)||parseFloat(cs.getPropertyValue('--d'))||80;
-  Object.assign(dg.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',padding:cs.padding,gap:cs.gap,borderRadius:cs.borderRadius,backgroundImage:'none'});
+  const hgT=HOMEG?HOMEG.top:r.top,hgB=hgT+r.height;
+  Object.assign(dg.style,{left:r.left+'px',top:hgT+'px',width:r.width+'px',height:r.height+'px',padding:cs.padding,gap:cs.gap,borderRadius:cs.borderRadius,backgroundImage:'none'});
   dg.style.setProperty('--d',d+'px');dg.style.setProperty('--bi',be.inset||'0px');dg.style.setProperty('--br',be.borderRadius);
   /* il menu in basso occupa lo spazio sotto la griglia */
   {const ht=document.querySelector('#nh .nh-top');if(ht){ht.style.setProperty('--htdy','0px');let y=0,e=ht;while(e&&e!==document.body){y+=e.offsetTop;e=e.offsetParent}
-    const G=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ggap'))||14;ht.style.setProperty('--htdy',Math.round(r.top-G-(y+ht.offsetHeight))+'px')}}
+    const G=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ggap'))||14;ht.style.setProperty('--htdy',Math.round(hgT-G-(y+ht.offsetHeight))+'px')}}
   /* la scheda della modalità sta sotto la griglia alla stessa distanza del laboratorio in partita; se non ci sta, si ferma sopra il dock */
   {const bt=document.querySelector('#nh .nh-bot'),dk=document.querySelector('#nh .nh-dock');if(bt&&dk){
     const G=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ggap'))||14,dT=innerHeight-(parseFloat(getComputedStyle(dk).bottom)||6)-dk.offsetHeight;
-    bt.style.setProperty('bottom','auto','important');bt.style.setProperty('top',Math.round(Math.min(r.bottom+G,dT-12-bt.offsetHeight))+'px','important')}}
-  $('nh').style.setProperty('--gb',Math.round(innerHeight-r.bottom)+'px');$('nh').style.setProperty('--gbt',Math.round(r.bottom-(parseFloat(be.inset)||0)+16)+'px');$('nh').style.setProperty('--gt',Math.round(r.top)+'px');
+    bt.style.setProperty('bottom','auto','important');bt.style.setProperty('top',Math.round(hgB+G)+'px','important');
+    if(HOMEG){dk.style.setProperty('bottom','auto','important');dk.style.setProperty('top',Math.round(HOMEG.dock)+'px','important')}
+    /* tutti i blocchi della home larghi quanto la griglia, come in partita */
+    [bt,dk].forEach(x=>{const cb=(x.offsetParent||document.body).getBoundingClientRect();x.style.setProperty('left',Math.round(r.left-cb.left)+'px','important');x.style.setProperty('right',Math.round(cb.right-r.right)+'px','important')});
+    const ht=document.querySelector('#nh .nh-top');if(ht){ht.style.setProperty('width',Math.round(r.width)+'px','important');ht.style.setProperty('margin-left','auto','important');ht.style.setProperty('margin-right','auto','important');ht.style.setProperty('box-sizing','border-box','important')}
+    try{if(NH.railHome&&!NH.hold)NH.railHome()}catch(e){}}}
+  $('nh').style.setProperty('--gb',Math.round(innerHeight-hgB)+'px');$('nh').style.setProperty('--gbt',Math.round(hgB-(parseFloat(be.inset)||0)+16)+'px');$('nh').style.setProperty('--gt',Math.round(hgT)+'px');
 }
 /* da home a partita: il menu esce (su e giù), la griglia si svuota, poi entrano i box di gioco dalle stesse direzioni */
 /* maschera dello sfondo: dal pieno schermo alla cornice a strisce della griglia (e ritorno) */
@@ -7846,13 +7867,15 @@ function nhPlay(btn){
   try{centerGame()}catch(e){}
   /* home → partita: la griglia resta ferma al suo posto. I box della home si allontanano appena (su e giù) e svaniscono,
      i dadi di vetro svaniscono, poi arrivano i box di gioco dalle stesse direzioni e i dadi veri cadono nella griglia */
-  const ez='cubic-bezier(.4,0,.2,1)',D=14,top=document.querySelector('#nh .nh-top'),low=[...document.querySelectorAll('#nh .nh-bot,#nh .nh-dock')];
+  const ez='cubic-bezier(.4,0,.2,1)',D=Math.round(innerHeight*.55),top=document.querySelector('#nh .nh-top'),low=[...document.querySelectorAll('#nh .nh-bot,#nh .nh-dock')];
   top.animate([{transform:'none',opacity:1},{transform:`translateY(-${D}px)`,opacity:0}],{duration:240,easing:ez,fill:'forwards'});
   low.forEach(x=>x.animate([{transform:'none',opacity:1},{transform:`translateY(${D}px)`,opacity:0}],{duration:240,easing:ez,fill:'forwards'}));
   document.querySelectorAll('#dgrid .die').forEach((x,i)=>x.animate([{transform:'none',opacity:1},{transform:'scale(.94)',opacity:0}],{duration:200,delay:(i%3+Math.floor(i/3))*18,easing:ez,fill:'forwards'}));
   setTimeout(()=>{
     document.body.classList.add('genter');document.body.classList.remove('homeon');try{glowFor(1100)}catch(e){}
+    const hT=$('dgrid').getBoundingClientRect().top;
     btn.click();document.body.classList.remove('homeon');try{centerGame();if(MODE==='two')pvLayout(false)}catch(e){}
+    try{const dy=hT-$('grid').getBoundingClientRect().top;if(Math.abs(dy)>1)['app','cardG0','cardG1'].forEach(id=>{const e=$(id);e&&e.animate([{translate:`0 ${dy}px`},{translate:'0 0'}],{duration:460,easing:'cubic-bezier(.4,0,.2,1)'})})}catch(e){}
     requestAnimationFrame(()=>[...$('grid').children].forEach((c,i)=>{if(c.classList.contains('empty'))return;c.animate([{transform:'translateY(-30%) scale(1.08)',opacity:0},{opacity:1,offset:.45},{transform:'none',opacity:1}],{duration:520,delay:80+(i%3+Math.floor(i/3))*55,easing:'cubic-bezier(.3,1.25,.5,1)',fill:'backwards'})}));
     setTimeout(()=>{document.body.classList.remove('genter');[top,...low].forEach(x=>x.getAnimations().forEach(a=>a.cancel()));document.querySelectorAll('#dgrid .die').forEach(x=>x.getAnimations().forEach(a=>a.cancel()));try{centerGame();if(MODE==='two')pvLayout(false)}catch(e){}},760);
     setTimeout(()=>{if($('home').classList.contains('show')&&NH.leaving)nhBack();NH.leaving=false},1000);
@@ -7869,9 +7892,11 @@ addEventListener('resize',()=>setTimeout(bglRing,60));
 function nhEnter(){
   /* partita → home: i box di gioco si allontanano e svaniscono, i dadi veri lasciano il posto a quelli di vetro,
      la griglia non si muove; i box della home arrivano dalle stesse direzioni */
-  const h=$('home'),ez='cubic-bezier(.2,.8,.25,1)',D=14;
+  const h=$('home'),ez='cubic-bezier(.2,.8,.25,1)',D=Math.round(innerHeight*.55);
   NH.leaving=false;$('nh').classList.remove('leaving');h.classList.remove('leaving');
+  let gT=null;try{const gr=$('grid').getBoundingClientRect();if(gr.height)gT=gr.top}catch(e){}
   try{nhFit()}catch(e){}
+  try{if(gT!=null){const dy=gT-$('dgrid').getBoundingClientRect().top;if(Math.abs(dy)>1)$('dgrid').animate([{translate:`0 ${dy}px`},{translate:'0 0'}],{duration:460,easing:'cubic-bezier(.4,0,.2,1)'})}}catch(e){}
   h.classList.add('entering');document.body.classList.add('gexit');try{glowFor(700)}catch(e){}
   const top=document.querySelector('#nh .nh-top'),low=[...document.querySelectorAll('#nh .nh-bot,#nh .nh-dock')];
   [top,...low].forEach(x=>x.getAnimations().forEach(a=>a.cancel()));
@@ -7891,7 +7916,7 @@ function nhInit(){
   {const car=$('nhCar'),rail=$('nhRail');let x0=null,y0=0,dx=0,drag=false,busy=false,lastX=0,lastT=0,vx=0;
    const step=()=>car.clientWidth+12,set=x=>{rail.style.transform=`translate3d(${x}px,0,0)`};
    const home=()=>{rail.style.transition='none';set(-step())};
-   home();addEventListener('resize',home);
+   home();addEventListener('resize',home);NH.railHome=home;
    const snap=dir=>{busy=true;const st=step(),to=dir?-st-dir*st:-st;
      rail.style.transition='transform .32s cubic-bezier(.2,.8,.25,1)';set(to);
      /* la griglia accompagna la scheda: esce quella di prima ed entra quella della nuova modalità */
@@ -7946,7 +7971,7 @@ function nhInit(){
   $('nhIdB').onclick=()=>{SFX.click();openStats()};
   let ctap=0,ctT=0;
   $('nhCoinB').onclick=()=>{const t=Date.now();ctap=t-ctT<600?ctap+1:1;ctT=t;if(ctap>=5){ctap=0;diagShow();return}
-    if(ctap===1){SFX.click();toastQ('<span><b>10 monete per ogni Enneade risolta, più i bonus a 7 e 30 giorni di fila</b></span>')}};
+    if(ctap===1){SFX.click();toastQ('<span><b>Ogni Enneade risolta vale 10 monete</b></span>')}};
   $('nhTl').onclick=()=>{SFX.click();LGTAB='road';openLeagues(false)};
   $('nhCode').onclick=e=>{e.stopPropagation();SFX.click();const c=pid();try{navigator.clipboard.writeText(c).then(()=>toastQ(`<span><small>Codice copiato</small><b>${c}</b></span>`),()=>toastQ(`<span><small>Il tuo codice</small><b>${c}</b></span>`))}catch(e){toastQ(`<span><small>Il tuo codice</small><b>${c}</b></span>`)}};
   $('nhRank').onclick=()=>{SFX.click();LGTAB='friends';openLeagues(false)};
