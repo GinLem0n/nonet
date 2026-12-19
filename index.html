@@ -3064,6 +3064,9 @@ html body #gbg i:nth-child(4) b{animation-duration:70s!important;animation-delay
 html body #gbg i:nth-child(5) b{animation-duration:58s!important;animation-delay:-44s!important}
 html body #gbg i:nth-child(6) b{animation-duration:66s!important;animation-delay:-27s!important}
 @media (prefers-reduced-motion:reduce){html body #gbg b{animation:none!important}html body #gbg i{transition:none!important}}
+
+/* in basso le nuvole sfumano nel colore di fondo: niente stacco dove finisce lo sfondo (iPhone a volte non disegna l'ultima fascia) */
+#gbg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 0%,transparent),var(--bg) 88%);pointer-events:none;z-index:1}
 </style>
 <div id="gbg" aria-hidden="true"><i class="R"><b></b></i><i class="Y"><b></b></i><i class="B"><b></b></i><i class="O"><b></b></i><i class="G"><b></b></i><i class="V"><b></b></i></div>
 <div id="bgl" aria-hidden="true"><div class="bgs"></div></div>
