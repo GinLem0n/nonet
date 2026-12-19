@@ -1,5 +1,4 @@
-<!doctype html>
-<html lang="it">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0F0F12" media="(prefers-color-scheme: dark)">
@@ -9,9 +8,6 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nonet">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Nonet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
@@ -3067,12 +3063,29 @@ html body #gbg i:nth-child(6) b{animation-duration:66s!important;animation-delay
 
 /* in basso le nuvole sfumano nel colore di fondo: niente stacco dove finisce lo sfondo (iPhone a volte non disegna l'ultima fascia) */
 #gbg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 0%,transparent),var(--bg) 88%);pointer-events:none;z-index:1}
+
+/* ===== sfondo a bagliori: macchie di colore discrete che fluttuano piano dietro griglia e box di vetro ===== */
+html body:not(#z) #gbg#gbg i{display:none!important}
+#amb{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;--ak:.95}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #amb{--ak:.5}}
+:root[data-theme="light"] #amb{--ak:.5}
+html.pwa #amb{bottom:auto;height:var(--fullh,100%);min-height:100%}
+#amb i{position:absolute;left:var(--x,50%);top:var(--y,50%);width:var(--s,60vmax);height:var(--s,60vmax);margin:calc(var(--s,60vmax)/-2) 0 0 calc(var(--s,60vmax)/-2);will-change:transform,opacity}
+#amb b{position:absolute;inset:0;border-radius:50%;opacity:var(--ak);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--c) var(--k,38%),transparent),color-mix(in srgb,var(--c) calc(var(--k,38%)*.35),transparent) 55%,transparent);
+  animation:ambf var(--t,60s) ease-in-out var(--dl,0s) infinite alternate;will-change:transform}
+@keyframes ambf{0%{transform:translate(0,0) scale(1)}
+  25%{transform:translate(calc(var(--ax)*.6),calc(var(--ay)*-.8)) scale(1.06)}
+  50%{transform:translate(calc(var(--ax)*-.4),calc(var(--ay)*.5)) scale(.94)}
+  75%{transform:translate(calc(var(--ax)*.9),calc(var(--ay)*.3)) scale(1.04)}
+  100%{transform:translate(calc(var(--ax)*-.7),calc(var(--ay)*-.6)) scale(1)}}
+@media (prefers-reduced-motion:reduce){#amb b{animation:none}}
 </style>
 <div id="gbg" aria-hidden="true"><i class="R"><b></b></i><i class="Y"><b></b></i><i class="B"><b></b></i><i class="O"><b></b></i><i class="G"><b></b></i><i class="V"><b></b></i></div>
 <div id="bgl" aria-hidden="true"><div class="bgs"></div></div>
 <div id="cron" role="log" aria-live="polite" aria-label="Telecronaca: tocca per lo storico delle mosse"></div>
 <nav id="gdock" aria-label="Navigazione di gioco"><button type="button" id="gdTab" aria-label="Apri il menù" aria-expanded="false" aria-controls="gdock"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10.5 17 1.5 32 10.5"/></svg></button><div class="nh-act2 gdk"><button type="button" id="gdHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7v9.1a1.8 1.8 0 0 1-1.8 1.8H15v-5.8a1.2 1.2 0 0 0-1.2-1.2h-3.6A1.2 1.2 0 0 0 9 15.7v5.8H5.3a1.8 1.8 0 0 1-1.8-1.8Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Home</b></button><button type="button" id="gdNew"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 3.8v4.6h4.6" /></svg><b>Riavvia</b></button><button type="button" id="gdSet"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2.2h3.4l.6 2.6a7.6 7.6 0 0 1 1.9 1.1l2.5-.9 1.7 2.9-2 1.8a7.7 7.7 0 0 1 0 2.2l2 1.8-1.7 2.9-2.5-.9a7.6 7.6 0 0 1-1.9 1.1l-.6 2.6h-3.4l-.6-2.6a7.6 7.6 0 0 1-1.9-1.1l-2.5.9-1.7-2.9 2-1.8a7.7 7.7 0 0 1 0-2.2l-2-1.8 1.7-2.9 2.5.9a7.6 7.6 0 0 1 1.9-1.1ZM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Opzioni</b></button></div></nav>
-<div id="pwbg" aria-hidden="true"></div>
+<div id="amb" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div id="pwbg" aria-hidden="true"></div>
 <button type="button" id="gHome" aria-label="Torna alla home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <div id="app">
   <header id="hud">
@@ -3741,12 +3754,17 @@ const LD=p=>$('d'+SE(p));
 function pvLayout(anim){
   const z0=$('z0'),z1=$('z1'),sb=$('sbx'),els=[z0,z1,sb];if(!z0||!z1||!sb)return;
   document.body.classList.toggle('pv1',MODE==='two'&&VFLIP);
-  if(MODE!=='two'||!VFLIP){els.forEach(e=>{e.style.removeProperty('translate');e.style.removeProperty('rotate')});
+  const cr=$('cron');
+  if(MODE!=='two'||!VFLIP){[...els,cr].forEach(e=>{if(e){e.style.removeProperty('translate');e.style.removeProperty('rotate')}});
     if(anim&&MODE==='two')pvAnim(els);return}
   const top=e=>{let y=0,q=e;while(q&&q!==document.body){y+=q.offsetTop;q=q.offsetParent}return y};
   const T=top(sb),Z=top(z0),Gb=top(z1)+z1.offsetHeight;
   const GG=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ggap'))||14,gwT=top($('gw'));
-  z0.style.setProperty('translate',`0 ${Math.round(gwT-GG-z0.offsetHeight-Z)}px`);z0.style.setProperty('rotate','180deg');
+  /* telecronaca: nel turno del secondo giocatore sta tra la griglia e il suo laboratorio (in alto), girata verso di lui */
+  const crH=cr&&cr.offsetHeight?cr.offsetHeight:0,crS=crH?crH+GG:0;
+  if(cr){if(crH){const ct=parseFloat(cr.style.top)||cr.getBoundingClientRect().top;cr.style.setProperty('translate',`0 ${Math.round(gwT-GG-crH-ct)}px`);cr.style.setProperty('rotate','180deg')}
+    else{cr.style.removeProperty('translate');cr.style.removeProperty('rotate')}}
+  z0.style.setProperty('translate',`0 ${Math.round(gwT-GG-crS-z0.offsetHeight-Z)}px`);z0.style.setProperty('rotate','180deg');
   const Gt=T,Gh=Gb-Gt,gw=$('gw'),gB=top(gw)+gw.offsetHeight,dk=$('gdock'),dT=dk&&dk.offsetParent?dk.getBoundingClientRect().top:innerHeight;
   const nt=Math.round(Math.min(gB+GG,dT-8-Gh));
   /* girati verso chi muove: dal suo punto di vista l'ordine è lo stesso (punteggio in cima, poi il laboratorio piccolo, poi la griglia) */
@@ -8100,8 +8118,30 @@ function nhFit(){
 /* maschera dello sfondo: dal pieno schermo alla cornice a strisce della griglia (e ritorno) */
 function ringClip(){const g=$('grid').getBoundingClientRect(),r=getComputedStyle($('grid')).borderRadius;
   return `inset(${g.top}px ${innerWidth-g.right}px ${innerHeight-g.bottom}px ${g.left}px round ${r})`}
+
+/* ===== bagliori di sfondo: ogni schermata ha la sua disposizione; al cambio i colori se ne vanno e tornano ===== */
+const AMB={c:['#F25C5C','#F7C948','#4C8DF6','#F58B3D','#1FBFA2','#9F7AEA','#4C8DF6','#F25C5C','#9F7AEA'],t:0};
+function ambLay(){const el=document.getElementById('amb');if(!el)return;
+  const R=Math.random,cols=AMB.c.slice().sort(()=>R()-.5),cells=[0,1,2,3,4,5,6,7,8].sort(()=>R()-.5);
+  [...el.children].forEach((g,n)=>{const k=cells[n],cx=k%3,cy=Math.floor(k/3);
+    /* celle 3×3 un po' più larghe dello schermo, con una scossa a caso: i bagliori coprono tutto senza ammucchiarsi */
+    g.style.setProperty('--x',(-8+cx*58+R()*16).toFixed(1)+'%');g.style.setProperty('--y',(-6+cy*56+R()*14).toFixed(1)+'%');
+    g.style.setProperty('--s',(44+R()*30).toFixed(0)+'vmax');
+    const b=g.firstChild;b.style.setProperty('--c',cols[n]);b.style.setProperty('--k',(32+R()*16).toFixed(0)+'%');
+    b.style.setProperty('--ax',((R()<.5?-1:1)*(8+R()*10)).toFixed(1)+'vw');b.style.setProperty('--ay',((R()<.5?-1:1)*(6+R()*8)).toFixed(1)+'vh');
+    b.style.setProperty('--t',(48+R()*40).toFixed(0)+'s');b.style.setProperty('--dl',(-R()*60).toFixed(0)+'s')})}
+/* cambio schermata: i bagliori si allargano e svaniscono, poi riappaiono altrove quando la nuova schermata è arrivata */
+function ambSwap(back){const el=document.getElementById('amb');if(!el)return;
+  const red=matchMedia('(prefers-reduced-motion:reduce)').matches,gs=[...el.children],t=++AMB.t;
+  gs.forEach(g=>g.getAnimations().forEach(a=>a.cancel()));
+  gs.forEach((g,n)=>g.animate([{opacity:1,scale:1},{opacity:0,scale:red?1:1.35}],{duration:red?200:340,delay:red?0:n*12,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'}));
+  setTimeout(()=>{if(t!==AMB.t)return;ambLay();
+    gs.forEach((g,n)=>{g.getAnimations().forEach(a=>a.cancel());
+      g.animate([{opacity:0,scale:red?1:.6},{opacity:1,scale:1}],{duration:red?300:1300,delay:red?0:160+n*70,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'})})},red?220:420)}
+ambLay();
 function nhPlay(btn){
   if(NH.leaving)return;NH.leaving=true;SFX.click();
+  try{ambSwap()}catch(e){}
   try{centerGame()}catch(e){}
   /* home → partita: la griglia resta ferma al suo posto. I box della home si allontanano appena (su e giù) e svaniscono,
      i dadi di vetro svaniscono, poi arrivano i box di gioco dalle stesse direzioni e i dadi veri cadono nella griglia */
@@ -8145,7 +8185,7 @@ function nhEnter(){
   /* partita → home: i box di gioco si allontanano e svaniscono, i dadi veri lasciano il posto a quelli di vetro,
      la griglia non si muove; i box della home arrivano dalle stesse direzioni */
   const h=$('home'),ez='cubic-bezier(.2,.8,.25,1)',D=Math.round(innerHeight*.55);
-  NH.leaving=false;$('nh').classList.remove('leaving');h.classList.remove('leaving');
+  NH.leaving=false;$('nh').classList.remove('leaving');h.classList.remove('leaving');try{ambSwap()}catch(e){}
   let gT=null;try{const gr=$('grid').getBoundingClientRect();if(gr.height)gT=gr.top}catch(e){}
   try{nhFit()}catch(e){}
   try{if(gT!=null){const dy=gT-$('dgrid').getBoundingClientRect().top;if(Math.abs(dy)>1)$('dgrid').animate([{translate:`0 ${dy}px`},{translate:'0 0'}],{duration:460,easing:'cubic-bezier(.4,0,.2,1)'})}}catch(e){}
@@ -8280,4 +8320,4 @@ newGame();
 </script>
 
 
-</html>
+</body></html>
