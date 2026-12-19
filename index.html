@@ -71,7 +71,7 @@ body.two.mir #z1 .card,body.two.mir #z1 .lab,body.two.mir #z1 .acts{order:0}
 .card .gain{position:absolute;right:10px;top:-6px;font-size:17px;font-weight:900;color:var(--good);pointer-events:none;animation:gain 1.3s ease-out forwards;text-shadow:0 1px 0 var(--bg)}
 @keyframes gain{0%{transform:translateY(8px) scale(.6);opacity:0}18%{transform:translateY(-6px) scale(1.15);opacity:1}70%{opacity:1}100%{transform:translateY(-30px);opacity:0}}
 body.cpu #z1 .card .nm{overflow:visible}
-.lab{display:flex;justify-content:center;padding:calc(var(--d)*.14);background:var(--panel);transition:background .25s,box-shadow .25s}
+.lab{display:flex;justify-content:center;padding:calc(var(--d)*.14);background:var(--panel);transition:background .25s}
 .dice{display:flex;gap:var(--gap)}
 .acts{width:100%;display:flex}
 .acts button{flex:1;border:0;background:var(--ink);color:var(--on-ink);font-weight:800; letter-spacing:.01em;cursor:pointer;touch-action:manipulation;padding:0 10px;display:flex;align-items:center;justify-content:center;transition:transform .1s,box-shadow .1s,background .2s,color .2s,opacity .2s}
@@ -91,7 +91,7 @@ body.cpu #z1 .card .nm{overflow:visible}
 .die.wh{outline:1.5px solid rgba(128,128,128,.55);outline-offset:-1.5px}
 .die.au{position:relative}
 .die.flash{animation:fl .3s cubic-bezier(.45,0,.55,1) infinite alternate;z-index:3}
-@keyframes fl{from{transform:scale(1);filter:brightness(1)}to{transform:scale(.84);filter:brightness(1.3) saturate(1.2)}}
+@keyframes fl{from{transform:scale(1)}to{transform:scale(.86)}}
 .die.intro{opacity:0;animation:intro .55s cubic-bezier(.2,.85,.25,1.12) var(--dl,0ms) both}
 @keyframes intro{0%{opacity:0;transform:translateY(-34%) scale(.55) rotate(-14deg)}55%{opacity:1}100%{opacity:1;transform:none}}
 .die.ch{animation:pop .38s cubic-bezier(.2,1.25,.4,1)}
@@ -357,7 +357,7 @@ body.two .msg{height:1.4em;font-size:12px;white-space:nowrap;overflow:hidden;tex
 #lab0 .acts button.fz:not(:disabled){background:var(--fb)}
 #lab0 .acts button:disabled{background:var(--panel2);color:var(--mute);opacity:1}
 #lab0 .acts button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-body.cpu #app>*{--F:142px;--w:min(100cqw,calc(var(--l)*4.6)); --dd:min(calc(100cqw/3.5),max(calc((100cqh - var(--F) - 100cqw*.27)/3.5),calc((100cqh - var(--F))/4.74)),112px); --l:min(calc(100cqw/4.6),var(--dd),86px); --d:var(--dd);--gap:calc(var(--dd)*.08)}
+body.cpu #app>*{--F:142px;--w:min(100cqw,calc(var(--l)*4.6)); --dd:min(calc(100cqw/3.5),max(calc((100cqh - var(--F) - 100cqw*.27)/3.5),calc((100cqh - var(--F))/4.74)),112px); --l:min(calc(100cqw/4.6),var(--dd),120px); --d:var(--dd);--gap:calc(var(--dd)*.08)}
 body.cpu #app>#z0{--d:var(--l);--gap:calc(var(--l)*.12)}
 #lab0{width:100%;padding:var(--gap)!important;gap:var(--gap);}
 #lab0 #d0{gap:var(--gap)}
@@ -417,7 +417,7 @@ body.cpu #z0 .card .ul b{flex:none}
 .rows .vrow+.vrow,.rows .vrow+button,.rows button+.vrow{border-top:1px solid var(--line)}
 body.two #hud,body.two .msg,body.two #bRules{display:none!important}
 body.two #app{justify-content:center}
-body.two #app>*{--w:min(100cqw,calc(var(--l)*4.6)); --dd:min(calc(100cqw/3.5),max(calc((100cqh - var(--F) - 100cqw*.54)/3.5),calc((100cqh - var(--F))/5.98)),112px); --l:min(calc(100cqw/4.6),var(--dd),86px);--d:var(--dd);--gap:calc(var(--dd)*.08); --Rs:calc((clamp(52px,calc(var(--l)*.74),60px) - 10px)*.27 + 5px)}
+body.two #app>*{--w:min(100cqw,calc(var(--l)*4.6)); --dd:min(calc(100cqw/3.5),max(calc((100cqh - var(--F) - 100cqw*.54)/3.5),calc((100cqh - var(--F))/5.98)),112px); --l:min(calc(100cqw/4.6),var(--dd),120px);--d:var(--dd);--gap:calc(var(--dd)*.08); --Rs:calc((clamp(52px,calc(var(--l)*.74),60px) - 10px)*.27 + 5px)}
 body.two #app>#z0,body.two #app>#z1{--d:var(--l);--gap:calc(var(--l)*.12)}
 body.two #z1{flex-direction:column!important;align-items:stretch;gap:calc(var(--dd)*.13);transform:rotate(180deg)}
 body.two #z1 .lab{order:1!important}
@@ -1048,7 +1048,7 @@ body.cpu:not(.chal) #app.tall,body.two #app.tall{justify-content:flex-start!impo
 body.cpu #c0 .ul .pwr,body.cpu #c1 .ul .pwr,body.two #c0 .ul .pwr,body.two #c1 .ul .pwr{display:none!important}
 body.chal .pbar2{display:none!important}
 body.cpu:not(.chal) #app>*{--F:190px}
-body.cpu #app>*,body.two #app>*{--l:min(calc(100cqw/4.6),calc(var(--dd)*.7609),86px);--w:min(100cqw,calc(var(--l)*4.6))}
+body.cpu #app>*,body.two #app>*{--l:min(calc(100cqw/4.6),calc(var(--dd)*.7609),120px);--w:min(100cqw,calc(var(--l)*4.6))}
 body.cpu #app,body.two #app{padding-bottom:calc(max(12px,var(--sab,env(safe-area-inset-bottom,0px))) + 6px)!important}
 body.two #app>*{--F:274px}
 body.two #z1 .pbar2{order:1}
@@ -2457,12 +2457,14 @@ html body #bgl{display:none!important}
 @keyframes gout-top{to{transform:translateY(-55vh);opacity:0}}
 @keyframes gout-bot{to{transform:translateY(55vh);opacity:0}}
 @keyframes gout-die{to{opacity:0}}
-html body.genter #sbx,html body.genter #z1,html body.genter #chz,html body.genter .cardG{animation:gin-top .46s cubic-bezier(.2,.8,.25,1) both!important}
-html body.genter #z0{animation:gin-bot .46s cubic-bezier(.2,.8,.25,1) both!important}
+/* entrata dei box: guidata da nhPlay, tutti insieme; il contenuto dei box non ha animazioni proprie durante l'entrata */
+html body.genter :is(#z0,#z1,#sbx,#chz,.cardG,#cron) :is(.dealL,.dealF),html body.genter .dealF{animation:none!important;opacity:1!important}
+
 html body.genter #gdock button{animation:gdin .4s ease-out both!important}
 html body.genter #home{opacity:0!important;animation:none!important}
-html body.gexit #sbx,html body.gexit #z1,html body.gexit #chz,html body.gexit .cardG{animation:gout-top .26s cubic-bezier(.4,0,.2,1) both!important}
-html body.gexit #z0{animation:gout-bot .26s cubic-bezier(.4,0,.2,1) both!important}
+/* uscita dei box: guidata da nhEnter, tutti insieme e con il contenuto fermo */
+html body.gexit :is(#sbx,#z1,#z0,#chz,.cardG,#cron) *{animation-play-state:paused!important;transition:none!important}
+html body.gexit #cron{transition:none!important}
 html body.gexit #grid .die{animation:gout-die .24s ease-in both!important}
 html body.gexit #gdock button{animation:gdout .2s ease-in both!important}
 html body.gexit #nh .nh-grid::before,html body.gexit #nh .nh-grid::after{opacity:0!important}
@@ -3002,11 +3004,16 @@ body.cpu:not(.tutg):not(.chal):not(.homeon):not(.two) #cron.ok{display:flex;alig
 /* punteggi in alto un po' più grandi */
 html:not(#z) body.sb:not(.chal) #sbx .sd em{font-size:34px;letter-spacing:-.03em}
 @media (max-width:360px){html:not(#z) body.sb:not(.chal) #sbx .sd em{font-size:30px}}
-html body.genter #cron{animation:gin-bot .46s cubic-bezier(.2,.8,.25,1) both!important}
-html body.gexit #cron{animation:gout-bot .26s cubic-bezier(.4,0,.2,1) both!important}
+
+
 /* punti: un solo gesto pulito, niente sfocatura dietro (costa troppo durante l'animazione) */
 html body .ppop .pp-k,html body .ppop.l2 .pp-k,html body .ppop.l3 .pp-k,html body .ppop.op .pp-k{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--panel)!important;will-change:transform,opacity}
 @keyframes sbump{40%{transform:scale(1.12)}}
+
+/* margini laterali dal profilo dello schermo (--side) */
+html body #app{padding-left:max(var(--side,16px),var(--sal,env(safe-area-inset-left,0px)))!important;padding-right:max(var(--side,16px),var(--sar,env(safe-area-inset-right,0px)))!important}
+/* con il menu aperto la telecronaca si fa da parte */
+body:has(#gdock.open) #cron{opacity:0;transition:opacity .2s}
 </style>
 <div id="gbg" aria-hidden="true"><i class="R"><b></b></i><i class="Y"><b></b></i><i class="B"><b></b></i><i class="O"><b></b></i><i class="G"><b></b></i><i class="V"><b></b></i></div>
 <div id="bgl" aria-hidden="true"><div class="bgs"></div></div>
@@ -5692,7 +5699,7 @@ function cronDraw(anim){
   if(anim==='new')r.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.25,1)'});
   else{const pt=r.querySelector('.cr-pt');pt&&pt.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.25,1)'})}}
 function cronFit(top,bot,left,width){const el=$('cron');if(!el)return;
-  const h=Math.min(46,Math.round(bot-top));el.classList.toggle('ok',h>=36);if(h<36)return;
+  const h=Math.round(bot-top);el.classList.toggle('ok',h>=36);if(h<36)return;
   Object.assign(el.style,{top:Math.round(top)+'px',left:Math.round(left)+'px',width:Math.round(width)+'px',height:h+'px'});
   el.style.setProperty('--crr',Math.round(Math.min(h*.27,18))+'px');el.style.setProperty('--crin',Math.round((h-24)/2)+'px');cronDraw(false)}
 $('cron').onclick=()=>{try{$('mLog').click()}catch(e){}};
@@ -7059,11 +7066,12 @@ function dealIn(badge){
   for(let p=0;p<2;p++){
     const up=SE(p)===0;
     [...LD(p).children].forEach((e,i)=>{
+      if(document.body.classList.contains('genter'))return;/* entrando dalla home i dadi arrivano già dentro il loro box */
       e.classList.add('dealL');e.style.setProperty('--dl',(L0+i*W)+'ms');e.style.setProperty('--dy',up?'45%':'-45%');
     });
   }
   setTimeout(()=>{ping(1568,0,.025,.22);ping(1976,.06,.02,.26)},L0+200);
-  document.querySelectorAll('#c0,#c1,#a0,#a1,#bMenu').forEach(e=>{e.classList.add('dealF')});
+  if(!document.body.classList.contains('genter'))document.querySelectorAll('#c0,#c1,#a0,#a1,#bMenu').forEach(e=>{e.classList.add('dealF')});
   const T=L0+2*70+460;
   return new Promise(res=>{
     setTimeout(()=>{
@@ -7911,6 +7919,10 @@ function centerGame(){
   if(!gw.offsetHeight)return;
   app.style.setProperty('--gpad','0px');app.style.setProperty('--tdy','0px');app.style.setProperty('--gmt','0px');root.style.setProperty('--bdrop','0px');
   const Gmax=Math.max(12,Math.min(22,Math.round(H*.02)));
+  /* profilo di impaginazione per questo schermo: un solo passo G per margini laterali e spazi tra i blocchi,
+     proporzionale alla larghezza; il resto (dadi, box) si dimensiona per riempire lo schermo il più possibile */
+  const VW=innerWidth,PG=Math.max(10,Math.min(16,Math.round(Math.min(VW,H*.5)*.032)));
+  root.style.setProperty('--side',PG+'px');
   if(special){root.style.setProperty('--dockh','64px');root.style.setProperty('--dbh','48px');root.style.setProperty('--ggap',Gmax+'px');return}
   const oT=e=>{let y=0;while(e&&e!==document.body){y+=e.offsetTop;e=e.offsetParent}return y};
   const chal=document.body.classList.contains('chal');
@@ -7924,7 +7936,7 @@ function centerGame(){
   /* nella lezione la scheda sta sotto il laboratorio: sugli schermi bassi le si lascia spazio rimpicciolendo un po' i dadi */
   const TUTC=document.body.classList.contains('tutg')?204:0;
   const gd=$('gdock'),Db=H-(gd?parseFloat(getComputedStyle(gd).bottom)||6:6);
-  let dd=Math.floor(Math.min(W/3.5,112)*4)/4,gw0,gh,t0,tb0,TB,LH,LG;
+  let dd=Math.floor(Math.min(W/3.5,124)*4)/4,gw0,gh,t0,tb0,TB,LH,LG;const DDMAX=dd;
   /* la home usa la stessa griglia della partita: anche i suoi box sopra e sotto devono starci senza sovrapporsi */
   {const n=$('nh'),t=n&&n.querySelector('.nh-top'),b=n&&n.querySelector('.nh-sel'),d=n&&n.querySelector('.nh-dock'),dots=$('nhDots');
    if(t&&t.offsetHeight&&b&&b.offsetHeight){const br=b.getBoundingClientRect(),dr=dots&&dots.offsetHeight?dots.getBoundingClientRect():null;NHM={t:t.offsetHeight,b:Math.round(dr?dr.bottom-br.top:br.height),d:d&&d.offsetHeight?d.offsetHeight:58}}}
@@ -7936,21 +7948,30 @@ function centerGame(){
   /* area utile: sotto la barra di stato e sopra la barra del tasto Home */
   const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;height:var(--sat,env(safe-area-inset-top));width:var(--sab,env(safe-area-inset-bottom));visibility:hidden';document.body.appendChild(pr);
   const vp={top:pr.offsetHeight,bot:H-pr.offsetWidth};pr.remove();const CY=(vp.top+vp.bot)/2;
-  const Gp=Math.max(12,Math.min(24,Math.round(H*.022)));
+  /* in basso: la linguetta del menu (34px a 10px dal fondo) più un respiro; sopra, la telecronaca alta in proporzione ai dadi */
+  const TAB=48,CR=()=>Math.max(38,Math.min(46,Math.round(dd*.42)));
+  const Tmin2=Math.round(vp.top+Math.max(6,PG*.6));
   /* lo, hi = posizioni possibili della griglia perché tutti i box (home e partita) ci stiano; si sceglie la più vicina al centro */
-  const lim=(g,dh)=>[Tmin+Math.max(TB,hm.t)+g,Math.min(Db-dh-g-LH-g-gh,Db-hm.d-g-hm.b-g-gh,TUTC?H-TUTC-LH-g-gh:1e9)];
-  const fits=(g,dh)=>{const[l,h]=lim(g,dh);return l<=h};
-  for(let k=0;k<50&&!fits(Gp,52)&&dd>56;k++){dd-=2;meas()}
-  let G=8,DH=52;
-  outer:for(let g=Gp;g>=8;g--)for(const dh of [64,56,52])if(fits(g,dh)){G=g;DH=dh;break outer}
-  const[lo,hi]=lim(G,DH);
+  const lim=g=>[Tmin2+Math.max(TB,hm.t)+g,Math.min(Db-TAB-CR()-g-LH-g-gh-g,Db-hm.d-g-hm.b-g-gh,TUTC?H-TUTC-LH-g-gh:1e9)];
+  const fits=g=>{const[l,h]=lim(g);return l<=h};
+  /* prima volta su questo schermo: si cerca la misura più grande dei dadi che fa stare tutto; poi la si ricorda */
+  const LK='nonet.layout',key=[VW,H,vp.top,vp.bot].join('x');let mem=null;try{mem=JSON.parse(localStorage.getItem(LK)||'null')}catch(e){}
+  const gs=[PG,PG-1,PG-2,PG-3,PG-4].filter(g=>g>=8);let G=null;
+  const tryDD=v=>{dd=v;meas();for(const g of gs)if(fits(g))return g;return null};
+  if(mem&&mem.k===key&&mem.dd<=DDMAX){G=tryDD(mem.dd);if(G!=null&&mem.dd+.25<=DDMAX&&tryDD(mem.dd+.25)!=null)G=null;else if(G!=null&&dd!==mem.dd)G=tryDD(mem.dd)}
+  if(G==null){let v=DDMAX;for(;v>=56;v-=1){const g=tryDD(v);if(g!=null){G=g;break}}if(G==null){G=8;tryDD(56)}
+    /* rifinitura al quarto di pixel */
+    for(let k=0;k<4&&dd+.25<=DDMAX;k++){const d0=dd,g=tryDD(d0+.25);if(g!=null){G=g}else{tryDD(d0);break}}
+    try{localStorage.setItem(LK,JSON.stringify({k:key,dd}))}catch(e){}}
+  const DH=TAB;
+  const[lo,hi]=lim(G);
   let target=Math.round(Math.max(lo,Math.min(hi,CY-gh/2)));
   HOMEG={top:target,G,gh,bot:target+gh+G,dock:target+gh+G+hm.b+G};
   app.style.setProperty('--gmt',Math.round(target-gw0)+'px');
   app.style.setProperty('--tdy',Math.round(target-G-tb0)+'px');
   root.style.setProperty('--bdrop',(G-LG)+'px');
-  root.style.setProperty('--dockh',DH+'px');root.style.setProperty('--dbh',(DH-16)+'px');
-  {const lr=z0.querySelector('.lab')||z0,lb=lr.getBoundingClientRect();try{cronFit(target+gh+G+LH+G,Db-DH+14,lb.left,lb.width)}catch(e){}}
+  root.style.setProperty('--dockh','64px');root.style.setProperty('--dbh','48px');
+  {const lr=z0.querySelector('.lab')||z0,lb=lr.getBoundingClientRect(),ct=target+gh+G+LH+G;try{cronFit(ct,ct+CR(),lb.left,lb.width)}catch(e){}}
   root.style.setProperty('--ggap',G+'px');
   nameFit();
 }
@@ -7994,6 +8015,13 @@ function nhPlay(btn){
     const hT=$('dgrid').getBoundingClientRect().top;
     btn.click();document.body.classList.remove('homeon');try{centerGame();if(MODE==='two')pvLayout(false)}catch(e){}
     try{const dy=hT-$('grid').getBoundingClientRect().top;if(Math.abs(dy)>1)['app','cardG0','cardG1'].forEach(id=>{const e=$(id);e&&e.animate([{translate:`0 ${dy}px`},{translate:'0 0'}],{duration:460,easing:'cubic-bezier(.4,0,.2,1)'})})}catch(e){}
+    /* i box di gioco arrivano tutti nello stesso istante, ognuno con il suo contenuto già fermo dentro */
+    requestAnimationFrame(()=>{try{const E='cubic-bezier(.2,.8,.25,1)',Dy=Math.round(innerHeight*.55),
+        tops=[...document.querySelectorAll('#sbx,#z1,#chz,.cardG')].filter(e=>e.offsetParent||getComputedStyle(e).position==='fixed'),
+        bots=[...document.querySelectorAll('#z0,#cron')];
+      [...tops,...bots].forEach(b=>b.querySelectorAll('*').forEach(e=>e.getAnimations().forEach(a=>{try{a.finish()}catch(_){a.cancel()}})));
+      tops.forEach(e=>e.animate([{transform:`translateY(-${Dy}px)`,opacity:0},{transform:'none',opacity:1}],{duration:460,easing:E,fill:'backwards'}));
+      bots.forEach(e=>e.animate([{transform:`translateY(${Dy}px)`,opacity:0},{transform:'none',opacity:1}],{duration:460,easing:E,fill:'backwards'}))}catch(e){}});
     requestAnimationFrame(()=>[...$('grid').children].forEach((c,i)=>{if(c.classList.contains('empty'))return;c.animate([{transform:'translateY(-30%) scale(1.08)',opacity:0},{opacity:1,offset:.45},{transform:'none',opacity:1}],{duration:520,delay:80+(i%3+Math.floor(i/3))*55,easing:'cubic-bezier(.3,1.25,.5,1)',fill:'backwards'})}));
     setTimeout(()=>{document.body.classList.remove('genter');[top,...low].forEach(x=>x.getAnimations().forEach(a=>a.cancel()));document.querySelectorAll('#dgrid .die').forEach(x=>x.getAnimations().forEach(a=>a.cancel()));try{centerGame();if(MODE==='two')pvLayout(false)}catch(e){}},760);
     setTimeout(()=>{if($('home').classList.contains('show')&&NH.leaving)nhBack();NH.leaving=false},1000);
@@ -8015,6 +8043,12 @@ function nhEnter(){
   let gT=null;try{const gr=$('grid').getBoundingClientRect();if(gr.height)gT=gr.top}catch(e){}
   try{nhFit()}catch(e){}
   try{if(gT!=null){const dy=gT-$('dgrid').getBoundingClientRect().top;if(Math.abs(dy)>1)$('dgrid').animate([{translate:`0 ${dy}px`},{translate:'0 0'}],{duration:460,easing:'cubic-bezier(.4,0,.2,1)'})}}catch(e){}
+  /* niente punti volanti o avvisi della partita sopra la home */
+  document.querySelectorAll('.ppop').forEach(e=>e.remove());
+  /* i box di gioco escono tutti nello stesso istante: quelli in alto verso l'alto, quelli in basso verso il basso */
+  let outs=[];try{const E='cubic-bezier(.4,0,.2,1)',Dy=Math.round(innerHeight*.55);const cr=$('cron');if(cr)cr.style.opacity=getComputedStyle(cr).opacity;
+    [...document.querySelectorAll('#sbx,#z1,#chz,.cardG')].forEach(e=>outs.push(e.animate([{transform:'none',opacity:1},{transform:`translateY(-${Dy}px)`,opacity:0}],{duration:260,easing:E,fill:'forwards'})));
+    [...document.querySelectorAll('#z0,#cron')].forEach(e=>outs.push(e.animate([{transform:'none',opacity:1},{transform:`translateY(${Dy}px)`,opacity:0}],{duration:260,easing:E,fill:'forwards'})))}catch(e){}
   h.classList.add('entering');document.body.classList.add('gexit');try{glowFor(700)}catch(e){}
   const top=document.querySelector('#nh .nh-top'),low=[...document.querySelectorAll('#nh .nh-bot,#nh .nh-dock')];
   [top,...low].forEach(x=>x.getAnimations().forEach(a=>a.cancel()));
@@ -8022,7 +8056,7 @@ function nhEnter(){
   low.forEach(x=>x.animate([{transform:`translateY(${D}px)`,opacity:0},{transform:`translateY(${D}px)`,opacity:0,offset:.3},{transform:'none',opacity:1}],{duration:600,easing:ez}));
   try{NH.cid=null;nhUse(NH.ids[NH.i])}catch(e){}
   nhDraw(null);[...$('dgrid').children].forEach((c,i)=>c.animate([{transform:'scale(.94)',opacity:0},{transform:'scale(.94)',opacity:0,offset:.3},{transform:'none',opacity:1}],{duration:560+(i%3+Math.floor(i/3))*25,easing:ez}));
-  setTimeout(()=>{h.classList.remove('entering');document.body.classList.remove('gexit');if(h.classList.contains('show'))document.body.classList.add('homeon')},620);
+  setTimeout(()=>{h.classList.remove('entering');document.body.classList.remove('gexit');if(h.classList.contains('show'))document.body.classList.add('homeon');outs.forEach(a=>{try{a.cancel()}catch(e){}});const cr=$('cron');if(cr)cr.style.opacity=''},620);
   /* coppe e monete vinte in partita: il numero sale adesso, al rientro */
   setTimeout(()=>{try{nhProfile()}catch(e){}},80);
 }
