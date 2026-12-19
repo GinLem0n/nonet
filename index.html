@@ -1943,7 +1943,8 @@ body.homeon #gdock{display:none}
 body.gpre #gdock button{opacity:0}
 @keyframes gdin{from{opacity:0}to{opacity:1}}
 @keyframes gdout{to{opacity:0}}
-#nh .nh-act2,#gdock .nh-act2{--bh:var(--dbh,64px)!important}
+#nh .nh-act2{--bh:var(--dbh,64px)!important}
+#gdock .nh-act2{--bh:var(--gdbh,var(--dbh,64px))!important}
 #gdock b{display:block}
 #pb0,#pb1{display:none!important}
 @media (max-height:700px){#nh .nh-tx small{display:none!important}
@@ -3040,6 +3041,12 @@ html:not(#z#z#z) body #logList.lg2 .l2s{display:flex;gap:5px;font-size:13px;line
 .l2s{display:flex;align-items:center;gap:5px;min-height:18px;font-size:13px;font-weight:500;color:var(--mute);line-height:1;white-space:nowrap}
 .l2s .cd{min-width:16px;height:16px;font-size:10px;border-radius:4.3px;padding:0 3px}
 .l2e{padding:24px 0;text-align:center;color:var(--mute);font-size:14px}
+
+/* menu di gioco e tasti in basso della home: a pillola, come gli angoli dello schermo */
+html:not(#z#z#z) body #gdock .nh-act2,html:not(#z#z#z) body #gdock .nh-act2::before,html:not(#z#z#z) body #gdock .nh-act2::after,
+html:not(#z#z#z) body #gdock .nh-act2 button,
+html:not(#z#z#z) body #nh .nh-dock button,html:not(#z#z#z) body #nh .nh-dock button::before,html:not(#z#z#z) body #nh .nh-dock button::after,
+html:not(#z#z#z) body #nh .nh-dock .nh-act2,html:not(#z#z#z) body #nh .nh-dock .nh-act2::before,html:not(#z#z#z) body #nh .nh-dock .nh-act2::after{border-radius:999px!important}
 </style>
 <div id="gbg" aria-hidden="true"><i class="R"><b></b></i><i class="Y"><b></b></i><i class="B"><b></b></i><i class="O"><b></b></i><i class="G"><b></b></i><i class="V"><b></b></i></div>
 <div id="bgl" aria-hidden="true"><div class="bgs"></div></div>
@@ -3334,7 +3341,7 @@ html:not(#z#z#z) body #logList.lg2 .l2s{display:flex;gap:5px;font-size:13px;line
     </section>
     <section class="rs"><div class="rh"><span class="rn">4</span><h3>Il laboratorio</h3></div>
       <p>Tiene tre dadi: sono le tue scorte. Puoi riordinarli quando vuoi, anche nel turno dell’avversario, ed è gratis.</p>
-      <p>Il dado pescato esce dal <b>+</b> e si mette nell’ultimo posto, spingendo a sinistra i dadi che trova. Quando inserisci un dado in griglia, quello che esce prende il suo posto.</p>
+      <p>Il dado pescato esce dal <b>+</b> e si mette nell’ultimo posto, spingendo a sinistra i dadi che trova. Quando inserisci un dado in griglia, quello che esce prende il suo posto. Un dado che non puoi tenere (un secondario non ancora sbloccato) non si spinge fuori, come il dado d’oro.</p>
       <p class="rm">Dopo una combinazione nel laboratorio arrivano subito tre dadi nuovi, senza pescare. Se a inizio turno il laboratorio ha già una combinazione, si raccoglie da sola e vale come mossa.</p>
     </section>
     <section class="rs"><div class="rh"><span class="rn">5</span><h3>Fusioni e grigio</h3></div>
@@ -3878,6 +3885,8 @@ function insOk(s,p,m){
   const [,,k,i,d]=m,ix=lineIdx(k,i),ej=s.grid[fwd(d)?ix[ix.length-1]:ix[0]];
   /* il dado d'oro resta nel territorio comune: non lo si può spingere fuori dalla griglia */
   if(ej&&ej.c==='D')return false;
+  /* come il dado d'oro: un dado che non puoi tenere (secondario non sbloccato, grigio non tuo) non si spinge fuori */
+  if(ej&&!ej.sp&&!keepable(s,p,ej.c,true))return false;
   if(!ej||!ej.sp)return true;
   if(ej.sp==='E')return false;
   if(k==='r')return true;
@@ -6373,7 +6382,7 @@ function bindDrag(e,p,i){
     if(roNow&&ev.type==='pointerup'&&!S.over&&D.rj>=0&&D.rj!==i){settleGhost(D,D.slots[D.rj],()=>arrangeLab(p,i,D.rj,true));return}
     if(ok&&D.fj>=0){D.g.remove();e.classList.remove('hole');labShift(p,i,-1,true);doMove(p,['fuse',Math.min(i,D.fj),Math.max(i,D.fj),D.fj],{fromRect:D.rect})}
     else if(ok&&D.rj>=0&&D.rj!==i){settleGhost(D,D.slots[D.rj],()=>arrangeLab(p,i,D.rj))}
-    else if(ok&&D.t&&D.rj<0&&!insOk(S,p,['ins',i,VT.k,VT.i,VT.d])){SFX.err();toastQ(`<span><small>Mossa non valida</small><b>${(()=>{const ix=lineIdx(VT.k,VT.i),ej=S.grid[fwd(VT.d)?ix[2]:ix[0]];return ej&&ej.c==='D'?'Il dado d’oro non può uscire dalla griglia':ej&&ej.sp==='E'?'Il dado elettrico non può uscire dalla griglia':'Il laboratorio dove uscirebbe la bomba è pieno'})()}</b></span>`);labShift(p,i,-1);settleGhost(D,D.slots[i],()=>{e.classList.remove('hole');render()})}
+    else if(ok&&D.t&&D.rj<0&&!insOk(S,p,['ins',i,VT.k,VT.i,VT.d])){SFX.err();toastQ(`<span><small>Mossa non valida</small><b>${(()=>{const ix=lineIdx(VT.k,VT.i),ej=S.grid[fwd(VT.d)?ix[2]:ix[0]];return ej&&ej.c==='D'?'Il dado d’oro non può uscire dalla griglia':ej&&!ej.sp&&!keepable(S,p,ej.c,true)?(ej.c==='K'?'Non hai ancora creato un grigio':`Non hai ancora sbloccato ${({O:'l’arancione',G:'il verde',V:'il viola'})[ej.c]||'questo colore'}`):ej&&ej.sp==='E'?'Il dado elettrico non può uscire dalla griglia':'Il laboratorio dove uscirebbe la bomba è pieno'})()}</b></span>`);labShift(p,i,-1);settleGhost(D,D.slots[i],()=>{e.classList.remove('hole');render()})}
     else if(ok&&D.t&&D.rj<0){D.g.remove();labShift(p,i,-1,true);doMove(p,['ins',i,VT.k,VT.i,VT.d],{fromRect:D.rect})}
     else{labShift(p,i,-1);settleGhost(D,D.slots[i],()=>{e.classList.remove('hole');render()})}
   };
@@ -7941,6 +7950,12 @@ function vpFix(){try{const st=navigator.standalone||matchMedia('(display-mode: s
   root.classList.toggle('pwa',!!st);if(bug)root.style.setProperty('--fullh',screen.height+'px');else root.style.removeProperty('--fullh');
 }catch(e){}}
 vpFix();addEventListener('resize',vpFix);
+/* iPhone, prima apertura dell'app installata: a volte l'altezza giusta arriva dopo, senza avvisare.
+   Per qualche secondo si controlla e, se cambia, si rifà l'impaginazione */
+(()=>{let w=innerWidth,h=innerHeight,n=0;const chk=()=>{if(innerWidth!==w||innerHeight!==h){w=innerWidth;h=innerHeight;dispatchEvent(new Event('resize'))}};
+  const iv=setInterval(()=>{chk();if(++n>24)clearInterval(iv)},250);
+  try{visualViewport&&visualViewport.addEventListener('resize',chk)}catch(e){}
+  addEventListener('pageshow',()=>setTimeout(chk,60));document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chk,60)})})();
 
 /* i nomi nei box dei punteggi che non ci stanno interi passano alla forma breve (Giocatore 1 → G1, Re dei dadi → Re) */
 function nameFit(){const bs=[...document.querySelectorAll('#sbx .sd > b')],over=b=>b.scrollWidth>b.clientWidth+1;
@@ -7982,7 +7997,9 @@ function centerGame(){
   let dd=Math.floor(Math.min(W/3.5,124)*4)/4,gw0,gh,t0,tb0,TB,LH,LG;const DDMAX=dd;
   /* la home usa la stessa griglia della partita: anche i suoi box sopra e sotto devono starci senza sovrapporsi */
   {const n=$('nh'),t=n&&n.querySelector('.nh-top'),b=n&&n.querySelector('.nh-sel'),d=n&&n.querySelector('.nh-dock'),dots=$('nhDots');
-   if(t&&t.offsetHeight&&b&&b.offsetHeight){const br=b.getBoundingClientRect(),dr=dots&&dots.offsetHeight?dots.getBoundingClientRect():null;NHM={t:t.offsetHeight,b:Math.round(dr?dr.bottom-br.top:br.height),d:d&&d.offsetHeight?d.offsetHeight:58}}}
+   /* si misura solo a riposo: durante le animazioni di entrata e uscita i box sono spostati e le misure sarebbero false */
+   const moving=[t,b&&b.closest('.nh-bot'),dots,d].some(x=>x&&x.getAnimations&&x.getAnimations().length);
+   if(!moving&&t&&t.offsetHeight&&b&&b.offsetHeight){const br=b.getBoundingClientRect(),dr=dots&&dots.offsetHeight?dots.getBoundingClientRect():null;const nb=Math.round(dr?dr.bottom-br.top:br.height);if(nb>40&&nb<320)NHM={t:t.offsetHeight,b:nb,d:d&&d.offsetHeight?d.offsetHeight:58}}}
   const hm=NHM;
   const meas=()=>{setDD(dd);gw0=oT(gw);gh=gw.offsetHeight;t0=oT(topEl);tb0=oT(botEl)+botEl.offsetHeight;TB=tb0-t0;LH=z0.offsetHeight;LG=oT(z0)-(gw0+gh)};
   meas();
@@ -7999,14 +8016,18 @@ function centerGame(){
   const lim=g=>[Tmin2+Math.max(TB,hm.t)+g,Math.min(Db-TAB-CR()-g-LH-g-gh-g,Db-hm.d-g-hm.b-g-gh,TUTC?H-TUTC-LH-g-gh:1e9)];
   const fits=g=>{const[l,h]=lim(g);return l<=h};
   /* prima volta su questo schermo: si cerca la misura più grande dei dadi che fa stare tutto; poi la si ricorda */
-  const LK='nonet.layout',key=[VW,H,vp.top,vp.bot,document.documentElement.classList.contains('pwa')?1:0].join('x');let mem=null;try{mem=JSON.parse(localStorage.getItem(LK)||'null')}catch(e){}
+  const LK='nonet.layout',key=[VW,H,vp.top,vp.bot,document.documentElement.classList.contains('pwa')?1:0,MODE,chal?1:0,document.body.classList.contains('daily')?1:0,TUTC?1:0].join('x');let mem=null;try{mem=JSON.parse(localStorage.getItem(LK)||'null')}catch(e){}
   const gs=[PG,PG-1,PG-2,PG-3,PG-4].filter(g=>g>=8);let G=null;
   const tryDD=v=>{dd=v;meas();for(const g of gs)if(fits(g))return g;return null};
+  if(mem&&!mem.k&&mem[key])mem={k:key,dd:mem[key]};else if(mem&&mem.k)mem=null;
   if(mem&&mem.k===key&&mem.dd<=DDMAX){G=tryDD(mem.dd);if(G!=null&&mem.dd+.25<=DDMAX&&tryDD(mem.dd+.25)!=null)G=null;else if(G!=null&&dd!==mem.dd)G=tryDD(mem.dd)}
-  if(G==null){let v=DDMAX;for(;v>=56;v-=1){const g=tryDD(v);if(g!=null){G=g;break}}if(G==null){G=8;tryDD(56)}
+  if(G==null){/* ricerca per dicotomia: poche misure anche la prima volta */
+    let lo=56,hi=Math.floor(DDMAX),best=null;
+    if(tryDD(hi)!=null)best=hi;else{while(hi-lo>1){const m=(lo+hi)>>1;if(tryDD(m)!=null)lo=m;else hi=m}best=tryDD(lo)!=null?lo:null}
+    if(best==null){G=8;tryDD(56)}else G=tryDD(best);
     /* rifinitura al quarto di pixel */
     for(let k=0;k<4&&dd+.25<=DDMAX;k++){const d0=dd,g=tryDD(d0+.25);if(g!=null){G=g}else{tryDD(d0);break}}
-    try{localStorage.setItem(LK,JSON.stringify({k:key,dd}))}catch(e){}}
+    try{let all={};try{const o=JSON.parse(localStorage.getItem(LK)||'{}');if(o&&!o.k)all=o}catch(e){}all[key]=dd;const ks=Object.keys(all);if(ks.length>24)delete all[ks[0]];localStorage.setItem(LK,JSON.stringify(all))}catch(e){}}
   const DH=TAB;
   const[lo,hi]=lim(G);
   let target=Math.round(Math.max(lo,Math.min(hi,CY-gh/2)));
@@ -8017,6 +8038,13 @@ function centerGame(){
   const B=document.body.classList,cronOn=MODE==='cpu'&&!B.contains('tutg')&&!chal&&!B.contains('two')&&!B.contains('sensei');
   root.style.setProperty('--bdrop',(G-LG+(cronOn?CR()+G:0))+'px');
   root.style.setProperty('--dockh','64px');root.style.setProperty('--dbh','48px');
+  /* il menu aperto sta nella fascia sotto il laboratorio, senza coprirlo: i tasti si abbassano quanto serve */
+  try{const gd=$('gdock'),db=gd?gd.getBoundingClientRect().bottom:Db,lbot=target+gh+G+(cronOn?CR()+G:0)+LH,av=Math.floor(db-lbot-G);
+    root.style.setProperty('--gdbh',Math.max(30,Math.min(48,av-16))+'px');
+    /* larghezza del menu uguale a quella del laboratorio */
+    const lr2=(z0.querySelector('.lab')||z0).getBoundingClientRect(),ak=gd&&gd.querySelector('.nh-act2');
+    if(ak&&lr2.width>100){const pr=ak.offsetParent?ak.offsetParent.getBoundingClientRect():{left:0,right:innerWidth};
+      ak.style.setProperty('left',Math.round(lr2.left-pr.left)+'px','important');ak.style.setProperty('right','auto','important');ak.style.setProperty('width',Math.round(lr2.width)+'px','important');ak.style.setProperty('max-width','none','important');ak.style.setProperty('box-sizing','border-box','important');ak.style.setProperty('margin','0','important')}}catch(e){}
   {const lr=z0.querySelector('.lab')||z0,lb=lr.getBoundingClientRect(),ct=target+gh+G;try{cronFit(ct,ct+CR(),lb.left,lb.width)}catch(e){}}
   root.style.setProperty('--ggap',G+'px');
   nameFit();
@@ -8052,7 +8080,7 @@ function nhPlay(btn){
   try{centerGame()}catch(e){}
   /* home → partita: la griglia resta ferma al suo posto. I box della home si allontanano appena (su e giù) e svaniscono,
      i dadi di vetro svaniscono, poi arrivano i box di gioco dalle stesse direzioni e i dadi veri cadono nella griglia */
-  const ez='cubic-bezier(.4,0,.2,1)',D=Math.round(innerHeight*.55),top=document.querySelector('#nh .nh-top'),low=[...document.querySelectorAll('#nh .nh-bot,#nh .nh-dock')];
+  const ez='cubic-bezier(.4,0,.2,1)',D=Math.round(innerHeight*.55),top=document.querySelector('#nh .nh-top'),low=[...document.querySelectorAll('#nh .nh-bot,#nhDots,#nh .nh-dock')];
   top.animate([{transform:'none',opacity:1},{transform:`translateY(-${D}px)`,opacity:0}],{duration:240,easing:ez,fill:'forwards'});
   low.forEach(x=>x.animate([{transform:'none',opacity:1},{transform:`translateY(${D}px)`,opacity:0}],{duration:240,easing:ez,fill:'forwards'}));
   document.querySelectorAll('#dgrid .die').forEach((x,i)=>x.animate([{transform:'none',opacity:1},{transform:'scale(.94)',opacity:0}],{duration:200,delay:(i%3+Math.floor(i/3))*18,easing:ez,fill:'forwards'}));
@@ -8103,7 +8131,7 @@ function nhEnter(){
     [...document.querySelectorAll('#sbx,#z1,#chz,.cardG')].forEach(e=>outs.push(e.animate([{transform:'none',opacity:1},{transform:`translateY(-${Dy}px)`,opacity:0}],{duration:260,easing:E,fill:'forwards'})));
     [...document.querySelectorAll('#z0,#cron')].forEach(e=>outs.push(e.animate([{transform:'none',opacity:1},{transform:`translateY(${Dy}px)`,opacity:0}],{duration:260,easing:E,fill:'forwards'})))}catch(e){}
   h.classList.add('entering');document.body.classList.add('gexit');try{glowFor(700)}catch(e){}
-  const top=document.querySelector('#nh .nh-top'),low=[...document.querySelectorAll('#nh .nh-bot,#nh .nh-dock')];
+  const top=document.querySelector('#nh .nh-top'),low=[...document.querySelectorAll('#nh .nh-bot,#nhDots,#nh .nh-dock')];
   [top,...low].forEach(x=>x.getAnimations().forEach(a=>a.cancel()));
   top.animate([{transform:`translateY(-${D}px)`,opacity:0},{transform:`translateY(-${D}px)`,opacity:0,offset:.3},{transform:'none',opacity:1}],{duration:600,easing:ez});
   low.forEach(x=>x.animate([{transform:`translateY(${D}px)`,opacity:0},{transform:`translateY(${D}px)`,opacity:0,offset:.3},{transform:'none',opacity:1}],{duration:600,easing:ez}));
@@ -8210,7 +8238,9 @@ window.__C={GOLD,settleSync,eLevel,eDone,eSlide,eMoves,eCov,qBuild,qMin,qReady,d
   {let first=true;try{first=localStorage.getItem(TUTK)!=='1'}catch(e){}
    const n=$('spNew'),c=$('spCont'),box=n.parentElement;
    if(first&&TUT_ON){c.hidden=true;c.style.display='none';n.textContent='Inizia';n.classList.remove('sec')}else{n.hidden=true;n.style.display='none';if(first)c.textContent='Inizia'}
-   box.style.gridTemplateColumns='1fr'}
+   box.style.gridTemplateColumns='1fr';
+   /* senza lezioni: niente tasti, il logo resta un secondo e mezzo e sparisce da solo */
+   if(!(first&&TUT_ON)){box.hidden=true;box.style.display='none';setTimeout(()=>{if(!done){sp.dataset.go='cont';end()}},1500)}}
 })();
 loadPrefs();
 fillEx();
