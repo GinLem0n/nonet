@@ -2982,7 +2982,7 @@ html:not(#z#z#z) body.tutg #gdock{display:none!important}
 #tgl .tgX:active{transform:scale(.94);background:color-mix(in srgb,var(--ink) 14%,transparent)}
 
 /* ===== telecronaca: fumetto sotto il laboratorio ===== */
-#cron{position:fixed;z-index:3;display:none;box-sizing:border-box;padding:0 16px;overflow:hidden;cursor:pointer;
+#cron{position:fixed;z-index:3;display:none;box-sizing:border-box;padding:0 18px;overflow:hidden;cursor:pointer;
   background:var(--gnoise),var(--glass);border-radius:var(--crr,12px);-webkit-tap-highlight-color:transparent;
   box-shadow:inset 0 1px 0 var(--rimA),inset 0 0 0 1px color-mix(in srgb,var(--rimB) 55%,transparent)}
 body.cpu:not(.tutg):not(.chal):not(.homeon):not(.two) #cron.ok{display:flex;align-items:center}
@@ -2996,7 +2996,7 @@ body.cpu:not(.tutg):not(.chal):not(.homeon):not(.two) #cron.ok{display:flex;alig
 .cd{flex:none;box-sizing:border-box;min-width:18px;height:18px;padding:0 3.5px;border-radius:4.9px;display:grid;place-items:center;background:var(--c);color:var(--pc,#fff);font-style:normal;font-size:11px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.12)}
 .cd.sp{display:grid;place-items:center;border-radius:4.3px;background:var(--panel2);font-size:9px;font-style:normal}
 .cr-op,.cr-ar{color:var(--mute);font-weight:500}
-.cr-pt{flex:none;margin-left:auto;box-sizing:border-box;height:24px;min-width:40px;padding:1px 9px 0;border-radius:6.5px;display:grid;place-items:center;
+.cr-pt{flex:none;margin-left:auto;box-sizing:border-box;height:24px;min-width:40px;padding:1px 10px 0;border-radius:12px;display:grid;place-items:center;
   background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:800;line-height:1;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 /* a destra la pillola sta a filo come sopra e sotto: stesso margine su tre lati */
 #cron.ok{padding-right:var(--crin,11px)}
@@ -3012,8 +3012,34 @@ html body .ppop .pp-k,html body .ppop.l2 .pp-k,html body .ppop.l3 .pp-k,html bod
 
 /* margini laterali dal profilo dello schermo (--side) */
 html body #app{padding-left:max(var(--side,16px),var(--sal,env(safe-area-inset-left,0px)))!important;padding-right:max(var(--side,16px),var(--sar,env(safe-area-inset-right,0px)))!important}
-/* con il menu aperto la telecronaca si fa da parte */
-body:has(#gdock.open) #cron{opacity:0;transition:opacity .2s}
+
+/* sfondo fino ai bordi fisici dello schermo (app installata su iPhone) */
+html.pwa :is(#gbg,#pwbg,#bgl){bottom:auto!important;height:var(--fullh,100%)!important;min-height:100%}
+
+/* ===== registro delle mosse ===== */
+html:not(#z#z#z) body #logList.lg2 :is(.l2r,.l2m,.l2h,.l2s){margin:0;background:none;box-shadow:none;width:auto;max-width:none;border-radius:0}
+html:not(#z#z#z) body #logList.lg2 :is(.l2m,.l2h,.l2s){padding:0;border:0}
+html:not(#z#z#z) body #logList.lg2 .l2r{display:grid;grid-template-columns:26px 7px minmax(0,1fr);column-gap:10px;align-items:start;padding:12px 2px;border:0;border-bottom:1px solid var(--line)}
+html:not(#z#z#z) body #logList.lg2 .l2r:last-child{border-bottom:0}
+html:not(#z#z#z) body #logList.lg2 .l2m{display:flex;flex-direction:column;gap:6px;min-width:0}
+html:not(#z#z#z) body #logList.lg2 .l2h{display:flex;gap:10px;font-size:14.5px;line-height:1}
+html:not(#z#z#z) body #logList.lg2 .l2s{display:flex;gap:5px;font-size:13px;line-height:1}
+#logList.lg2{display:flex;flex-direction:column;gap:0;padding:0;margin:0}
+.l2r{display:grid;grid-template-columns:26px 7px minmax(0,1fr);column-gap:10px;align-items:start;padding:12px 2px;border-bottom:1px solid var(--line)}
+.l2r:last-child{border-bottom:0}
+.l2n{font-size:12px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right;line-height:24px}
+.l2r .cr-dot{width:7px;height:7px;border-radius:50%;margin-top:8.5px}
+.l2r.me .cr-dot{background:var(--ink)}
+.l2r.op .cr-dot{box-shadow:inset 0 0 0 1.5px var(--ink);opacity:.55}
+.l2r.st .cr-dot{opacity:0}
+.l2m{min-width:0;display:flex;flex-direction:column;gap:6px}
+.l2h{display:flex;align-items:center;gap:10px;min-height:24px;font-size:14.5px;font-weight:600;color:var(--ink);line-height:1;white-space:nowrap}
+.l2h .cr-t{gap:5px}
+.l2h .cr-pt{margin-left:auto}
+.l2r.st .l2h{color:var(--mute);font-weight:500}
+.l2s{display:flex;align-items:center;gap:5px;min-height:18px;font-size:13px;font-weight:500;color:var(--mute);line-height:1;white-space:nowrap}
+.l2s .cd{min-width:16px;height:16px;font-size:10px;border-radius:4.3px;padding:0 3px}
+.l2e{padding:24px 0;text-align:center;color:var(--mute);font-size:14px}
 </style>
 <div id="gbg" aria-hidden="true"><i class="R"><b></b></i><i class="Y"><b></b></i><i class="B"><b></b></i><i class="O"><b></b></i><i class="G"><b></b></i><i class="V"><b></b></i></div>
 <div id="bgl" aria-hidden="true"><div class="bgs"></div></div>
@@ -5701,7 +5727,7 @@ function cronDraw(anim){
 function cronFit(top,bot,left,width){const el=$('cron');if(!el)return;
   const h=Math.round(bot-top);el.classList.toggle('ok',h>=36);if(h<36)return;
   Object.assign(el.style,{top:Math.round(top)+'px',left:Math.round(left)+'px',width:Math.round(width)+'px',height:h+'px'});
-  el.style.setProperty('--crr',Math.round(Math.min(h*.27,18))+'px');el.style.setProperty('--crin',Math.round((h-24)/2)+'px');cronDraw(false)}
+  el.style.setProperty('--crr',Math.round(h/2)+'px');/* fumetto a pillola: unico box con gli angoli tutti tondi */el.style.setProperty('--crin',Math.round((h-24)/2)+'px');cronDraw(false)}
 $('cron').onclick=()=>{try{$('mLog').click()}catch(e){}};
 /* ===== dati per lo studio: ogni partita con tutte le mosse e i tempi, le sessioni, le schermate aperte.
    Restano solo sul telefono; dalle Opzioni si esportano in un file da mandare per l'analisi. ===== */
@@ -7266,24 +7292,39 @@ function evHtml(e){
   return '';
 }
 $('mLog').onclick=()=>{
-  const el=$('logList');el.innerHTML='';el.classList.add('lgx');
-  /* gruppi per turno e giocatore: i gruppi dal più recente, dentro il gruppo in ordine di gioco */
+  /* registro: una riga per turno, in ordine di gioco (si apre sull'ultimo).
+     Riga = numero del turno · puntino di chi gioca · la mossa in parole; i punti nella pillola a destra;
+     sotto, più chiari, la combinazione fatta e ciò che ne segue (dadi pescati, Super sbloccate). */
+  const el=$('logList');el.innerHTML='';el.className='lg lg2';
+  const lgk=document.querySelector('#logov .lgk');if(lgk)lgk.hidden=true;
   const G=[];
-  for(const e of S.log){const p=e.ev?e.ev.p:-1,l=G[G.length-1];if(l&&l.t===e.t&&l.p===p)l.a.push(e);else G.push({t:e.t,p,a:[e]})}
-  G.reverse().forEach(g=>{
-    const box=document.createElement('div');box.className='lgg';
-    g.a.forEach((e,k)=>{
-      const d=document.createElement('div');const ev=e.ev;
-      d.className='lr'+(k?' cont':'')+(ev&&ev.k==='pts'?' pts':'');
-      if(ev){const nm=NAME(ev.p);
-        d.innerHTML=`<span class="tn">${k?'':e.t+1}</span><span class="pw ${ev.p===0?'me':'op'}">${k?'':nm[0]}</span><span class="ev">${evHtml(ev)}</span>`;
-        d.setAttribute('aria-label',e.text);
-      }else{d.innerHTML=`<span class="tn">${k?'':e.t+1}</span><span class="pw"></span>`;const t=document.createElement('span');t.className='ev tx';t.textContent=e.text;d.appendChild(t)}
-      box.appendChild(d);
-    });
-    el.appendChild(box);
+  for(const e of S.log){const p=e.ev?e.ev.p:-1,l=G[G.length-1];if(l&&l.t===e.t&&l.p===p&&!(e.ev&&e.ev.k==='start'))l.a.push(e);else G.push({t:e.t,p,a:[e]})}
+  const pill=v=>`<b class="cr-pt">+${v}</b>`;
+  const subs=[];
+  G.forEach(g=>{
+    const main=g.a.find(e=>e.ev&&['slide','roll','fuse','ins','swap','start','arr'].includes(e.ev.k))||g.a.find(e=>e.ev&&!['pts','draw','nodraw','unl'].includes(e.ev.k)&&!/^sp/.test(e.ev.k))||g.a.find(e=>e.ev&&e.ev.k!=='pts')||g.a[0];
+    const pts=g.a.filter(e=>e.ev&&e.ev.k==='pts'),tot=pts.reduce((n,e)=>n+e.ev.v,0);
+    const r=document.createElement('div');const start=main.ev&&main.ev.k==='start';
+    r.className='l2r'+(start?' st':'')+(g.p===0?' me':g.p===1?' op':'');
+    let sub='';
+    pts.forEach(e=>{const d=e.ev.dice||[];for(let i=0;i+2<d.length;i+=3){const d3=d.slice(i,i+3);sub+=`<div class="l2s"><span>${presaName(d3)}</span>${d3.map(crDie).join('')}</div>`}});
+    g.a.forEach(e=>{const v=e.ev;if(!v||e===main||v.k==='pts')return;
+      if(v.k==='draw')sub+=`<div class="l2s"><span>Pesca</span>${crDie(v.d)}</div>`;
+      else if(v.k==='nodraw')sub+=`<div class="l2s"><span>Laboratorio pieno</span></div>`;
+      else if(v.k==='unl')sub+=`<div class="l2s"><span>Super sbloccata</span></div>`;
+      else if(v.k==='spb')sub+=`<div class="l2s"><span>La bomba esplode</span></div>`;
+      else if(v.k==='spe')sub+=`<div class="l2s"><span>Il dado elettrico muove la griglia</span></div>`;
+      else if(v.k==='spx')sub+=`<div class="l2s"><span>Il dado elettrico sparisce</span></div>`;
+      else sub+=`<div class="l2s">${crBody(e.text,v)}</div>`});
+    if(main.ev&&main.ev.k==='fuse'&&main.ev.kn)sub=`<div class="l2s"><span>Grigio n. ${main.ev.kn}</span></div>`+sub;
+    const body=main.ev&&main.ev.k!=='pts'?crBody(main.text,main.ev):(pts.length?`<span>${pts.length>1?'Combinazioni':'Combinazione'}</span>`:`<span>${main.text}</span>`);
+    r.innerHTML=`<span class="l2n">${start?'':g.t+1}</span><i class="cr-dot"></i><div class="l2m"><div class="l2h"><span class="cr-t">${body}</span>${tot?pill(tot):''}</div>${sub}</div>`;
+    r.setAttribute('aria-label',g.a.map(e=>e.text).join('. '));
+    el.appendChild(r);
   });
+  if(!G.length)el.innerHTML='<div class="l2e">Ancora nessuna mossa.</div>';
   SFX.click();openFrom('logov','menu');
+  requestAnimationFrame(()=>{const sc=el.closest('.body')||el;sc.scrollTop=sc.scrollHeight});
 };
 $('mSnd').onclick=()=>{muted=!muted;savePrefs();syncMenu();if(!muted)SFX.click()};
 $('mMus').onclick=()=>musSet(!MUS.on);
@@ -7449,7 +7490,7 @@ function pbarRender(){
   /* tabellone unico contro il Re dei dadi: tu a sinistra, il Re a destra */
   {const x=$('sbx');if(x){const on=MODE==='cpu'||(MODE==='two'&&!MIRROR);x.hidden=!on;
     if(on){
-      const nm=x.querySelectorAll('.sd b');nm[0].textContent=SENSEI?'Tu':NAME(0);nm[1].textContent=SENSEI?'Meta':NAME(1);
+      const nm=x.querySelectorAll('.sd > b');/* solo i nomi: dentro il box c'è anche il timer, con il suo <b> */nm[0].textContent=SENSEI?'Tu':NAME(0);nm[1].textContent=SENSEI?'Meta':NAME(1);
       /* se il box è stretto e il nome non ci sta intero, "Giocatore 1" diventa "G1" */
       if(VSHORT===innerWidth)nm.forEach(b=>{b.classList.add('nsm');const m=/^Giocatore (\d)$/.exec(b.textContent);if(m)b.textContent='G'+m[1]});
       nameFit();
@@ -7896,11 +7937,13 @@ function vpFix(){try{const st=navigator.standalone||matchMedia('(display-mode: s
   const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;height:env(safe-area-inset-top);width:0;visibility:hidden';document.body.appendChild(pr);const sat=pr.offsetHeight;pr.remove();
   const portrait=innerHeight>innerWidth,gap=screen.height-innerHeight,bug=!!(st&&portrait&&sat>20&&Math.abs(gap-sat)<=4);
   if(bug)root.style.setProperty('--sab','0px');else root.style.removeProperty('--sab');
+  /* app dalla schermata Home: lo sfondo arriva fino al fondo fisico dello schermo; l'interfaccia scende un po' sotto la barra di stato */
+  root.classList.toggle('pwa',!!st);if(bug)root.style.setProperty('--fullh',screen.height+'px');else root.style.removeProperty('--fullh');
 }catch(e){}}
 vpFix();addEventListener('resize',vpFix);
 
 /* i nomi nei box dei punteggi che non ci stanno interi passano alla forma breve (Giocatore 1 → G1, Re dei dadi → Re) */
-function nameFit(){const bs=[...document.querySelectorAll('#sbx .sd b')],over=b=>b.scrollWidth>b.clientWidth+1;
+function nameFit(){const bs=[...document.querySelectorAll('#sbx .sd > b')],over=b=>b.scrollWidth>b.clientWidth+1;
   /* prima un corpo un po' più piccolo per entrambi i nomi, poi la forma breve */
   if(bs.some(over))bs.forEach(b=>b.classList.add('nsm'));
   bs.forEach(b=>{if(!over(b))return;const m=/^Giocatore (\d)$/.exec(b.textContent);if(m)VSHORT=innerWidth;else if(b.textContent==='Re dei dadi')b.textContent='Re'});
@@ -7950,12 +7993,13 @@ function centerGame(){
   const vp={top:pr.offsetHeight,bot:H-pr.offsetWidth};pr.remove();const CY=(vp.top+vp.bot)/2;
   /* in basso: la linguetta del menu (34px a 10px dal fondo) più un respiro; sopra, la telecronaca alta in proporzione ai dadi */
   const TAB=48,CR=()=>Math.max(38,Math.min(46,Math.round(dd*.42)));
-  const Tmin2=Math.round(vp.top+Math.max(6,PG*.6));
+  /* solo quando iPhone sbaglia l'altezza dell'app installata (fascia sfocata in alto): l'interfaccia parte un po' più in basso */
+  const Tmin2=Math.round(vp.top+Math.max(6,PG*.6)+(document.documentElement.style.getPropertyValue('--fullh')?24:0));
   /* lo, hi = posizioni possibili della griglia perché tutti i box (home e partita) ci stiano; si sceglie la più vicina al centro */
   const lim=g=>[Tmin2+Math.max(TB,hm.t)+g,Math.min(Db-TAB-CR()-g-LH-g-gh-g,Db-hm.d-g-hm.b-g-gh,TUTC?H-TUTC-LH-g-gh:1e9)];
   const fits=g=>{const[l,h]=lim(g);return l<=h};
   /* prima volta su questo schermo: si cerca la misura più grande dei dadi che fa stare tutto; poi la si ricorda */
-  const LK='nonet.layout',key=[VW,H,vp.top,vp.bot].join('x');let mem=null;try{mem=JSON.parse(localStorage.getItem(LK)||'null')}catch(e){}
+  const LK='nonet.layout',key=[VW,H,vp.top,vp.bot,document.documentElement.classList.contains('pwa')?1:0].join('x');let mem=null;try{mem=JSON.parse(localStorage.getItem(LK)||'null')}catch(e){}
   const gs=[PG,PG-1,PG-2,PG-3,PG-4].filter(g=>g>=8);let G=null;
   const tryDD=v=>{dd=v;meas();for(const g of gs)if(fits(g))return g;return null};
   if(mem&&mem.k===key&&mem.dd<=DDMAX){G=tryDD(mem.dd);if(G!=null&&mem.dd+.25<=DDMAX&&tryDD(mem.dd+.25)!=null)G=null;else if(G!=null&&dd!==mem.dd)G=tryDD(mem.dd)}
@@ -7969,9 +8013,11 @@ function centerGame(){
   HOMEG={top:target,G,gh,bot:target+gh+G,dock:target+gh+G+hm.b+G};
   app.style.setProperty('--gmt',Math.round(target-gw0)+'px');
   app.style.setProperty('--tdy',Math.round(target-G-tb0)+'px');
-  root.style.setProperty('--bdrop',(G-LG)+'px');
+  /* telecronaca tra la griglia e il laboratorio (solo contro il Re): il laboratorio scende di quanto serve */
+  const B=document.body.classList,cronOn=MODE==='cpu'&&!B.contains('tutg')&&!chal&&!B.contains('two')&&!B.contains('sensei');
+  root.style.setProperty('--bdrop',(G-LG+(cronOn?CR()+G:0))+'px');
   root.style.setProperty('--dockh','64px');root.style.setProperty('--dbh','48px');
-  {const lr=z0.querySelector('.lab')||z0,lb=lr.getBoundingClientRect(),ct=target+gh+G+LH+G;try{cronFit(ct,ct+CR(),lb.left,lb.width)}catch(e){}}
+  {const lr=z0.querySelector('.lab')||z0,lb=lr.getBoundingClientRect(),ct=target+gh+G;try{cronFit(ct,ct+CR(),lb.left,lb.width)}catch(e){}}
   root.style.setProperty('--ggap',G+'px');
   nameFit();
 }
