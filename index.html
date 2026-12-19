@@ -3047,6 +3047,23 @@ html:not(#z#z#z) body #gdock .nh-act2,html:not(#z#z#z) body #gdock .nh-act2::bef
 html:not(#z#z#z) body #gdock .nh-act2 button,
 html:not(#z#z#z) body #nh .nh-dock button,html:not(#z#z#z) body #nh .nh-dock button::before,html:not(#z#z#z) body #nh .nh-dock button::after,
 html:not(#z#z#z) body #nh .nh-dock .nh-act2,html:not(#z#z#z) body #nh .nh-dock .nh-act2::before,html:not(#z#z#z) body #nh .nh-dock .nh-act2::after{border-radius:999px!important}
+
+/* ===== sfondo di gioco: nuvole di colore dei dadi in griglia, lente e discrete, dietro il vetro =====
+   ogni nuvola segue il baricentro dei dadi del suo colore (bgFollow); quella dei colori assenti quasi sparisce.
+   Il movimento proprio è lentissimo e a scatti di 1/8 di secondo invisibili: il vetro si ridisegna poche volte al secondo. */
+html body:not(.homeon) #gbg i{display:block!important}
+html body.homeon #gbg i,html body.chal #gbg i{display:none!important}
+#gbg{--amb:.55}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #gbg{--amb:.42}}
+:root[data-theme="light"] #gbg{--amb:.42}
+html body #gbg i{opacity:calc(var(--o,.5) * var(--amb))!important;transition:transform 9s cubic-bezier(.45,0,.25,1),opacity 6s ease!important;width:90vmax!important;height:90vmax!important;margin:-45vmax 0 0 -45vmax!important}
+html body #gbg b{animation:gbw 56s steps(450) infinite alternate!important}
+html body #gbg i:nth-child(2) b{animation-duration:64s!important;animation-delay:-20s!important}
+html body #gbg i:nth-child(3) b{animation-duration:60s!important;animation-delay:-35s!important}
+html body #gbg i:nth-child(4) b{animation-duration:70s!important;animation-delay:-12s!important}
+html body #gbg i:nth-child(5) b{animation-duration:58s!important;animation-delay:-44s!important}
+html body #gbg i:nth-child(6) b{animation-duration:66s!important;animation-delay:-27s!important}
+@media (prefers-reduced-motion:reduce){html body #gbg b{animation:none!important}html body #gbg i{transition:none!important}}
 </style>
 <div id="gbg" aria-hidden="true"><i class="R"><b></b></i><i class="Y"><b></b></i><i class="B"><b></b></i><i class="O"><b></b></i><i class="G"><b></b></i><i class="V"><b></b></i></div>
 <div id="bgl" aria-hidden="true"><div class="bgs"></div></div>
