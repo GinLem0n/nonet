@@ -8035,6 +8035,13 @@ addEventListener('resize',()=>setTimeout(bglRing,60));
 /* dalla partita alla home: i box di gioco escono, la maschera a strisce si allarga dalla cornice della griglia, il menu rientra */
 /* in home si possono far scorrere le file della griglia, con lo stesso gesto della partita: la fila segue il dito,
    il dado che esce svanisce e rientra dall'altra parte; oltre un terzo di passo la mossa vale. Solo per giocare: niente punti. */
+/* iPhone: dopo un'animazione con trasparenza, i box con effetto vetro a volte restano disegnati sfocati.
+   Si spegne e riaccende il vetro per un fotogramma, così il telefono li ridisegna nitidi. */
+function reglass(root){try{root=root||document;const els=[...root.querySelectorAll('*')].filter(e=>{const c=getComputedStyle(e);return (c.backdropFilter&&c.backdropFilter!=='none')||(c.webkitBackdropFilter&&c.webkitBackdropFilter!=='none')});
+  const pv=els.map(e=>e.style.transform);els.forEach(e=>{e.style.setProperty('-webkit-backdrop-filter','none');e.style.setProperty('backdrop-filter','none');if(!e.style.transform)e.style.transform='translateZ(0)'});
+  void document.body.offsetHeight;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>els.forEach((e,i)=>{e.style.removeProperty('-webkit-backdrop-filter');e.style.removeProperty('backdrop-filter');e.style.transform=pv[i]||''})))}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>reglass($('home')),120)});
 function nhEnter(){
   /* partita → home: i box di gioco si allontanano e svaniscono, i dadi veri lasciano il posto a quelli di vetro,
      la griglia non si muove; i box della home arrivano dalle stesse direzioni */
@@ -8056,7 +8063,7 @@ function nhEnter(){
   low.forEach(x=>x.animate([{transform:`translateY(${D}px)`,opacity:0},{transform:`translateY(${D}px)`,opacity:0,offset:.3},{transform:'none',opacity:1}],{duration:600,easing:ez}));
   try{NH.cid=null;nhUse(NH.ids[NH.i])}catch(e){}
   nhDraw(null);[...$('dgrid').children].forEach((c,i)=>c.animate([{transform:'scale(.94)',opacity:0},{transform:'scale(.94)',opacity:0,offset:.3},{transform:'none',opacity:1}],{duration:560+(i%3+Math.floor(i/3))*25,easing:ez}));
-  setTimeout(()=>{h.classList.remove('entering');document.body.classList.remove('gexit');if(h.classList.contains('show'))document.body.classList.add('homeon');outs.forEach(a=>{try{a.cancel()}catch(e){}});const cr=$('cron');if(cr)cr.style.opacity=''},620);
+  setTimeout(()=>{h.classList.remove('entering');document.body.classList.remove('gexit');if(h.classList.contains('show'))document.body.classList.add('homeon');outs.forEach(a=>{try{a.cancel()}catch(e){}});const cr=$('cron');if(cr)cr.style.opacity='';setTimeout(()=>reglass($('home')),60)},620);
   /* coppe e monete vinte in partita: il numero sale adesso, al rientro */
   setTimeout(()=>{try{nhProfile()}catch(e){}},80);
 }
@@ -8145,7 +8152,7 @@ window.__C={GOLD,settleSync,eLevel,eDone,eSlide,eMoves,eCov,qBuild,qMin,qReady,d
     /* la musica parte subito dopo il logo (se il telefono lo blocca, parte al primo tocco) */
     if(MUS.on){const a=ac();if(a&&a.state==='suspended')a.resume();/* la musica si prepara dopo la dissolvenza del logo: niente scatti all'entrata */setTimeout(()=>{try{musStart()}catch(e){}},420)}
     setTimeout(()=>{sp.classList.add('gone')},340);
-    setTimeout(()=>{$('home').classList.remove('enter')},1400);
+    setTimeout(()=>{$('home').classList.remove('enter');reglass($('home'))},1400);
     /* prima apertura: si parte dal tutorial (si può saltare con Home) */
     if(TUT_ON&&sp.dataset.go==='new')setTimeout(()=>{try{startTutGame()}catch(e){console.error(e)}},700);
   };
