@@ -1903,7 +1903,7 @@ body.homeon #app{visibility:hidden}
 #nh .nh-track .nh-tcup,#nh .nh-cbox .nh-coin{display:flex!important;align-items:center;justify-content:center!important;gap:6px!important;padding:0!important}
 #nh .nh-track .nh-tcup svg,#nh .nh-cbox .nh-coin svg{width:24px!important;height:24px!important;flex:none;display:block}
 #nh .nh-track .nh-tcup b,#nh .nh-cbox .nh-coin b{font-size:19px!important;line-height:1;min-width:1ch;text-align:left}
-#nh .nh-car{overflow:hidden;margin:0 0 -6px;padding:0 0 6px;touch-action:pan-y}
+#nh .nh-car{overflow:visible;margin:0 0 -6px;padding:0 0 6px;touch-action:pan-y}
 #nh .nh-rail{display:flex;gap:12px;will-change:transform}
 #nh .nh-rail>.nh-card{flex:0 0 100%;min-width:0;transform:none!important}
 #nh .nh-side{pointer-events:none}
@@ -1915,6 +1915,7 @@ body.homeon #app{visibility:hidden}
 #nh .nh-card .nh-opt.diff,#nh .nh-card .nh-opt.two{padding:4px!important;gap:4px!important;align-items:stretch!important;align-content:stretch!important;grid-template-rows:1fr!important}
 #nh .nh-card .nh-opt.diff button,#nh .nh-card .nh-opt.two button{height:auto!important;align-self:stretch;border-radius:calc(36px*.27)!important}
 #nh{padding-left:max(16px,var(--sal,env(safe-area-inset-left)))!important;padding-right:max(16px,var(--sar,env(safe-area-inset-right)))!important}
+html.pwa body #nh#nh{padding-left:max(calc(var(--side,13px) + 3px),var(--sal,env(safe-area-inset-left)))!important;padding-right:max(calc(var(--side,13px) + 3px),var(--sar,env(safe-area-inset-right)))!important}
 #nh .nh-bot{left:max(16px,var(--sal,env(safe-area-inset-left)))!important;right:max(16px,var(--sar,env(safe-area-inset-right)))!important}
 html body.cpu:not(.sensei) #app,html body.two:not(.chal) #app{gap:8px!important}
 #sbx .sbp{border-radius:calc(50px*.27)!important;box-shadow:var(--dsh)!important}
@@ -2970,6 +2971,9 @@ html:not(#z#z#z) body #sbx .sbp .sd > em,html:not(#z#z#z) body #sbx .sbp .sd > .
   html:not(#z#z#z) body #sbx .sbp .sd b,html:not(#z#z#z) body #sbx .sbp .sd .mtm,html:not(#z#z#z) body #sbx .sbp .sd .mtm b{font-size:12px!important}
   html:not(#z#z#z) body #sbx .sbp .sd em{font-size:20px!important}}
 html:not(#z#z#z) body #sbx .sbp .sd b.nsm{font-size:12.5px!important;letter-spacing:-.01em}
+/* nomi dei giocatori più grandi ed evidenti */
+html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd>b{font-size:18px!important;font-weight:700!important;letter-spacing:-.01em}
+html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd>b.nsm{font-size:16px!important}
 @container (max-width:200px){
   html:not(#z#z#z) body #sbx .sbp .sd b{display:block!important;font-size:11.5px!important}
   html:not(#z#z#z) body #sbx .sbp .sd .mtm,html:not(#z#z#z) body #sbx .sbp .sd .mtm b{font-size:11.5px!important}
@@ -3098,6 +3102,39 @@ html body #chz .mv{display:none!important}
 html.pwa,html.pwa body{height:100vh!important;min-height:100vh!important}
 html.pwa{background:var(--bg)}
 html.pwa body{background:transparent!important}
+/* menu a scomparsa tolto: Home, Ricomincia e Opzioni sono iconcine nel box del giocatore (o in fondo, dove non c'è il box) */
+html body #gdock#gdock{display:none!important}
+html body #app#app #pn1#pn1>i.tl,#gtl>i{color:var(--ink)!important;opacity:.72;background:color-mix(in srgb,var(--ink) 9%,transparent)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent),0 1px 2px rgba(0,0,0,.12)!important;border-radius:calc(var(--ps,46px)*.27)!important;width:var(--ps,46px)!important;height:var(--ps,46px)!important;flex:none!important;animation:none!important;transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s,transform .15s!important}
+html body #app#app #pn1#pn1>i.tl:active,#gtl>i:active{opacity:1;transform:scale(.9)!important;background:color-mix(in srgb,var(--ink) 16%,transparent)!important}
+html body #app#app #pn1#pn1:has(>i.tl){justify-content:space-around!important}
+body.supl:not(.homeon) #app{touch-action:none}
+html body #app#app #pn1#pn1>i.tl svg,#gtl>i svg{width:calc(var(--ps,46px)*.46)!important;height:calc(var(--ps,46px)*.46)!important;stroke-width:0!important;filter:none!important}
+#gtl{position:fixed;left:50%;translate:-50% 0;bottom:calc(max(6px,var(--sab,env(safe-area-inset-bottom))) + 2px);display:flex;gap:28px;z-index:5;--ps:42px}
+#gtl>i{width:42px;height:42px;display:grid;place-items:center}
+#gtl[hidden],body.homeon #gtl,body.tutg #gtl{display:none!important}
+body.supl #gtl{display:none!important}
+/* laboratorio a due pagine: dadi e Super, si passa dall'una all'altra scorrendo */
+html body #app#app #lab0#lab0{position:relative}
+#sl0{position:absolute;left:var(--gap);top:var(--gap);display:none;gap:var(--gap);z-index:1}
+#lab0.pg1 #sl0{display:flex}
+#lab0.pg1 #d0{opacity:0;pointer-events:none}
+/* scorrendo, il box intero esce e ne entra un altro: la copia che esce è solo un'immagine */
+#lab0.lghost{position:absolute!important;margin:0!important;pointer-events:none!important;z-index:2;will-change:transform}
+html,body{overflow-x:hidden}
+#lab0.lghost *{pointer-events:none!important}
+#sl0>i{flex:none;width:var(--sps,56px);height:var(--sps,56px);border-radius:calc(var(--sps,56px)*.24);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;transition:transform .2s cubic-bezier(.3,1.4,.5,1),background .25s,opacity .25s,box-shadow .2s}
+#sl0>i svg{width:calc(var(--sps,56px)*.44);height:calc(var(--sps,56px)*.44);stroke-width:2.4}
+#sl0>i.av{background:var(--c);color:#fff;box-shadow:0 calc(var(--sps)*.06) calc(var(--sps)*.16) calc(var(--sps)*-.04) rgba(0,0,0,.22),inset 0 calc(var(--sps)*.03) 0 rgba(255,255,255,.22)}
+#sl0>i.used{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--c);box-shadow:none}
+#sl0>i.lk{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);opacity:.32}
+#sl0>i:active{transform:scale(.94)}
+#ldots{display:none;justify-content:center;gap:6px;padding:10px 0 0;flex:none}
+body.supl #ldots{display:flex}
+#ldots i{cursor:pointer;transition:width .25s,background .25s;width:6px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 20%,transparent)}
+#ldots i.on{width:18px;background:color-mix(in srgb,var(--ink) 70%,transparent)}
+html body #z0>#ldots{position:absolute;left:0;right:0;top:calc(var(--ldy,100%) + 2px);margin:0!important}
+html body.supl #z0{position:relative}
+
 
 /* splash: indicatore di caricamento in stile iPhone (otto stecche che sfumano in giro), compare dopo un attimo */
 #splash .spload{position:relative;flex:none;width:42px;height:42px;margin:32px auto 0;color:var(--ink);opacity:0;animation:spl-in .5s ease .6s forwards}
@@ -3116,6 +3153,10 @@ html body:not(#z) #gbg#gbg i{display:none!important}
 #amb{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;--ak:.95}
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #amb{--ak:.5}}
 :root[data-theme="light"] #amb{--ak:.5}
+/* in home, tema chiaro: colori dello sfondo vivi quanto nel tema scuro */
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) body.homeon #amb{--ak:1;filter:saturate(1.35)}}
+:root[data-theme="light"] body.homeon #amb{--ak:1;filter:saturate(1.35)}
+#amb{transition:filter .6s ease}#amb b{transition:opacity .6s ease}
 html.pwa #amb{bottom:auto;height:var(--fullh,100%);min-height:100%}
 #amb i{position:absolute;left:var(--x,50%);top:var(--y,50%);width:var(--s,60vmax);height:var(--s,60vmax);margin:calc(var(--s,60vmax)/-2) 0 0 calc(var(--s,60vmax)/-2);will-change:transform,opacity}
 #amb b{position:absolute;inset:0;border-radius:50%;opacity:var(--ak);
@@ -3134,6 +3175,7 @@ html:not(#z#z) body .ov:not(.page) .sheet,html:not(#z#z) body .ov .dlg{width:min
 <div id="gbg" aria-hidden="true"><i class="R"><b></b></i><i class="Y"><b></b></i><i class="B"><b></b></i><i class="O"><b></b></i><i class="G"><b></b></i><i class="V"><b></b></i></div>
 <div id="bgl" aria-hidden="true"><div class="bgs"></div></div>
 <div id="cron" role="log" aria-live="polite" aria-label="Telecronaca: tocca per lo storico delle mosse"></div>
+<div id="gtl" role="group" aria-label="Menu di gioco"><i role="button" tabindex="0" data-a="home" aria-label="Home"></i><i role="button" tabindex="0" data-a="new" aria-label="Ricomincia"></i><i role="button" tabindex="0" data-a="set" aria-label="Opzioni"></i></div>
 <nav id="gdock" aria-label="Navigazione di gioco"><button type="button" id="gdTab" aria-label="Apri il menù" aria-expanded="false" aria-controls="gdock"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10.5 17 1.5 32 10.5"/></svg></button><div class="nh-act2 gdk"><button type="button" id="gdHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7v9.1a1.8 1.8 0 0 1-1.8 1.8H15v-5.8a1.2 1.2 0 0 0-1.2-1.2h-3.6A1.2 1.2 0 0 0 9 15.7v5.8H5.3a1.8 1.8 0 0 1-1.8-1.8Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Home</b></button><button type="button" id="gdNew"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 3.8v4.6h4.6" /></svg><b>Riavvia</b></button><button type="button" id="gdSet"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2.2h3.4l.6 2.6a7.6 7.6 0 0 1 1.9 1.1l2.5-.9 1.7 2.9-2 1.8a7.7 7.7 0 0 1 0 2.2l2 1.8-1.7 2.9-2.5-.9a7.6 7.6 0 0 1-1.9 1.1l-.6 2.6h-3.4l-.6-2.6a7.6 7.6 0 0 1-1.9-1.1l-2.5.9-1.7-2.9 2-1.8a7.7 7.7 0 0 1 0-2.2l-2-1.8 1.7-2.9 2.5.9a7.6 7.6 0 0 1 1.9-1.1ZM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Opzioni</b></button></div></nav>
 <div id="amb" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div><div id="pwbg" aria-hidden="true"></div>
 <button type="button" id="gHome" aria-label="Torna alla home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -3151,7 +3193,7 @@ html:not(#z#z) body .ov:not(.page) .sheet,html:not(#z#z) body .ov .dlg{width:min
     <div class="msg" id="msg1"></div>
     <section class="lab" id="lab1"><div class="dice" id="d1"></div><div class="acts" id="a1"><button type="button">Pesca</button></div></section>
     <div class="pbar2" id="pb1" role="group" aria-label="Super del Giocatore 2"></div>
-    <div class="pnorm" id="pn1" role="group" aria-label="Le tue Super"><i role="button" tabindex="0"></i><i role="button" tabindex="0"></i><i role="button" tabindex="0"></i></div>
+    <div class="pnorm" id="pn1" role="group" aria-label="Menu di gioco"><i role="button" tabindex="0" data-a="home" aria-label="Home"></i><i role="button" tabindex="0" data-a="new" aria-label="Ricomincia"></i><i role="button" tabindex="0" data-a="set" aria-label="Opzioni"></i></div>
     <button class="ib" id="bRules" aria-label="Combinazioni possibili">?</button>
     <div id="chz" aria-live="polite"><div class="r1"><span class="lv"></span><span class="lf" aria-label="Vite"></span><span class="tm"></span></div><div class="r2"><div class="g"></div><button type="button" class="chh" id="chHint" aria-disabled="true" aria-label="Suggerimento: costa 3 monete, in arrivo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-4 11.6c.6.5 1 1.2 1 2V16h6v-.1c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 12 2.5z"/></svg><i class="cn" aria-hidden="true"></i><b>3</b></button></div><div class="r3"><span class="mw"><span class="mt"></span><span class="mv" aria-hidden="true"></span></span><div class="tb"><i></i></div></div></div>
     <div class="card" id="c1"><span class="who"><i class="dot"></i><span class="nm"></span></span><span class="ul"></span><span class="ptw"><b class="pt">0</b><span class="of"></span></span><div class="bar"><i></i></div></div>
@@ -3161,8 +3203,8 @@ html:not(#z#z) body .ov:not(.page) .sheet,html:not(#z#z) body .ov .dlg{width:min
 
   <section class="zone" id="z0">
     <div class="msg" id="msg0"></div>
-    <section class="lab" id="lab0"><div class="dice" id="d0"></div><div class="acts" id="a0"><button type="button">Pesca</button></div><div id="dyCal" aria-label="Calendario della serie"></div></section>
-    <div class="pbar2" id="pb0" role="group" aria-label="Le tue Super"></div>
+    <section class="lab" id="lab0"><div class="dice" id="d0"></div><div class="spg" id="sl0" role="group" aria-label="Le tue Super"><i role="button" tabindex="0"></i><i role="button" tabindex="0"></i><i role="button" tabindex="0"></i></div><div class="acts" id="a0"><button type="button">Pesca</button></div><div id="dyCal" aria-label="Calendario della serie"></div></section>
+    <div id="ldots" role="tablist" aria-label="Pagine del laboratorio"><i role="tab" aria-label="Dadi" class="on"></i><i role="tab" aria-label="Super"></i></div><div class="pbar2" id="pb0" role="group" aria-label="Le tue Super"></div>
     <div class="prow">
       <div class="card" id="c0"><span class="who"><i class="dot"></i><span class="nm"></span></span><span class="ul"></span><span class="ptw"><b class="pt">0</b><span class="of"></span></span><div class="bar"><i></i></div></div>
       <div id="chm"><span class="mv"></span><span class="mt"></span><button type="button" class="chr" id="chRetry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.400-5.700"/><path d="M3.500 4v4.500H8"/></svg>Riprova</button></div>
@@ -4110,9 +4152,9 @@ function skipSwap(s,p,log){
 const LU={'chevron-right':'<path d="M9.5 5.5 16 12l-6.5 6.5"/>','user':'<circle cx="12" cy="8" r="4.2"/><path d="M4.5 20.5c.9-3.7 3.9-6 7.5-6s6.6 2.3 7.5 6"/>','book':'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>','settings':'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>','chevron-left':'<path d="m15 18-6-6 6-6"/>','arrow-down':'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>','play':'<path d="M6 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L7.5 3.94A1 1 0 0 0 6 4.8z" fill="currentColor"/>','rotate':'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>','house':'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>','grid':'<rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/>','list':'<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>','menu':'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>','volume':'<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>','music':'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>','bot':'<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>','lock':'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>','shuffle':'<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>','swap':'<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>','skip':'<path d="M5 4.5v15l10-7.5z"/><path d="M19 5v14"/>'};
 const lu=(n,cls)=>`<svg${cls?` class="${cls}"`:''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LU[n]||''}</svg>`;
 const POW={
-  O:{n:'Mescola',t:'Rilanci i numeri di una riga o colonna della griglia.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.68-5.75"/><path d="M11.66 6.88L16.82 6.25L13.99 1.89"/></svg>'},
-  G:{n:'Scambio',t:'Scambi un tuo dado con uno del laboratorio avversario.',ic:lu('swap')},
-  V:{n:'Blocca',t:"L'avversario salta il suo prossimo turno.",ic:lu('skip')}
+  O:{n:'Mescola',t:'Rilanci i numeri di una riga o colonna della griglia.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5A8 8 0 1 1 17.6 6.3"/><path d="M18.5 3.2v4.6h-4.6"/></svg>'},
+  G:{n:'Scambio',t:'Scambi un tuo dado con uno del laboratorio avversario.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15.5"/><path d="M15.5 4l4 4-4 4"/><path d="M20 16H4.5"/><path d="M8.5 12l-4 4 4 4"/></svg>'},
+  V:{n:'Blocca',t:"L'avversario salta il suo prossimo turno.",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 5.5v13l9.5-6.5z"/><path d="M19 5.5v13"/></svg>'}
 };
 let PWF=0;
 function powBg(k){const e=$('pwbg');if(!e)return;if(k){e.style.setProperty('--pwc',COL[k].hex);document.body.style.setProperty('--pwc',COL[k].hex)}e.classList.toggle('on',!!k)}
@@ -4499,6 +4541,9 @@ function render(){try{ringTrack()}catch(e){}try{glowSoon()}catch(e){}
       else if(act&&n===2&&canFuse(s,p,s.sel[0],s.sel[1])){const fz=FUSE[fk(s.lab[p][s.sel[0]].c,s.lab[p][s.sel[1]].c)];bg=COL[fz].hex;ico=IC.fuse}
       else if(act&&n===2)ico=IC.no;
       else if(s.over)ico='';
+      /* pagina delle Super: il pulsante azione diventa «Attiva» */
+      if(LPG===1&&supOn()&&!s.over&&!(act&&(s.swap!=null||(s.oPick&&s.oPick.p===p)||(ARM&&ARM.p===p)))){const k=SUPSEL==null?null:SEC[SUPSEL];on=!!(act&&k&&powHas(s,p,k)&&s.swap==null);
+        ico=IC.fuse.replace('<svg class="bi" ','<svg class="bi" style="transform:rotate(180deg)" ');bg=on?COL[k].hex:'';lab=k?('Attiva '+POW[k].n):'Scegli una Super'}
       bt.style.setProperty('--fb',bg);bt.classList.toggle('fz',!!bg);bt.classList.toggle('pu',false);
       bt.disabled=!on;bt.innerHTML=ico;bt.setAttribute('aria-label',lab||'Attendi');bt.title=lab||'';
     }else{bt.disabled=!on;bt.classList.toggle('go',go);bt.innerHTML=ic+(lab?`<span>${lab}</span>`:'');}
@@ -4566,7 +4611,7 @@ function glowPaint(){
     const v=g.length?g.join(','):'linear-gradient(#0000,#0000)';if(T._glw!==v){T._glw=v;T.style.setProperty('--glw',v)}};
   const gr=$('grid');if(gr){const be=getComputedStyle(gr,'::before'),r=gr.getBoundingClientRect(),l=parseFloat(be.left)||0,t=parseFloat(be.top)||0;
     paint([...gr.children],gr,{left:r.left+l,top:r.top+t})}
-  paint([...document.querySelectorAll('#d0 .die')],$('lab0'));
+  paint([...document.querySelectorAll('#lab0:not(.lghost) #d0 .die,#lab0:not(.lghost) #sl0>i.av,#lab0:not(.lghost) #sl0>i.used')],$('lab0'));
   const d1=[...document.querySelectorAll('#d1 .die')];if(d1.length){const r1=d1[0].getBoundingClientRect();
     const cg=[...document.querySelectorAll('.cardG')].find(c=>{const q=c.getBoundingClientRect();return q.width&&r1.left>=q.left-2&&r1.right<=q.right+2&&r1.top>=q.top-2&&r1.bottom<=q.bottom+2});
     paint(d1,cg||$('lab1'))}
@@ -4734,7 +4779,7 @@ const TG=()=>(S&&S.tg&&S.tg.sc)||TGS;
 const TGINTRO={L:p=>({t:'Sei a fine partita',p:`Vince chi arriva prima a 100: tu hai ${p[0]}, il Re ${p[1]}. Ti guido io.`}),
   S:p=>({t:'Finale di Strategica',p:`Si gioca a 200, con Super e dado d’oro: tu hai ${p[0]}, il Re ${p[1]}.`})};
 const tgCode=x=>x?{c:x[0],v:+x[1]}:null;
-const tPow=k=>{const pn=$('pn1'),e=pn&&pn.children[SEC.indexOf(k)];if(!e)return [0,0];const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
+const tPow=k=>{const pn=$('sl0'),e=pn&&pn.children[SEC.indexOf(k)];if(!e)return [0,0];const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
 const tOpp=i=>{const L=$('lab1'),e=L&&L.querySelectorAll('.die')[i];if(!e)return [0,0];const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
 function tgHint(m){const C=i=>()=>tCell(i),E=(i,sd)=>()=>tEdge(i,sd);
   if(m[0]==='pow'){const k=m[1],P=()=>tPow(k);
@@ -6570,24 +6615,77 @@ function usePow(p,k){
 }
 let ARM=null;
 /* tocco su una Super nel box in alto: primo tocco la prepara, secondo la usa (come dal pulsante azione) */
-{const pn=document.getElementById('pn1');if(pn){const go=ev=>{const e=ev.target.closest('#pn1>i');if(!e||!S)return;const i=[...pn.children].indexOf(e),k=SEC[i],q=SE(0);
-  if(e.classList.contains('lk')){SFX.err();toastQ(`<i class="gpw" style="--c:${COL[k].hex}">${POW[k].ic}</i><span><small>${POW[k].n}</small><b>Si sblocca creando un ${COL[k].name.toLowerCase()}</b></span>`);return}
-  if(e.classList.contains('used')){SFX.err();toastQ(`<i class="gpw" style="--c:${COL[k].hex}">${POW[k].ic}</i><span><small>${POW[k].n}: già usata</small><b>Si ricarica creando di nuovo un ${COL[k].name.toLowerCase()}</b></span>`);return}
-  if(q!==S.cur&&!BUSY&&!S.over&&!S.tg){SFX.err();toastQ(`<i class="gpw" style="--c:${COL[k].hex}">${POW[k].ic}</i><span><small>${POW[k].n}</small><b>Le Super si usano nel tuo turno</b></span>`);return}
-  if(q!==S.cur||BUSY||S.over){SFX.err();return}
-  ac();
-  if(S.swap===q&&S.swapPow){if(k!=='G'){SFX.err();return}
-    const r=S.swapSel.m!=null&&S.swapSel.o!=null;S.last=[];
-    if(r&&!powSwapOk(S,q,S.swapSel.m,S.swapSel.o)){SFX.err();toastQ(`<i class="gpw" style="--c:${COL.G.hex}">${POW.G.ic}</i><span><small>Scambio non possibile</small><b>Si scambiano solo dadi di colori che l'altro ha già sbloccato</b></span>`);return}
-    if(S.tg){const st=TG().steps[S.tg.i];if(!r||S.swapSel.m!==st.m[2]||S.swapSel.o!==st.m[3]){SFX.err();S.swapSel={m:null,o:null};render();toastQ('<span><b>Scegli i dadi indicati dalla mano</b></span>');tgHandSoon(400);return}}
-    if(r){doSwap(S,q,S.swapSel.m,S.swapSel.o,logTo);SFX.swap()}else{skipSwap(S,q,logTo);SFX.click()}
-    render();saveGame();if(S.tg&&r)tgAfterPow();return}
+/* iconcine del menu di gioco (nel box del giocatore, o in fondo dove il box non c'è): Home, Ricomincia, Opzioni */
+['pn1','gtl'].forEach(id=>{const pn=document.getElementById(id);if(!pn)return;
+  /* icone piene e minimali, nello stile del gioco */
+  const TI={home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round" d="M12 4.2 4.4 10.6V19a1.4 1.4 0 0 0 1.4 1.4h3.8V15h4.8v5.4h3.8a1.4 1.4 0 0 0 1.4-1.4v-8.4z"/></svg>',
+    new:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" d="M19.2 13a7.2 7.2 0 1 1-4-6.4"/><path fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round" d="M13.6 3.1 19.6 6.2l-5.1 4z"/></svg>',
+    set:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="4.5" y="5.6" width="15" height="2.2" rx="1.1"/><rect x="4.5" y="10.9" width="15" height="2.2" rx="1.1"/><rect x="4.5" y="16.2" width="15" height="2.2" rx="1.1"/></svg>'};
+  [...pn.children].forEach(e=>{const a=e.dataset.a;e.className='tl';e.innerHTML=TI[a]||'';if(a==='set')e.setAttribute('aria-label','Menu')});
+  const go=ev=>{const e=ev.target.closest('[data-a]');if(!e)return;const a=e.dataset.a,b=$(a==='home'?'gdHome':a==='new'?'gdNew':'gdSet');if(b&&b.onclick)b.onclick()};
+  pn.addEventListener('click',go);pn.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(ev)}})});
+/* laboratorio delle Super: scorrendo il laboratorio compare la seconda pagina; si sceglie una Super e si conferma col pulsante azione */
+var LPG=0,SUPSEL=null,SUPSW=0;
+function supOn(){return !!S&&((MODE==='cpu'&&!SENSEI)||MODE==='two')}
+/* carosello del laboratorio: il box intero scorre via e dal lato opposto ne entra un altro (dadi ↔ Super), segue il dito e gira all'infinito */
+var LSW={on:false,g:null,dir:0,W:0,f:1,x:0,t:0,v:0};
+function lswStart(){const lb=$('lab0');if(!lb||LSW.on)return false;
+  const g=lb.cloneNode(true);g.classList.add('lghost');g.removeAttribute('aria-live');g.setAttribute('aria-hidden','true');
+  g.style.left=lb.offsetLeft+'px';g.style.top=lb.offsetTop+'px';g.style.width=lb.offsetWidth+'px';g.style.height=lb.offsetHeight+'px';
+  lb.after(g);LSW.g=g;LSW.on=true;LSW.dir=0;LSW.f=labFlip()?-1:1;LSW.W=lb.offsetWidth+Math.max(12,Math.ceil(innerWidth-lb.offsetWidth)+6);
+  LPG=1-LPG;SUPSEL=null;render();return true}
+/* come le schede della home: i due box scorrono affiancati (12px di distanza) dentro lo spazio del laboratorio, senza uscire sopra gli altri elementi */
+const lswClip=t=>`inset(-40px ${Math.max(0,t).toFixed(1)}px -40px ${Math.max(0,-t).toFixed(1)}px)`;
+function lswPos(x){const s=x<0?1:-1,lb=$('lab0'),g=LSW.g,lt=x+s*LSW.W;return {g:x,l:lt}}
+function lswMove(dx){if(!LSW.on)return;const x=dx*LSW.f,lb=$('lab0'),p=lswPos(x);LSW.x=x;
+  LSW.g.style.transform=`translate3d(${p.g}px,0,0)`;lb.style.transform=`translate3d(${p.l}px,0,0)`}
+function lswEnd(go){if(!LSW.on)return;const lb=$('lab0'),g=LSW.g,x=LSW.x,s=x<0?1:-1,W=LSW.W,p=lswPos(x);
+  const ez='cubic-bezier(.2,.8,.25,1)',D=320,gt=go?-s*W:0,lt=go?0:s*W,o={duration:D,easing:ez,fill:'forwards'};
+  const tr=v=>`translate3d(${v}px,0,0)`;
+  g.animate([{transform:tr(p.g)},{transform:tr(gt)}],o);
+  const a=lb.animate([{transform:tr(p.l)},{transform:tr(lt)}],o);
+  let fin=false;const done=()=>{if(fin)return;fin=true;g.remove();a.cancel();lb.style.transform='';LSW.on=false;LSW.g=null;
+    if(!go){LPG=1-LPG;SUPSEL=null}else{try{SFX.click()}catch(e){}try{HAP.fire('light')}catch(e){}}render();try{glowFor(300)}catch(e){}};
+  a.onfinish=done;setTimeout(done,D+120)}
+function labPage(n){n=n?1:0;if(n===LPG||LSW.on||!lswStart())return;
+  /* passaggio con un tocco sui puntini: come uno scorrimento verso sinistra */
+  LSW.f=1;lswMove(-1);requestAnimationFrame(()=>lswEnd(true))}
+function labFlip(){const a=$('a0'),l=$('lab0');if(!a||!l)return false;const r=a.getBoundingClientRect(),q=l.getBoundingClientRect();return r.left+r.width/2<q.left+q.width/2}
+(()=>{const lb=$('lab0');if(!lb)return;let x0=null,y0=0;
+  /* si scorre ovunque fuori dalla griglia e dai box (anche sotto il laboratorio e sul pulsante azione); un tocco fuori dal laboratorio spegne la Super scelta */
+  document.addEventListener('pointerdown',e=>{if(!supOn()||DR||document.body.classList.contains('homeon'))return;const t=e.target;if(!t.closest||!t.closest('#app,#ldots'))return;
+    if(SUPSEL!=null&&!t.closest('#lab0')){SUPSEL=null;render()}
+    if(t.closest('#gw,#sbx,#z1,#pn1,.ov,.dlg'))return;
+    const d=t.closest('#d0 .die');if(d&&!d.classList.contains('empty')&&LPG===0)return;if(LSW.on)return;x0=e.clientX;y0=e.clientY;drag=false},true);
+  let drag=false,lx=0,lt=0,vx=0;
+  addEventListener('pointermove',e=>{if(x0==null)return;if(DR&&!drag){x0=null;return}const dx=e.clientX-x0,dy=e.clientY-y0;
+    if(!drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){if(!lswStart()){x0=null;return}drag=true;x0=e.clientX-(dx>0?1:-1);lx=e.clientX;lt=performance.now();vx=0;lswMove(e.clientX-x0)}else if(Math.abs(dy)>14)x0=null;return}
+    SUPSW=performance.now();const n=performance.now();if(n>lt){vx=(e.clientX-lx)/Math.max(1,n-lt)}lx=e.clientX;lt=n;lswMove(e.clientX-x0)},{passive:true});
+  const up=()=>{if(x0==null)return;x0=null;if(!drag)return;drag=false;SUPSW=performance.now();const x=LSW.x,v=vx*LSW.f;
+    lswEnd(Math.abs(x)>LSW.W*.22||(Math.abs(v)>.45&&Math.abs(x)>20&&Math.sign(v)===Math.sign(x)))};
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  const dt=$('ldots');if(dt)dt.addEventListener('click',e=>{const i=[...dt.children].indexOf(e.target.closest('i'));if(i>=0)labPage(i)});
+  const sl=$('sl0');if(sl){const pick=ev=>{const e=ev.target.closest('#sl0>i');if(!e||!S||performance.now()-SUPSW<400)return;const i=[...sl.children].indexOf(e),k=SEC[i];ac();
+    if(e.classList.contains('lk')){SFX.err();toastQ(`<i class="gpw" style="--c:${COL[k].hex}">${POW[k].ic}</i><span><small>${POW[k].n}</small><b>Si attiva creando un ${COL[k].name.toLowerCase()}</b></span>`);return}
+    if(e.classList.contains('used')){SFX.err();toastQ(`<i class="gpw" style="--c:${COL[k].hex}">${POW[k].ic}</i><span><small>${POW[k].n}: scarica</small><b>Si ricarica creando di nuovo un ${COL[k].name.toLowerCase()}</b></span>`);return}
+    SUPSEL=SUPSEL===i?null:i;SFX.click();render()};
+    sl.addEventListener('click',pick);sl.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();SUPSW=0;pick(ev)}})}})();
+function supGo(p){
+  const k=SUPSEL==null?null:SEC[SUPSEL];
+  if(!k||!powHas(S,p,k)){SFX.err();return}
   if(S.tg&&!tgPowOk(k))return;
-  if(k!=='G')S.sel=[];usePow(q,k)};
-  pn.addEventListener('click',go);pn.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(ev)}})}}
+  if(k!=='G')S.sel=[];
+  if(k==='V')ARM={p,k};
+  usePow(p,k);
+  /* Scambio non possibile adesso: si resta sulla pagina delle Super */
+  if(k==='G'&&S.swap==null&&!(S.pow&&S.pow[p]&&S.pow[p][k]))return;
+  LPG=0;SUPSEL=null;render();
+}
 function onAct(p){
   if(BUSY||S.over||p!==S.cur||!human(p))return;
+  if(performance.now()-SUPSW<450)return;
   ac();
+  if(LPG===1&&SE(p)===0&&supOn()&&!(S.oPick&&S.oPick.p===p)&&!(ARM&&ARM.p===p)&&S.swap==null){supGo(p);return}
   if(S.oPick&&S.oPick.p===p){if(S.oPick.line){oPickGo(S.oPick.line);return}S.oPick=null;PWF++;powBg(null);SFX.click();render();return}
   if(ARM&&ARM.p===p){ARM=null;SFX.click();render();return}
   if(S.swap!=null){
@@ -7133,7 +7231,7 @@ function fillEx(){
   });
 }
 
-function newGame(){ARM=null;DYD=null;document.body.classList.remove('tutg');
+function newGame(){ARM=null;LPG=0;SUPSEL=null;DYD=null;document.body.classList.remove('tutg');
   GEN++;BUSY=false;SEEN={};RUN0=null;
   applyLen(PLEN);
   S=newState();S.diff=DIFF;
@@ -7593,16 +7691,19 @@ function pbarRender(){
     if(MODE==='cpu'&&!x.hidden){const r=x.getBoundingClientRect();if(r.width>=300){nb.style.setProperty('left',r.left+'px','important');nb.style.setProperty('right',(innerWidth-r.right)+'px','important')}
       if(!SENSEI&&!HOLD&&!$('home').classList.contains('show')){if(!nb.querySelector('p').textContent)nb.querySelector('p').textContent='…';nb.classList.add('show')}}
     else{nb.style.removeProperty('left');nb.style.removeProperty('right')}}}
-  /* box delle Super: sono quelle di chi gioca in basso (non più dell'avversario), e si attivano da qui */
-  {const m=$('pn1');if(m){const on=(MODE==='cpu'&&!SENSEI)||MODE==='two',q=SE(0);m.hidden=!on;
-    if(on){m.style.removeProperty('--ps');
-      const st=SEC.map(k=>!S.unl[q][k]?'lk':(S.pow&&S.pow[q][k])?'used':'av');
-      const my=q===S.cur&&!S.over&&!BUSY&&S.swap==null;m.classList.toggle('on',q===S.cur&&!S.over);
-      const gReady=q===S.cur&&!S.over&&((S.swap===q&&S.swapPow)||(S.swap==null&&S.sel.length===1&&S.oSel!=null));
-      const myG=q===S.cur&&!S.over&&!BUSY&&S.swap===q&&S.swapPow;
-      [...m.children].forEach((e,i)=>{const k=SEC[i],c=st[i]+((my||(myG&&k==='G'))&&st[i]==='av'?' go':'')+((ARM&&ARM.p===q&&ARM.k===k)||(k==='G'&&gReady&&st[i]==='av')||(k==='O'&&S.oPick&&S.oPick.p===q)?' arm':'');if(e.className!==c){const ni=!e.innerHTML||!e.className.startsWith(st[i]);e.className=c;if(ni)e.innerHTML=POW[k].ic}e.style.setProperty('--c',COL[k].hex);
-        e.setAttribute('aria-label',POW[k].n+': '+(st[i]==='lk'?'bloccata, si sblocca creando un '+COL[k].name.toLowerCase():st[i]==='used'?'usata, si ricarica creando di nuovo un '+COL[k].name.toLowerCase():k==='O'&&S.oPick&&S.oPick.p===q?(S.oPick.line?'tocca per rilanciare i tre dadi scelti':'seleziona tre dadi in fila'):ARM&&ARM.p===q&&ARM.k===k?'tocca di nuovo per usarla':'carica, tocca per usarla'))});
-      m.setAttribute('aria-label','Le tue Super: '+SEC.map((k,i)=>`${POW[k].n} ${st[i]==='lk'?'bloccata':st[i]==='used'?'usata':'carica'}`).join(', '))}}}
+  /* box del giocatore: Home, Ricomincia, Opzioni (le Super stanno nella seconda pagina del laboratorio) */
+  {const sup=supOn();document.body.classList.toggle('supl',sup);const m=$('pn1');if(m)m.hidden=!sup;
+   const gt=$('gtl');if(gt)gt.hidden=sup;
+   if(!sup&&LPG){LPG=0;SUPSEL=null}
+   const lb=$('lab0'),sl=$('sl0'),dots=$('ldots');if(lb)lb.classList.toggle('pg1',LPG===1);
+   const pgD=LSW&&LSW.on?1-LPG:LPG;if(dots)[...dots.children].forEach((d,i)=>{d.classList.toggle('on',i===pgD);d.setAttribute('aria-selected',String(i===pgD))});
+   const z0=$('z0');if(sup&&z0&&lb&&lb.offsetParent===z0)z0.style.setProperty('--ldy',(lb.offsetTop+lb.offsetHeight)+'px');
+   if(sup&&sl){const q=SE(0),d=$('d0').firstElementChild;if(d&&d.offsetWidth)sl.style.setProperty('--sps',d.offsetWidth+'px');
+     const st=SEC.map(k=>!S.unl[q][k]?'lk':(S.pow&&S.pow[q][k])?'used':'av');
+     if(SUPSEL!=null&&st[SUPSEL]!=='av')SUPSEL=null;
+     [...sl.children].forEach((e,i)=>{const k=SEC[i],c=st[i]+(SUPSEL===i?' sel':'');if(e.className!==c)e.className=c;if(!e.innerHTML)e.innerHTML=POW[k].ic;e.style.setProperty('--c',COL[k].hex);
+       e.setAttribute('aria-pressed',String(SUPSEL===i));
+       e.setAttribute('aria-label',POW[k].n+': '+(st[i]==='lk'?'non ancora attivata, si attiva creando un '+COL[k].name.toLowerCase():st[i]==='used'?'scarica, si ricarica creando di nuovo un '+COL[k].name.toLowerCase():'carica'))})}}
 }
 
 /* ---------- Sensei: il maestro del Re dei dadi. Partita da solo, consiglio mossa per mossa ----------
@@ -8073,7 +8174,8 @@ function centerGame(){
   const Gmax=Math.max(12,Math.min(22,Math.round(H*.02)));
   /* profilo di impaginazione per questo schermo: un solo passo G per margini laterali e spazi tra i blocchi,
      proporzionale alla larghezza; il resto (dadi, box) si dimensiona per riempire lo schermo il più possibile */
-  const VW=innerWidth,PG=Math.max(10,Math.min(16,Math.round(Math.min(VW,H*.5)*.032)));
+  /* app installata: margini laterali più ampi (come nella vista di Claude), lontani dagli angoli curvi dello schermo */
+  const VW=innerWidth,PG=root.classList.contains('pwa')?Math.max(18,Math.min(30,Math.round(VW*.066))):Math.max(10,Math.min(16,Math.round(Math.min(VW,H*.5)*.032)));
   root.style.setProperty('--side',PG+'px');
   if(special){root.style.setProperty('--dockh','64px');root.style.setProperty('--dbh','48px');root.style.setProperty('--ggap',Gmax+'px');return}
   const oT=e=>{let y=0;while(e&&e!==document.body){y+=e.offsetTop;e=e.offsetParent}return y};
@@ -8113,7 +8215,7 @@ function centerGame(){
   /* misure bloccate: per questo telefono (schermo fisico, app installata o no, schermata) le misure giuste si calcolano
      una volta, a app ferma (caratteri caricati, home misurata a riposo), e poi si riusano sempre uguali.
      Se all'apertura iPhone dà per un attimo un'altezza diversa, non si salva niente: si torna a quelle giuste appena l'altezza è di nuovo quella. */
-  const LK='nonet.layout2',key=[screen.width,screen.height,devicePixelRatio,VW,document.documentElement.classList.contains('pwa')?1:0,MODE,chal?1:0,document.body.classList.contains('daily')?1:0,TUTC?1:0].join('x');
+  const LK='nonet.layout3',key=[screen.width,screen.height,devicePixelRatio,VW,document.documentElement.classList.contains('pwa')?1:0,MODE,chal?1:0,document.body.classList.contains('daily')?1:0,TUTC?1:0].join('x');
   let all={};try{all=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){}
   const mem=all[key];
   const settled=NHM_OK&&performance.now()>2500&&(!document.fonts||document.fonts.status==='loaded');
@@ -8271,8 +8373,10 @@ function nhInit(){
   /* scorrimento col dito sulla scheda della modalità */
   /* carosello: le tre schede stanno su un binario; trascinando si vede arrivare quella accanto, al rilascio si aggancia */
   {const car=$('nhCar'),rail=$('nhRail');let x0=null,y0=0,dx=0,drag=false,busy=false,lastX=0,lastT=0,vx=0;
-   const step=()=>car.clientWidth+12,set=x=>{rail.style.transform=`translate3d(${x}px,0,0)`};
-   const home=()=>{rail.style.transition='none';set(-step())};
+   /* le schede vicine stanno appena oltre il bordo dello schermo: la maschera è lo schermo stesso */
+   const gap=()=>Math.max(12,Math.ceil(innerWidth-car.clientWidth)+6);
+   const step=()=>car.clientWidth+gap(),set=x=>{rail.style.transform=`translate3d(${x}px,0,0)`};
+   const home=()=>{rail.style.gap=gap()+'px';rail.style.transition='none';set(-step())};
    home();addEventListener('resize',home);NH.railHome=home;
    const snap=dir=>{busy=true;const st=step(),to=dir?-st-dir*st:-st;
      rail.style.transition='transform .32s cubic-bezier(.2,.8,.25,1)';set(to);
