@@ -3091,6 +3091,14 @@ html:not(#z#z#z) body #nh .nh-track .nh-rank svg *{fill:currentColor!important;o
 /* The Time: niente quadratini delle mosse fatte */
 html body #chz .mv{display:none!important}
 
+/* app installata su iPhone: iOS a volte la apre più corta di una barra di stato e lascia una fascia vuota in basso.
+   Con la radice alta 100vh l'app si allunga da sola all'altezza piena in meno di un secondo (e avvisa con un resize);
+   intanto la fascia prende il colore di fondo della pagina, quindi non si vede nero */
+@media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh!important;min-height:100vh!important}}
+html.pwa,html.pwa body{height:100vh!important;min-height:100vh!important}
+html.pwa{background:var(--bg)}
+html.pwa body{background:transparent!important}
+
 /* splash: indicatore di caricamento in stile iPhone (otto stecche che sfumano in giro), compare dopo un attimo */
 #splash .spload{position:relative;flex:none;width:42px;height:42px;margin:32px auto 0;color:var(--ink);opacity:0;animation:spl-in .5s ease .6s forwards}
 #splash .spload svg{display:block;width:100%;height:100%;opacity:.8;animation:spl-rot .85s steps(8) infinite}
@@ -8023,11 +8031,9 @@ function vpKick(){try{const m=document.querySelector('meta[name=viewport]');if(m
     requestAnimationFrame(()=>{m.setAttribute('content',c);scrollTo(0,0);dispatchEvent(new Event('resize'))})}}catch(e){}}
 function vpReady(min,max,cb){const t0=performance.now();let kicks=0;
   const step=()=>{const el=performance.now()-t0,bad=vpBad();
-    if(bad&&kicks<4&&el>kicks*500){kicks++;vpKick()}
     if(el>=min&&(!bad||el>=max)){try{dispatchEvent(new Event('resize'))}catch(e){}requestAnimationFrame(()=>requestAnimationFrame(cb));return}
     setTimeout(step,100)};
   step()}
-if(vpBad())vpKick();
 function vpFix(){try{const st=navigator.standalone||matchMedia('(display-mode: standalone)').matches,root=document.documentElement;
   const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;height:env(safe-area-inset-top);width:0;visibility:hidden';document.body.appendChild(pr);const sat=pr.offsetHeight;pr.remove();
   const portrait=innerHeight>innerWidth,gap=screen.height-innerHeight,bug=!!(st&&portrait&&sat>20&&Math.abs(gap-sat)<=4);
