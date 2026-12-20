@@ -3183,6 +3183,247 @@ html.pwa #amb{bottom:auto;height:var(--fullh,100%);min-height:100%}
 
 /* riquadri a comparsa: stessa larghezza massima dei box dell'app (quella della griglia) */
 html:not(#z#z) body .ov:not(.page) .sheet,html:not(#z#z) body .ov .dlg{width:min(var(--boxw,calc(100vw - 32px)),calc(100% - 16px))!important;max-width:none!important;box-sizing:border-box!important}
+
+/* =================================================================================================
+   PROFILO e LEGHE (pagine a tutto schermo): stesso linguaggio della home
+   box di vetro larghi quanto la griglia (margini = --side), tessere colorate, numeri puliti, bagliori di sfondo
+   ================================================================================================= */
+/* passaggi gestiti dal JS (entrata da destra, uscita verso destra, parallasse della pagina sotto): niente animazione CSS sopra */
+html body :is(#statov,#legov).show{animation:none!important}
+html body :is(#statov,#legov){background:transparent!important}
+html:not(#z#z#z) body :is(#statov,#legov)>.sheet{box-shadow:-14px 0 36px rgba(0,0,0,.28)!important}
+/* la pagina: fondo pieno con i bagliori dei colori dei dadi, come la home */
+html body :is(#statov,#legov)>.sheet{position:relative;isolation:isolate;overflow:hidden;display:flex!important;flex-direction:column}
+html body :is(#statov,#legov) .p2-amb{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+html body :is(#statov,#legov) .p2-amb i{position:absolute;border-radius:50%;width:var(--s);height:var(--s);left:var(--x);top:var(--y);opacity:var(--ak,.9);
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 40%,transparent),color-mix(in srgb,var(--c) 14%,transparent) 55%,transparent)}
+html body :is(#statov,#legov) .p2-amb i:nth-child(1){--c:var(--lc,#4C8DF6);--s:120vw;--x:-10vw;--y:-34vw}
+html body :is(#statov,#legov) .p2-amb i:nth-child(2){--c:#1FBFA2;--s:95vw;--x:52vw;--y:58vh}
+html body :is(#statov,#legov) .p2-amb i:nth-child(3){--c:#9F7AEA;--s:90vw;--x:-42vw;--y:88vh}
+html body #legov .p2-amb i:nth-child(2){--c:#F7C948}
+html body #legov .p2-amb i:nth-child(3){--c:#F25C5C}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) :is(#statov,#legov) .p2-amb{--ak:.75;filter:saturate(1.3)}}
+:root[data-theme="light"] :is(#statov,#legov) .p2-amb{--ak:.75;filter:saturate(1.3)}
+
+/* testata fissa sopra il contenuto: trasparente in cima, diventa vetro appena il contenuto ci passa sotto */
+html:not(#z#z#z) body :is(#statov,#legov)>.sheet{padding-top:0!important}
+html:not(#z#z#z) body :is(#statov,#legov)>.sheet>header{position:absolute!important;left:0;right:0;top:0;z-index:3;display:grid!important;grid-template-columns:44px 1fr 44px!important;align-items:center!important;gap:8px!important;
+  min-height:0!important;padding:calc(var(--sat,env(safe-area-inset-top,0px)) + 10px) max(var(--side,16px),var(--sar,0px)) 8px max(var(--side,16px),var(--sal,0px))!important;background:none!important;border:0!important;box-sizing:border-box}
+html:not(#z#z#z) body :is(#statov,#legov)>.sheet>header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s ease;
+  background:var(--gnoise),color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);
+  box-shadow:inset 0 -.5px 0 color-mix(in srgb,var(--ink) 14%,transparent)}
+html:not(#z#z#z) body :is(#statov,#legov)>.sheet>header.p2-scr::before{opacity:1}
+html:not(#z#z#z) body :is(#statov,#legov)>.sheet>header.p2-join::before{box-shadow:none}
+html:not(#z#z#z) body :is(#statov,#legov)>.sheet>header h2{font-size:17px!important;font-weight:600!important;line-height:44px!important;margin:0!important;grid-column:2}
+html:not(#z#z#z) body :is(#statov,#legov)>.sheet>header .pback{grid-column:1;grid-row:1}
+html:not(#z#z#z) body :is(#statov,#legov)>.sheet>header .pset{grid-column:3;grid-row:1}
+html:not(#z#z#z) body :is(#statov,#legov)>.sheet>header .p2-hsp{grid-column:3;width:44px;height:44px}
+/* contenuto: largo quanto i box della home, scorre sotto la testata; rispetta le aree sicure in cima e in fondo */
+html:not(#z#z#z) body :is(#statov,#legov) .sheet>.body{--px:max(var(--side,16px),var(--sal,0px));position:relative;flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  padding:calc(var(--sat,env(safe-area-inset-top,0px)) + 70px) var(--px) calc(max(16px,var(--sab,env(safe-area-inset-bottom,0px))) + 28px) var(--px)!important;
+  -webkit-mask:none!important;mask:none!important;scroll-padding-top:calc(var(--sat,0px) + 62px)}
+/* barra delle schede: a tutta larghezza, si attacca sotto la testata e si unisce al suo vetro */
+:is(#statBody,#lgBody) .p2-sent{height:0}
+html body :is(#statBody,#lgBody) .p2-tbar{position:sticky;top:-8px;z-index:2;margin:10px calc(-1*var(--px)) 0;padding:6px var(--px) 10px}
+html body :is(#statBody,#lgBody) .p2-tbar::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .25s ease;
+  background:var(--gnoise),color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);
+  box-shadow:inset 0 -.5px 0 color-mix(in srgb,var(--ink) 14%,transparent)}
+html body :is(#statBody,#lgBody) .p2-tbar.stuck::before{opacity:1}
+html:not(#z#z#z) body :is(#statBody,#lgBody) .p2-tbar .seg.p2-tabs{margin:0!important}
+:is(#statBody,#lgBody) .p2-pane{position:relative}
+:is(#statBody,#lgBody) .p2-pane>:first-child{margin-top:8px}
+:is(#statBody,#lgBody) .p2-pane>.p2-sh:first-child{margin-top:14px}
+:is(#statBody,#lgBody){font-variant-numeric:tabular-nums}
+:is(#statBody,#lgBody) :is(h3,h4,p){margin:0}
+
+/* vetro: lo stesso dei box della home (rumore, sfocatura, bordo luminoso) */
+html body :is(#statBody,#lgBody) .p2-gl{position:relative;border:0;border-radius:22px;color:var(--ink);
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,0) 50%),var(--gnoise),var(--glass)!important;-webkit-backdrop-filter:var(--glassf);backdrop-filter:var(--glassf);box-shadow:none!important}
+html body :is(#statBody,#lgBody) .p2-gl::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;
+  background:linear-gradient(140deg,var(--rimA) 0%,var(--rimC) 32%,var(--rimC) 68%,var(--rimB) 100%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* tessera colorata con l'icona piena (nera nel tema scuro, bianca nel chiaro) */
+:is(#statBody,#lgBody) .p2-tile{flex:none;display:grid;place-items:center;width:var(--z,32px);height:var(--z,32px);border-radius:27%;position:relative;color:var(--on-ink);
+  background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),var(--gnoise),color-mix(in srgb,var(--tc) 88%,transparent)}
+:is(#statBody,#lgBody) .p2-tile::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;background:linear-gradient(140deg,var(--rimA) 0%,var(--rimC) 32%,var(--rimC) 68%,var(--rimB) 100%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+:is(#statBody,#lgBody) .p2-tile svg{width:58%;height:58%}
+/* titoletti di sezione */
+:is(#statBody,#lgBody) .p2-sh{margin:22px 4px 8px;font-size:13px;font-weight:600;color:var(--mute);letter-spacing:0;text-transform:none}
+:is(#statBody,#lgBody) .p2-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 4px 8px}
+:is(#statBody,#lgBody) .p2-hd .p2-sh{margin:0}
+:is(#statBody,#lgBody) .p2-hd>small{font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* coppa: oro come in home */
+:is(#statBody,#lgBody) .p2-cups{display:inline-flex;align-items:center;gap:5px;flex:none}
+:is(#statBody,#lgBody) .p2-cups b{font-size:17px;font-weight:600}
+:is(#statBody,#lgBody) .p2-cups svg,:is(#statBody,#lgBody) .p2-at svg:not(.p2-ok),.hr .sc small svg{width:20px;height:20px;color:#F2B32A;flex:none}
+/* barra della lega */
+:is(#statBody,#lgBody) .p2-bar{display:block;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+:is(#statBody,#lgBody) .p2-bar>i{display:block;height:100%;border-radius:4px;background-position:0 0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+
+/* ---------- PROFILO ---------- */
+/* chi sei */
+#statBody .p2-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 0}
+#statBody .p2-av{position:relative;width:88px;height:88px}
+#statBody .p2-mono{display:grid;place-items:center;width:88px;height:88px;border-radius:calc(88px*.27);font-size:38px;font-weight:600;color:var(--ink);position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 50%),var(--gnoise),var(--glass);-webkit-backdrop-filter:var(--glassf);backdrop-filter:var(--glassf)}
+#statBody .p2-mono::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;background:linear-gradient(140deg,var(--rimA) 0%,var(--rimC) 32%,var(--rimC) 68%,var(--rimB) 100%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+#statBody .p2-avb{position:absolute;right:-8px;bottom:-6px;display:grid;place-items:center;padding:3px;border-radius:calc(30px*.27 + 3px);background:var(--bg)}
+#statBody .p2-nm{margin-top:14px;font-size:24px;font-weight:700;letter-spacing:-.015em;line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* codice giocatore: pillola d'azione (copia) */
+:is(#statBody,#lgBody) .p2-code{position:relative;display:inline-flex;align-items:center;gap:6px;height:32px;margin-top:6px;padding:0 12px 0 14px;border:0;border-radius:999px;cursor:pointer;
+  font:inherit;font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--mute);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+:is(#statBody,#lgBody) .p2-code::before{content:"";position:absolute;inset:-6px -4px}
+:is(#statBody,#lgBody) .p2-code svg{width:16px;height:16px}
+:is(#statBody,#lgBody) .p2-code:active{transform:scale(.96)}
+/* la lega: box toccabile come quello della home */
+html body #statBody .p2-lgc{display:flex;align-items:center;gap:12px;width:100%;margin-top:20px;padding:14px 10px 14px 14px;cursor:pointer;font:inherit;text-align:left;transition:transform .18s cubic-bezier(.3,1.4,.5,1)}
+html body #statBody .p2-lgc:active{transform:scale(.98)}
+#statBody .p2-lgd{flex:none;display:grid;place-items:center}
+#statBody .p2-lgm{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+#statBody .p2-lgt{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#statBody .p2-lgt>b{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#statBody .p2-lgm>small{font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#statBody .p2-lgm>small b{font-weight:600;color:var(--ink)}
+:is(#statBody,#lgBody) .p2-chev{flex:none;width:18px;height:18px;color:var(--mute)}
+/* quattro numeri */
+#statBody .p2-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#statBody .p2-c{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;align-items:center;column-gap:10px;row-gap:0;padding:14px 14px 13px;min-width:0}
+#statBody .p2-c .p2-tile{--z:28px;grid-row:1;grid-column:1}
+#statBody .p2-c small{grid-row:1;grid-column:2;font-size:13px;font-weight:600;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#statBody .p2-c b{grid-column:1/-1;margin-top:12px;font-size:30px;font-weight:600;line-height:1;letter-spacing:-.02em}
+#statBody .p2-c em{grid-column:1/-1;margin-top:6px;font-style:normal;font-size:12.5px;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* righe (modalità, coppe): tessera, testo, valore a destra */
+:is(#statBody,#lgBody) .p2-list{padding:4px 16px}
+:is(#statBody,#lgBody) .p2-row{display:flex;align-items:center;gap:12px;min-height:64px}
+:is(#statBody,#lgBody) .p2-row+.p2-row{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent)}
+:is(#statBody,#lgBody) .p2-row .pf-mi{flex:none;display:grid;place-items:center;width:40px;height:40px}
+:is(#statBody,#lgBody) .p2-row>.p2-tile{--z:40px}
+:is(#statBody,#lgBody) .p2-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-align:left}
+:is(#statBody,#lgBody) .p2-t b{font-size:16px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#statBody,#lgBody) .p2-t small{font-size:13px;font-weight:500;color:var(--mute);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#statBody .p2-v{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:1px;min-width:56px}
+#statBody .p2-v b{display:inline-flex;align-items:center;gap:3px;font-size:20px;font-weight:600;line-height:1.1}
+#statBody .p2-v small{font-size:12px;font-weight:500;color:var(--mute)}
+#statBody .p2-v.off b{color:var(--mute)}
+#statBody .p2-fl{width:18px;height:18px;color:color-mix(in srgb,var(--ink) 25%,transparent)}
+#statBody .p2-fl.on{color:#FF7A1A}
+/* attività */
+#statBody .p2-heat{padding:14px}
+#statBody .p2-heat .pv-hm{--lc:inherit}
+#statBody .p2-heat .pv-hm i.now{box-shadow:0 0 0 1.5px var(--ink)}
+#statBody .p2-heat .pv-lgd small{font-weight:500}
+/* storico */
+#statBody .p2-form{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px}
+#statBody .p2-dots{display:flex;gap:3px;flex:none}
+#statBody .p2-dots i{width:8px;height:20px;border-radius:4px;background:#F25C5C}
+#statBody .p2-dots i.w{background:#1FBFA2}
+#statBody .p2-hist{margin-top:10px;padding:4px 16px}
+html body #statBody .p2-hist #hist{display:flex;flex-direction:column;gap:0;padding:0}
+html:not(#z#z#z) body #statBody #hist>.hr{display:flex!important;align-items:center;gap:12px;min-height:64px;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important}
+html:not(#z#z#z) body #statBody #hist>.hr+.hr{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent)!important}
+html:not(#z#z#z) body #statBody #hist .hr .bd{flex:none;width:36px;height:36px;border-radius:27%;display:grid;place-items:center;color:var(--on-ink);background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),color-mix(in srgb,var(--tc) 88%,transparent)!important}
+#statBody #hist .hr.win{--tc:#1FBFA2}#statBody #hist .hr.loss{--tc:#F25C5C}#statBody #hist .hr.duo{--tc:#4C8DF6}
+#statBody #hist .hr .bd svg{width:20px;height:20px}
+#statBody #hist .hm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#statBody #hist .hr .tt{font-size:16px;font-weight:600}
+#statBody #hist .hr .sb{font-size:13px;font-weight:500;color:var(--mute);margin:0}
+#statBody #hist .hr .sc{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+#statBody #hist .hr .sc b{font-size:16px;font-weight:600}
+#statBody #hist .hr .sc small{display:inline-flex;align-items:center;gap:2px;font-size:12.5px;font-weight:600;color:var(--mute)}
+#statBody #hist .hr .sc small svg{width:14px;height:14px}
+#statBody #hist .hr .sc small.pos{color:var(--good)}
+#statBody #hist .hr .sc small.neg{color:#E5484D}
+html:not(#z#z#z) body #statBody #hist .empty{display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center;padding:26px 8px!important;background:none!important;box-shadow:none!important}
+#statBody #hist .empty b{font-size:16px;font-weight:600;color:var(--ink)}
+#statBody #hist .empty small{font-size:13px;font-weight:500;color:var(--mute);line-height:1.4}
+#statBody .p2-more{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+#statBody .p2-more .big{height:52px}
+
+/* ---------- LEGHE ---------- */
+#lgBody .p2-lhero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 0 0}
+#lgBody .p2-lbd{display:grid;place-items:center;position:relative}
+#lgBody .p2-lbd::before{content:"";position:absolute;inset:-40px;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--lc) 45%,transparent),transparent)}
+#lgBody .p2-k{margin-top:16px;font-size:13px;font-weight:600;color:var(--mute)}
+#lgBody .p2-lnm{margin-top:2px;font-size:28px;font-weight:700;letter-spacing:-.015em;line-height:1.15}
+#lgBody .p2-prog{margin-top:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+#lgBody .p2-pr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#lgBody .p2-cupl b{font-size:28px;letter-spacing:-.02em}
+#lgBody .p2-cupl svg{width:26px;height:26px}
+#lgBody .p2-nx{display:inline-flex;align-items:center;gap:6px;min-width:0}
+#lgBody .p2-nx small{font-size:13px;font-weight:500;color:var(--mute)}
+#lgBody .p2-nx b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lgBody .p2-nxd{display:grid;place-items:center}
+#lgBody .p2-pr.sm small{font-size:12.5px;font-weight:500;color:var(--mute)}
+#lgBody .p2-pr.sm small b{font-weight:600;color:var(--ink)}
+/* percorso */
+#lgBody .p2-road{margin-top:12px;padding:6px 12px}
+#lgBody .p2-st{position:relative;display:flex;align-items:center;gap:12px;min-height:62px;padding:0 6px}
+#lgBody .p2-node{flex:none;position:relative;width:32px;align-self:stretch;display:grid;place-items:center}
+#lgBody .p2-road .p2-node::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;border-radius:2px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+#lgBody .p2-road .p2-st:first-child .p2-node::before{top:50%}
+#lgBody .p2-road .p2-st:last-child .p2-node::before{bottom:50%}
+#lgBody .p2-road .p2-st.done .p2-node::before{background:color-mix(in srgb,var(--lc) 70%,transparent)}
+#lgBody .p2-road .p2-st.cur .p2-node::before{top:50%;background:color-mix(in srgb,var(--lc) 70%,transparent)}
+#lgBody .p2-road .p2-st.cur:last-child .p2-node::before{display:none}
+#lgBody .p2-node .pf-lb{position:relative;z-index:1;display:grid;place-items:center}
+#lgBody .p2-st.lock .pf-lb{filter:saturate(.25);opacity:.55}
+#lgBody .p2-st.lock .p2-t b{color:var(--mute)}
+#lgBody .p2-st.cur::after{content:"";position:absolute;inset:6px -4px;border-radius:16px;z-index:-1;background:color-mix(in srgb,var(--lc) 18%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--lc) 55%,transparent)}
+#lgBody .p2-st.cur .p2-t small{color:var(--ink)}
+#lgBody .p2-at{flex:none;display:flex;align-items:center;gap:5px;min-width:64px;justify-content:flex-end}
+#lgBody .p2-at b{font-size:15px;font-weight:600}
+#lgBody .p2-st.lock .p2-at{opacity:.55}
+#lgBody .p2-ok{width:18px;height:18px;color:var(--good);margin-right:2px}
+/* come si guadagnano */
+#lgBody .p2-pm{flex:none;display:flex;gap:8px;align-items:baseline}
+#lgBody .p2-pm b{font-size:16px;font-weight:600}
+#lgBody .p2-pm .pos{color:var(--good)}
+#lgBody .p2-pm .neg{color:var(--mute)}
+#lgBody .p2-foot{margin:10px 6px 0;font-size:12.5px;font-weight:500;color:var(--mute);line-height:1.45;text-align:center}
+/* classifica (presto) */
+#lgBody .p2-rank{padding:4px 12px 14px}
+#lgBody .p2-st.me{min-height:64px}
+#lgBody .p2-st.me::after{content:"";position:absolute;inset:8px -2px;border-radius:16px;z-index:-1;background:color-mix(in srgb,var(--lc) 16%,transparent)}
+#lgBody .p2-pos{flex:none;width:18px;text-align:center;font-size:15px;font-weight:600;color:var(--mute)}
+#lgBody .p2-t em{font-style:normal;font-weight:500;color:var(--mute)}
+#lgBody .p2-ghost{display:flex;flex-direction:column;gap:10px;padding:10px 6px 0}
+#lgBody .p2-ghost i{display:block;height:36px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+#lgBody .p2-ghost i:nth-child(2){opacity:.66}#lgBody .p2-ghost i:nth-child(3){opacity:.33}
+#lgBody .p2-soon{margin-top:12px;padding:22px 20px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+#lgBody .p2-soon .p2-tile{--z:48px;margin-bottom:6px}
+#lgBody .p2-soon>b{font-size:17px;font-weight:600}
+#lgBody .p2-soon>small{font-size:13.5px;font-weight:500;color:var(--mute);line-height:1.45}
+#lgBody .p2-soon .p2-share{margin-top:12px;height:44px;padding:0 18px 0 20px;color:var(--ink);font-size:15px}
+#lgBody .p2-soon .p2-share::before{inset:0}
+#lgBody .p2-badge{margin-top:10px;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--mute);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+/* fuoco della tastiera visibile su tutti i controlli delle due pagine */
+:is(#statov,#legov) :is(button,[role=tab]):focus-visible{outline:3px solid var(--acc,#4C8DF6)!important;outline-offset:2px}
+
+/* ===== pulsanti di navigazione: un solo sistema in tutta l'app =====
+   tessera quadrata da 44 punti con gli angoli dei dadi (27%), vetro leggero come le tessere del menu di gioco,
+   icona piena e arrotondata; al tocco si stringe e si schiarisce subito */
+html:not(#z#z#z#z) body .ov .sheet>header :is(.ib,[data-back],[data-close],.pback,.pset){
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-height:44px!important;flex:none!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:calc(44px*.27)!important;display:grid!important;place-items:center!important;position:relative!important;inset:auto!important;
+  color:var(--ink)!important;font-size:0!important;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  background:color-mix(in srgb,var(--ink) 9%,transparent)!important;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 10%,transparent),0 1px 2px rgba(0,0,0,.12)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(1.8)!important;backdrop-filter:blur(20px) saturate(1.8)!important;
+  transition:transform .18s cubic-bezier(.3,1.4,.5,1),background-color .15s ease!important;animation:none!important}
+html:not(#z#z#z#z) body .ov .sheet>header :is(.ib,[data-back],[data-close],.pback,.pset)[hidden]{display:none!important}
+html:not(#z#z#z#z) body .ov.page .sheet>header [data-close]{display:none!important}
+html:not(#z#z#z#z):root body .ov .sheet>header :is(.ib,[data-back],[data-close],.pback,.pset)::after{display:none!important}
+html:not(#z#z#z#z) body .ov .sheet>header :is(.ib,[data-back],[data-close],.pback,.pset) svg{width:20px!important;height:20px!important;opacity:.85;stroke-width:0;filter:none!important}
+html:not(#z#z#z#z) body .ov .sheet>header :is(.ib,[data-back],[data-close],.pback,.pset):active{transform:scale(.92)!important;background:color-mix(in srgb,var(--ink) 16%,transparent)!important}
+html:not(#z#z#z#z) body .ov .sheet>header :is(.ib,[data-back],[data-close],.pback,.pset):focus-visible{outline:3px solid var(--acc,#4C8DF6)!important;outline-offset:2px}
+/* le tessere del menu di gioco: stesso stato premuto */
+html body #app#app #pn1#pn1>i.tl:active,html body #gtl>i:active{transform:scale(.92)!important}
+html body #app#app #pn1#pn1>i.tl,html body #gtl>i{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* chiusura dei pannelli a scheda: il pannello scende e lo sfondo scurito sfuma (prima sparivano di colpo) */
+html body .ov.shout:not(.show){display:flex!important;pointer-events:none;animation:p2fo .26s cubic-bezier(.4,0,.6,1) forwards!important}
+html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier(.4,0,.6,1) forwards!important}
+@keyframes p2fo{to{opacity:0}}
+@keyframes p2so{to{transform:translateY(28px);opacity:0}}
+@media (prefers-reduced-motion:reduce){html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:none!important}}
 </style>
 <div id="gbg" aria-hidden="true"><i class="R"><b></b></i><i class="Y"><b></b></i><i class="B"><b></b></i><i class="O"><b></b></i><i class="G"><b></b></i><i class="V"><b></b></i></div>
 <div id="bgl" aria-hidden="true"><div class="bgs"></div></div>
@@ -3220,7 +3461,7 @@ html:not(#z#z) body .ov:not(.page) .sheet,html:not(#z#z) body .ov .dlg{width:min
     <div class="prow">
       <div class="card" id="c0"><span class="who"><i class="dot"></i><span class="nm"></span></span><span class="ul"></span><span class="ptw"><b class="pt">0</b><span class="of"></span></span><div class="bar"><i></i></div></div>
       <div id="chm"><span class="mv"></span><span class="mt"></span><button type="button" class="chr" id="chRetry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.400-5.700"/><path d="M3.500 4v4.500H8"/></svg>Riprova</button></div>
-      <button class="ib" id="bMenu" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button>
+      <button class="ib" id="bMenu" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="4.5" y="5.6" width="15" height="2.2" rx="1.1"/><rect x="4.5" y="10.9" width="15" height="2.2" rx="1.1"/><rect x="4.5" y="16.2" width="15" height="2.2" rx="1.1"/></svg></button>
     </div>
   </section>
 </div>
@@ -3394,11 +3635,13 @@ html:not(#z#z) body .ov:not(.page) .sheet,html:not(#z#z) body .ov .dlg{width:min
 </div></div>
 <!-- fine sfida -->
 <div class="ov page" id="statov"><div class="sheet" role="dialog" aria-label="Profilo">
+  <div class="p2-amb" aria-hidden="true"><i></i><i></i><i></i></div>
   <header><button type="button" class="ib pback" id="pBack" aria-label="Torna alla home"></button><h2>Profilo</h2><button class="ib pset" id="hSet" aria-label="Impostazioni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button><button class="ib" data-close aria-label="Chiudi">✕</button></header>
   <div class="body" id="statBody"></div>
 </div></div>
 <div class="ov page" id="legov"><div class="sheet" role="dialog" aria-label="Leghe">
-  <header><button type="button" class="ib pback" id="lgBack" aria-label="Indietro"></button><h2>Leghe</h2></header>
+  <div class="p2-amb" aria-hidden="true"><i></i><i></i><i></i></div>
+  <header><button type="button" class="ib pback" id="lgBack" aria-label="Indietro"></button><h2>Leghe</h2><span class="p2-hsp" aria-hidden="true"></span></header>
   <div class="body" id="lgBody"></div>
 </div></div>
 
@@ -6863,22 +7106,22 @@ function addHist(w,rew){
 }
 let HALL=false;
 function renderHist(){
+  /* storico delle partite: un'unica scheda, una riga per partita (esito, modalità e data, punteggio e coppe) */
   const a=readHist(), h=$('hist');if(!h)return;h.innerHTML='';
   $('hClr').style.display=a.length?'':'none';$('hMore').hidden=true;
-  if(!a.length){const e=document.createElement('div');e.className='empty';e.textContent='Ancora nessuna partita.';h.appendChild(e);return}
+  if(!a.length){h.innerHTML='<div class="empty"><b>Ancora nessuna partita</b><small>Le partite contro il Re dei dadi e a due giocatori compariranno qui.</small></div>';return}
   const fmt=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  $('hMore').hidden=HALL||a.length<=5;
-  (HALL?a:a.slice(0,5)).forEach(x=>{
-    const cpuM=x.mode==='cpu', win=cpuM&&x.w===0;
-    const r=document.createElement('div');r.className='hr'+(win?' win':cpuM?' loss':'');
-    const bd=document.createElement('div');bd.className='bd';bd.textContent=cpuM?(win?'V':'S'):'2';
-    const mid=document.createElement('div');mid.style.minWidth='0';
-    const tt=document.createElement('div');tt.className='tt';tt.textContent=cpuM?(win?'Hai vinto':'Vince il Re dei dadi'):`Vince il Giocatore ${x.w+1}`;
-    const sb=document.createElement('div');sb.className='sb';sb.textContent=`${cpuM?(DNAME[x.diff]||'CPU'):'2 giocatori'} · ${fmt.format(new Date(x.t))}`;
-    mid.appendChild(tt);mid.appendChild(sb);
-    const sc=document.createElement('div');sc.className='sc';sc.textContent=`${x.pts[0]}–${x.pts[1]}`;const sm=document.createElement('small');sm.textContent=(x.tro!=null?(x.tro>=0?'+':'−')+Math.abs(x.tro)+' coppe · ':'')+(x.ms?`${Math.max(1,Math.round(x.ms/60000))} min`:`${x.tn} turni`);sc.appendChild(sm);
-    r.appendChild(bd);r.appendChild(mid);r.appendChild(sc);h.appendChild(r);
-  });
+  const IC={win:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    loss:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>',
+    duo:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.4" fill="currentColor"/><circle cx="16.5" cy="9" r="2.8" fill="currentColor"/><path d="M2.5 19.2a6 6 0 0 1 12 0zM14.4 19.2a7.4 7.4 0 0 0-1.6-4.6 4.8 4.8 0 0 1 8.7 4.6z" fill="currentColor"/></svg>'};
+  const N=HALL?a.length:8;$('hMore').hidden=HALL||a.length<=N;
+  h.innerHTML=a.slice(0,N).map(x=>{
+    const cpuM=x.mode==='cpu', win=cpuM&&x.w===0, k=cpuM?(win?'win':'loss'):'duo';
+    const tt=cpuM?(win?'Vittoria':'Sconfitta'):`Vince il Giocatore ${(x.w|0)+1}`;
+    const sb=`${cpuM?(DNAME[x.diff]||'Re dei dadi'):'Versus'} · ${fmt.format(new Date(x.t))}`;
+    const t=x.tro!=null&&x.tro!==0?`<small class="${x.tro>0?'pos':'neg'}">${x.tro>0?'+':'−'}${Math.abs(x.tro)}${TROI}</small>`
+      :`<small>${x.ms?Math.max(1,Math.round(x.ms/60000))+' min':(x.tn|0)+' turni'}</small>`;
+    return `<div class="hr ${k}"><span class="bd">${IC[k]}</span><span class="hm"><b class="tt">${tt}</b><small class="sb">${sb}</small></span><span class="sc"><b>${x.pts[0]}–${x.pts[1]}</b>${t}</span></div>`}).join('');
 }
 /* ---------- Progressione: coppe e leghe ----------
    Le coppe arrivano dal Re dei dadi (Normale e Difficile) e da Occhio al tempo, e decidono la lega.
@@ -7008,8 +7251,31 @@ function renderProfile(){
   document.documentElement.style.setProperty('--lgc',lgHex(i));
   applyLook();
 }
-/* ---------- profilo: lega e premi, statistiche, storico ---------- */
-/* ===== profilo: chi sei, tre numeri che contano, le modalità in una riga ciascuna, lo storico a parte ===== */
+/* ===== pagine Profilo e Leghe: stesse regole della home (box di vetro larghi quanto la griglia, tessere colorate, numeri puliti) ===== */
+const p2esc=t=>String(t).replace(/[<>&"]/g,'');
+/* tessera colorata con icona piena (nera nel tema scuro, bianca nel chiaro), come le icone delle modalità */
+const P2I={
+  star:'<path d="M12 2.8l2.75 5.6 6.15.9-4.45 4.33 1.05 6.12L12 16.87l-5.5 2.88 1.05-6.12L3.1 9.3l6.15-.9z"/>',
+  bolt:'<path d="M13.4 2.9a.7.7 0 0 1 1.2.6l-1.6 6.7h5a.8.8 0 0 1 .6 1.3l-8 9.3a.7.7 0 0 1-1.2-.6l1.6-6.7H6a.8.8 0 0 1-.6-1.3z"/>',
+  gray:'<path fill-rule="evenodd" d="M7.9 3.2h8.2a4.7 4.7 0 0 1 4.7 4.7v8.2a4.7 4.7 0 0 1-4.7 4.7H7.9a4.7 4.7 0 0 1-4.7-4.7V7.9a4.7 4.7 0 0 1 4.7-4.7ZM8.6 6.6a2 2 0 1 0 0 4a2 2 0 1 0 0-4Zm6.8 6.8a2 2 0 1 0 0 4a2 2 0 1 0 0-4Z"/>',
+  flame:'<path d="M12 2.6c.5 2.7 2.1 4.6 3.9 6.4 1.9 1.9 3.6 3.9 3.6 6.9A7.5 7.5 0 0 1 12 23.4a7.5 7.5 0 0 1-7.5-7.5c0-2.2.9-3.9 2.1-5.2.3 1.6 1.2 2.7 2.4 3.1-.4-4.4 1.2-8.3 3-11.2Z"/>',
+  cup:'<path d="M5 3.5h14v5.2A7 7 0 0 1 12 15.7a7 7 0 0 1-7-7Z"/><path d="M5 5.2H3.6A1.6 1.6 0 0 0 2 6.8v.4A3.4 3.4 0 0 0 5.4 10.6M19 5.2h1.4A1.6 1.6 0 0 1 22 6.8v.4a3.4 3.4 0 0 1-3.4 3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="10.6" y="15" width="2.8" height="4" rx=".8"/><rect x="6.5" y="18.6" width="11" height="3.6" rx="1.4"/>',
+  users:'<circle cx="8.5" cy="8" r="3.6"/><circle cx="16.8" cy="9" r="3"/><path d="M2 19.6a6.5 6.5 0 0 1 13 0zM14.6 19.6a8 8 0 0 0-1.7-5 5.2 5.2 0 0 1 9.1 5z"/>',
+  globe:'<path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 1 0 19a9.5 9.5 0 0 1 0-19Zm-2.2 2.4A7.6 7.6 0 0 0 4.5 11h3.6c.1-2.3.7-4.4 1.7-6.1Zm4.4 0c1 1.7 1.6 3.8 1.7 6.1h3.6a7.6 7.6 0 0 0-5.3-6.1ZM12 4.6c-1.1 1.5-1.9 3.7-2 6.4h4c-.1-2.7-.9-4.9-2-6.4Zm-7.5 8.3a7.6 7.6 0 0 0 5.3 6.2c-1-1.7-1.6-3.9-1.7-6.2Zm5.5 0c.1 2.7.9 4.9 2 6.5c1.1-1.6 1.9-3.8 2-6.5Zm5.9 0c-.1 2.3-.7 4.5-1.7 6.2a7.6 7.6 0 0 0 5.3-6.2Z"/>',
+  copy:'<rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 5.6A2.6 2.6 0 0 0 13 4H6.6A2.6 2.6 0 0 0 4 6.6V13a2.6 2.6 0 0 0 1.6 2.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+  check:'<path d="M5.5 12.5l4 4L18.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'};
+const p2svg=(k,cls)=>`<svg${cls?` class="${cls}"`:''} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${P2I[k]}</svg>`;
+const p2tile=(k,c)=>`<i class="p2-tile" style="--tc:${c}" aria-hidden="true">${p2svg(k)}</i>`;
+/* barra verso la prossima lega: sfuma dal colore della lega a quello della successiva, come in home */
+function p2bar(i,P){const L=LEAGUES[i],N=LEAGUES[i+1],pc=N?Math.max(0,Math.min(100,(P.tro-L.at)/(N.at-L.at)*100)):100;
+  return `<i class="p2-bar" role="progressbar" aria-valuemin="${L.at}" aria-valuemax="${N?N.at:L.at}" aria-valuenow="${P.tro}" aria-label="Coppe verso la prossima lega"><i style="width:${pc.toFixed(1)}%;background:${N?`linear-gradient(90deg,${lgHex(i)},${lgHex(i+1)})`:lgHex(i)};background-size:${N?(100/Math.max(pc,1)*100).toFixed(0):100}% 100%"></i></i>`}
+/* copia il codice giocatore (stesso comportamento della home) */
+function p2copy(){SFX.click();const c=pid();
+  try{navigator.clipboard.writeText(c).then(()=>toastQ(`<span><small>Codice copiato</small><b>${c}</b></span>`),()=>toastQ(`<span><small>Il tuo codice</small><b>${c}</b></span>`))}catch(e){toastQ(`<span><small>Il tuo codice</small><b>${c}</b></span>`)}}
+/* tempo di gioco leggibile */
+const p2dur=ms=>{const m=Math.round((ms||0)/60000);if(!m)return '';const h=Math.floor(m/60);return h?`${h} h${m%60?' '+m%60+' min':''}`:`${m} min`};
+
+/* ---------- profilo: chi sei, la tua lega, statistiche, modalità, attività; lo storico a parte ---------- */
 let PFTAB='sum';
 /* mappa delle attività: 7 righe (lun→dom) × 18 settimane, l'ultima colonna è questa settimana */
 function actGrid(){
@@ -7025,80 +7291,176 @@ function actGrid(){
   return {cells,days,WK};
 }
 function renderStats(){
-  const P=readProf(),T=stRead(),i=leagueOf(P.tro),L=LEAGUES[i];
-  const cp=T.cpu.easy.p+T.cpu.normal.p+T.cpu.hard.p, W=stWins(T), cs=chStats(), dy=dyRead(), dDone=Object.keys(dy.days||{}).length, sk=dyStreak(dy);
-  const esc=t=>String(t).replace(/[<>&]/g,'');
-  const mic=id=>`<i class="pf-mi" data-m="${id}"></i>`;
-  let h=`<section class="pv-hero" style="--lc:${lgHex(i)}"><span class="pv-av" data-k="${i}"></span><b class="pv-nm">${esc(P.name)}</b><small class="pv-code">#${pid()}</small>
-    <button type="button" class="pv-pill lg" id="pfGoLg" aria-label="Lega ${L.name}: apri le leghe"><span class="pf-lb" data-k="${i}"></span><b>${L.name}</b>${lu('chevron-right')}</button></section>`;
-  /* i tre numeri che si guardano per primi: etichetta sopra, valore con la sua icona */
-  h+=`<section class="pv-strip ic"><div><small>Coppe</small><span class="pv-chip tro"><b>${P.tro}</b>${HTRO}</span></div><div><small>Serie</small><span class="pv-chip fl${sk?' on':''}"><b>${sk}</b><i class="pv-ic fl${sk?' on':''}">${FLAME}</i></span></div><div><small>Record</small><span class="pv-chip rec${chBest()?'':' off'}"><b>${chBest()?chBest()+'°':'–'}</b><i class="pv-ic rec">${MEDAL}</i></span></div></section>`;
-  h+=`<div class="seg pv-tabs" role="tablist"><button type="button" role="tab" data-t="sum" class="${PFTAB==='sum'?'on':''}" aria-selected="${PFTAB==='sum'}">Riepilogo</button><button type="button" role="tab" data-t="hist" class="${PFTAB==='hist'?'on':''}" aria-selected="${PFTAB==='hist'}">Partite</button></div>`;
-  if(PFTAB==='sum'){
-    /* leghe come una fila di traguardi: fatte a colori, da fare spente */
-    h+=`<div class="pv-hd"><h3 class="pv-sh">Leghe</h3><button type="button" class="pv-link" id="pfLgAll">Vedi tutte${lu('chevron-right')}</button></div>
-      <section class="pv-panel pv-ach">${LEAGUES.map((l,k)=>`<span class="pv-a ${k<i?'done':k===i?'cur':'lock'}" style="--lc:${lgHex(k)}"><span class="pf-lb" data-k="${k}"></span><small>${l.at}</small></span>`).join('')}</section>`;
-    /* attività: un quadratino per giorno */
-    const A=actGrid();
-    h+=`<div class="pv-hd"><h3 class="pv-sh">Attività</h3><small class="pv-note">${A.days} ${A.days===1?'giorno':'giorni'} di gioco</small></div>
-      <section class="pv-panel pv-heat" style="--lc:${lgHex(i)}"><div class="pv-hm" style="grid-template-columns:repeat(${A.WK},minmax(0,1fr))">${A.cells}</div>
-      <div class="pv-lgd"><small>Ultime ${A.WK} settimane</small><span><small>meno</small><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><small>più</small></span></div></section>`;
-    /* quattro schede: etichetta, numero grande, nota */
-    const fav=CBK.map(n=>[n,T.cb[n]||0]).sort((a,b)=>b[1]-a[1])[0],pc=cp?Math.round(W/cp*100):0;
-    const card=(l,v,n,x)=>`<div class="pv-c"><small>${l}</small><b>${v}</b>${x||''}<em>${n}</em></div>`;
-    h+=`<h3 class="pv-sh">Statistiche</h3><section class="pv-cards">`+
-      card('Vittorie',W,cp?`su ${cp} ${cp===1?'partita':'partite'}`:'nessuna partita')+
-      card('Percentuale',cp?pc+'%':'–','vittorie contro il Re dei dadi',`<i class="pv-pb"><i style="width:${pc}%"></i></i>`)+
-      card('Serie di vittorie',T.wsb||0,`attuale ${T.ws||0}`)+
-      card('Grigi creati',T.k,fav&&fav[1]?`preferita: ${fav[0].toLowerCase()}`:'nessuna combinazione')+`</section>`;
-    const row=(id,t,sub,chip)=>`<div class="pv-row">${mic(id)}<span class="pv-t"><b>${t}</b><small>${sub}</small></span>${chip}</div>`;
-    h+=`<h3 class="pv-sh">Modalità</h3><section class="pv-panel">`+
-      row('hHero','Re dei dadi',cp?`${W} vinte su ${cp}`:'Nessuna partita',`<span class="pv-chip pct"><b>${cp?pc+'%':'–'}</b></span>`)+
-      row('hChalS','The Time',cs.runs?`${cs.runs} ${cs.runs===1?'partita':'partite'} · media ${(cs.sum/cs.runs).toFixed(1)}`:'Nessuna partita',`<span class="pv-chip rec${chBest()?'':' off'}"><b>${chBest()?chBest()+'°':'–'}</b><i class="pv-ic rec">${MEDAL}</i></span>`)+
-      row('hDayS','Enneade',dDone?`${dDone} ${dDone===1?'schema completato':'schemi completati'}`:'Nessuno schema',`<span class="pv-chip fl${sk?' on':''}"><b>${sk}</b><i class="pv-ic fl${sk?' on':''}">${FLAME}</i></span>`)+`</section>`;
-  }else{
-    h+=`<section class="pv-panel pf-hist"><div id="hist"></div></section><div class="pf-more"><button class="big sec" id="hMore" hidden>Mostra tutte</button><button type="button" class="big ghost" id="hClr" style="display:none">Cancella lo storico</button></div>`;
-  }
+  const P=readProf(),T=stRead(),i=leagueOf(P.tro),L=LEAGUES[i],N=LEAGUES[i+1];
+  const cp=T.cpu.easy.p+T.cpu.normal.p+T.cpu.hard.p, W=stWins(T), cs=chStats(), dy=dyRead(), dDone=Object.keys(dy.days||{}).length, sk=dyStreak(dy), best=chBest();
+  const pc=cp?Math.round(W/cp*100):0, ini=(String(P.name).trim()[0]||'G').toUpperCase();
+  $('statov').style.setProperty('--lc',lgHex(i));
+  /* chi sei: l'iniziale come in home, con il dado della lega accanto; il codice si copia con un tocco */
+  let h=`<section class="p2-hero"><span class="p2-av"><span class="p2-mono" aria-hidden="true">${p2esc(ini)}</span><span class="p2-avb" data-k="${i}"></span></span>
+    <h3 class="p2-nm">${p2esc(P.name)}</h3>
+    <button type="button" class="p2-code" id="pfCode" aria-label="Copia il tuo codice giocatore ${pid()}"><span>#${pid()}</span>${p2svg('copy')}</button></section>`;
+  /* la lega: lo stesso box della home (dado, nome, barra) con le coppe; tocco → pagina delle leghe */
+  h+=`<button type="button" class="p2-gl p2-lgc" id="pfLg" aria-label="Lega ${L.name}, ${P.tro} coppe. Apri le leghe">
+    <span class="p2-lgd" data-k="${i}"></span>
+    <span class="p2-lgm"><span class="p2-lgt"><b>${L.name}</b><span class="p2-cups"><b>${P.tro}</b>${TROI}</span></span>${p2bar(i,P)}
+    <small>${N?`Ancora <b>${N.at-P.tro}</b> coppe per <b>${N.name}</b>`:'Hai raggiunto la lega più alta'}</small></span>
+    ${lu('chevron-right','p2-chev')}</button>`;
+  h+=p2tbar('Sezioni del profilo',[['sum','Riepilogo'],['hist','Partite']],PFTAB)+`<div class="p2-pane" id="pfPane" role="tabpanel"></div>`;
   const B=$('statBody');B.innerHTML=h;
-  B.querySelectorAll('.pv-av').forEach(e=>e.appendChild(badge(+e.dataset.k,76)));
-  B.querySelectorAll('.pv-pill .pf-lb').forEach(e=>e.appendChild(badge(+e.dataset.k,20)));
-  B.querySelectorAll('.pv-a .pf-lb').forEach(e=>e.appendChild(badge(+e.dataset.k,32)));
-  B.querySelectorAll('.pf-mi').forEach(e=>{const src=document.querySelector(`.kmode[data-m="${e.dataset.m}"] .kico`);if(!src)return;const c=src.cloneNode(true);c.style.setProperty('--s','36px');c.style.setProperty('--kc',KM[e.dataset.m].c);e.appendChild(c)});
-  $('pfGoLg').onclick=()=>{SFX.click();LGTAB='road';openLeagues(true)};
-  if($('pfLgAll'))$('pfLgAll').onclick=()=>{SFX.click();LGTAB='road';openLeagues(true)};
-  B.querySelectorAll('.pv-tabs button').forEach(b=>b.onclick=()=>{if(PFTAB===b.dataset.t)return;SFX.click();PFTAB=b.dataset.t;renderStats()});
+  B.querySelectorAll('.p2-avb').forEach(e=>e.appendChild(badge(+e.dataset.k,30)));
+  B.querySelectorAll('.p2-lgd').forEach(e=>e.appendChild(badge(+e.dataset.k,44)));
+  B.style.setProperty('--lc',lgHex(i));
+  $('pfCode').onclick=p2copy;
+  $('pfLg').onclick=()=>{SFX.click();LGTAB='road';openLeagues(true)};
+  B.querySelectorAll('.p2-tbar button').forEach(b=>b.onclick=()=>{if(PFTAB===b.dataset.t)return;SFX.click();PFTAB=b.dataset.t;p2tab(B,pfPane,PFTAB)});
+  pfPane();
+}
+/* contenuto della scheda scelta (Riepilogo o Partite): si ridisegna solo questo, la parte sopra resta ferma */
+function pfPane(){
+  const P=readProf(),T=stRead(),i=leagueOf(P.tro);
+  const cp=T.cpu.easy.p+T.cpu.normal.p+T.cpu.hard.p, W=stWins(T), cs=chStats(), dy=dyRead(), dDone=Object.keys(dy.days||{}).length, sk=dyStreak(dy), best=chBest();
+  const pc=cp?Math.round(W/cp*100):0;
+  let h='';
+  if(PFTAB==='sum'){
+    /* quattro numeri: tessera, etichetta, numero grande, nota */
+    const fav=CBK.map(n=>[n,T.cb[n]||0]).sort((a,b)=>b[1]-a[1])[0];
+    const card=(ic,c,l,v,n,x)=>`<div class="p2-gl p2-c">${p2tile(ic,c)}<small>${l}</small><b>${v}</b>${x||''}<em>${n}</em></div>`;
+    h+=`<h4 class="p2-sh">Statistiche</h4><section class="p2-cards">`+
+      card('star','#1FBFA2','Vittorie',W,cp?`su ${cp} ${cp===1?'partita':'partite'} · ${pc}%`:'nessuna partita')+
+      card('flame','#F58B3D','Serie migliore',T.wsb||0,(T.ws|0)?`in corso: ${T.ws} di fila`:'vittorie di fila')+
+      card('bolt','#4C8DF6','Punti record',T.hi||'–',T.mg?`scarto migliore +${T.mg}`:'in una partita')+
+      card('gray','#8E8E96','Grigi creati',T.k|0,fav&&fav[1]?`preferita: ${fav[0].toLowerCase()}`:'nessuna ancora')+`</section>`;
+    /* le modalità: una riga ciascuna, a destra il numero che conta */
+    const dd=['normal','hard'].filter(d=>T.cpu[d].p).map(d=>`${DNAME[d]} ${T.cpu[d].w}/${T.cpu[d].p}`).join(' · ');
+    const row=(id,t,sub,v,cap,cls)=>`<div class="p2-row"><i class="pf-mi" data-m="${id}"></i><span class="p2-t"><b>${t}</b><small>${sub}</small></span><span class="p2-v${cls?' '+cls:''}"><b>${v}</b><small>${cap}</small></span></div>`;
+    h+=`<h4 class="p2-sh">Modalità</h4><section class="p2-gl p2-list">`+
+      row('hHero','Re dei dadi',cp?(dd||`${W} vinte su ${cp}`):'Nessuna partita',cp?pc+'%':'–','vinte',cp?'':'off')+
+      row('hChalS','The Time',cs.runs?`${cs.runs} ${cs.runs===1?'corsa':'corse'} · media ${(cs.sum/cs.runs).toFixed(1).replace('.',',')}`:'Nessuna corsa',best?best+'°':'–','record',best?'':'off')+
+      row('hDayS','Enneade',dDone?`${dDone} ${dDone===1?'schema risolto':'schemi risolti'}`:'Nessuno schema',`${sk}${p2svg('flame','p2-fl'+(sk?' on':''))}`,sk===1?'giorno':'giorni',sk?'':'off')+`</section>`;
+    /* attività: un quadratino per giorno, nel colore della lega */
+    const A=actGrid(),tm=p2dur(T.ms);
+    h+=`<div class="p2-hd"><h4 class="p2-sh">Attività</h4><small>${A.days} ${A.days===1?'giorno':'giorni'} di gioco${tm?' · '+tm:''}</small></div>
+      <section class="p2-gl p2-heat"><div class="pv-hm" style="grid-template-columns:repeat(${A.WK},minmax(0,1fr))" role="img" aria-label="Giorni di gioco nelle ultime ${A.WK} settimane: ${A.days}">${A.cells}</div>
+      <div class="pv-lgd"><small>Ultime ${A.WK} settimane</small><span aria-hidden="true"><small>meno</small><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><small>più</small></span></div></section>`;
+  }else{
+    /* forma recente: le ultime partite contro il Re dei dadi, un pallino ciascuna */
+    const rc=readHist().filter(x=>x.mode==='cpu').slice(0,10).reverse();
+    if(rc.length){const v=rc.filter(x=>x.w===0).length;
+      h+=`<section class="p2-gl p2-form"><span class="p2-t"><b>Forma recente</b><small>${v} vinte su ${rc.length} · Re dei dadi</small></span><span class="p2-dots" aria-hidden="true">${rc.map(x=>`<i class="${x.w===0?'w':'l'}"></i>`).join('')}</span></section>`}
+    h+=`<section class="p2-gl p2-hist"><div id="hist"></div></section><div class="pf-more p2-more"><button class="big sec" id="hMore" hidden>Mostra tutte</button><button type="button" class="big ghost" id="hClr" style="display:none">Cancella lo storico</button></div>`;
+  }
+  const B=$('pfPane');B.innerHTML=h;p2mi(B);
   if(PFTAB==='hist'){
     $('hMore').onclick=()=>{HALL=true;renderHist()};
-    $('hClr').onclick=()=>ask('Cancellare lo storico?','Le partite registrate verranno eliminate.','Cancella',()=>{try{localStorage.removeItem(HIST)}catch(e){}renderHist()});
+    $('hClr').onclick=()=>ask('Cancellare lo storico?','Le partite registrate verranno eliminate.','Cancella',()=>{try{localStorage.removeItem(HIST)}catch(e){}pfPane()});
     renderHist();
   }
 }
-function openStats(){renderStats();openOv('statov');$('statBody').scrollTop=0}
-/* pagina delle leghe: lega attuale, strada verso la prossima, tutte le leghe, classifica online (amici e globale) */
+function openStats(){renderStats();p2top('statBody');pgOpen('statov','home')}
+
+/* ---------- pagina delle leghe: lega attuale e strada verso la prossima, percorso, come si guadagnano le coppe, classifica online (presto) ---------- */
 let LGTAB='road',LGFROM=false;
 function renderLeagues(){
-  const P=readProf(),i=leagueOf(P.tro),L=LEAGUES[i],N=LEAGUES[i+1],esc=t=>String(t).replace(/[<>&]/g,'');
-  const pc=N?Math.min(100,(P.tro-L.at)/(N.at-L.at)*100):100;
-  let h=`<section class="lg-hero" style="--lc:${lgHex(i)}"><span class="lg-bd" data-k="${i}"></span><small class="lg-k">Lega attuale</small><b class="lg-nm">${L.name}</b>
-    <span class="pv-pill tr"><b>${P.tro}</b>${HTRO}</span>`+
-    (N?`<div class="lg-prog"><div class="lg-ends"><span>${L.name}</span><span style="--nc:${lgHex(i+1)}">${N.name}</span></div><i class="lg-bar"><i style="width:${pc}%"></i></i><small>Ancora <b>${N.at-P.tro}</b> coppe</small></div>`
-       :`<div class="lg-prog"><small>Hai raggiunto l'ultima lega</small></div>`)+`</section>`;
-  h+=`<div class="seg lgseg" role="tablist">${[['road','Percorso'],['friends','Amici'],['global','Globale']].map(([k,n])=>`<button type="button" role="tab" data-t="${k}" class="${LGTAB===k?'on':''}" aria-selected="${LGTAB===k}">${n}</button>`).join('')}</div>`;
-  if(LGTAB==='road'){
-    /* il percorso delle coppe: le leghe una sopra l'altra, unite da una linea che si colora fin dove sei arrivato */
-    h+=`<section class="pv-panel lg-road">`+LEAGUES.map((l,k)=>({l,k})).reverse().map(({l,k})=>{const st=k<i?'done':k===i?'cur':'lock';
-      return `<div class="lg-st ${st}" style="--lc:${lgHex(k)}"><span class="lg-node"><span class="pf-lb" data-k="${k}"></span></span><span class="lg-sn"><b>${l.name}</b><small>${st==='cur'?'Sei qui':st==='done'?'Superata':'Da raggiungere'}</small></span><span class="lg-at"><b>${l.at}</b>${HTRO}</span></div>`}).join('')+`</section>`;
-  }else{
-    h+=`<section class="pv-panel lgrank"><div class="lg-me" style="--lc:${lgHex(i)}"><span class="lg-node"><span class="pf-lb" data-k="${i}"></span></span><span class="lg-sn"><b>${esc(P.name)}</b><small>${L.name}</small></span><span class="lg-at"><b>${P.tro}</b>${HTRO}</span></div></section>
-      <div class="lg-soon"><b>${LGTAB==='friends'?'Sfida i tuoi amici':'La classifica di tutti'}</b><small>${LGTAB==='friends'?`Condividi il tuo codice <em>#${pid()}</em> e confronta le coppe.`:'I migliori giocatori, lega per lega.'}<br>Arriverà con il gioco online.</small></div>`;
-  }
+  const P=readProf(),i=leagueOf(P.tro),L=LEAGUES[i],N=LEAGUES[i+1];
+  $('legov').style.setProperty('--lc',lgHex(i));
+  /* in alto: il dado della lega, il nome e quanto manca alla prossima */
+  let h=`<section class="p2-lhero"><span class="p2-lbd" data-k="${i}"></span><small class="p2-k">Lega ${i+1} di ${LEAGUES.length}</small><h3 class="p2-lnm">${L.name}</h3></section>
+    <section class="p2-gl p2-prog"><div class="p2-pr"><span class="p2-cups p2-cupl"><b>${P.tro}</b>${TROI}</span>`+
+    (N?`<span class="p2-nx"><small>Prossima</small><span class="p2-nxd" data-k="${i+1}"></span><b>${N.name}</b></span></div>${p2bar(i,P)}<div class="p2-pr sm"><small>${L.at}</small><small>Ancora <b>${N.at-P.tro}</b> coppe</small><small>${N.at}</small></div>`
+       :`<span class="p2-nx"><small>Lega più alta</small></span></div>${p2bar(i,P)}<div class="p2-pr sm"><small>Hai completato il percorso</small></div>`)+`</section>`;
+  h+=p2tbar('Sezioni delle leghe',[['road','Percorso'],['friends','Amici'],['global','Globale']],LGTAB)+`<div class="p2-pane" id="lgPane" role="tabpanel"></div>`;
   const B=$('lgBody');B.innerHTML=h;
-  B.querySelectorAll('.lg-bd').forEach(e=>e.appendChild(badge(+e.dataset.k,88)));
-  B.querySelectorAll('.pf-lb').forEach(e=>e.appendChild(badge(+e.dataset.k,32)));
-  B.querySelectorAll('.lgseg button').forEach(b=>b.onclick=()=>{if(LGTAB===b.dataset.t)return;SFX.click();LGTAB=b.dataset.t;renderLeagues()});
+  B.querySelectorAll('.p2-lbd').forEach(e=>e.appendChild(badge(+e.dataset.k,84)));
+  B.querySelectorAll('.p2-nxd').forEach(e=>e.appendChild(badge(+e.dataset.k,20)));
+  B.querySelectorAll('.p2-tbar button').forEach(b=>b.onclick=()=>{if(LGTAB===b.dataset.t)return;SFX.click();LGTAB=b.dataset.t;p2tab(B,lgPane,LGTAB)});
+  lgPane();
 }
-function openLeagues(fromProfile){LGFROM=!!fromProfile;renderLeagues();if(fromProfile)openFrom('legov','statov');else openOv('legov');$('lgBody').scrollTop=0}
-$('lgBack').onclick=()=>{SFX.click();closeOv('legov');if(LGFROM){LGFROM=false;openOv('statov');renderStats()}};
+/* contenuto della scheda scelta (Percorso, Amici, Globale) */
+function lgPane(){
+  const P=readProf(),i=leagueOf(P.tro),L=LEAGUES[i];
+  let h='';
+  if(LGTAB==='road'){
+    /* il percorso: le leghe dalla più alta, unite da una linea che si colora fin dove sei arrivato */
+    h+=`<section class="p2-gl p2-road">`+LEAGUES.map((l,k)=>({l,k})).reverse().map(({l,k})=>{const st=k<i?'done':k===i?'cur':'lock';
+      const sub=st==='cur'?`Sei qui · ${P.tro} coppe`:st==='done'?'Raggiunta':`Mancano ${l.at-P.tro} coppe`;
+      return `<div class="p2-st ${st}" style="--lc:${lgHex(k)}"><span class="p2-node"><span class="pf-lb" data-k="${k}"></span></span><span class="p2-t"><b>${l.name}</b><small>${sub}</small></span><span class="p2-at">${st==='done'?p2svg('check','p2-ok'):''}<b>${l.at}</b>${TROI}</span></div>`}).join('')+`</section>`;
+    /* come si guadagnano: i valori veri del gioco */
+    const g=(ic,t,sub,v)=>`<div class="p2-row">${ic}<span class="p2-t"><b>${t}</b><small>${sub}</small></span><span class="p2-pm">${v}</span></div>`;
+    const pm=(a,b)=>`<b class="pos">+${a}</b>${b?`<b class="neg">−${b}</b>`:''}`;
+    h+=`<h4 class="p2-sh">Come si guadagnano le coppe</h4><section class="p2-gl p2-list p2-earn">`+
+      g('<i class="pf-mi" data-m="hHero"></i>',`Partita ${DNAME.normal}`,'Re dei dadi · vinta / persa',pm(winT('normal'),lossT('normal')))+
+      g('<i class="pf-mi" data-m="hHero"></i>',`Partita ${DNAME.hard}`,'Re dei dadi · vinta / persa',pm(winT('hard'),lossT('hard')))+
+      g(p2tile('gray','#8E8E96'),'Grigi creati','in una partita vinta, ciascuno',pm(1))+
+      g('<i class="pf-mi" data-m="hChalS"></i>','The Time','ogni 10 livelli superati',pm(10))+
+      `</section><p class="p2-foot">Ritirarsi conta come una sconfitta. Una lega raggiunta non si perde: le coppe non scendono sotto la sua soglia.</p>`;
+  }else{
+    const fr=LGTAB==='friends';
+    /* la tua riga resta vera; il resto della classifica arriverà con il gioco online */
+    h+=`<section class="p2-gl p2-soon">${p2tile(fr?'users':'globe',fr?'#9F7AEA':'#4C8DF6')}<b>${fr?'Sfida i tuoi amici':'La classifica di tutti'}</b>
+      <small>${fr?'Condividi il tuo codice e confronta le coppe con chi conosci.':'I migliori giocatori, lega per lega.'}<br>Arriverà con il gioco online.</small>`+
+      (fr?`<button type="button" class="p2-code p2-share" id="lgCode" aria-label="Copia il tuo codice giocatore ${pid()}"><span>#${pid()}</span>${p2svg('copy')}</button>`:`<span class="p2-badge">Presto</span>`)+`</section>`;
+    h+=`<h4 class="p2-sh">${fr?'Tra gli amici':'Nel mondo'}</h4><section class="p2-gl p2-rank"><div class="p2-st me" style="--lc:${lgHex(i)}"><span class="p2-pos" aria-hidden="true">–</span><span class="p2-node"><span class="pf-lb" data-k="${i}"></span></span><span class="p2-t"><b>${p2esc(P.name)} <em>(tu)</em></b><small>${L.name}</small></span><span class="p2-at"><b>${P.tro}</b>${TROI}</span></div>
+      <div class="p2-ghost" aria-hidden="true"><i></i><i></i></div></section>`;
+  }
+  const B=$('lgPane');B.innerHTML=h;
+  B.querySelectorAll('.pf-lb').forEach(e=>e.appendChild(badge(+e.dataset.k,32)));
+  p2mi(B);
+  if($('lgCode'))$('lgCode').onclick=p2copy;
+}
+/* ---------- schede, scorrimento e passaggi tra le pagine ---------- */
+/* barra delle schede: resta attaccata sotto la testata mentre il contenuto scorre */
+const p2tbar=(lab,T,cur)=>`<div class="p2-sent" aria-hidden="true"></div><div class="p2-tbar"><div class="seg p2-tabs" role="tablist" aria-label="${lab}">${T.map(([k,n])=>`<button type="button" role="tab" data-t="${k}" class="${cur===k?'on':''}" aria-selected="${cur===k}">${n}</button>`).join('')}</div></div>`;
+/* icone delle modalità copiate dalla home */
+function p2mi(B){B.querySelectorAll('.pf-mi').forEach(e=>{const src=document.querySelector(`.kmode[data-m="${e.dataset.m}"] .kico`);if(!src||e.firstChild)return;const c=src.cloneNode(true);c.style.setProperty('--s','40px');c.style.setProperty('--kc',KM[e.dataset.m].c);e.appendChild(c)})}
+const P2E='cubic-bezier(.2,.8,.25,1)',P2O='cubic-bezier(.4,0,.6,1)';
+const p2rm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const p2an=(el,kf,o)=>{try{return el.animate(kf,o)}catch(e){return null}};
+/* dove la barra delle schede si attacca e quanta altezza deve avere il pannello perché resti attaccata anche con poco contenuto */
+function p2geo(B){const s=B.querySelector('.p2-sent'),bar=B.querySelector('.p2-tbar');if(!s||!bar)return null;
+  /* la barra si attacca al bordo basso della testata (top negativo: Chrome e Safari contano anche il padding del contenitore) */
+  const h=B.closest('.sheet').querySelector(':scope>header'),top=h?h.getBoundingClientRect().bottom-B.getBoundingClientRect().top:0,pb=parseFloat(getComputedStyle(B).paddingBottom)||0;
+  return {at:Math.max(0,s.offsetTop-top),min:Math.max(0,B.clientHeight-top-bar.offsetHeight-pb)}}
+function p2fit(B){const g=p2geo(B),p=B.querySelector('.p2-pane');if(g&&p)p.style.minHeight=g.min+'px'}
+/* cambio scheda: il contenuto vecchio sfuma, il nuovo sale appena; se la barra era attaccata resta lì */
+function p2tab(B,fill,cur){
+  B.querySelectorAll('.p2-tbar button').forEach(b=>{const on=b.dataset.t===cur;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  const p=B.querySelector('.p2-pane'),tok=B._tok=(B._tok|0)+1,rm=p2rm();
+  p.getAnimations().forEach(a=>a.cancel());
+  let done=false;const swap=()=>{if(tok!==B._tok||done)return;done=true;const g=p2geo(B),stuck=g&&B.scrollTop>=g.at-1;
+    fill();p2fit(B);if(stuck)B.scrollTop=g.at;p2sc(B);
+    p2an(p,rm?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:rm?150:340,easing:P2E})};
+  const a=p2an(p,[{opacity:1},{opacity:0}],{duration:rm?0:120,easing:'linear',fill:'forwards'});
+  if(a&&!rm){a.onfinish=()=>{swap();a.cancel()};setTimeout(()=>{if(!done){swap();a.cancel()}},700)}else{if(a)a.cancel();swap()}}
+/* testata di vetro: compare appena il contenuto passa sotto; la barra delle schede si unisce alla testata quando si attacca */
+function p2sc(B){const ov=B.closest('.ov');if(!ov)return;const h=ov.querySelector('.sheet>header'),g=p2geo(B),st=B.scrollTop;
+  if(h)h.classList.toggle('p2-scr',st>2);const bar=B.querySelector('.p2-tbar');if(bar&&g)bar.classList.toggle('stuck',st>=g.at-.5);
+  if(h)h.classList.toggle('p2-join',!!(bar&&g&&st>=g.at-.5))}
+['statBody','lgBody'].forEach(id=>{const B=$(id);B.addEventListener('scroll',()=>p2sc(B),{passive:true})});
+addEventListener('resize',()=>{['statBody','lgBody'].forEach(id=>{const B=$(id);if(B.closest('.ov').classList.contains('show')){p2fit(B);p2sc(B)}})});
+/* ogni apertura riparte dall'alto */
+function p2top(id){const B=$(id);B.scrollTop=0;requestAnimationFrame(()=>{p2fit(B);p2sc(B)})}
+/* passaggi tra home, Profilo e Leghe, come la navigazione di iOS:
+   la pagina nuova entra piena da destra con la sua ombra; sotto, la pagina precedente scivola un poco a sinistra e si scurisce (la home sfuma appena).
+   Indietro fa lo stesso al contrario. Niente dissolvenze incrociate: due testi non si sovrappongono mai e la home non lampeggia. */
+const P2D=440,P2DB=380;
+function p2under(under,fwd,d){const rm=p2rm();if(rm||!under)return;
+  if(under==='home'){const n=$('nh');if(n)p2an(n,fwd?[{opacity:1},{opacity:.5}]:[{opacity:.5},{opacity:1}],{duration:d,easing:P2E});return}
+  const sh=$(under).querySelector('.sheet');const A={transform:'none',filter:'brightness(1)'},Z={transform:'translateX(-28%)',filter:'brightness(.72)'};
+  p2an(sh,fwd?[A,Z]:[Z,A],{duration:d,easing:P2E})}
+function pgOpen(id,under){const e=$(id),rm=p2rm();clearTimeout(e._pgT);e.getAnimations().forEach(a=>a.cancel());
+  openOv(id);p2fit(e.querySelector('.body'));
+  p2an(e,rm?[{opacity:0},{opacity:1}]:[{transform:'translateX(100%)'},{transform:'none'}],{duration:rm?160:P2D,easing:P2E});
+  p2under(under,true,P2D)}
+function pgClose(id,under,done){const e=$(id),rm=p2rm();if(!e.classList.contains('show')){if(done)done();return}
+  clearTimeout(e._pgT);e.getAnimations().forEach(a=>a.cancel());e.style.pointerEvents='none';
+  const fin=()=>{clearTimeout(e._pgT);e.classList.remove('show');e.style.pointerEvents='';e.getAnimations().forEach(a=>a.cancel());if(done)done()};
+  const a=p2an(e,rm?[{opacity:1},{opacity:0}]:[{transform:'none'},{transform:'translateX(100%)'}],{duration:rm?140:P2DB,easing:rm?'linear':P2E,fill:'forwards'});
+  p2under(under,false,P2DB);
+  if(a)a.onfinish=fin;e._pgT=setTimeout(fin,1200)}
+function openLeagues(fromProfile){LGFROM=!!fromProfile&&$('statov').classList.contains('show');renderLeagues();p2top('lgBody');pgOpen('legov',LGFROM?'statov':'home')}
+$('lgBack').onclick=()=>{SFX.click();const back=LGFROM;LGFROM=false;
+  if(back&&!$('statov').classList.contains('show')){renderStats();openOv('statov');$('statov').style.zIndex=String((+$('legov').style.zIndex||22)-1)}
+  pgClose('legov',back?'statov':'home')};
 /* schede delle modalità: statistiche, partita in sospeso, pulsanti */
 function syncCards(){
   const a=readHist(), fmtT=ms=>{const m=Math.round(ms/60000);return m?m+' min':'–'};
@@ -7395,7 +7757,7 @@ document.querySelector('#duoWhere .soon').onclick=()=>{SFX.err();const b=documen
 document.querySelectorAll('#mirSeg button').forEach(b=>b.onclick=()=>{MIRROR=b.dataset.m==='1';savePrefs();SFX.click();syncMirSeg()});
 syncMirSeg();
 $('hStats').onclick=()=>{SFX.click();openStats()};
-$('pBack').onclick=()=>{SFX.click();closeOv('statov')};
+$('pBack').onclick=()=>{SFX.click();pgClose('statov','home')};
 
 document.addEventListener('visibilitychange',()=>{if(document.hidden){const run=RUN0!=null;runStop();if(run)saveGame()}else if(!HOLD&&S&&!S.over&&!$('home').classList.contains('show'))runStart()});
 
@@ -7998,6 +8360,24 @@ $('endCopy').onclick=()=>shareText(shareGame());
     ['volume','music'].forEach((n,i)=>{const e=r[i];if(!e)return;const o=e.querySelector('svg');if(o){const t=document.createElement('i');t.innerHTML=F[n];o.replaceWith(t.firstChild)}});
     const hb=document.querySelector('#hRules .ri svg');if(hb){const t=document.createElement('i');t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5.5A3 3 0 0 1 7 2.5h11.3c.9 0 1.7.8 1.7 1.7v13.1c0 .5-.3.9-.7 1.1-.4.3-.6.7-.6 1.1s.2.9.6 1.1c.6.4.4 1.4-.4 1.4H7a3 3 0 0 1-3-3zM7 18.2a1.1 1.1 0 0 0 0 2.2h9.6a3 3 0 0 1 0-2.2z"/></svg>';hb.replaceWith(t.firstChild)}}catch(e){}
 })();
+/* icone di navigazione piene e arrotondate, della stessa famiglia del menu di gioco (casa, freccia, tre linee) */
+(function(){const NI={
+  back:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 5.4 8 12l6.6 6.6" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  close:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.9 6.9l10.2 10.2M17.1 6.9 6.9 17.1" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="4.5" y="5.6" width="15" height="2.2" rx="1.1"/><rect x="4.5" y="10.9" width="15" height="2.2" rx="1.1"/><rect x="4.5" y="16.2" width="15" height="2.2" rx="1.1"/></svg>',
+  home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round" d="M12 4.2 4.4 10.6V19a1.4 1.4 0 0 0 1.4 1.4h3.8V15h4.8v5.4h3.8a1.4 1.4 0 0 0 1.4-1.4v-8.4z"/></svg>'};
+  const put=(sel,k)=>document.querySelectorAll(sel).forEach(b=>{b.innerHTML=NI[k]});
+  put('#pBack,#lgBack,.ov .sheet>header [data-back]','back');put('.ov .sheet>header [data-close]','close');put('#hSet','menu');
+  const h=document.querySelector('#mHome svg');if(h){const t=document.createElement('i');t.innerHTML=NI.home;h.replaceWith(t.firstChild)}
+})();
+/* pannelli a scheda: alla chiusura (Chiudi, ✕ o tocco fuori) restano visibili il tempo di scendere e sfumare */
+document.addEventListener('click',ev=>{const t=ev.target;if(!t||!t.closest)return;
+  let ov=null;const c=t.closest('[data-close]');if(c)ov=c.closest('.ov');
+  else if(t.classList&&t.classList.contains('ov')&&['setov','rules','combo','logov','menu','modeov','tipsov'].includes(t.id))ov=t;
+  if(!ov||ov.classList.contains('page')||!ov.classList.contains('show'))return;
+  clearTimeout(ov._shT);ov.classList.add('shout');
+  const end=e=>{if(e&&e.target!==ov)return;ov.removeEventListener('animationend',end);clearTimeout(ov._shT);ov.classList.remove('shout')};
+  ov.addEventListener('animationend',end);ov._shT=setTimeout(end,1500)},true);
 /* ---------- nuova home: la griglia al centro, due CPU che giocano piano, navigazione sopra e sotto ---------- */
 /* prima apertura di Enneade, Versus e The Time: obiettivo e regole essenziali in tre righe, una volta sola */
 const MINTRO={
