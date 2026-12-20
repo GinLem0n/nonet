@@ -2296,6 +2296,11 @@ html body #app#app #sbx#sbx>.sbp{background:transparent!important;box-shadow:non
 html body.sb:not(.chal) #app#app #sbx .sd::after,html body.sb:not(.chal) #app#app #pn1#pn1::after,html body.sb:not(.chal) #app#app #lab1#lab1::after{display:none!important}
 .cardG{position:fixed;z-index:-1;display:none;pointer-events:none;background:var(--gnoise),var(--glass)}
 .cardG.on{display:block}
+/* alloggiamenti della griglia: nove incavi di vetro sotto i dadi, visibili quando un dado scorre o arriva */
+#gslot{position:absolute;z-index:0;display:grid;box-sizing:border-box;pointer-events:none;transition:opacity .25s ease}
+/* stessa conca del posto vuoto nel laboratorio: ombra che sfuma dall'alto, luce che risale dal basso */
+#gslot>i{border-radius:var(--sr,20px);box-shadow:none;background:linear-gradient(180deg,var(--dvA) 0%,var(--dvF) 30%,transparent 62%,var(--dvL) 100%)}
+body.homeon #gslot,body.gexit #gslot{opacity:0}
 /* uscita verso la home: i vetri dei box restano e svaniscono insieme al loro contenuto */
 html body.gexit.sb:not(.chal) .cardG{display:block!important}
 body:not(.sb) .cardG,body.chal .cardG,body.homeon .cardG{display:none!important}
@@ -3206,7 +3211,7 @@ html:not(#z#z) body .ov:not(.page) .sheet,html:not(#z#z) body .ov .dlg{width:min
     <div class="card" id="c1"><span class="who"><i class="dot"></i><span class="nm"></span></span><span class="ul"></span><span class="ptw"><b class="pt">0</b><span class="of"></span></span><div class="bar"><i></i></div></div>
   </section>
 
-  <div id="gw"><main id="grid"></main><div id="ent" aria-hidden="true"></div></div>
+  <div id="gw"><main id="grid"></main><div id="gslot" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="ent" aria-hidden="true"></div></div>
 
   <section class="zone" id="z0">
     <div class="msg" id="msg0"></div>
@@ -4869,7 +4874,11 @@ function cardPlace(force){
     c.classList.add('on');c.classList.toggle('act',t.classList.contains('on'));
   }
 }
+function gslotSync(){try{const g=$('grid'),s=$('gslot');if(!g||!s)return;const d=g.querySelector('.die');if(!g.offsetWidth||!d)return;const c=getComputedStyle(g);
+  Object.assign(s.style,{left:g.offsetLeft+'px',top:g.offsetTop+'px',width:g.offsetWidth+'px',height:g.offsetHeight+'px',padding:c.padding,gap:c.gap,gridTemplateColumns:c.gridTemplateColumns,gridTemplateRows:c.gridTemplateRows});
+  s.style.setProperty('--sd',d.offsetWidth+'px');s.style.setProperty('--sr',getComputedStyle(d).borderRadius)}catch(e){}}
 function ringPlace(){
+  gslotSync();
   try{cardPlace()}catch(e){}
   let r=document.getElementById('turnRing');if(!r){r=document.createElement('div');r.id='turnRing';r.setAttribute('aria-hidden','true');document.body.appendChild(r)}
   const b=document.body,home=$('home')&&$('home').classList.contains('show');
