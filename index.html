@@ -5848,8 +5848,9 @@ function cronPush(text,ev){
     if(/^sp/.test(ev.k)||ev.k==='unl')return;
     CRON.e={t:S.tn,p:ev.p,h:crBody(text,ev),x:text,v:0};cronDraw('new')}catch(err){console.error(err)}}
 function cronDraw(anim){
-  const el=$('cron');if(!el)return;
-  if(CRON.s!==S){CRON.s=S;CRON.e=null}
+  const el=$('cron');if(!el||CRON.rb)return;
+  /* partita ripresa (o caricata): la telecronaca si ricostruisce dal registro, così mostra l'ultima mossa o chi ha iniziato */
+  if(CRON.s!==S){CRON.s=S;CRON.e=null;if(S&&S.log&&S.log.length){CRON.rb=true;try{for(const L of S.log)if(L&&L.ev)cronPush(L.text,L.ev)}catch(err){}CRON.rb=false}}
   const e=CRON.e;
   if(!e){el.innerHTML=`<div class="cr-r idle"><span class="cr-t"><span>Qui la telecronaca della partita</span></span></div>`;return}
   el.innerHTML=`<div class="cr-r ${ME(e.p)?'me':'op'}" aria-label="${e.x.replace(/"/g,'&quot;')}"><i class="cr-dot"></i><span class="cr-t">${e.h}</span>${e.v?`<b class="cr-pt">+${e.v}</b>`:''}</div>`;
@@ -6652,10 +6653,10 @@ function labPage(n){n=n?1:0;if(n===LPG||LSW.on||!lswStart())return;
   LSW.f=1;lswMove(-1);requestAnimationFrame(()=>lswEnd(true))}
 function labFlip(){const a=$('a0'),l=$('lab0');if(!a||!l)return false;const r=a.getBoundingClientRect(),q=l.getBoundingClientRect();return r.left+r.width/2<q.left+q.width/2}
 (()=>{const lb=$('lab0');if(!lb)return;let x0=null,y0=0;
-  /* si scorre ovunque fuori dalla griglia e dai box (anche sotto il laboratorio e sul pulsante azione); un tocco fuori dal laboratorio spegne la Super scelta */
+  /* si scorre solo nella zona sotto la griglia (telecronaca, laboratorio, pulsante azione, sotto il laboratorio); la Super scelta si spegne solo ritoccandola */
   document.addEventListener('pointerdown',e=>{if(!supOn()||DR||document.body.classList.contains('homeon'))return;const t=e.target;if(!t.closest||!t.closest('#app,#ldots'))return;
-    if(SUPSEL!=null&&!t.closest('#lab0')){SUPSEL=null;render()}
     if(t.closest('#gw,#sbx,#z1,#pn1,.ov,.dlg'))return;
+    {const g=$('gw').getBoundingClientRect();if(labFlip()?e.clientY>g.top:e.clientY<g.bottom)return}
     const d=t.closest('#d0 .die');if(d&&!d.classList.contains('empty')&&LPG===0)return;if(LSW.on)return;x0=e.clientX;y0=e.clientY;drag=false},true);
   let drag=false,lx=0,lt=0,vx=0;
   addEventListener('pointermove',e=>{if(x0==null)return;if(DR&&!drag){x0=null;return}const dx=e.clientX-x0,dy=e.clientY-y0;
@@ -8205,21 +8206,26 @@ function centerGame(){
   const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;height:var(--sat,env(safe-area-inset-top));width:var(--sab,env(safe-area-inset-bottom));visibility:hidden';document.body.appendChild(pr);
   const vp={top:pr.offsetHeight,bot:H-pr.offsetWidth};pr.remove();const CY=(vp.top+vp.bot)/2;
   /* in basso: la linguetta del menu (34px a 10px dal fondo) più un respiro; sopra, la telecronaca alta in proporzione ai dadi */
-  const TAB=48,CR=()=>Math.max(38,Math.min(46,Math.round(dd*.42)));
+  /* in fondo: i puntini del laboratorio (contro il Re e in Versus) o le iconcine del menu (nelle altre modalità) */
+  const TAB=((MODE==='cpu'&&!SENSEI)||MODE==='two')?26:48,CR=()=>Math.max(38,Math.min(46,Math.round(dd*.42)));
   /* solo quando iPhone sbaglia l'altezza dell'app installata (fascia sfocata in alto): l'interfaccia parte un po' più in basso */
   const Tmin2=Math.round(vp.top+Math.max(6,PG*.6)+(document.documentElement.style.getPropertyValue('--fullh')?24:0));
   /* lo, hi = posizioni possibili della griglia perché tutti i box (home e partita) ci stiano; si sceglie la più vicina al centro */
-  const lim=g=>[Tmin2+Math.max(TB,hm.t)+g,Math.min(Db-TAB-CR()-g-LH-g-gh-g,Db-hm.d-g-hm.b-g-gh,TUTC?H-TUTC-LH-g-gh:1e9)];
+  let lim=g=>[Tmin2+Math.max(TB,hm.t)+g,Math.min(Db-TAB-CR()-g-LH-g-gh-g,Db-hm.d-g-hm.b-g-gh,TUTC?H-TUTC-LH-g-gh:1e9)];
+  /* Versus: girato verso il secondo giocatore, sopra la griglia stanno il suo laboratorio (coi puntini) e la telecronaca: la griglia resta dove ci stanno entrambi i versi */
+  if(MODE==='two'&&!special){const l0=lim;lim=g=>{const r=l0(g);return [Math.max(r[0],Tmin2+LH+22+g+CR()+g),r[1]]}}
   const fits=g=>{const[l,h]=lim(g);return l<=h};
   /* prima volta su questo schermo: si cerca la misura più grande dei dadi che fa stare tutto; poi la si ricorda */
   /* misure bloccate: per questo telefono (schermo fisico, app installata o no, schermata) le misure giuste si calcolano
      una volta, a app ferma (caratteri caricati, home misurata a riposo), e poi si riusano sempre uguali.
      Se all'apertura iPhone dà per un attimo un'altezza diversa, non si salva niente: si torna a quelle giuste appena l'altezza è di nuovo quella. */
-  const LK='nonet.layout3',key=[screen.width,screen.height,devicePixelRatio,VW,document.documentElement.classList.contains('pwa')?1:0,MODE,chal?1:0,document.body.classList.contains('daily')?1:0,TUTC?1:0].join('x');
+  const LK='nonet.layout4',key=[screen.width,screen.height,devicePixelRatio,VW,document.documentElement.classList.contains('pwa')?1:0,MODE,chal?1:0,document.body.classList.contains('daily')?1:0,TUTC?1:0].join('x');
   let all={};try{all=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){}
   const mem=all[key];
   const settled=NHM_OK&&performance.now()>2500&&(!document.fonts||document.fonts.status==='loaded');
-  const gs=[PG,PG-1,PG-2,PG-3,PG-4].filter(g=>g>=8);let G=null;
+  /* spazi verticali tra i blocchi: restano quelli di sempre, anche se i margini laterali dell'app installata sono più ampi */
+  const PGV=Math.max(10,Math.min(16,Math.round(Math.min(VW,H*.5)*.032)));
+  const gs=[PGV,PGV-1,PGV-2,PGV-3,PGV-4].filter(g=>g>=8);let G=null;
   const tryDD=v=>{dd=v;meas();for(const g of gs)if(fits(g))return g;return null};
   if(mem&&mem.H===H&&mem.top===vp.top&&mem.dd<=DDMAX){G=tryDD(mem.dd);if(G==null)G=gs[gs.length-1]}
   if(G==null){/* ricerca per dicotomia: poche misure anche la prima volta */
