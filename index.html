@@ -3182,6 +3182,10 @@ html body:not(#z) #gbg#gbg i{display:none!important}
 /* in home, tema chiaro: colori dello sfondo vivi quanto nel tema scuro */
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) body.homeon #amb{--ak:1;filter:saturate(1.35)}}
 :root[data-theme="light"] body.homeon #amb{--ak:1;filter:saturate(1.35)}
+/* sfondo più ampio dello schermo: se il browser cambia altezza (barre che compaiono o spariscono) non resta mai una fascia scoperta */
+html:not(.pwa) :is(#gbg,#amb,#pwbg){top:-80px!important;bottom:-200px!important;left:-20px!important;right:-20px!important}
+html:not(.pwa) #gbg>i{top:80px;left:20px}
+html:not(.pwa) #gbg::after{bottom:200px}
 #amb{transition:filter .6s ease}#amb b{transition:opacity .6s ease}
 html.pwa #amb{bottom:auto;height:var(--fullh,100%);min-height:100%}
 #amb i{position:absolute;left:var(--x,50%);top:var(--y,50%);width:var(--s,60vmax);height:var(--s,60vmax);margin:calc(var(--s,60vmax)/-2) 0 0 calc(var(--s,60vmax)/-2);will-change:transform,opacity}
@@ -8670,7 +8674,8 @@ function centerGame(){
   /* profilo di impaginazione per questo schermo: un solo passo G per margini laterali e spazi tra i blocchi,
      proporzionale alla larghezza; il resto (dadi, box) si dimensiona per riempire lo schermo il più possibile */
   /* app installata: margini laterali più ampi (come nella vista di Claude), lontani dagli angoli curvi dello schermo */
-  const VW=innerWidth,PG=root.classList.contains('pwa')?Math.max(18,Math.min(30,Math.round(VW*.066))):Math.max(10,Math.min(16,Math.round(Math.min(VW,H*.5)*.032)));
+  /* margini laterali proporzionati alla larghezza, uguali nell'app installata e nel browser (anche Android) */
+  const VW=innerWidth,PGV=Math.max(10,Math.min(16,Math.round(Math.min(VW,H*.5)*.032))),PG=Math.max(18,Math.min(30,Math.round(VW*.066))),PGT=root.classList.contains('pwa')?PG:PGV;
   root.style.setProperty('--side',PG+'px');
   if(special){root.style.setProperty('--dockh','64px');root.style.setProperty('--dbh','48px');root.style.setProperty('--ggap',Gmax+'px');return}
   const oT=e=>{let y=0;while(e&&e!==document.body){y+=e.offsetTop;e=e.offsetParent}return y};
@@ -8703,7 +8708,7 @@ function centerGame(){
   /* in fondo: i puntini del laboratorio (contro il Re e in Versus) o le iconcine del menu (nelle altre modalità) */
   const TAB=((MODE==='cpu'&&!SENSEI)||MODE==='two')?26:72,CR=()=>Math.max(38,Math.min(46,Math.round(dd*.42)));
   /* solo quando iPhone sbaglia l'altezza dell'app installata (fascia sfocata in alto): l'interfaccia parte un po' più in basso */
-  const Tmin2=Math.round(vp.top+Math.max(6,PG*.6)+(document.documentElement.style.getPropertyValue('--fullh')?24:0));
+  const Tmin2=Math.round(vp.top+Math.max(6,PGT*.6)+(document.documentElement.style.getPropertyValue('--fullh')?24:0));
   /* lo, hi = posizioni possibili della griglia perché tutti i box (home e partita) ci stiano; si sceglie la più vicina al centro */
   let lim=g=>[Tmin2+Math.max(TB,hm.t)+g,Math.min(Db-TAB-CR()-g-LH-g-gh-g,Db-hm.d-g-hm.b-g-gh,TUTC?H-TUTC-LH-g-gh:1e9)];
   /* Versus: girato verso il secondo giocatore, sopra la griglia stanno il suo laboratorio (coi puntini) e la telecronaca: la griglia resta dove ci stanno entrambi i versi */
@@ -8718,7 +8723,6 @@ function centerGame(){
   const mem=all[key];
   const settled=NHM_OK&&performance.now()>2500&&(!document.fonts||document.fonts.status==='loaded');
   /* spazi verticali tra i blocchi: restano quelli di sempre, anche se i margini laterali dell'app installata sono più ampi */
-  const PGV=Math.max(10,Math.min(16,Math.round(Math.min(VW,H*.5)*.032)));
   const gs=[PGV,PGV-1,PGV-2,PGV-3,PGV-4].filter(g=>g>=8);let G=null;
   const tryDD=v=>{dd=v;meas();for(const g of gs)if(fits(g))return g;return null};
   if(mem&&mem.H===H&&mem.top===vp.top&&mem.dd<=DDMAX){G=tryDD(mem.dd);if(G==null)G=gs[gs.length-1]}
@@ -8729,6 +8733,8 @@ function centerGame(){
     /* rifinitura al quarto di pixel */
     for(let k=0;k<4&&dd+.25<=DDMAX;k++){const d0=dd,g=tryDD(d0+.25);if(g!=null){G=g}else{tryDD(d0);break}}
     if(settled&&(!mem||H>=mem.H)){try{all[key]={dd,H,top:vp.top};const ks=Object.keys(all);if(ks.length>24)delete all[ks[0]];localStorage.setItem(LK,JSON.stringify(all))}catch(e){}}}
+  /* schermi alti: i dadi sono già al massimo, lo spazio in più allarga un poco gli spazi tra i blocchi invece di restare vuoto */
+  if(dd>=DDMAX-.01){const GX=Math.round(PGV*1.6);for(let g=G+1;g<=GX&&fits(g);g++)G=g}
   const DH=TAB;
   const[lo,hi]=lim(G);
   let target=Math.round(Math.max(lo,Math.min(hi,CY-gh/2)));
