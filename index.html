@@ -3547,7 +3547,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
         <div class="ico bot3 bh"><div class="hd"><span class="ant"></span><span class="ear l"></span><span class="ear r"></span><div class="vz"><span class="ey l"></span><span class="ey r"></span></div><span class="gr"></span></div></div>
         <span class="ishadow"></span>
       </div>
-      <div class="mx-h"><h2>Re dei dadi</h2><span class="cap">Scegli la difficoltà e sfida il Re dei dadi.<br>Attenzione, è molto competitivo.<br>200 punti per vincere</span><p id="diffD"></p></div>
+      <div class="mx-h"><h2>Re dei dadi</h2><span class="cap">Scegli la difficoltà e sfida il Re dei dadi.<br>Attenzione, è molto competitivo.<br>Lampo a 100 punti, Strategica a 300</span><p id="diffD"></p></div>
       <div class="mx-stats" id="sCpu"></div>
       <div class="dseg" id="diffSeg" role="group" aria-label="Difficoltà">
         <button data-d="normal">Lampo</button><button data-d="hard">Strategica</button>
@@ -3725,7 +3725,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
   <header><button class="ib bk" data-back aria-label="Indietro" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Regolamento</h2><button class="ib" data-close aria-label="Chiudi">✕</button></header>
   <div class="body rl2">
     <section class="rs"><div class="rh"><span class="rn">1</span><h3>Obiettivo</h3></div>
-      <p>Fai combinazioni di tre dadi in fila e arriva per primo al traguardo: <b>100 punti</b> in Lampo, <b>200</b> in Strategica e in Versus.</p>
+      <p>Fai combinazioni di tre dadi in fila e arriva per primo al traguardo: <b>100 punti</b> in Lampo, <b>300</b> in Strategica, <b>200</b> in Versus.</p>
       <p class="rm">Le combinazioni valgono in riga o in colonna della griglia, e anche con i tre dadi del tuo laboratorio.</p>
     </section>
     <section class="rs"><div class="rh"><span class="rn">2</span><h3>Combinazioni</h3></div>
@@ -3768,7 +3768,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
       <p class="rm">Per lo Scambio scegli un tuo dado e uno dell’avversario, poi tocca la Super verde. Non puoi dare un secondario a chi non l’ha ancora sbloccato.</p>
     </section>
     <section class="rs"><div class="rh"><span class="rn">7</span><h3>Il dado d’oro</h3></div>
-      <p>Solo in Strategica. Arriva da solo, in un punto a caso della griglia, quando si riempie dopo una combinazione: uno alla volta, al massimo quattro a partita.</p>
+      <p>Solo in Strategica. Arriva da solo, in un punto a caso della griglia, quando si riempie dopo una combinazione: uno alla volta, al massimo due a partita.</p>
       <p class="rm">Fa da jolly come secondario (arancione, verde o viola) e vale la sua cifra <b>×10</b>. Resta in griglia: si sposta scorrendo righe e colonne, ma non si spinge fuori e non entra in laboratorio. È di chi lo chiude in una combinazione.</p>
     </section>
     <section class="rs"><div class="rh"><span class="rn">8</span><h3>The Time</h3></div>
@@ -4254,7 +4254,7 @@ function refill(s,holes,nosp){
   /* dado d'oro: al massimo due a partita, entra al posto di un dado nuovo quando la griglia si riempie.
      Fa da jolly, vale dieci volte la cifra, resta in griglia finché qualcuno non lo chiude in una combinazione. */
   if(goldOn()&&!s.noD&&placed.length&&!s.grid.some(d=>d&&d.c==='D')){
-    if(!s.goldAt){/* quattro dadi d'oro a partita, sparsi lungo i turni */let a=4+Math.floor(Math.random()*6);s.goldAt=[a];for(let k=1;k<4;k++){a+=7+Math.floor(Math.random()*5);s.goldAt.push(a)}}
+    if(!s.goldAt){/* due dadi d'oro a partita: il primo presto, il secondo a metà partita */let a=6+Math.floor(Math.random()*8);s.goldAt=[a];for(let k=1;k<2;k++){a+=24+Math.floor(Math.random()*12);s.goldAt.push(a)}}
     if(s.goldAt.length&&(s.tn|0)>=s.goldAt[0]){s.goldAt=s.goldAt.slice(1);const i=placed[rnd(placed.length)],old=s.grid[i];if(old&&old.c!=='K')s.bagP.push(old.c);s.grid[i]={c:'D',v:roll()};s.goldNew=i}
   }
 
@@ -4609,9 +4609,9 @@ function cpuChoose(s,p){
    Difficile: sempre la mossa migliore che vede. */
 /* contro il Re due modalità: Lampo (chiave 'normal') e Strategica ('hard'); la vecchia 'easy' diventa Lampo */
 let DIFF='normal';try{const d=localStorage.getItem('complementary.diff');if(d==='normal'||d==='hard')DIFF=d}catch(e){}
-const DIFFD={easy:'Allenamento a 100 punti.',normal:'Partita veloce a 100 punti, senza dado d’oro. Vittoria +5 coppe.',hard:'Partita lunga a 200 punti, con il dado d’oro e un Re più forte. Vittoria +10 coppe.'};
-/* contro il Re: Lampo 100 punti senza oro; Strategica 200 punti con il dado d'oro e il Re più forte; il grigio c'è sempre */
-const DRULE={easy:{t:100,k:true,d:false},normal:{t:100,k:true,d:false},hard:{t:200,k:true,d:true}};
+const DIFFD={easy:'Allenamento a 100 punti.',normal:'Partita veloce a 100 punti, senza dado d’oro. Vittoria +5 coppe.',hard:'Partita lunga a 300 punti, con il dado d’oro e un Re più forte. Vittoria +10 coppe.'};
+/* contro il Re: Lampo 100 punti senza oro; Strategica 300 punti con il dado d'oro e il Re più forte; il grigio c'è sempre */
+const DRULE={easy:{t:100,k:true,d:false},normal:{t:100,k:true,d:false},hard:{t:300,k:true,d:true}};
 const DNAME={easy:'Allenamento',normal:'Lampo',hard:'Strategica'};
 /* valutazione "da griglia": senza il valore delle coppie da fondere e con meno peso a sblocchi e grigi */
 /* valore del laboratorio: dadi che avvicinano una combinazione lì dentro e coppie pronte da fondere
@@ -5052,7 +5052,7 @@ TGS.target=100;TGS.kind='L';
 const TG=()=>(S&&S.tg&&S.tg.sc)||TGS;
 /* accoglienza della lezione: dove sei e cosa vuoi, prima della prima mossa */
 const TGINTRO={L:p=>({t:'Sei a fine partita',p:`Vince chi arriva prima a 100: tu hai ${p[0]}, il Re ${p[1]}. Ti guido io.`}),
-  S:p=>({t:'Finale di Strategica',p:`Si gioca a 200, con Super e dado d’oro: tu hai ${p[0]}, il Re ${p[1]}.`})};
+  S:p=>({t:'Finale di Strategica',p:`Si gioca a 300, con Super e dado d’oro: tu hai ${p[0]}, il Re ${p[1]}.`})};
 const tgCode=x=>x?{c:x[0],v:+x[1]}:null;
 const tPow=k=>{const pn=$('sl0'),e=pn&&pn.children[SEC.indexOf(k)];if(!e)return [0,0];const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
 const tOpp=i=>{const L=$('lab1'),e=L&&L.querySelectorAll('.die')[i];if(!e)return [0,0];const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
@@ -5356,7 +5356,7 @@ const TUT=[
   {g:'Usa il grigio',sub:'Vale come ogni colore e dà più punti. Fai un tris con lui.',
    grid:['R4','B6','Y2','Y4','R2','B5','B1','Y6','R3'],lab:['K4','R1','B3'],unl:1,ok:o=>o.pts>0,hint:{t:'drag',a:()=>tLab(0),b:()=>tEdge(0,'t')}},
   {g:'Il dado d’oro',sub:'Chiudilo in una combinazione di secondari: vale dieci volte la sua cifra.',
-   intro:['<b>Arriva da solo</b> in un punto a caso della griglia, quando si riempie dopo una combinazione.','<b>Uno alla volta</b>, al massimo quattro a partita, solo in Strategica.','<b>Fa da jolly</b> come arancione, verde o viola.','<b>Vale dieci volte</b> la sua cifra: un oro 6 vale 60 punti.','<b>Resta in griglia:</b> lo sposti scorrendo righe e colonne, ma non lo spingi fuori e non entra in laboratorio.','<b>È di chi lo chiude</b> in una combinazione.'],
+   intro:['<b>Arriva da solo</b> in un punto a caso della griglia, quando si riempie dopo una combinazione.','<b>Uno alla volta</b>, al massimo due a partita, solo in Strategica.','<b>Fa da jolly</b> come arancione, verde o viola.','<b>Vale dieci volte</b> la sua cifra: un oro 6 vale 60 punti.','<b>Resta in griglia:</b> lo sposti scorrendo righe e colonne, ma non lo spingi fuori e non entra in laboratorio.','<b>È di chi lo chiude</b> in una combinazione.'],
    grid:['R1','Y6','B3','O2','D2','B6','B5','R4','G2'],lab:['R3','Y5','B1'],unl:1,ok:o=>o.pts>0,hint:{t:'drag',a:()=>tCell(8),b:()=>tCell(5)}}
 ];
 const tC=r=>[r.left+r.width/2,r.top+r.height/2];
@@ -5459,7 +5459,7 @@ function chStats(){try{const o=JSON.parse(localStorage.getItem(CHST)||'null');re
 function startChal(res){
   DYD=null;musTheme('chal');
   ac();GEN++;BUSY=false;SENSEI=false;MODE='chal';HOLD=false;
-  CH={lvl:res?res.lvl:1,lives:res?res.lives:3,best:chBest(),earn:res&&res.earn||0,pz:res&&res.pz||null};
+  CH={lvl:res?res.lvl:1,lives:res?res.lives:3,best:chBest(),earn:res&&res.earn||0,pz:res&&res.pz||null,sid:res&&res.sid||('tt'+Date.now().toString(36)+Math.random().toString(36).slice(2,5))};
   const h=$('home');if(h.classList.contains('show')){h.classList.add('out');setTimeout(()=>{h.classList.remove('show','out')},280)}
   closeAll();chLevel();
 }
@@ -5468,7 +5468,7 @@ function startChal(res){
 function chSaveNow(){
   if(!CH||CH.daily||CH.tut||MODE!=='chal'||!CH.start||!CH.goal)return;
   {const cur=(!BUSY&&S&&!S.over)?{...S,sel:[],last:[],flash:[],fresh:[],hide:null,log:[]}:null;if(cur)CH.pzCur=cur}
-  try{const g=CH.goal;localStorage.setItem(CHS,JSON.stringify({lvl:CH.lvl,lives:CH.lives,earn:CH.earn,t:Date.now(),
+  try{const g=CH.goal;localStorage.setItem(CHS,JSON.stringify({lvl:CH.lvl,lives:CH.lives,earn:CH.earn,sid:CH.sid,t:Date.now(),
     pz:{lvl:CH.lvl,s:CH.start,cur:CH.pzCur||null,moves:CH.moves||0,N:CH.N,T:CH.T,left:Math.max(0,CH.left),goal:{id:g.id,txt:g.txt,need:g.need,sol:g.sol}}}))}catch(e){}
 }
 function chGoalBack(g){
@@ -5489,6 +5489,7 @@ function chLevel(){
   if(pz&&pz.cur&&Array.isArray(pz.cur.grid)){S=clone(pz.cur);S.log=[];S.diff=null;S.sel=[];S.last=[];S.flash=new Set();S.fresh=new Set();S.hide=null;S.oPick=null;S.swap=null;CH.moves=pz.moves||0;CH.pzCur=clone(pz.cur)}
   PREV.pts=[0,0];PREV.kc=S.kc;CH.T=pz&&pz.T||q.T||chT(g.N);CH.left=pz?Math.min(CH.T,Math.max(0,+pz.left||0)):CH.T;CH.run=false;
   chSaveNow();
+  studyEv({k:pz?'lvlrip':'lvl',n:CH.lvl,goal:CH.goal&&CH.goal.txt,T:CH.T,left:+CH.left.toFixed(1),vite:CH.lives});
   BUSY=true;render();chHud();try{centerGame()}catch(e){}
   const g0=GEN;
   dealIn(false).then(()=>{
@@ -5644,6 +5645,7 @@ async function chWin(){
   clearInterval(CHT);BUSY=true;
   SFX.win&&SFX.win();
   chSetBest(CH.lvl);
+  studyEv({k:'lvlok',n:CH.lvl,left:+Math.max(0,CH.left).toFixed(1),mv:CH.moves||0});
   /* ogni 10 livelli superati nella stessa partita: +10 coppe (a 10, 20, 30…); sotto la decina non si vince nulla */
   if(CH.lvl%10===0){const n=10,r=troAdd(n);CH.earn=(CH.earn||0)+n;
     await chPassFx(CH.lvl,CH.winCols,CH.left/CH.T>.5);await chCupFx(n,CH.lvl);await celebrateTro(r)}
@@ -5652,7 +5654,7 @@ async function chWin(){
 }
 async function chFail(why){
   clearInterval(CHT);BUSY=true;CH.run=false;
-  CH.lives--;chHud();SFX.err();
+  CH.lives--;studyEv({k:'lvlko',n:CH.lvl,why,left:+Math.max(0,CH.left).toFixed(1),vite:CH.lives});chHud();SFX.err();
   if(CH.lives<=0){await chBadge(`<b>${why}</b>`,1400,'ko');return chOver()}
   await chBadge(`<b>${why}: ${CH.lives===1?'resta 1 vita':'restano '+CH.lives+' vite'}</b>`,1800,'ko');
   chLevel();
@@ -5661,6 +5663,7 @@ async function chOver(){
   document.body.style.setProperty('--mc','#E0A21B');
   const reached=CH.lvl-1, best=chBest(), rec=reached>0&&reached>=best&&reached>CH.best;
   if(rec&&!CH.recShown){CH.recShown=1;await celebrate({ic:CUP(54),k:'Nuovo record',h:`${reached} ${reached===1?'livello':'livelli'}!`,n:reached,sub:CH.best?`Il record di prima era ${CH.best}`:'Il tuo primo record',big:1})}
+  try{const g=stuGame();if(g){g.res='fine';g.lvl=reached;g.t1=Date.now();stuSave(true)}}catch(e){}
   chClearSave();actAdd();try{const st=chStats();st.runs++;st.sum+=reached;localStorage.setItem(CHST,JSON.stringify(st))}catch(e){}
   $('cheH').textContent='Fine della sfida';$('cheShare').hidden=true;$('cheAgain').hidden=false;$('cheAgain').textContent='Gioca ancora';
   $('cheN').textContent=reached;
@@ -5671,7 +5674,7 @@ async function chOver(){
 function chRetry(){
   if(CH&&CH.daily)return dyRetry();
   if(BUSY||!CH||MODE!=='chal')return;
-  SFX.click();S=clone(CH.start);S.log=[];CH.moves=0;render();chHud();
+  SFX.click();S=clone(CH.start);S.log=[];CH.moves=0;studyEv({k:'retry',n:CH.lvl});render();chHud();
   [...$('grid').children,...$('d0').children].forEach((e,i)=>e.animate([{opacity:.2,transform:'scale(.85)'},{opacity:1,transform:'none'}],{duration:320,delay:(i%3)*40,easing:'cubic-bezier(.2,.9,.25,1.15)'}));
 }
 /* l'app va in secondo piano o si chiude: la sfida si salva com'è, al secondo */
@@ -6005,12 +6008,12 @@ function dyLevel(deal){
     [...$('grid').children,...$('d0').children].forEach((e,i)=>e.animate([{opacity:.2,transform:'scale(.85)'},{opacity:1,transform:'none'}],{duration:320,delay:(i%3)*40,easing:'cubic-bezier(.2,.9,.25,1.15)'}));return}
   dealIn(false).then(()=>{if(g0!==GEN)return;BUSY=false;render();chHud()});
 }
-function dyRetry(){if((BUSY&&!CH.out)||!CH||!CH.daily)return;SFX.click();CH.out=false;BUSY=false;dyLevel(false)}
+function dyRetry(){if((BUSY&&!CH.out)||!CH||!CH.daily)return;SFX.click();CH.out=false;BUSY=false;dyLevel(false);studyEv({k:'retry'})}
 /* dopo ogni mossa: le composizioni non si incassano, si guarda solo se ogni dado ne fa parte */
 async function dyAfter(){
   const st=dyState();CH.states.push(st);CH.moves=CH.states.length-1;
   if(eDone(st.g)){render();chHud();return dyWin()}
-  if(CH.moves>=dyMax()){CH.out=true;BUSY=true;render();chHud();SFX.err();
+  if(CH.moves>=dyMax()){CH.out=true;BUSY=true;studyEv({k:'dyout',mv:CH.moves,min:CH.z&&CH.z.min});render();chHud();SFX.err();
     ask('Mosse finite','Non tutti i dadi sono in una composizione. Puoi ricominciare da capo, non costa nulla.','Ricomincia',dyRetry);return}
   BUSY=false;render();chHud();
 }
@@ -6088,6 +6091,7 @@ function dyShareText(st){
 }
 async function dyWin(){
   BUSY=true;S.over=true;const Z=CH.z,key=Z.key,h=0,st=dyStarsM(CH.moves);
+  try{studyEv({k:'dywin',mv:CH.moves,min:Z.min,stelle:st});const g=stuGame();if(g){g.res='vinta';g.stelle=Math.max(st,g.stelle|0);stuSave(true)}}catch(e){}
   SFX.win&&SFX.win();
   const o=dyRead(),prev=o.days[key],first=!prev;let earn=0,bonus=[];
   o.days[key]={st:Math.max(st,prev?prev.st|0:0),mv:prev?Math.min(prev.mv,CH.moves):CH.moves,h};
@@ -6182,11 +6186,13 @@ function stuSave(now){clearTimeout(STU_T);const w=()=>{try{
     localStorage.setItem(STUDY_K,j)}catch(e){}};if(now)w();else STU_T=setTimeout(w,800)}
 function stuGame(){
   if(!S)return null;
+  /* The Time: tutta la sfida è una partita sola (i livelli sono eventi); Enneade: una partita per giorno */
+  if(MODE==='chal'&&typeof CH!=='undefined'&&CH){if(CH.daily&&CH.z&&CH.z.key)S._sid='dy'+CH.z.key;else if(!CH.daily&&!CH.tut&&CH.sid)S._sid=CH.sid}
   if(!S._sid)S._sid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   let g=STU.games.find(x=>x.id===S._sid);
   if(!g){g={id:S._sid,t0:Date.now(),t1:Date.now(),mode:MODE,diff:MODE==='cpu'?(S.diff||DIFF):null,len:typeof LEN!=='undefined'?LEN:null,tgt:typeof TARGET!=='undefined'?TARGET:null,
       daily:document.body.classList.contains('daily')||undefined,les:S.tg?(S.tg.kind||'L'):undefined,res:null,ev:[],resumes:0};STU.games.push(g)}
-  else if(g._live!==S){g.resumes++}
+  else if(g._live!==S&&MODE!=='chal'){g.resumes++}
   Object.defineProperty(g,'_live',{value:S,writable:true,configurable:true,enumerable:false});
   return g}
 function studyEv(ev){try{if(!ev||!S)return;const g=stuGame();if(!g)return;const now=Date.now();
@@ -6206,7 +6212,7 @@ function studyPack(){
   const games=STU.games.filter(stuReal).map(g=>({...g,res:g.res||(g._live&&!g._live.over?'in corso':'interrotta')}));
   return {app:'Nonet',v:1,exported:new Date().toISOString(),
     device:{w:screen.width,h:screen.height,vw:innerWidth,vh:innerHeight,dpr:devicePixelRatio,app:!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches),ua:navigator.userAgent,lang:navigator.language,dark:matchMedia('(prefers-color-scheme: dark)').matches},
-    legend:{ev:'[ms dall\'inizio, turno, giocatore (0 tu / G1, 1 Re / G2, -1 nessuno), tipo, dettagli]',res:'p0 vince il giocatore 0, p1 il giocatore 1; interrotta = abbandonata o ritirata'},
+    legend:{ev:'[ms dall\'inizio, turno, giocatore (0 tu / G1, 1 Re / G2, -1 nessuno), tipo, dettagli]',res:'p0 vince il giocatore 0, p1 il giocatore 1; interrotta = abbandonata o ritirata; The Time: fine (lvl = livelli superati), eventi lvl/lvlok/lvlko/retry; Enneade: vinta (stelle), eventi dywin/dyout/retry'},
     first:STU.first,sessions:STU.ses,ui:STU.ui,games,stats:st,hist:hi}}
 async function studyExport(){
   const j=JSON.stringify(studyPack()),d=new Date(),nm=`nonet-dati-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`;
@@ -8045,10 +8051,14 @@ function mtTick(){
   const el=$('mtm');if(!el)return;
   if(!mtActive()){el.hidden=true;MT.last=0;return}
   const now=performance.now(),key=S.tn+'|'+S.cur;
-  if(MT.s!==S||key!==MT.key){MT.s=S;MT.key=key;MT.left=MOVE_T;MT.last=now}
+  /* il minuto della mossa non si ricarica uscendo e rientrando: si riprende da dove era */
+  if(MT.s!==S||key!==MT.key){MT.s=S;MT.key=key;MT.left=MOVE_T;MT.last=now;
+    try{const o=JSON.parse(localStorage.getItem('nonet.mt')||'null');if(o&&S._sid&&o.sid===S._sid&&o.key===key&&o.m===MODE&&typeof o.left==='number')MT.left=Math.max(0,Math.min(MOVE_T,o.left))}catch(e){}}
   const paused=BUSY||!!document.querySelector('.ov.show')||document.hidden;
   if(MT.last&&!paused)MT.left=Math.max(0,MT.left-(now-MT.last)/1000);
   MT.last=now;
+  if(!S._sid)S._sid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  if(Math.abs((MT.sv??-9)-MT.left)>=.5){MT.sv=MT.left;try{localStorage.setItem('nonet.mt',JSON.stringify({sid:S._sid,key,m:MODE,left:+MT.left.toFixed(1)}))}catch(e){}}
   const sec=Math.ceil(MT.left);
   try{mtPlace(el)}catch(e){}
   el.hidden=false;el.style.setProperty('--p',(MT.left/MOVE_T).toFixed(4));el.classList.toggle('low',sec<=20);
