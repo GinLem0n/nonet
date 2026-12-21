@@ -2296,6 +2296,15 @@ html body #app#app #sbx#sbx>.sbp{background:transparent!important;box-shadow:non
 html body.sb:not(.chal) #app#app #sbx .sd::after,html body.sb:not(.chal) #app#app #pn1#pn1::after,html body.sb:not(.chal) #app#app #lab1#lab1::after{display:none!important}
 .cardG{position:fixed;z-index:-1;display:none;pointer-events:none;background:var(--gnoise),var(--glass)}
 .cardG.on{display:block}
+/* nome del profilo: si tocca per cambiarlo */
+.p2-nmb{appearance:none;border:0;background:none;padding:2px 6px;margin:0;font:inherit;color:inherit;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.p2-nmb svg{width:18px;height:18px;opacity:.5}
+.p2-nmb:active{transform:scale(.96);background:color-mix(in srgb,var(--ink) 9%,transparent)}
+#nmov .nmb{display:flex;flex-direction:column;gap:10px;padding-top:6px}
+#nmIn{font:inherit;font-size:20px;font-weight:600;padding:14px 16px;border-radius:16px;border:0;outline:0;color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent)}
+#nmIn:focus{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 45%,transparent)}
+#nmov .nmh{margin:0 4px;font-size:13px;opacity:.6}
+#nmov .nmh.err{opacity:1;color:#E5484D}
 /* Enneade: pulsantino «Regole» nella descrizione */
 .dyrl{appearance:none;border:0;margin:0 0 0 4px;padding:3px 10px;border-radius:999px;font:inherit;font-size:.86em;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--ink) 11%,transparent);cursor:pointer;vertical-align:baseline;-webkit-tap-highlight-color:transparent}
 .dyrl:active{transform:scale(.94);background:color-mix(in srgb,var(--ink) 18%,transparent)}
@@ -3685,6 +3694,14 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
   <span class="mi-ic" id="miIc" aria-hidden="true"></span><h2 id="miT"></h2>
   <ol class="mi-l" id="miL"></ol>
   <div class="mi-b"><button type="button" class="big sec" id="miRules">Regole</button><button type="button" class="big" id="miGo">Gioca</button></div>
+</div></div>
+<div class="ov" id="nmov"><div class="sheet" role="dialog" aria-label="Cambia nome">
+  <header><button class="ib bk" data-back aria-label="Indietro" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Il tuo nome</h2><button class="ib" data-close aria-label="Chiudi">✕</button></header>
+  <div class="body nmb">
+    <input id="nmIn" type="text" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-label="Nome del profilo">
+    <p class="nmh" id="nmH">Fino a 14 caratteri.</p>
+    <button class="big" id="nmOk">Salva</button>
+  </div>
 </div></div>
 <div class="ov" id="dyrov"><div class="sheet" role="dialog" aria-label="Come si gioca a Enneade">
   <header><button class="ib bk" data-back aria-label="Indietro" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Enneade</h2><button class="ib" data-close aria-label="Chiudi">✕</button></header>
@@ -5997,6 +6014,7 @@ async function startDaily(){
   /* la prima volta le regole si mostrano da sole, prima di cominciare (dopo l'arrivo dei dadi) */
   try{if(!localStorage.getItem('nonet.dyrules1')){localStorage.setItem('nonet.dyrules1','1');const g0=GEN;setTimeout(()=>{if(g0===GEN&&MODE==='chal'&&CH&&CH.daily)dyRules()},1300)}}catch(e){}
 }
+(()=>{const b=document.getElementById('nmOk'),i=document.getElementById('nmIn');if(b)b.onclick=()=>nmSave();if(i)i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nmSave()}})})();
 function dyRules(){try{SFX.click()}catch(e){}openOv('dyrov');const b=$('dyrov').querySelector('.body');if(b)b.scrollTop=0}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.dyrl')){e.stopPropagation();dyRules()}},true);
 function dyLevel(deal){
@@ -6140,6 +6158,7 @@ function crBody(text,ev){
     case 'arr':return `<span>Combinazione nel laboratorio</span>`;
     case 'skip':return `<span>Turno saltato</span>`;
     case 'tout':return `<span>Tempo scaduto</span>`;
+    case 'nounl':return `<span>Serve un secondario</span>${(ev.dice||[]).map(crDie).join('')}`;
     case 'start':return `<span>${MODE==='two'?'Inizia '+NAME(ev.p):ME(ev.p)?'Inizi tu':'Inizia il Re'} · lancio ${ev.a} a ${ev.b}</span>`;
   }
   return `<span>${text}</span>`}
@@ -6289,6 +6308,11 @@ async function finishTurn(p){
   const gen=GEN;
   await settle(p);
   if(gen!==GEN)return;
+  /* fila completa che per chi ha mosso non vale ancora (secondari o oro senza aver sbloccato): lo dice la telecronaca */
+  try{if(human(p)&&!hasU(S,p)&&!S.tg){const l=LINES.find(l=>{const d=l.map(i=>S.grid[i]);return combo(d,true)>0&&combo(d,false)===0});
+    if(l){const d=l.map(i=>S.grid[i]),k=d.map(x=>x.c+x.v).join()+'|'+p;if(CRON.nu!==k){CRON.nu=k;
+      cronPush(`Questa fila non vale ancora per ${p===0&&MODE==='cpu'?'te':NAME(p)}: serve almeno un secondario sbloccato`,{k:'nounl',p,dice:d.map(x=>({c:x.c,v:x.v}))});
+      try{SFX.err()}catch(e){}await sleep(1100);if(gen!==GEN)return}}}}catch(e){}
   S.fused=false;S.turns[p]++;S.tn++;SEEN[sKey(S)]=(SEEN[sKey(S)]||0)+1;
   {const tot=S.pts[0]+S.pts[1];S.dry=tot===(S._pt|0)?(S.dry|0)+1:0;S._pt=tot}
   S.sel=[];S.flash=new Set();
@@ -7233,6 +7257,13 @@ function readProf(){
   return {tro,floor:o.floor|0,peak:Math.max(o.peak|0,tro),eq:o.eq&&typeof o.eq==='object'?o.eq:{},face,name:typeof o.name==='string'&&o.name.trim()?o.name.slice(0,14):'Gioele',av};
 }
 function writeProf(o){try{localStorage.setItem(PKEY,JSON.stringify(o))}catch(e){}}
+/* cambio del nome del profilo: dal Profilo, toccando il nome */
+function nmOpen(){const P=readProf(),i=$('nmIn');i.value=P.name;$('nmH').textContent='Fino a 14 caratteri.';$('nmH').classList.remove('err');openOv('nmov');setTimeout(()=>{try{i.focus();i.select()}catch(e){}},350)}
+function nmSave(){const i=$('nmIn'),v=i.value.replace(/\s+/g,' ').trim().slice(0,14);
+  if(!v){$('nmH').textContent='Scrivi almeno una lettera.';$('nmH').classList.add('err');try{SFX.err()}catch(e){}return}
+  let o={};try{o=JSON.parse(localStorage.getItem(PKEY)||'{}')||{}}catch(e){}o.name=v;writeProf(o);
+  try{SFX.ok()}catch(e){}$('nmov').classList.remove('show');try{nhProfile()}catch(e){}try{if($('statov').classList.contains('show'))renderStats()}catch(e){}try{$('idName').textContent=v}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#pfName')){e.stopPropagation();try{SFX.click()}catch(_){}nmOpen()}},true);
 function leagueOf(t){let i=0;LEAGUES.forEach((l,k)=>{if(t>=l.at)i=k});return i}
 const lgHex=i=>i===6?'#CC8E14':COL[LEAGUES[i].c].hex;
 function badge(i,d){const L=LEAGUES[i];const e=dieEl({c:L.c,v:L.v},'x',L.c==='K'?'mini brand':'mini');e.tabIndex=-1;e.setAttribute('aria-hidden','true');if(d)e.style.setProperty('--d',d+'px');return e}
@@ -7349,7 +7380,7 @@ function renderStats(){
   $('statov').style.setProperty('--lc',lgHex(i));
   /* chi sei: l'iniziale come in home, con il dado della lega accanto; il codice si copia con un tocco */
   let h=`<section class="p2-hero"><span class="p2-av"><span class="p2-mono" aria-hidden="true">${p2esc(ini)}</span><span class="p2-avb" data-k="${i}"></span></span>
-    <h3 class="p2-nm">${p2esc(P.name)}</h3>
+    <h3 class="p2-nm"><button type="button" class="p2-nmb" id="pfName" aria-label="Cambia nome: ${p2esc(P.name)}"><span>${p2esc(P.name)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 17.6V20h2.4l10.9-10.9-2.4-2.4L4 17.6Zm15.7-9.9a1.1 1.1 0 0 0 0-1.6l-1.8-1.8a1.1 1.1 0 0 0-1.6 0l-1.3 1.3 2.4 2.4 2.3-.3Z"/></svg></button></h3>
     <button type="button" class="p2-code" id="pfCode" aria-label="Copia il tuo codice giocatore ${pid()}"><span>#${pid()}</span>${p2svg('copy')}</button></section>`;
   /* la lega: lo stesso box della home (dado, nome, barra) con le coppe; tocco → pagina delle leghe */
   h+=`<button type="button" class="p2-gl p2-lgc" id="pfLg" aria-label="Lega ${L.name}, ${P.tro} coppe. Apri le leghe">
@@ -7634,7 +7665,7 @@ const NAVP={};
 /* nei pannelli a scheda la schermata di sotto resta visibile: basta "Chiudi" in fondo (o un tocco fuori), niente freccia indietro */
 function setBack(id){const b=$(id).querySelector('[data-back]');if(b)b.hidden=!NAVP[id]||!$(id).classList.contains('page')}
 /* tocco fuori dal pannello (sullo sfondo scurito): si chiude */
-document.addEventListener('click',ev=>{const o=ev.target;if(!o.classList||!o.classList.contains('ov')||!o.classList.contains('show'))return;if(!['setov','rules','combo','logov','menu','modeov','tipsov','dyrov'].includes(o.id))return;try{SFX.click()}catch(e){}o.classList.remove('show')});
+document.addEventListener('click',ev=>{const o=ev.target;if(!o.classList||!o.classList.contains('ov')||!o.classList.contains('show'))return;if(!['setov','rules','combo','logov','menu','modeov','tipsov','dyrov','nmov'].includes(o.id))return;try{SFX.click()}catch(e){}o.classList.remove('show')});
 /* un pannello a scheda si apre sopra la schermata da cui lo apri, che resta visibile sotto; chiudendolo (Chiudi o Indietro) si torna lì senza salti */
 function openFrom(id,parent){const sheet=!$(id).classList.contains('page');if(!sheet)closeOv(parent);openOv(id);NAVP[id]=parent;setBack(id)}
 function closeAll(){document.querySelectorAll('.ov.show').forEach(o=>o.classList.remove('show'))}
@@ -8429,7 +8460,7 @@ $('endCopy').onclick=()=>shareText(shareGame());
 /* pannelli a scheda: alla chiusura (Chiudi, ✕ o tocco fuori) restano visibili il tempo di scendere e sfumare */
 document.addEventListener('click',ev=>{const t=ev.target;if(!t||!t.closest)return;
   let ov=null;const c=t.closest('[data-close]');if(c)ov=c.closest('.ov');
-  else if(t.classList&&t.classList.contains('ov')&&['setov','rules','combo','logov','menu','modeov','tipsov','dyrov'].includes(t.id))ov=t;
+  else if(t.classList&&t.classList.contains('ov')&&['setov','rules','combo','logov','menu','modeov','tipsov','dyrov','nmov'].includes(t.id))ov=t;
   if(!ov||ov.classList.contains('page')||!ov.classList.contains('show'))return;
   clearTimeout(ov._shT);ov.classList.add('shout');
   const end=e=>{if(e&&e.target!==ov)return;ov.removeEventListener('animationend',end);clearTimeout(ov._shT);ov.classList.remove('shout')};
