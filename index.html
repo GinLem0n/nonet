@@ -8084,8 +8084,8 @@ function progGame(w){
 }
 /* ---------- tempo per la mossa (contro il Re dei dadi e nel Dado è tratto): 1 minuto, poi il turno passa ---------- */
 const MT={s:null,key:'',left:MOVE_T,last:0};
-/* tempo per la mossa: 10 secondi in Lampo, un minuto in Strategica e in Versus */
-function mtMax(){return MODE==='cpu'&&S&&(S.diff||DIFF)!=='hard'?10:MOVE_T}
+/* tempo per la mossa: 15 secondi in Lampo, un minuto in Strategica e in Versus */
+function mtMax(){return MODE==='cpu'&&S&&(S.diff||DIFF)!=='hard'?15:MOVE_T}
 function mtActive(){return (MODE==='cpu'&&!SENSEI||MODE==='two')&&S&&!S.over&&!S.tg&&human(S.cur)&&!HOLD&&!$('home').classList.contains('show')}
 /* il cronometro sta nella pillola dei punti; a due giocatori, nella scheda di chi deve muovere */
 function mtPlace(el){const sbx=$('sbx'),host=MODE==='two'&&(!sbx||!sbx.offsetParent)?$('c'+S.cur):el.dataset.home?document.querySelector(el.dataset.home):null;
@@ -8405,7 +8405,7 @@ const TIPC=[
   'L’oro non esce dalla griglia e non entra nel laboratorio: si sposta solo facendo scorrere la sua riga o la sua colonna.',
   'È di chi lo chiude per primo. Se l’avversario è più vicino a prenderlo, sposta la sua fila o usa Blocca prima che ci arrivi.']},
  {k:'cpu',n:'Contro il Re dei dadi',t:[
-  'Hai 10 secondi per ogni mossa in Lampo e un minuto in Strategica: usa il turno del Re per riordinare il laboratorio e arrivare con la mossa già pensata.',
+  'Hai 15 secondi per ogni mossa in Lampo e un minuto in Strategica: usa il turno del Re per riordinare il laboratorio e arrivare con la mossa già pensata.',
   'Il Re punta alle file che segnano di più. A volte la tua mossa migliore è rompere quella che stava per chiudere.',
   'Lampo vale 5 coppe in più o in meno, Strategica 10: allenati in Lampo prima di rischiare di più.']},
  {k:'tt',n:'The Time',t:[
