@@ -2693,6 +2693,12 @@ html:not(#z#z) body .ov:not(.page) .sheet #endSt:empty{display:none}
 html:not(#z#z) body .ov:not(.page) .sheet .etip2{display:flex;gap:12px;align-items:flex-start;background:var(--slotbg);padding:14px 16px;}
 html:not(#z#z) body .ov:not(.page) .sheet .etip2 .eti{flex:none;width:30px;height:30px;border-radius:calc(30px*.27);display:grid;place-items:center;background:#F7C948;color:#fff}
 html:not(#z#z) body .ov:not(.page) .sheet .etip2 .eti svg{width:18px;height:18px}
+html:not(#z#z) body .ov:not(.page) .sheet .etip2{touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
+.etip2 .etx{flex:1;min-width:0}
+.etip2 .etl{flex:none;align-self:center;width:22px;height:22px;color:var(--ink);opacity:.22;transition:opacity .2s,color .2s}
+.etip2 .etl svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.etip2.liked .etl{color:#F25C5C;opacity:1}
+.etip2.liked .etl svg{fill:currentColor}
 html:not(#z#z) body .ov:not(.page) .sheet .etip2 small{display:block;margin:0 0 2px}
 html:not(#z#z) body .ov:not(.page) .sheet .etip2 p{margin:0;color:var(--ink)}
 html:not(#z#z) body .ov:not(.page) .sheet .efoot{display:flex;gap:10px;width:100%}
@@ -4453,9 +4459,11 @@ const POW={
   V:{n:'Blocca',t:"L'avversario salta il suo prossimo turno.",ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 5.5v13l9.5-6.5z"/><path d="M19 5.5v13"/></svg>'}
 };
 let PWF=0;
+/* colore della Super attiva sullo sfondo; Blocca resta viola finché non finisce il turno in più */
+function powCur(s){return !s?null:MODE!=='chal'&&s.swap!=null&&s.swapPow?'G':s.oPick?'O':(s.skip!=null||s.vOn)&&!s.over?'V':null}
 function powBg(k){const e=$('pwbg');if(!e)return;if(k){e.style.setProperty('--pwc',COL[k].hex);document.body.style.setProperty('--pwc',COL[k].hex)}e.classList.toggle('on',!!k)}
 /* lampo di colore per i poteri istantanei (rilancio, salta turno) */
-function powFlash(k,ms){PWF++;const id=PWF;powBg(k);setTimeout(()=>{if(id!==PWF)return;PWF=0;powBg(S&&S.swap!=null&&S.swapPow?'G':S&&S.oPick?'O':null)},ms)}
+function powFlash(k,ms){PWF++;const id=PWF;powBg(k);setTimeout(()=>{if(id!==PWF)return;PWF=0;powBg(powCur(S))},ms)}
 const powHas=(s,p,k)=>!!(s.unl[p][k]&&!(s.pow&&s.pow[p][k]));
 /* scambio possibile: ognuno deve poter tenere il dado che riceve */
 /* si riceve solo un dado che si può tenere: un secondario non ancora sbloccato non passa */
@@ -4845,7 +4853,7 @@ function render(){try{ringTrack()}catch(e){}try{glowSoon()}catch(e){}
     }else{bt.disabled=!on;bt.classList.toggle('go',go);bt.innerHTML=ic+(lab?`<span>${lab}</span>`:'');}
   }
   document.body.classList.toggle('aim',myTurn&&s.swap==null&&s.sel.length===1);
-  if(!PWF)powBg(MODE!=='chal'&&s.swap!=null&&s.swapPow?'G':s.oPick?'O':null);
+  if(!PWF)powBg(powCur(s));
   /* Complementary creati */
   const ks=$('ks');
   {const nk=Math.max(10,s.kc);if(ks.children.length!==nk){ks.innerHTML='';for(let i=0;i<nk;i++)ks.appendChild(document.createElement('i'))}}
@@ -6321,8 +6329,8 @@ async function finishTurn(p){
   {const tot=S.pts[0]+S.pts[1];S.dry=tot===(S._pt|0)?(S.dry|0)+1:0;S._pt=tot}
   S.sel=[];S.flash=new Set();
   if(endCheck()){BUSY=false;if(S.tg){BUSY=true;render();const g1=GEN;setTimeout(()=>{if(g1===GEN&&S.tg){BUSY=false;tgEnd()}},2200);return}clearSave();render();showEnd();return}
-  let nx=SENSEI?p:1-p,skp=false;
-  if(S.skip===nx){S.skip=null;skp=true;S.last=[];logTo(`${NAME(nx)} ${V(nx,'salta','salti')} il turno`,{k:'skip',p:nx});nx=p}
+  let nx=SENSEI?p:1-p,skp=false;S.vOn=false;
+  if(S.skip===nx){S.skip=null;S.vOn=true;skp=true;S.last=[];logTo(`${NAME(nx)} ${V(nx,'salta','salti')} il turno`,{k:'skip',p:nx});nx=p}
   S.cur=nx;BUSY=false;
   let tgW=0;if(S.tg){if(nx===1)tgShow(true);else if(skp)tgW=2;else tgW=1}
   S.fresh=new Set(S.fresh);
@@ -6468,7 +6476,7 @@ async function doMove(p,m,opts){
     if(p===0){const ok=tgCheck(m);if(!ok){SFX.err();S.sel=[];render();toastQ('<span><b>Segui la mano: questa mossa arriva dopo</b></span>');tutHandStop();tgHandSoon(400);return}
       m=ok;S.tg.q=(st.q||[]).slice();if(m[0]==='draw'&&st.k.startsWith('draw'))S.tg.draw=st.k==='draw'?'B2':'R2';if(m[0]==='roll')S.tg.roll=2;tutHandStop();clearTimeout(TGH)}
     else{S.tg.q=(st.rq||[]).slice();if(st.rex){if(st.rex.draw)S.tg.draw=st.rex.draw;if(st.rex.roll)S.tg.roll=st.rex.roll}}}
-  BUSY=true;S.last=[];S.fresh=new Set();S.sel=[];S.oSel=null;if(S.oPick){S.oPick=null;PWF++;powBg(null)}
+  BUSY=true;S.last=[];S.fresh=new Set();S.sel=[];S.oSel=null;if(S.oPick){S.oPick=null;PWF++;powBg(powCur(S))}
   ARM=null;
   if(SENSEI){SN.mv=m;senseiStop();if(SN.tfn&&!SN.blk){SN.tfn=null;SN.tq=null;$('nsay').classList.remove('tap')}}
   const dyF=DYD?dyRects():null;
@@ -7029,7 +7037,7 @@ function onAct(p){
   if(performance.now()-SUPSW<450)return;
   ac();
   if(LPG===1&&SE(p)===0&&supOn()&&!(S.oPick&&S.oPick.p===p)&&!(ARM&&ARM.p===p)&&S.swap==null){supGo(p);return}
-  if(S.oPick&&S.oPick.p===p){if(S.oPick.line){oPickGo(S.oPick.line);return}S.oPick=null;PWF++;powBg(null);SFX.click();render();return}
+  if(S.oPick&&S.oPick.p===p){if(S.oPick.line){oPickGo(S.oPick.line);return}S.oPick=null;PWF++;powBg(powCur(S));SFX.click();render();return}
   if(ARM&&ARM.p===p){ARM=null;SFX.click();render();return}
   if(S.swap!=null){
     const r=S.swapSel.m!=null&&S.swapSel.o!=null;
@@ -7115,7 +7123,8 @@ async function showEnd(){try{studyEnd()}catch(e){}
   renderRewards(rew);
   addHist(w,rew);
   try{progGame(w)}catch(e){console.error(e)}
-  $('endTip').innerHTML=`<div class="etip2"><span class="eti" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a6.8 6.8 0 0 0-4.1 12.2c.6.5 1 1.2 1.1 2h6c.1-.8.5-1.5 1.1-2A6.8 6.8 0 0 0 12 2.5zM9.2 18.2h5.6v1.1a2.2 2.2 0 0 1-2.2 2.2h-1.2a2.2 2.2 0 0 1-2.2-2.2z"/></svg></span><span class="etx"><small>Consiglio</small><p>${endTip(w)}</p></span></div>`;
+  {const tip=endTip(w);$('endTip').innerHTML=`<div class="etip2"><span class="eti" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a6.8 6.8 0 0 0-4.1 12.2c.6.5 1 1.2 1.1 2h6c.1-.8.5-1.5 1.1-2A6.8 6.8 0 0 0 12 2.5zM9.2 18.2h5.6v1.1a2.2 2.2 0 0 1-2.2 2.2h-1.2a2.2 2.2 0 0 1-2.2-2.2z"/></svg></span><span class="etx"><small>Consiglio</small><p>${tip}</p></span><span class="etl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></span></div>`;
+  tipBind($('endTip').firstElementChild,tip)}
   /* la vittoria si festeggia prima del riepilogo; poi lega nuova e premi */
   if(!s.celebrated){s.celebrated=1;
     if(MODE==='cpu'&&w===0){
@@ -8075,6 +8084,8 @@ function progGame(w){
 }
 /* ---------- tempo per la mossa (contro il Re dei dadi e nel Dado è tratto): 1 minuto, poi il turno passa ---------- */
 const MT={s:null,key:'',left:MOVE_T,last:0};
+/* tempo per la mossa: 30 secondi in Lampo, un minuto in Strategica e in Versus */
+function mtMax(){return MODE==='cpu'&&S&&(S.diff||DIFF)!=='hard'?30:MOVE_T}
 function mtActive(){return (MODE==='cpu'&&!SENSEI||MODE==='two')&&S&&!S.over&&!S.tg&&human(S.cur)&&!HOLD&&!$('home').classList.contains('show')}
 /* il cronometro sta nella pillola dei punti; a due giocatori, nella scheda di chi deve muovere */
 function mtPlace(el){const sbx=$('sbx'),host=MODE==='two'&&(!sbx||!sbx.offsetParent)?$('c'+S.cur):el.dataset.home?document.querySelector(el.dataset.home):null;
@@ -8087,8 +8098,8 @@ function mtTick(){
   if(!mtActive()){el.hidden=true;MT.last=0;return}
   const now=performance.now(),key=S.tn+'|'+S.cur;
   /* il minuto della mossa non si ricarica uscendo e rientrando: si riprende da dove era */
-  if(MT.s!==S||key!==MT.key){MT.s=S;MT.key=key;MT.left=MOVE_T;MT.last=now;
-    try{const o=JSON.parse(localStorage.getItem('nonet.mt')||'null');if(o&&S._sid&&o.sid===S._sid&&o.key===key&&o.m===MODE&&typeof o.left==='number')MT.left=Math.max(0,Math.min(MOVE_T,o.left))}catch(e){}}
+  if(MT.s!==S||key!==MT.key){MT.s=S;MT.key=key;MT.left=mtMax();MT.last=now;
+    try{const o=JSON.parse(localStorage.getItem('nonet.mt')||'null');if(o&&S._sid&&o.sid===S._sid&&o.key===key&&o.m===MODE&&typeof o.left==='number')MT.left=Math.max(0,Math.min(mtMax(),o.left))}catch(e){}}
   const paused=BUSY||!!document.querySelector('.ov.show')||document.hidden;
   if(MT.last&&!paused)MT.left=Math.max(0,MT.left-(now-MT.last)/1000);
   MT.last=now;
@@ -8096,7 +8107,7 @@ function mtTick(){
   if(Math.abs((MT.sv??-9)-MT.left)>=.5){MT.sv=MT.left;try{localStorage.setItem('nonet.mt',JSON.stringify({sid:S._sid,key,m:MODE,left:+MT.left.toFixed(1)}))}catch(e){}}
   const sec=Math.ceil(MT.left);
   try{mtPlace(el)}catch(e){}
-  el.hidden=false;el.style.setProperty('--p',(MT.left/MOVE_T).toFixed(4));el.classList.toggle('low',sec<=20);
+  el.hidden=false;el.style.setProperty('--p',(MT.left/mtMax()).toFixed(4));el.classList.toggle('low',sec<=Math.min(20,mtMax()/3));
   el.querySelector('b').textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
   if(MT.left<=0&&!paused)mtExpire();
 }
@@ -8394,7 +8405,7 @@ const TIPC=[
   'L’oro non esce dalla griglia e non entra nel laboratorio: si sposta solo facendo scorrere la sua riga o la sua colonna.',
   'È di chi lo chiude per primo. Se l’avversario è più vicino a prenderlo, sposta la sua fila o usa Blocca prima che ci arrivi.']},
  {k:'cpu',n:'Contro il Re dei dadi',t:[
-  'Hai un minuto per ogni mossa: usa il turno del Re per riordinare il laboratorio e arrivare con la mossa già pensata.',
+  'Hai 30 secondi per ogni mossa in Lampo e un minuto in Strategica: usa il turno del Re per riordinare il laboratorio e arrivare con la mossa già pensata.',
   'Il Re punta alle file che segnano di più. A volte la tua mossa migliore è rompere quella che stava per chiudere.',
   'Lampo vale 5 coppe in più o in meno, Strategica 10: allenati in Lampo prima di rischiare di più.']},
  {k:'tt',n:'The Time',t:[
@@ -8408,17 +8419,27 @@ const TIPC=[
   'Basta che ogni dado stia in una composizione: tre righe composte, oppure tre colonne, risolvono lo schema da sole.']}
 ];
 const TIPBY=k=>(TIPC.find(c=>c.k===k)||{t:[]}).t;
+/* consigli con il like (doppio tocco a fine partita): escono un po' più spesso */
+const TLK='nonet.tiplike';
+function tipLikes(){try{const a=JSON.parse(localStorage.getItem(TLK)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function tpick(a){const L=new Set(tipLikes()),w=a.map(t=>L.has(t)?1.8:1);let r=Math.random()*w.reduce((x,y)=>x+y,0);for(let i=0;i<a.length;i++){r-=w[i];if(r<=0)return a[i]}return a[a.length-1]}
+function tipLike(el){const t=el.dataset.tip;let L=tipLikes();const on=!L.includes(t);L=on?[...L,t]:L.filter(x=>x!==t);try{localStorage.setItem(TLK,JSON.stringify(L))}catch(e){}
+  el.classList.toggle('liked',on);try{SFX.click()}catch(e){}
+  if(on){const h=el.querySelector('.etl');h&&h.animate([{transform:'scale(.3)'},{transform:'scale(1.35)',offset:.5},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,.9,.3,1.2)'})}}
+function tipBind(el,tip){if(!el)return;el.dataset.tip=tip;el.classList.toggle('liked',tipLikes().includes(tip));let lt=0;
+  el.addEventListener('pointerup',()=>{const n=performance.now();if(n-lt<340){lt=0;tipLike(el)}else lt=n});
+  el.addEventListener('dblclick',e=>e.preventDefault())}
 /* consiglio a fine partita, scelto guardando come è andata */
 function endTip(w){
   /* fuori dalla partita contro il Re dei dadi: un consiglio generale o della modalità che si è giocata */
-  if(MODE==='chal'&&CH&&CH.daily)return pick(TIPBY('day'));
-  if(MODE==='chal')return pick([...TIPBY('tt'),...TIPBY('tt'),...TIPBY('pts')]);
-  if(MODE!=='cpu')return pick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus'),...TIPBY('sup'),...TIPBY('oro')]);
+  if(MODE==='chal'&&CH&&CH.daily)return tpick(TIPBY('day'));
+  if(MODE==='chal')return tpick([...TIPBY('tt'),...TIPBY('tt'),...TIPBY('pts')]);
+  if(MODE!=='cpu')return tpick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus'),...TIPBY('sup'),...TIPBY('oro')]);
   const k=S.kby[0]||0, used=S.pow&&S.pow[0]?Object.keys(S.pow[0]).length:0, unl=Object.keys(S.unl[0]||{}).length;
   if(w!==0&&k===0)return 'Non hai creato grigi: fondere due complementari dà un dado che vale la sua cifra per tre e fa da jolly.';
   if(w!==0&&unl===0)return 'Non hai sbloccato secondari: una fusione presto ti dà nuovi colori e una Super.';
   if(unl>0&&used===0)return 'Avevi Super da usare: ognuna si aggiunge alla tua mossa, non la sostituisce.';
-  return pick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus'),...TIPBY('sup'),...TIPBY('oro'),...TIPBY('cpu')]);
+  return tpick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus'),...TIPBY('sup'),...TIPBY('oro'),...TIPBY('cpu')]);
 }
 /* pagina del compendio, divisa per argomenti */
 function renderTips(){
