@@ -2296,6 +2296,11 @@ html body #app#app #sbx#sbx>.sbp{background:transparent!important;box-shadow:non
 html body.sb:not(.chal) #app#app #sbx .sd::after,html body.sb:not(.chal) #app#app #pn1#pn1::after,html body.sb:not(.chal) #app#app #lab1#lab1::after{display:none!important}
 .cardG{position:fixed;z-index:-1;display:none;pointer-events:none;background:var(--gnoise),var(--glass)}
 .cardG.on{display:block}
+/* Enneade: pulsantino «Regole» nella descrizione */
+.dyrl{appearance:none;border:0;margin:0 0 0 4px;padding:3px 10px;border-radius:999px;font:inherit;font-size:.86em;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--ink) 11%,transparent);cursor:pointer;vertical-align:baseline;-webkit-tap-highlight-color:transparent}
+.dyrl:active{transform:scale(.94);background:color-mix(in srgb,var(--ink) 18%,transparent)}
+#dyrov .cbr span small{display:block}
+html body #dyrov .body :is(.cbi,.cbn){white-space:normal!important;overflow:visible!important;text-overflow:clip!important;-webkit-line-clamp:unset!important;display:block!important;line-height:1.4}
 /* alloggiamenti della griglia: nove incavi di vetro sotto i dadi, visibili quando un dado scorre o arriva */
 #gslot{position:absolute;z-index:0;display:grid;box-sizing:border-box;pointer-events:none;transition:opacity .25s ease}
 /* stessa conca del posto vuoto nel laboratorio: ombra che sfuma dall'alto, luce che risale dal basso */
@@ -3680,6 +3685,21 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
   <span class="mi-ic" id="miIc" aria-hidden="true"></span><h2 id="miT"></h2>
   <ol class="mi-l" id="miL"></ol>
   <div class="mi-b"><button type="button" class="big sec" id="miRules">Regole</button><button type="button" class="big" id="miGo">Gioca</button></div>
+</div></div>
+<div class="ov" id="dyrov"><div class="sheet" role="dialog" aria-label="Come si gioca a Enneade">
+  <header><button class="ib bk" data-back aria-label="Indietro" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Enneade</h2><button class="ib" data-close aria-label="Chiudi">✕</button></header>
+  <div class="body cb">
+    <p class="cbi">Un rompicapo al giorno. Fai scorrere righe e colonne finché ogni dado sta in almeno una composizione, in riga o in colonna.</p>
+    <h3>Mosse <small>solo scorrimenti</small></h3>
+    <p class="cbn">Ogni scorrimento sposta i tre dadi di una riga o di una colonna di un posto: quello che esce da un lato rientra dall'altro. Niente laboratorio, niente fusioni.</p>
+    <h3>Valgono <small>in riga o in colonna</small></h3>
+    <div class="cbgrp"><div class="cbr"><div class="ex" data-ex="R4 Y4 B4"></div><span>Tris di primari<small>Rosso, giallo e blu con lo stesso numero</small></span></div><div class="cbr"><div class="ex" data-ex="O4 G4 V4"></div><span>Tris di secondari<small>Arancione, verde e viola con lo stesso numero</small></span></div><div class="cbr"><div class="ex" data-ex="B2 B3 B4"></div><span>Scala<small>Stesso colore, numeri in fila nell'ordine: in su o in giù</small></span></div></div>
+    <h3>Non valgono</h3>
+    <div class="cbgrp"><div class="cbr"><div class="ex" data-ex="R2 Y2 O2"></div><span>Tris cromatico<small>In Enneade non conta</small></span></div><div class="cbr"><div class="ex" data-ex="B3 B2 B4"></div><span>Scala fuori ordine<small>I numeri devono essere in fila</small></span></div></div>
+    <h3>Mosse e stelle</h3>
+    <p class="cbn">I dadi già dentro una composizione hanno il bordo chiaro. Il numero in alto è il minimo di mosse per finire: tre stelle con il minimo, due con una mossa in più, una con due. Poi le mosse finiscono, ma puoi ricominciare gratis quante volte vuoi.</p>
+    <button class="big" data-close>Gioca</button>
+  </div>
 </div></div>
 <div class="ov" id="tipsov"><div class="sheet" role="dialog" aria-label="Consigli">
   <header><button class="ib bk" data-back aria-label="Indietro" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Consigli</h2><button class="ib" data-close aria-label="Chiudi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>
@@ -5971,7 +5991,11 @@ async function startDaily(){
   z.start={g:z.g};
   CH={daily:true,z,lvl:0,lives:3,best:0,earn:0,N:1,T:1,left:1,run:false,moves:0,states:[]};
   dyLevel(true);
+  /* la prima volta le regole si mostrano da sole, prima di cominciare (dopo l'arrivo dei dadi) */
+  try{if(!localStorage.getItem('nonet.dyrules1')){localStorage.setItem('nonet.dyrules1','1');const g0=GEN;setTimeout(()=>{if(g0===GEN&&MODE==='chal'&&CH&&CH.daily)dyRules()},1300)}}catch(e){}
 }
+function dyRules(){try{SFX.click()}catch(e){}openOv('dyrov');const b=$('dyrov').querySelector('.body');if(b)b.scrollTop=0}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.dyrl')){e.stopPropagation();dyRules()}},true);
 function dyLevel(deal){
   dyLoad(CH.z.start);
   CH.moves=0;CH.out=false;CH.states=[dyState()];CH.start=clone(S);CH.goal={id:'day',txt:'Componi tutti i dadi',ok:()=>false};
@@ -6011,7 +6035,7 @@ function dyHud(){
   z.querySelector('.tm').innerHTML='';
   /* sotto: fino a quando restano queste stelle; la barra si consuma con le mosse, come il tempo nelle sfide */
   {const mx=dyMax(),m=CH.moves;
-   z.querySelector('.mt').textContent='Ogni dado in un tris o in una scala.';
+   {const mt=z.querySelector('.mt');if(!mt.querySelector('.dyrl'))mt.innerHTML='Ogni dado in un tris o in una scala. <button type="button" class="dyrl" aria-label="Regole di Enneade">Regole</button>'}
    z.querySelector('.tb i').style.width=Math.max(0,(mx-m)/mx*100)+'%'}
   const mv=z.querySelector('.mv');if(mv)mv.innerHTML='';
   const q=z.querySelector('.dq');if(q){q.innerHTML='';q.hidden=true}
@@ -7604,7 +7628,7 @@ const NAVP={};
 /* nei pannelli a scheda la schermata di sotto resta visibile: basta "Chiudi" in fondo (o un tocco fuori), niente freccia indietro */
 function setBack(id){const b=$(id).querySelector('[data-back]');if(b)b.hidden=!NAVP[id]||!$(id).classList.contains('page')}
 /* tocco fuori dal pannello (sullo sfondo scurito): si chiude */
-document.addEventListener('click',ev=>{const o=ev.target;if(!o.classList||!o.classList.contains('ov')||!o.classList.contains('show'))return;if(!['setov','rules','combo','logov','menu','modeov','tipsov'].includes(o.id))return;try{SFX.click()}catch(e){}o.classList.remove('show')});
+document.addEventListener('click',ev=>{const o=ev.target;if(!o.classList||!o.classList.contains('ov')||!o.classList.contains('show'))return;if(!['setov','rules','combo','logov','menu','modeov','tipsov','dyrov'].includes(o.id))return;try{SFX.click()}catch(e){}o.classList.remove('show')});
 /* un pannello a scheda si apre sopra la schermata da cui lo apri, che resta visibile sotto; chiudendolo (Chiudi o Indietro) si torna lì senza salti */
 function openFrom(id,parent){const sheet=!$(id).classList.contains('page');if(!sheet)closeOv(parent);openOv(id);NAVP[id]=parent;setBack(id)}
 function closeAll(){document.querySelectorAll('.ov.show').forEach(o=>o.classList.remove('show'))}
@@ -8395,7 +8419,7 @@ $('endCopy').onclick=()=>shareText(shareGame());
 /* pannelli a scheda: alla chiusura (Chiudi, ✕ o tocco fuori) restano visibili il tempo di scendere e sfumare */
 document.addEventListener('click',ev=>{const t=ev.target;if(!t||!t.closest)return;
   let ov=null;const c=t.closest('[data-close]');if(c)ov=c.closest('.ov');
-  else if(t.classList&&t.classList.contains('ov')&&['setov','rules','combo','logov','menu','modeov','tipsov'].includes(t.id))ov=t;
+  else if(t.classList&&t.classList.contains('ov')&&['setov','rules','combo','logov','menu','modeov','tipsov','dyrov'].includes(t.id))ov=t;
   if(!ov||ov.classList.contains('page')||!ov.classList.contains('show'))return;
   clearTimeout(ov._shT);ov.classList.add('shout');
   const end=e=>{if(e&&e.target!==ov)return;ov.removeEventListener('animationend',end);clearTimeout(ov._shT);ov.classList.remove('shout')};
@@ -8495,7 +8519,7 @@ function nhDraw(prev){
     if(cells[i])g.replaceChild(e,cells[i]);else g.appendChild(e);
     if(prev)e.animate([{transform:'scale(.6)',opacity:0},{transform:'scale(1.06)',opacity:1,offset:.7},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.3,1.4,.5,1)'});
   });
-  if(NH.ds.empty)nhGh(g);else [...g.children].forEach(c=>{if(!c.classList.contains('empty'))c.classList.add('nhg')});
+  if(NH.ds.empty)nhGh(g,NH.cid);else [...g.children].forEach(c=>{if(!c.classList.contains('empty'))c.classList.add('nhg')});
 }
 /* ogni modalità ha la sua griglia in vetrina (dadi e colori diversi), che riprende da dove era rimasta */
 NH.st={};
@@ -8505,14 +8529,20 @@ function nhPrev(id){
   try{
     if(id==='hHero'||id==='hDuoS'){const o=readSave(id==='hHero'?'cpu':'two');if(o&&o.s&&o.s.grid&&!o.s.over)return cp(o.s.grid)}
     if((id==='hChalS'||id==='hDayS')&&MODE==='chal'&&typeof CH!=='undefined'&&CH&&!!CH.daily===(id==='hDayS')&&S&&S.grid&&!S.over&&!CH.out)return cp(S.grid);
+    /* Enneade: lo schema di oggi; The Time: il livello lasciato a metà */
+    if(id==='hDayS'){const z=dyCached(dyKey());if(z&&Array.isArray(z.g)&&z.g.length===9)return cp(z.g.map(x=>x?{c:x[0],v:+x[1]}:null))}
+    if(id==='hChalS'){const o=chReadSave(),p=o&&o.pz,gr=p&&((p.cur&&p.cur.grid)||(p.s&&p.s.grid));if(Array.isArray(gr)&&gr.length===9)return cp(gr)}
   }catch(e){}
   return E();
 }
 function nhSt(id){return {ds:nhPrev(id),dp:0,dseen:{}}}
 /* griglia di attesa: dadi normali, trasparenti */
-function nhGh(g){
-  if(!NH.ghc){const C=['R','Y','B','O','G','V'];NH.ghc=[...Array(9)].map(()=>({c:C[Math.floor(Math.random()*6)],v:1+Math.floor(Math.random()*6)}))}
-  [...g.children].forEach((cell,i)=>{if(!cell.classList.contains('empty'))return;const e=dieEl(NH.ghc[i],'x');e.classList.remove('tick');e.classList.add('nhg');g.replaceChild(e,cell)});
+/* ogni modalità ha la sua: dadi e numeri diversi da una scheda all'altra */
+function nhGh(g,id){
+  NH.ghm=NH.ghm||{};const k=id||'x';
+  if(!NH.ghm[k]){const C=['R','Y','B','O','G','V'];let t;do{t=[...Array(9)].map(()=>({c:C[Math.floor(Math.random()*6)],v:1+Math.floor(Math.random()*6)}))}while(Object.values(NH.ghm).some(o=>o.every((d,i)=>d.c===t[i].c)));NH.ghm[k]=t}
+  const gh=NH.ghm[k];
+  [...g.children].forEach((cell,i)=>{if(!cell.classList.contains('empty'))return;const e=dieEl(gh[i],'x');e.classList.remove('tick');e.classList.add('nhg');g.replaceChild(e,cell)});
 }
 function nhUse(id){
   if(NH.cid)NH.st[NH.cid]={ds:NH.ds,dp:NH.dp,dseen:NH.dseen};
@@ -8521,7 +8551,7 @@ function nhUse(id){
 /* la griglia di un'altra modalità, ferma, per vederla arrivare mentre si scorre */
 function nhGhostGrid(id){
   const g=$('dgrid'),c=g.cloneNode(false);c.removeAttribute('id');c.classList.add('nh-gnext');c.setAttribute('aria-hidden','true');
-  const pv=nhSt(id).ds;pv.grid.forEach(d=>{const e=dieEl(d,'x');e.classList.remove('tick');c.appendChild(e)});if(pv.empty)nhGh(c);else [...c.children].forEach(x=>{if(!x.classList.contains('empty'))x.classList.add('nhg')});
+  const pv=nhSt(id).ds;pv.grid.forEach(d=>{const e=dieEl(d,'x');e.classList.remove('tick');c.appendChild(e)});if(pv.empty)nhGh(c,id);else [...c.children].forEach(x=>{if(!x.classList.contains('empty'))x.classList.add('nhg')});
   $('nh').insertBefore(c,g.nextSibling);return c;
 }
 /* se una mossa della vetrina è a metà quando si inizia a scorrere, la chiudo subito: i dadi vanno al loro posto, niente resta sospeso */
