@@ -3690,7 +3690,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
   <div class="body cb">
     <p class="cbi">Tre dadi in fila, in griglia o nel laboratorio.</p>
     <h3>Tris <small>stesso numero</small></h3>
-    <div class="cbgrp"><div class="cbr"><div class="ex" data-ex="R4 Y4 B4"></div><span>Tre primari</span><b>6</b></div><div class="cbr"><div class="ex" data-ex="O4 G4 V4"></div><span>Tre secondari</span><b>12</b></div><div class="cbr"><div class="ex" data-ex="R2 Y2 O2"></div><span>Rosso, giallo e arancione</span><b>8</b></div><div class="cbr"><div class="ex" data-ex="B2 Y2 G2"></div><span>Blu, giallo e verde</span><b>8</b></div><div class="cbr"><div class="ex" data-ex="R2 B2 V2"></div><span>Rosso, blu e viola</span><b>8</b></div></div>
+    <div class="cbgrp"><div class="cbr"><div class="ex" data-ex="R4 Y4 B4"></div><span>Tre primari</span><b>6</b></div><div class="cbr"><div class="ex" data-ex="O4 G4 V4"></div><span>Tre secondari</span><b>12</b></div><div class="cbr"><div class="ex" data-ex="R2 Y2 O2"></div><span>Tris cromatico<small>Rosso, giallo e arancione</small></span><b>8</b></div><div class="cbr"><div class="ex" data-ex="B2 Y2 G2"></div><span>Tris cromatico<small>Blu, giallo e verde</small></span><b>8</b></div><div class="cbr"><div class="ex" data-ex="R2 B2 V2"></div><span>Tris cromatico<small>Rosso, blu e viola</small></span><b>8</b></div></div>
     <h3>Scala <small>stesso colore, numeri in fila</small></h3>
     <div class="cbgrp"><div class="cbr"><div class="ex" data-ex="B2 B3 B4"></div><span>Tre primari</span><b>6</b></div><div class="cbr"><div class="ex" data-ex="G5 G4 G3"></div><span>Tre secondari</span><b>12</b></div></div>
     <h3>Grigio <small>jolly per qualsiasi colore</small></h3>
@@ -3711,7 +3711,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
     <section class="rs"><div class="rh"><span class="rn">2</span><h3>Combinazioni</h3></div>
       <div class="cbr"><div class="ex" data-ex="R4 Y4 B4"></div><span>Tris<small>Stesso numero, colori diversi</small></span><b>12</b></div>
       <div class="cbr"><div class="ex" data-ex="O4 G4 V4"></div><span>Tris di secondari</span><b>24</b></div>
-      <div class="cbr"><div class="ex" data-ex="R2 Y2 O2"></div><span>Tris misto</span><b>8</b></div>
+      <div class="cbr"><div class="ex" data-ex="R2 Y2 O2"></div><span>Tris cromatico<small>Due primari e il secondario che formano insieme</small></span><b>8</b></div>
       <div class="cbr"><div class="ex" data-ex="B2 B3 B4"></div><span>Scala<small>Stesso colore, numeri in fila</small></span><b>9</b></div>
       <div class="rpts"><span><i style="--c:#F25C5C"></i><em>Primario</em><b>×1</b></span><span><i style="--c:#F58B3D"></i><em>Secondario</em><b>×2</b></span><span><i style="--c:#7E7E86"></i><em>Grigio</em><b>×3</b></span><span><i style="--c:#D8BF86"></i><em>Oro</em><b>×10</b></span></div>
       <p class="rm">Ogni dado vale la sua cifra moltiplicata per il suo colore. Dopo una combinazione i dadi spariscono e la griglia si riempie con dadi nuovi.</p>
@@ -4154,7 +4154,7 @@ function keepable(s,p,c,ej){
   return !!s.unl[p][c];
 }
 /* combinazione di 3 dadi; ok = il giocatore può usare secondari e Complementary.
-   Tris per colore: solo primari (R Y B), solo secondari (O G V) o misto (due primari + il secondario che formano).
+   Tris per colore: solo primari (R Y B), solo secondari (O G V) o cromatico (due primari + il secondario che formano).
    Il Complementary fa da jolly con tutti i colori: vale come il colore che serve, tiene il suo numero. */
 const TRIS=['BRY','GOV','ORY','BGY','BRV'];
 function trisOk(nw){
@@ -5199,7 +5199,7 @@ function chEq(L){
   return {e:1+rnd(10),T:L<=40?60:30};
 }
 const chT=n=>n===1?60:n===2?90:120;
-/* che tipo di combinazione è: tris di primari / secondari / misto, scala; con o senza grigio */
+/* che tipo di combinazione è: tris di primari / secondari / cromatico, scala; con o senza grigio */
 function chKind(d3){
   const nums=d3.map(d=>d.v), nw=d3.map(d=>d.c).filter(c=>c!=='K'&&c!=='W');
   const k=d3.some(d=>d.c==='K');
@@ -5225,7 +5225,7 @@ const CHGOALS=[
   {id:'any',lv:[1,3],txt:'Fai una combinazione',ok:o=>o.pts>0},
   {id:'tp',lv:[1,99],txt:'Fai un tris di primari',ok:o=>o.t.has('tp')},
   {id:'ts',lv:[2,99],txt:'Fai un tris di secondari',ok:o=>o.t.has('ts')},
-  {id:'tm',lv:[2,99],txt:'Fai un tris misto',ok:o=>o.t.has('tm')},
+  {id:'tm',lv:[2,99],txt:'Fai un tris cromatico',ok:o=>o.t.has('tm')},
   {id:'sc',lv:[1,99],txt:'Fai una scala',ok:o=>o.t.has('sc')},
   {id:'lab',lv:[3,99],txt:'Fai una combinazione nel laboratorio',ok:o=>o.lab},
   {id:'k',lv:[4,99],txt:'Usa il grigio in una combinazione',ok:o=>o.k},
@@ -5287,7 +5287,7 @@ function chGenerate(lvl){
       if(lvl<g.lv[0]||lvl>g.lv[1])continue;
       if(g.id==='pts'){
         const at=R[N-1].reduce((m,x)=>x.o.pts>m.o.pts?x:m,{o:{pts:0}});
-        if(!before.length&&R[N-1].every(x=>x.o.pts>=at.o.pts)&&at.o.pts>=14)cand.push({id:'pts',txt:`Fai almeno ${at.o.pts} punti`,ok:o=>o.pts>=at.o.pts,sol:at.path});
+        if(!before.length&&R[N-1].every(x=>x.o.pts>=at.o.pts)&&at.o.pts>=14)cand.push({id:'pts',need:at.o.pts,txt:`Fai almeno ${at.o.pts} punti`,ok:o=>o.pts>=at.o.pts,sol:at.path});
         continue;
       }
       /* livello pulito: entro le mosse date, OGNI combinazione possibile rispetta la richiesta
@@ -5439,17 +5439,36 @@ function chStats(){try{const o=JSON.parse(localStorage.getItem(CHST)||'null');re
 function startChal(res){
   DYD=null;musTheme('chal');
   ac();GEN++;BUSY=false;SENSEI=false;MODE='chal';HOLD=false;
-  CH={lvl:res?res.lvl:1,lives:res?res.lives:3,best:chBest(),earn:res&&res.earn||0};
+  CH={lvl:res?res.lvl:1,lives:res?res.lives:3,best:chBest(),earn:res&&res.earn||0,pz:res&&res.pz||null};
   const h=$('home');if(h.classList.contains('show')){h.classList.add('out');setTimeout(()=>{h.classList.remove('show','out')},280)}
   closeAll();chLevel();
 }
+/* salvataggio della sfida: oltre a livello e vite, la griglia del livello in corso, l'obiettivo e il tempo rimasto.
+   Uscendo e rientrando si ritrova lo stesso identico livello (niente cambio di livello "gratis") */
+function chSaveNow(){
+  if(!CH||CH.daily||CH.tut||MODE!=='chal'||!CH.start||!CH.goal)return;
+  {const cur=(!BUSY&&S&&!S.over)?{...S,sel:[],last:[],flash:[],fresh:[],hide:null,log:[]}:null;if(cur)CH.pzCur=cur}
+  try{const g=CH.goal;localStorage.setItem(CHS,JSON.stringify({lvl:CH.lvl,lives:CH.lives,earn:CH.earn,t:Date.now(),
+    pz:{lvl:CH.lvl,s:CH.start,cur:CH.pzCur||null,moves:CH.moves||0,N:CH.N,T:CH.T,left:Math.max(0,CH.left),goal:{id:g.id,txt:g.txt,need:g.need,sol:g.sol}}}))}catch(e){}
+}
+function chGoalBack(g){
+  if(!g)return null;
+  if(g.id==='pts'){const n=+g.need||0;return n?{id:'pts',need:n,txt:g.txt,ok:o=>o.pts>=n,sol:g.sol}:null}
+  const b=CHGOALS.find(x=>x.id===g.id);return b?{id:b.id,txt:g.txt||b.txt,ok:b.ok,sol:g.sol}:null;
+}
 function chLevel(){
   clearInterval(CHT);
-  try{localStorage.setItem(CHS,JSON.stringify({lvl:CH.lvl,lives:CH.lives,earn:CH.earn,t:Date.now()}))}catch(e){}
-  const q=chEq(CH.lvl),g=chGenerate(q.e)||chGenerate(Math.max(1,q.e-1))||chGenerate(1);
+  /* livello interrotto: si riprende quello, con il tempo che restava */
+  let pz=CH.pz;CH.pz=null;
+  if(pz&&pz.lvl===CH.lvl&&pz.s&&Array.isArray(pz.s.grid)){const gl=chGoalBack(pz.goal);if(!gl)pz=null;else pz.gl=gl}else pz=null;
+  const q=chEq(CH.lvl),g=pz?{s:clone(pz.s),N:pz.N,goal:pz.gl}:(chGenerate(q.e)||chGenerate(Math.max(1,q.e-1))||chGenerate(1));
   if(!g)return setTimeout(chLevel,50);
-  S=g.s;S.log=[];S.diff=null;PREV.pts=[0,0];PREV.kc=S.kc;
-  CH.N=g.N;CH.goal=g.goal;CH.moves=0;CH.start=clone(S);CH.T=q.T||chT(g.N);CH.left=CH.T;CH.run=false;
+  S=g.s;S.log=[];S.diff=null;
+  CH.N=g.N;CH.goal=g.goal;CH.moves=0;CH.start=clone(S);CH.pzCur=null;
+  /* la griglia esattamente com'era quando si è usciti (mosse già fatte comprese) */
+  if(pz&&pz.cur&&Array.isArray(pz.cur.grid)){S=clone(pz.cur);S.log=[];S.diff=null;S.sel=[];S.last=[];S.flash=new Set();S.fresh=new Set();S.hide=null;S.oPick=null;S.swap=null;CH.moves=pz.moves||0;CH.pzCur=clone(pz.cur)}
+  PREV.pts=[0,0];PREV.kc=S.kc;CH.T=pz&&pz.T||q.T||chT(g.N);CH.left=pz?Math.min(CH.T,Math.max(0,+pz.left||0)):CH.T;CH.run=false;
+  chSaveNow();
   BUSY=true;render();chHud();try{centerGame()}catch(e){}
   const g0=GEN;
   dealIn(false).then(()=>{
@@ -5465,7 +5484,8 @@ function chTimer(){
   const g0=GEN;
   CHT=setInterval(()=>{
     if(g0!==GEN||MODE!=='chal'){clearInterval(CHT);return}
-    const now=performance.now();if(CH.run)CH.left-=(now-last)/1000;last=now;
+    /* app in secondo piano: il tempo resta fermo */
+    const now=performance.now();if(document.hidden){last=now;return}if(CH.run)CH.left-=(now-last)/1000;last=now;chSaveNow();
     {const sec=Math.ceil(CH.left);if(CH.run&&sec!==CH.ls&&sec>0){CH.ls=sec;SFX.tick(sec)}}
     if(CH.left<=0&&!BUSY){CH.left=0;clearInterval(CHT);chFail('Tempo scaduto')}
     chHud();
@@ -5525,7 +5545,7 @@ async function chAfter(p){
   BUSY=false;render();chHud();
 }
 /* spiega cosa è successo, senza rimproverare */
-const CHNAME={tp:'un tris di primari',ts:'un tris di secondari',tm:'un tris misto',sc:'una scala'};
+const CHNAME={tp:'un tris di primari',ts:'un tris di secondari',tm:'un tris cromatico',sc:'una scala'};
 function chWhy(o){
   if(CH.goal.id==='pts')return `${o.pts} punti, ne servivano di più`;
   const made=[...o.t].map(t=>CHNAME[t]).filter(Boolean)[0];
@@ -5634,6 +5654,8 @@ function chRetry(){
   SFX.click();S=clone(CH.start);S.log=[];CH.moves=0;render();chHud();
   [...$('grid').children,...$('d0').children].forEach((e,i)=>e.animate([{opacity:.2,transform:'scale(.85)'},{opacity:1,transform:'none'}],{duration:320,delay:(i%3)*40,easing:'cubic-bezier(.2,.9,.25,1.15)'}));
 }
+/* l'app va in secondo piano o si chiude: la sfida si salva com'è, al secondo */
+addEventListener('visibilitychange',()=>{if(document.hidden&&MODE==='chal')chSaveNow()});addEventListener('pagehide',()=>{if(MODE==='chal')chSaveNow()});
 function chHud(){
   if(MODE!=='chal'||!CH)return;
   if(CH.daily)return dyHud();
