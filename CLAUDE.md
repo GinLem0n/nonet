@@ -65,6 +65,11 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - Un dado scelto si vede **premuto come un tasto**: un filo più piccolo e incassato, senza alone colorato. Vale in laboratorio, in griglia e per il Re (`pressMark()` anima solo il dado appena scelto o lasciato).
 - Per Tinta si tocca un dado: la macchia si vede già nel colore nuovo; ogni altro tocco passa al colore successivo; poi si conferma con il pulsante del laboratorio.
 
+**Dado energia**
+- Un secondario normale con un **gradiente interno** al posto del colore pieno (`d.e`, colori in `ENC`): centro profondo, bordo luminoso. Niente simboli sopra: Gioele ha scartato i fulmini, infantili e didascalici. Chi lo chiude in una combinazione, in griglia o in laboratorio, ricarica la Super di quel colore se l'aveva già usata. Fuso con un altro dado, perde la carica.
+- Appare dopo un rinnovo della griglia, solo del colore di una Super già scarica (di uno dei due giocatori): uno alla volta, mai insieme all'oro, al massimo **due per partita** (`ENMAX`, probabilità `ENP`).
+- C'è dove ci sono le Super: Strategica e Versus.
+
 **Dado d'oro**
 - Appare da solo in griglia dopo un rinnovo, al massimo **due per partita**: il primo tra il 6° e il 13° turno, il secondo 24–35 turni dopo.
 - Fa da jolly **solo come secondario** e vale ×10.
