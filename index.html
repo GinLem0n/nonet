@@ -1708,16 +1708,26 @@ html:not(#z#z):root body #nh .nh-r1>.nh-id{background:var(--gnoise),var(--glass)
 body:has(#pwbg.on){--sga:.72;--sgr:.38;--sgm:#FFFFFF 6%}
 /* selezione = il dado scende a filo del vetro: un po' più piccolo, senza più ombra sotto né luce sul bordo */
 html body #app .die:is(.sel,.lp,.opa,.prs,.pu0):not(.hole,.hid,.pd0),html body.daily #grid .die.dyok{scale:.94;box-shadow:0 0 calc(var(--d)*.02) 0 rgba(0,0,0,.1),inset 0 0 0 rgba(255,255,255,0)!important;animation:none;filter:brightness(.97)!important;overflow:visible!important}
-/* dado energia: stesso colore e stessi puntini, con sabbia luminosa che scorre dentro (disegnata da enDraw) */
+/* vetro del dado energia: più chiaro del fondo nel tema scuro, più scuro in quello chiaro */
+:root{--enb:rgba(255,255,255,.13)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--enb:rgba(62,62,80,.34)}}
+:root[data-theme="light"]{--enb:rgba(62,62,80,.34)}
+body:has(#pwbg.on){--enb:rgba(255,255,255,.13)}
+/* dado energia: vetro come i dadi in home, con dentro un barlume del colore della Super (disegnato da enDraw) */
+html:not(#z#z) body .die.en:not(.hole,.hid){position:relative;background:var(--gnoise),var(--enb)!important;box-shadow:none!important}
+/* bordo: lo stesso filo dei dadi di vetro in home quando la luce ci passa sopra, con un velo di tinta negli angoli */
+html:not(#z#z) body .die.en:not(.hole,.hid)::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:1;border-radius:inherit;padding:1.3px;pointer-events:none;filter:none;background:linear-gradient(140deg,color-mix(in srgb,var(--c) 45%,var(--rimA)) 0%,var(--rimC) 40%,var(--rimC) 60%,color-mix(in srgb,var(--c) 35%,var(--rimB)) 100%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .die>canvas.ens{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
-html body .die.en:not(.hole,.hid){position:relative}
-html body .die.en .pip{position:relative;z-index:1;box-shadow:0 0 calc(var(--d)*.05) rgba(60,20,60,.22)}
+html body .die.en .pip{position:relative;z-index:1;box-shadow:0 0 calc(var(--d)*.045) rgba(0,0,0,.28)}
 html body .die:is(.hole,.hid)>canvas.ens{display:none}
-/* misura, ombra e luce cambiano insieme, con lo stesso tempo: già quando il dito tocca il dado (.prs) */
-html body #app :is(#d0,#d1,#grid)>.die{transition:transform .24s cubic-bezier(.2,.8,.2,1),scale .12s ease-out,box-shadow .12s ease-out,filter .12s ease-out}
+/* il gesto di un tasto: il dado va giù oltre il punto d'arrivo e torna un poco in fuori; ombra e luce partono insieme alla misura: già quando il dito tocca il dado (.prs) */
+html body #app :is(#d0,#d1,#grid)>.die{transition:transform .24s cubic-bezier(.2,.8,.2,1),scale .3s cubic-bezier(.2,3,.5,1),box-shadow .13s ease-out,filter .13s ease-out}
 html body #app :is(#d0,#d1,#grid)>.die:is(.pd0,.pu0){transition:none}
 html body #app .die.pd0{box-shadow:0 calc(var(--d)*.06) calc(var(--d)*.16) calc(var(--d)*-.04) rgba(0,0,0,.22),inset 0 calc(var(--d)*.03) 0 rgba(255,255,255,.22)!important}
 html body #app .die.prs:active{transform:none}
+/* sotto un dado scelto la buca della griglia non si vede: il dado sta a filo, non incassato */
+#gslot>i{transition:opacity .13s ease-out}
+#gslot>i.pr{opacity:0}
 :root{--wfill:rgba(19,19,22,.085);--wsh:rgba(0,0,0,.24);--wsh2:rgba(0,0,0,.1);--wlip:rgba(255,255,255,1)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wfill:rgba(0,0,0,.26);--wsh:rgba(0,0,0,.6);--wsh2:rgba(0,0,0,.3);--wlip:rgba(255,255,255,.09)}}
 :root[data-theme="dark"]{--wfill:rgba(0,0,0,.26);--wsh:rgba(0,0,0,.6);--wsh2:rgba(0,0,0,.3);--wlip:rgba(255,255,255,.09)}
@@ -2936,15 +2946,15 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
         <li>Quando crei un secondario con una fusione, quel colore è <b>sbloccato</b>: da allora puoi anche pescarlo.</li>
         <li>In griglia ne basta uno sbloccato per usare tutti i secondari nelle combinazioni.</li>
         <li>In <b>Strategica</b> e in <b>Versus</b> ogni secondario sbloccato ti dà una <b>Super</b>: una mossa speciale che si usa nel tuo turno, <b>in aggiunta</b> alla mossa normale. Dopo l’uso si scarica; si ricarica ogni volta che ricrei quel secondario, oppure con un <b>dado energia</b>.</li>
-        <li>Il <b>dado energia</b> ha dentro una sabbia colorata in movimento. È raro: compare in griglia dopo una combinazione, al massimo due volte a partita. Vale come un dado normale, ma chi lo chiude in una combinazione <b>ricarica la Super</b> di quel colore, se l’aveva già usata.</li>
+        <li>Il <b>dado energia</b> è di vetro, con dentro un barlume che pulsa del colore della Super. È raro: compare in griglia dopo una combinazione, al massimo due volte a partita. Vale come un dado normale, ma chi lo chiude in una combinazione <b>ricarica la Super</b> di quel colore, se l’aveva già usata.</li>
         <li>Le Super stanno <b>dietro il laboratorio</b>: scorri il laboratorio di lato (o tocca i puntini), scegli una Super e conferma con il pulsante a destra.</li>
       </ul>
       <ul class="rpw">
         <li><i class="gpw" data-pw="O" style="--c:#F58B3D"></i><span><b>Arancione · Mescola</b>Rilanci i numeri di una riga o colonna della griglia: i colori restano, il dado d’oro non cambia.</span></li>
         <li><i class="gpw" data-pw="G" style="--c:#1FBFA2"></i><span><b>Verde · Scambio</b>Scambi un tuo dado con uno del laboratorio avversario.</span></li>
-        <li><i class="gpw" data-pw="V" style="--c:#9F7AEA"></i><span><b>Viola · Tinta</b>Scegli un dado rosso, giallo o blu della griglia: lui e tutti i dadi dello stesso colore che si toccano diventano del colore primario che vuoi. I numeri restano.</span></li>
+        <li><i class="gpw" data-pw="V" style="--c:#9F7AEA"></i><span><b>Viola · Tinta</b>Cambi colore a <b>tutta una macchia</b>: tutti i dadi rossi, gialli o blu attaccati tra loro, anche in catena, che siano due o sei. Di lato o in verticale, non in diagonale. I numeri restano.</span></li>
       </ul>
-      <p class="rm">Per lo Scambio, dopo aver attivato la Super verde tocca un tuo dado e uno dell’avversario, poi conferma. Per la Tinta tocca un dado della griglia e ritoccalo per cambiare colore. Non puoi dare un secondario a chi non l’ha ancora sbloccato.</p>
+      <p class="rm">Per lo Scambio, dopo aver attivato la Super verde tocca un tuo dado e uno dell’avversario, poi conferma. Per la Tinta tocca un dado qualsiasi della macchia: si colora tutta. Ritoccala per far girare i colori. Non puoi dare un secondario a chi non l’ha ancora sbloccato.</p>
     </section>
     <section class="rs"><div class="rh"><span class="rn">7</span><h3>Il dado d’oro</h3></div>
       <p>Solo in Strategica. Arriva da solo, in un punto a caso della griglia, quando si riempie dopo una combinazione: uno alla volta, al massimo due a partita.</p>
@@ -3438,7 +3448,7 @@ function refill(s,holes,nosp){
     if(s.goldAt.length&&(s.tn|0)>=s.goldAt[0]){s.goldAt=s.goldAt.slice(1);const i=placed[rnd(placed.length)],old=s.grid[i];if(old&&old.c!=='K')s.bagP.push(old.c);s.grid[i]={c:'D',v:roll()};s.goldNew=i}
   }
 
-  /* dado energia: un secondario normale, con la sabbia viva dentro. Chi lo chiude in una combinazione ricarica la Super di quel colore.
+  /* dado energia: un secondario normale, fatto di vetro con un barlume dentro. Chi lo chiude in una combinazione ricarica la Super di quel colore.
      Raro: al massimo ENMAX a partita, uno alla volta, mai insieme all'oro, e solo del colore di una Super già scarica (di uno dei due) */
   if(powOn()&&placed.length&&(s.enN|0)<ENMAX&&(s.tn|0)>=(s.enAt|0)&&Math.random()<ENP&&!s.grid.some(d=>d&&(d.c==='D'||d.e))&&!s.lab.some(l=>l.some(d=>d&&d.e))){
     const ks=SEC.filter(k=>s.bagP.includes(k)&&[0,1].some(q=>s.unl[q][k]&&s.pow&&s.pow[q]&&s.pow[q][k]));
@@ -3532,7 +3542,7 @@ const lu=(n,cls)=>`<svg${cls?` class="${cls}"`:''} viewBox="0 0 24 24" fill="non
 const POW={
   O:{n:'Mescola',t:'Rilanci i numeri di una riga o colonna della griglia.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5A8 8 0 1 1 17.6 6.3"/><path d="M18.5 3.2v4.6h-4.6"/></svg>'},
   G:{n:'Scambio',t:'Scambi un tuo dado con uno del laboratorio avversario.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15.5"/><path d="M15.5 4l4 4-4 4"/><path d="M20 16H4.5"/><path d="M8.5 12l-4 4 4 4"/></svg>'},
-  V:{n:'Tinta',t:'Cambia colore a un dado primario della griglia e a quelli uguali che lo toccano.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6c3 3.4 5.8 6.900 5.800 10.300a5.800 5.800 0 0 1-11.600 0c0-3.400 2.800-6.900 5.800-10.300z"/><path d="M9.600 14.500a2.500 2.500 0 0 0 2 2.300"/></svg>'}
+  V:{n:'Tinta',t:'Cambia colore a tutta una macchia: i dadi dello stesso colore primario che si toccano.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.7 4.1 6.8 7.9 6.8 11.3a6.8 6.8 0 0 1-13.6 0c0-3.4 3.1-7.2 6.8-11.3z"/></svg>'}
 };
 let PWF=0;
 /* colore della Super attiva sullo sfondo */
@@ -3763,26 +3773,23 @@ function cpuPickLvl(s,p,lvl){
 /* Zen e Lampo: Re medio; Strategica: Re forte; partita guidata: Re gentile */
 function cpuPick(s,p){return cpuPickLvl(s,p,S.im?'easy':(S.diff||DIFF)==='hard'?'hard':'normal')}
 /* ---------- Disegno ---------- */
-/* ---------- dado energia: sabbia viva ----------
-   Sotto, tre macchie di colore larghe e sfumate che si spostano piano; sopra, granelli finissimi portati da una corrente senza vortici fissi.
+/* ---------- dado energia: il barlume nel vetro ----------
+   Una luce del colore della Super da ricaricare, un po' più piccola del dado: più viva al centro, lascia vedere il vetro negli angoli, vaga piano e pulsa appena.
    Lo stato è uno per colore e segue l'orologio: se la griglia viene ridisegnata il movimento continua da dov'era.
    Il ciclo gira a 30 fotogrammi, si ferma se non ci sono dadi energia e resta in pausa quando il gioco non si vede. */
-const ENC={O:['#F2603A','#FFD069','#FF8F7A'],G:['#1093B4','#8CF5B4','#2FD6C4'],V:['#6A5AF0','#F7A8F2','#8FA0FF']};
-const ENS=192,ENG=1100,ENST={};let ENR=0,ENL=0;
+/* cuore chiaro e colore pieno del barlume */
+const ENC={O:['#FFC48A','#FF7F1F'],G:['#8FF5DC','#0FCBA6'],V:['#D3BBFF','#8D55FF']};
+const ENS=256,ENST={};let ENR=0,ENL=0;
 const enRGB=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
-function enState(c){return ENST[c]||(ENST[c]={t:Math.random()*60,g:Array.from({length:ENG},(_,i)=>({x:Math.random(),y:Math.random(),s:1+Math.random()*.9,k:i%12<5?1:i%12<8?2:i%12<11?0:3,a:.16+Math.random()*.34}))})}
-function enStep(c,dt){const s=enState(c);s.t+=dt;const t=s.t;
-  for(const g of s.g){const X=g.x*6.283,Y=g.y*6.283;
-    /* campo periodico: i granelli che escono da un lato rientrano dall'altro senza salti di direzione */
-    const vx=Math.cos(Y+t*.31)+.6*Math.cos(2*Y-X+t*.23),vy=Math.sin(X-t*.27)+.6*Math.sin(2*X-Y-t*.19);
-    g.x=(g.x+vx*dt*.075+1)%1;g.y=(g.y+vy*dt*.075+1)%1}}
-function enDraw(cv){const c=cv.dataset.c,s=enState(c),E=ENC[c],x=cv.getContext('2d'),W=ENS,t=s.t;if(!x)return;
-  x.globalCompositeOperation='source-over';x.fillStyle=COL[c].hex;x.fillRect(0,0,W,W);
-  [[0,.50+.30*Math.cos(t*.37),.52+.30*Math.sin(t*.29),.62],[1,.5+.40*Math.cos(t*.31+2.3),.5+.38*Math.sin(t*.41+1.1),.58],[2,.5+.36*Math.cos(t*.23+4.2),.5+.40*Math.sin(t*.35+3.6),.5]].forEach(([k,a,b,r])=>{
-    const g=x.createRadialGradient(a*W,b*W,0,a*W,b*W,r*W);g.addColorStop(0,enRGB(E[k],.95));g.addColorStop(.45,enRGB(E[k],.5));g.addColorStop(1,enRGB(E[k],0));x.fillStyle=g;x.fillRect(0,0,W,W)});
-  const P=[E[0],E[1],E[2],'#FFFFFF'];for(let k=0;k<4;k++){x.fillStyle=P[k];for(const g of s.g)if(g.k===k){x.globalAlpha=k===3?g.a*.7:g.a;x.fillRect(g.x*W,g.y*W,g.s*1.25,g.s*1.25)}}x.globalAlpha=1;
-  /* la stessa luce sottile sul bordo alto degli altri dadi */
-  if(x.roundRect){x.fillStyle='rgba(255,255,255,.22)';x.beginPath();x.roundRect(0,0,W,W,W*.27);x.roundRect(0,W*.03,W,W,W*.27);x.fill('evenodd')}}
+function enState(c){return ENST[c]||(ENST[c]={t:Math.random()*60})}
+function enStep(c,dt){enState(c).t+=dt}
+function enDraw(cv){const c=cv.dataset.c,t=enState(c).t,E=ENC[c],x=cv.getContext('2d'),W=ENS;if(!x)return;x.clearRect(0,0,W,W);
+  /* respiro: sale in fretta, scende piano */
+  const q=(t/2.3)%1,b=q<.36?.5-.5*Math.cos(q/.36*Math.PI):.5+.5*Math.cos((q-.36)/.64*Math.PI);
+  const px=(.5+.10*Math.cos(t*.83)+.035*Math.cos(t*1.9+1))*W,py=(.5+.10*Math.sin(t*.67+.8)+.035*Math.sin(t*1.6))*W,R=(.50+.04*b)*W,A=.86+.14*b;
+  const spot=(r,st)=>{const g=x.createRadialGradient(px,py,0,px,py,r);st.forEach(([o,h,a])=>g.addColorStop(o,enRGB(h,a*A)));x.fillStyle=g;x.fillRect(0,0,W,W)};
+  spot(R,[[0,E[1],1],[.35,E[1],.9],[.65,E[1],.42],[1,E[1],0]]);
+  spot(R*.6,[[0,E[0],.62],[.45,E[0],.3],[1,E[0],0]])}
 function enLoop(now){ENR=0;const L=document.querySelectorAll('canvas.ens');if(!L.length){ENL=0;return}
   const hm=$('home');if(document.hidden||(hm&&hm.classList.contains('show')&&!document.body.classList.contains('gexit'))||matchMedia('(prefers-reduced-motion:reduce)').matches){ENL=0;setTimeout(enGo,500);return}
   if(now-ENL>=30){const dt=ENL?Math.min(.06,(now-ENL)/1000):.016;ENL=now;new Set([...L].map(c=>c.dataset.c)).forEach(c=>enStep(c,dt));L.forEach(enDraw)}
@@ -3819,11 +3826,11 @@ const IC={
    Il dado nuovo riparte dallo stato di prima (.pd0 = su, .pu0 = giù) e la transizione muove tutto insieme;
    se il dito l'aveva già premuto, riprende dal punto in cui era */
 let PRS=new Set(),FNG=null;
-function pressMark(){const n=new Set(),A=[];for(const h of ['grid','d0','d1'])[...$(h).children].forEach((e,i)=>{const k=h+i,on=e.matches('.sel,.opa');if(on)n.add(k);
+function pressMark(){const n=new Set(),A=[];for(const h of ['grid','d0','d1'])[...$(h).children].forEach((e,i)=>{const k=h+i,on=e.matches('.sel,.opa');if(on)n.add(k);if(h==='grid'&&$('gslot').children[i])$('gslot').children[i].classList.toggle('pr',on);
   if(on===PRS.has(k)||e.matches('.empty,.hid,.flash,.intro,.ch'))return;
-  const held=on&&FNG&&FNG.k===k?Math.min(120,performance.now()-FNG.t):0;if(held>=120)return;
+  const held=on&&FNG&&FNG.k===k?Math.min(300,performance.now()-FNG.t):0;if(held>=300)return;
   const c=on?'pd0':'pu0';e.classList.remove('prs');e.classList.add(c);if(held)e.style.transitionDelay=-held+'ms';A.push([e,c])});
-  PRS=n;if(!A.length)return;void $('grid').offsetWidth;A.forEach(([e])=>getComputedStyle(e).scale);A.forEach(([e,c])=>e.classList.remove(c));setTimeout(()=>A.forEach(([e])=>e.style.transitionDelay=''),160)}
+  PRS=n;if(!A.length)return;void $('grid').offsetWidth;A.forEach(([e])=>getComputedStyle(e).scale);A.forEach(([e,c])=>e.classList.remove(c));setTimeout(()=>A.forEach(([e])=>e.style.transitionDelay=''),340)}
 document.addEventListener('pointerdown',ev=>{const e=ev.target.closest&&ev.target.closest('#d0>.die,#d1>.die');if(!e||e.matches('.empty,.hid,.hole'))return;
   e.classList.add('prs');FNG={k:e.parentNode.id+[...e.parentNode.children].indexOf(e),t:performance.now(),e}},true);
 /* il tocco (click) arriva subito dopo il dito alzato: il dado resta giù fin lì, così non rimbalza */
@@ -4002,7 +4009,7 @@ function glowPaint(){
   /* scatola girata di 180° (a due, turno del secondo giocatore): le coordinate del gradiente vanno specchiate */
   const rot=T=>{for(let e=T;e&&e!==document.body;e=e.parentElement){const r=e.style.rotate||getComputedStyle(e).rotate;if(r&&/^180deg|^-180deg/.test(r))return true}return false};
   const paint=(dice,T,R)=>{if(!T)return;const fl=!R&&rot(T);if(!R)R=T.getBoundingClientRect();const g=[];
-    dice.forEach(d=>{if(d.matches('.empty,.hole,.hid'))return;const au=d.classList.contains('au'),on=au||d.classList.contains('en');const r=d.getBoundingClientRect();if(!r.width)return;
+    dice.forEach(d=>{if(d.matches('.empty,.hole,.hid'))return;const au=d.classList.contains('au'),on=au;const r=d.getBoundingClientRect();if(!r.width||d.classList.contains('en'))return;/* il dado di vetro non sparge colore: la luce sta tutta dentro */
       let op=1;for(let e=d;e&&e.id!=='app';e=e.parentElement){const o=+getComputedStyle(e).opacity;op*=isNaN(o)?1:o;if(e.id==='grid'||e.classList.contains('lab'))break}if(op<.02)return;
       const hx=au?'#CC8E14':(d.style.getPropertyValue('--c')||getComputedStyle(d).getPropertyValue('--c')),k=(au?Math.min(.7,A*1.25):A)*op;
       const c1=hexA(hx,k),c2=hexA(hx,k*.62),c3=hexA(hx,k*.3),c4=hexA(hx,k*.1);if(!c1)return;
@@ -4219,9 +4226,9 @@ const TL={
    ok:{t:'Affare fatto',w:'Puoi scambiare solo colori che l’altro ha già sbloccato. E ora guarda la prima riga.',v:'O5 D5 V5'}},
   {m:['ins',1,'r',0,'>'],t:'Il dado d’oro',w:'Fa da jolly tra i secondari e vale dieci volte il suo numero. In una partita ne escono al massimo due.',v:'O5 D5 V5',a:['Trascina l’arancione nella prima riga, da sinistra.'],
    ok:{t:'70 punti!',w:'L’oro resta in griglia finché qualcuno lo chiude in una combinazione. Arrivaci prima del Re.'}},
-  {set:'B5 R5 B5 Y3 Y4 B5 R1 B2 R6|R6 B1 Y3',u:3,m:['pow','V',2,'Y'],t:'Super viola: Tinta',w:'Cambia colore a un dado e a tutti quelli uguali che lo toccano. I numeri restano.',v:'B5 B5 → Y5 Y5',a:['Tocca i puntini sotto i tuoi dadi.','Tocca la Super viola.','Attivala con il pulsante a destra.','Tocca uno dei due blu 5 a destra.','Toccalo ancora: i colori girano. Fermati sul giallo.','Conferma con il pulsante a destra.'],
-   ok:{t:'Due in un colpo!',w:'Tinta funziona con rosso, giallo e blu. Puoi usarla anche per rovinare una fila al Re.',v:'B5 R5 Y5 + Y3 Y4 Y5 = 27'}},
-  {set:'O5e G5 B2 Y1 B4 R1 R3 Y6 V5|R6 B1 Y3',u:3,pw:'O',m:['slide','c',2,'v'],t:'Il dado energia',w:'Mescola è scarica. Chiudi il dado con la sabbia viva e ricarichi la Super del suo colore.',v:'O5e G5 V5',a:['Trascina la colonna a destra verso il basso.'],
+  {set:'B5 R5 B5 Y3 Y4 B5 Y1 B2 B3|R6 B1 Y3',u:3,m:['pow','V',2,'Y'],t:'Super viola: Tinta',w:'Cambia colore a tutta la macchia: tutti i dadi uguali attaccati tra loro. Qui sono quattro blu.',v:'B B B B → Y Y Y Y',a:['Tocca i puntini sotto i tuoi dadi.','Tocca la Super viola.','Attivala con il pulsante a destra.','Tocca un dado della macchia blu a destra.','Toccala ancora: i colori girano. Fermati sul giallo.','Conferma con il pulsante a destra.'],
+   ok:{t:'Quattro dadi, tre file!',w:'Il blu in alto a sinistra è rimasto blu: non toccava la macchia. Vale con rosso, giallo e blu.',v:'15 + 12 + 6 = 33'}},
+  {set:'O5e G5 B2 Y1 B4 R1 R3 Y6 V5|R6 B1 Y3',u:3,pw:'O',m:['slide','c',2,'v'],t:'Il dado energia',w:'Mescola è scarica. Chiudi il dado di vetro e ricarichi la Super del suo colore.',v:'O5e G5 V5',a:['Trascina la colonna a destra verso il basso.'],
    ok:{t:'Mescola è di nuovo pronta',w:'Vale i suoi punti normali, più la ricarica. Se lo chiude il Re, la ricarica è sua.'}},
   {info:1,t:'Sei pronto',w:'Una Super usata si ricarica così: rifai il suo colore, o chiudi il suo dado energia.',v:'R Y = O · B Y = G · R B = V',b:'Fine'}]};
 const TLN={L:'Lezione base',E:'Strategie',S:'Super e oro'};
@@ -5550,9 +5557,9 @@ function usePow(p,k){
   /* Mescola e Tinta: un tocco le attiva, poi si sceglie in griglia (tre dadi in fila, oppure una macchia di colore) e si conferma */
   if(S.oPick&&S.oPick.k===k&&S.oPick.p===p){
     if(S.oPick.line){oPickGo(S.oPick.line);return}
-    SFX.err();toastQ(`<span><b>${k==='O'?'Seleziona tre dadi in fila, in riga o in colonna':'Tocca un dado rosso, giallo o blu'}</b></span>`);return}
+    SFX.err();toastQ(`<span><b>${k==='O'?'Seleziona tre dadi in fila, in riga o in colonna':'Tocca una macchia rossa, gialla o blu'}</b></span>`);return}
   ARM=null;S.oPick={p,k,sel:[],line:null};S.last=[];SFX.click();PWF++;powBg(k);render();
-  toastQ(`<span><b>${k==='O'?'Passa il dito su tre dadi in fila da rilanciare':'Tocca un dado rosso, giallo o blu. Ritoccalo per cambiare colore'}</b></span>`);
+  toastQ(`<span><b>${k==='O'?'Passa il dito su tre dadi in fila da rilanciare':'Tocca una macchia rossa, gialla o blu. Ritoccala per cambiare colore'}</b></span>`);
 }
 let ARM=null;
 /* tocco su una Super nel box in alto: primo tocco la prepara, secondo la usa (come dal pulsante azione) */
@@ -6498,7 +6505,7 @@ function pbarRender(){
       const swp=k==='G'&&s.swap===p&&s.swapPow&&human(p)&&!BUSY, swr=swp&&s.swapSel.m!=null&&s.swapSel.o!=null;
       if(swp)b.classList.add('arm','av');
       const opk=s.oPick&&s.oPick.k===k&&s.oPick.p===p&&human(p);if(opk)b.classList.add('arm');
-      const ttl=swp?(swr?'Scambia':(s.swapSel.m==null&&s.swapSel.o==null?'Scegli 2 dadi':s.swapSel.m==null?'Scegli il tuo':'Scegli il suo')):opk?(s.oPick.line?(k==='O'?'Rilancia':'Colora'):k==='O'?'Scegli 3 dadi':'Scegli un dado'):armed?'Usa':POW[k].n;
+      const ttl=swp?(swr?'Scambia':(s.swapSel.m==null&&s.swapSel.o==null?'Scegli 2 dadi':s.swapSel.m==null?'Scegli il tuo':'Scegli il suo')):opk?(s.oPick.line?(k==='O'?'Rilancia':'Colora'):k==='O'?'Scegli 3 dadi':'Scegli la macchia'):armed?'Usa':POW[k].n;
       b.innerHTML=`<span class="pic">${POW[k].ic}</span><b>${ttl}</b>`;
       const lb=`Super ${POW[k].n}: ${st==='lk'?'non ancora sbloccata':st==='used'?`usata, si ricarica creando di nuovo un ${COL[k].name.toLowerCase()}`:na?'non utilizzabile in questo momento':'pronta da usare'}`;
       b.setAttribute('aria-label',armed?`Tocca di nuovo per usare ${POW[k].n}`:lb);b.title=lb;
@@ -6567,7 +6574,7 @@ const TIPC=[
   'Una Super si aggiunge alla tua mossa, non la sostituisce: prima usa la Super, poi fai la mossa.',
   'Mescola cambia i numeri di una fila ma non i colori: usala su una fila che ha già i colori giusti e a cui mancano solo le cifre.',
   'Scambio ti prende proprio il dado che ti serve, oppure toglie all’avversario quello che gli serve. Guarda il suo laboratorio prima di scegliere.',
-  'Tinta cambia tutta la macchia, non solo il dado che tocchi: più dadi uguali si toccano, più file cambiano insieme. Controlla sempre l’anteprima.',
+  'Tinta cambia sempre tutta la macchia, non uno o due dadi: più dadi uguali si toccano, più file cambiano insieme. Controlla sempre l’anteprima.',
   'Tinta serve anche a difendersi: se all’avversario manca un colore preciso, cambialo prima che chiuda la fila.',
   'Una Super usata si ricarica quando ricrei quel secondario: fondere di nuovo il verde ricarica Scambio. Non tenerle da parte troppo a lungo.',
   'Il dado energia ricarica la Super solo se lo chiudi in una combinazione: se lo usi in una fusione, la carica va persa.',
