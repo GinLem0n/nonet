@@ -1,0 +1,161 @@
+# Nonet — istruzioni per Claude Code
+
+Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele (graphic designer, sviluppa da autodidatta). Questa cartella contiene l'app web per telefono, in un **unico file HTML** (HTML + CSS + JS insieme, circa 600 KB). Esiste anche una versione fisica da tavolo con dadi veri: le regole dell'app devono restare giocabili anche dal vivo.
+
+## Come lavorare con Gioele
+
+- Rispondi in **italiano**, breve e diretto. Una domanda alla volta, quando serve chiarire.
+- **Segnala subito ogni contraddizione** con decisioni prese in precedenza, prima di scrivere codice.
+- Risultati di test e simulazioni sempre **onesti**, anche se negativi.
+- Non mandare screenshot, video o file dopo ogni modifica: di' in poche righe **cosa è cambiato**.
+- La **schermata di gioco** è il riferimento di stile per tutte le pagine: **non modificarla senza la sua conferma**.
+- Le **icone approvate** si riusano identiche: niente ritocchi né deformazioni.
+- Non aggiungere funzioni che non ha chiesto. Se un'idea ti sembra utile, proponila in una riga.
+
+## File e pubblicazione
+
+- `index.html` è l'app. Sito: https://ginlem0n.github.io/nonet (repository GitHub `GinLem0n/nonet`, GitHub Pages). L'indirizzo resta sempre lo stesso.
+- Nella stessa cartella ci sono `manifest.webmanifest`, `icon-180.png`, `icon-192.png` e `icon-512.png`, che servono per installare l'app sulla schermata Home.
+- Il `<head>` di `index.html` deve contenere i link al manifest e alle icone:
+  ```html
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  ```
+- Fai commit e push solo quando Gioele lo chiede. Prima di ogni push, fai i controlli descritti in "Come verificare".
+- Gioele usa soprattutto l'**iPhone**, con l'app installata dalla schermata Home. L'app non è pensata per iPad. Una tester usa un telefono Huawei nel browser, quindi va controllato anche il browser Android.
+
+## Regole del gioco (stato al 22/12/2026)
+
+**Obiettivo.** Si fanno combinazioni di tre dadi in fila (in una riga o colonna della griglia, oppure con i tre dadi del proprio laboratorio). Vince chi arriva per primo al traguardo.
+
+**Combinazioni** (stesso numero o sequenza):
+- **Tris di primari:** rosso, giallo e blu con lo stesso numero.
+- **Tris di secondari:** arancione, verde e viola con lo stesso numero.
+- **Tris cromatico:** due primari e il secondario che formano insieme, con lo stesso numero.
+- **Scala:** stesso colore, numeri in fila e **in ordine** lungo la fila (2-3-4 o 4-3-2; 3-2-4 non vale).
+- **Punti:** ogni dado vale la sua cifra moltiplicata per il colore: primario ×1, secondario ×2, grigio ×3, oro ×10.
+
+**Il turno: una mossa a scelta tra queste.**
+- **Scorri:** una riga o colonna della griglia scorre di un posto, in cerchio.
+- **Inserisci:** spingi un dado del laboratorio dentro la griglia da un bordo. Il dado che esce dall'altro lato prende il suo posto nel laboratorio.
+- **Rilancia:** cambia il numero di un dado del laboratorio; il colore resta.
+- **Fondi:** due dadi del laboratorio con lo stesso numero diventano un dado nuovo.
+- **Pesca:** con un posto libero, tocchi il +. Esce un dado a caso tra i colori che puoi tenere e va nell'ultimo posto, spingendo a sinistra solo quanto serve.
+
+**Laboratorio**
+- Tiene tre dadi e si riordina quando vuoi, anche nel turno dell'avversario, senza che conti come mossa.
+- Una combinazione **completata durante il tuo turno** conta subito.
+- Una combinazione **già pronta a inizio turno** si raccoglie da sola e costa la mossa.
+- Dopo una combinazione nel laboratorio arrivano subito tre dadi nuovi, senza pescare.
+
+**Fusioni e grigio**
+- Due primari danno un secondario.
+- Un secondario più il primario che non contiene dà il **grigio**: fa da jolly per qualsiasi colore, vale ×3 e non si fonde. Non c'è un limite di grigi per partita.
+
+**Secondari e Super**
+- Fondendo un secondario sblocchi quel colore: da quel momento puoi anche pescarlo.
+- Finché non ne sblocchi uno, le file con secondari **non valgono per te**: restano in griglia e la cronaca lo segnala ("serve almeno un secondario sbloccato").
+- Solo in Strategica e in Versus (`powOn()`), ogni secondario sbloccato dà una **Super**. Si usa in aggiunta alla mossa, una volta sola, e si ricarica ricreando quel secondario:
+  - **Mescola (arancione):** rilancia i numeri di una riga o colonna della griglia; i colori restano.
+  - **Scambio (verde):** scambi un tuo dado con uno del laboratorio avversario. Non puoi dare un secondario a chi non l'ha sbloccato.
+  - **Blocca (viola):** l'avversario salta il suo prossimo turno. Lo sfondo resta viola finché non finisce il tuo turno in più.
+- Le Super stanno **dietro il laboratorio**: si scorre il laboratorio (o si toccano i puntini), si tocca una Super e si conferma con il pulsante del laboratorio. La Super scelta si annulla toccandola di nuovo.
+- La selezione dei dadi per Mescola si fa passandoci sopra col pollice; si conferma solo con tutti e tre i dadi della fila selezionati.
+
+**Dado d'oro**
+- Appare da solo in griglia dopo un rinnovo, al massimo **due per partita**: il primo tra il 6° e il 13° turno, il secondo 24–35 turni dopo.
+- Fa da jolly **solo come secondario** e vale ×10.
+- Resta in griglia: non esce dai bordi e non entra in laboratorio. È di chi lo chiude in una combinazione.
+- C'è **solo in Strategica**.
+
+## Modalità
+
+**Home:** carosello in questo ordine: Re dei dadi, Enneade, Impara, Versus. Ogni modalità ha la sua griglia dimostrativa. Le prime due righe hanno la stessa griglia: box largo a sinistra, box da 96 px a destra (vittorie di fila sopra, coppe sotto).
+
+**Re dei dadi** (contro la CPU):
+- **Zen:** 100 punti, niente oro, niente Super, Re medio, **senza tempo**, nessuna coppa in gioco. È la scelta iniziale.
+- **Lampo:** 100 punti, niente oro, niente Super, 15 secondi a mossa, +5/−5 coppe.
+- **Strategica:** 300 punti, Super, al massimo due dadi d'oro, Re più forte, 1 minuto a mossa, +10/−10 coppe.
+- In vittoria, ogni grigio creato vale 1 coppa in più. Ritirarsi conta come una sconfitta.
+
+**Versus:** due giocatori sullo stesso telefono, 200 punti, 1 minuto a mossa. Lo schermo si gira verso chi muove. I giocatori si chiamano "Giocatore 1" e "Giocatore 2".
+
+**Enneade:**
+- Un rompicapo al giorno, uguale per tutti: griglia 3×3 senza laboratorio, si muove solo scorrendo.
+- È risolto quando ogni dado fa parte di un tris di primari, un tris di secondari o una scala ordinata. Il **tris cromatico qui non vale**, e le regole lo spiegano prima di giocare.
+- Stelle in base alle mosse: 3 con il minimo, 2 con una in più, 1 con due in più. Mosse massime: minimo + 2.
+- Le regole si aprono da sole la prima volta e si riaprono dalla pillola "Regole".
+
+**Leghe e coppe** (soglie 0/100/250/500/800/1200/1700): Novizio, Apprendista, Esperto, Alchimista, Maestro, Gran Maestro, Completista. Una lega raggiunta non si perde: le coppe non scendono sotto la sua soglia.
+
+**Impara** (pagina `#impov`, `openImpara()`): un percorso in quattro tappe, senza tempo e senza coppe, più Combinazioni, Consigli e Regolamento.
+- **Lezione base** (`startTutGame('L')`): mosse, tutti i tipi di tris, scale, fusioni, grigio e conto dei punti. Parte al primo avvio.
+- **Strategie** (`'E'`): quattro situazioni da risolvere; vale qualunque mossa che raggiunge lo scopo (`min` punti, oppure `def`: il Re non deve poter fare quei punti).
+- **Partita guidata** (`startGuided()`, stato `S.im`): partita vera a 100 punti contro un Re gentile. La scheda dice cosa cercare, "Mostrami la mossa" la indica, poi commenta. I dadi del Re sono sempre visibili nella scheda.
+- **Super e oro** (`'S'`): anche prima della prima Strategica.
+- **Nelle lezioni non c'è mai il turno del Re:** ogni passo prepara la sua griglia, si fa la mossa, la scheda spiega perché vale e mostra il conto dei punti.
+- Si può sempre uscire ("Salta" al primo avvio, "Esci" da Impara) e rifare da Impara o da Opzioni.
+- La scheda sta **sopra la griglia** e ha un'altezza sola, calcolata sul testo più lungo (`tgMeasure`): scheda, griglia e laboratorio non si spostano mai. Un testo nuovo della partita guidata più lungo degli altri va aggiunto a `IMS`.
+- Nelle lezioni una mossa sbagliata non fa niente: la scheda si scuote e la mano torna. Nessun avviso sopra la griglia.
+
+**Altro**
+- **Profilo:** si può cambiare il nome.
+- **Consigli di fine partita:** un doppio tocco mette il like, e i consigli con il like escono circa il doppio delle volte.
+
+## Stile dell'interfaccia
+
+- Stile vetro in stile iOS per box e griglia, con punti luce sui bordi. Niente ombre tranne sui dadi.
+- Sullo sfondo, bagliori di colore discreti che fluttuano.
+- Quando si attiva una Super, lo sfondo prende il colore del dado.
+- Testi informativi in una pillola di vetro su una riga, che entra dal basso ed esce verso l'alto.
+- Tutti i box rispettano la stessa larghezza massima.
+- Le etichette non cliccabili hanno un fondo tenue; il fondo pieno è solo per i controlli.
+- Le transizioni tra le schermate sono curate: i colori se ne vanno e poi ritornano.
+- Responsive: lo sfondo è più ampio dello schermo. Il layout si centra e, sugli schermi alti, allarga un poco gli spazi tra i blocchi. I margini laterali sono proporzionati alla larghezza.
+- Tema chiaro e scuro.
+
+## Come è fatto il codice (punti utili)
+
+**Stato della partita**
+- `S` è la partita in corso: `grid` di 9 celle, `lab[0/1]`, `pts`, `cur`, `pow`, `skip`, `diff`, `noD`, `tgt`.
+- `MODE` vale `'cpu'`, `'two'` o `'chal'` (Enneade). `DIFF` vale `'easy'` (Zen), `'normal'` (Lampo) o `'hard'` (Strategica).
+- Colori dei dadi: `R`, `Y`, `B` (primari), `O`, `G`, `V` (secondari), `K` (grigio), `D` (oro).
+
+**Regole e turni**
+- `DRULE`: traguardo, grigio e oro per difficoltà. `mtMax()`: tempo per mossa.
+- `combo()` e `trisOk()`: validità delle combinazioni. `hasU(s,p)`: il giocatore ha almeno un secondario sbloccato.
+- `finishTurn()`: chiusura del turno, consumo di Blocca (`S.vOn`) e avviso sul secondario mancante.
+- `usePow`, `supGo`, `oPickGo`, `doSwap`: le Super. `LPG` è la pagina del carosello del laboratorio (0 laboratorio, 1 Super), `SUPSEL` la Super scelta.
+
+**Layout e home**
+- `centerGame()` calcola tutto il layout della partita: dimensione dei dadi, margini `PG` e `PGV`, spazi `G`, altezza della scheda delle lezioni `TUTC` (da `tgMeasure`). Il risultato si salva in localStorage con la chiave `nonet.layout5`.
+- `NH.ids`, `nhFill`, `nhMode`: carosello della home. `KM`: collegamenti di ogni modalità ai suoi pulsanti. `MINTRO`: introduzioni alle modalità.
+
+**Lezioni e testi**
+- `TL`: tutte le lezioni, un passo per riga (griglia, mossa, testi, spiegazione). I dadi nei testi si scrivono `R6`, i colori `R`. `tgPhase`: a che gesto si è. `tgHint`: dove punta la mano. `tgCard`/`tgShow`/`tgSync`/`tgWin`: la scheda.
+- `LES()`: siamo in una lezione o nella partita guidata (niente avvisi, tempo, salvataggi, statistiche). `imPlan`: mossa suggerita. `tgSure`: punti certi di una mossa.
+- `TIPC`: elenco dei consigli. `endTip`/`tpick`: scelta del consiglio di fine partita.
+- Il regolamento è nell'HTML dentro `#rules`; le regole dell'Enneade sono in `#dyrov`.
+
+**Salvataggi in localStorage**
+- Prefissi `complementary.*` e `nonet.*`.
+- Partite: `complementary.save.cpu` e `complementary.save.two`. Tempo della mossa: `nonet.mt`.
+- Lezioni viste: `complementary.tutdone` e `complementary.tut.d`. Tappe di Impara completate: `nonet.impara`. Like ai consigli: `nonet.tiplike`. Prima apertura delle regole dell'Enneade: `nonet.dyrules1`.
+- Non rompere mai i salvataggi esistenti: se cambia una regola, converti i dati vecchi al caricamento.
+
+## Come verificare prima di consegnare
+
+- Prova con Playwright (Chromium) simulando un telefono:
+  - 393×852 con l'app installata, cioè `navigator.standalone=true` e `--sat:59px; --sab:34px`;
+  - e anche nel browser: 375×667 (iPhone SE), 360×800 e 412×915 (Android).
+- Controlla che non ci siano errori JavaScript. L'unico errore in console accettabile è il caricamento dei font da Google bloccato dalla rete.
+- Fai giocare da capo a fondo **le tre lezioni** seguendo `tgHint` (anche con mosse sbagliate) e almeno una **partita guidata**: scheda e griglia non devono spostarsi e nessun testo deve uscire.
+- Gioca almeno una partita CPU contro CPU in Lampo e una in Strategica fino alla fine.
+- Controlla la navigazione tra home, partita e pannelli, i salvataggi e la ripresa delle partite, e che non ci sia scorrimento orizzontale.
+- Per localStorage tra un ricaricamento e l'altro usa un server locale (`python3 -m http.server`), non `file://`.
+
+## Decisioni aperte
+
+- **Versione per amici e parenti (22/12/2026):** questa. Tolti The Time, Sensei, monete, codice giocatore, classifiche online ed esportazione dei dati. I dati vecchi salvati sul telefono non vengono cancellati.
+- **Rimandati:** gioco online, modalità per daltonici (va provata con una persona daltonica), dadi Bomba ed Elettrico, Versus su due telefoni vicini (Wi-Fi con codice QR).
