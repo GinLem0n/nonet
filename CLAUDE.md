@@ -62,6 +62,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
   - **Tinta (viola):** scegli un dado primario della griglia; lui e tutti i dadi dello stesso colore che si toccano (di lato o in verticale, non in diagonale) diventano di un altro primario a scelta. I numeri restano. Se si formano combinazioni, i punti sono di chi l'ha usata. Ha sostituito Blocca (salta turno), tolta perché bloccava l'avversario.
 - Le Super stanno **dietro il laboratorio**: si scorre il laboratorio (o si toccano i puntini), si tocca una Super e si conferma con il pulsante del laboratorio. La Super scelta si annulla toccandola di nuovo.
 - La selezione dei dadi per Mescola si fa passandoci sopra col pollice; si conferma solo con tutti e tre i dadi della fila selezionati.
+- Un dado scelto si vede **premuto come un tasto**: un filo più piccolo e incassato, senza alone colorato. Vale in laboratorio, in griglia e per il Re (`pressMark()` anima solo il dado appena scelto o lasciato).
 - Per Tinta si tocca un dado: la macchia si vede già nel colore nuovo; ogni altro tocco passa al colore successivo; poi si conferma con il pulsante del laboratorio.
 
 **Dado d'oro**

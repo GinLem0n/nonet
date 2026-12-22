@@ -86,8 +86,7 @@ body.cpu #z1 .card .nm{overflow:visible}
 .die.empty{background:var(--slot);cursor:default}
 .pip{border-radius:50%;background:var(--p);place-self:center;}
 .die:not(.empty):active{transform:scale(.95)}
-.die.sel{z-index:2; animation:selp .8s ease-in-out infinite alternate}
-@keyframes selp{from{filter:brightness(1)}to{filter:brightness(1.12)}}
+.die.sel{z-index:2}
 .die.wh{outline:1.5px solid rgba(128,128,128,.55);outline-offset:-1.5px}
 .die.au{position:relative}
 .die.flash{animation:fl .3s cubic-bezier(.45,0,.55,1) infinite alternate;z-index:3}
@@ -1707,10 +1706,13 @@ html:not(#z#z):root body #nh .nh-r1>.nh-id{background:var(--gnoise),var(--glass)
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sga:.72;--sgr:.38;--sgm:#FFFFFF 6%}}
 :root[data-theme="dark"]{--sga:.72;--sgr:.38;--sgm:#FFFFFF 6%}
 body:has(#pwbg.on){--sga:.72;--sgr:.38;--sgm:#FFFFFF 6%}
-html body .die.sel,html body .die.lp,html body #grid>.die.opa,html body.daily #grid .die.dyok{box-shadow:0 calc(var(--d)*.03) 0 rgba(0,0,0,.13),inset 0 calc(var(--d)*.03) 0 rgba(255,255,255,.22)!important;animation:none!important;filter:none!important;overflow:visible!important}
-html body .die.sel::before,html body .die.lp::before,html body #grid>.die.opa::before,html body.daily #grid .die.dyok::before,html body .die.sel::after,html body .die.lp::after,html body #grid>.die.opa::after,html body.daily #grid .die.dyok::after{position:absolute;pointer-events:none; mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0);mask-clip:content-box,border-box;mask-composite:exclude}
-html body .die.sel::before,html body .die.lp::before,html body #grid>.die.opa::before,html body.daily #grid .die.dyok::before{inset:calc(var(--d)*-.36);padding:calc(var(--d)*.36);border-radius:calc(var(--d)*.63); background:color-mix(in srgb,var(--c),var(--sgm)) content-box;filter:blur(calc(var(--d)*.13));opacity:var(--sga)}
-html body .die.sel::after,html body .die.lp::after,html body #grid>.die.opa::after,html body.daily #grid .die.dyok::after{inset:calc(var(--d)*-.3);padding:calc(var(--d)*.3);border-radius:calc(var(--d)*.57); background:radial-gradient(farthest-side,var(--c) 64%,color-mix(in srgb,var(--c) 55%,transparent) 78%,color-mix(in srgb,var(--c) 15%,transparent) 92%,transparent 100%); opacity:var(--sgr); mask-image:var(--seln),linear-gradient(#000 0 0),linear-gradient(#000 0 0);mask-clip:border-box,content-box,border-box;mask-composite:intersect,exclude; mask-size:96px 96px,auto,auto}
+/* selezione = dado premuto come un tasto: un filo più piccolo, incassato nel suo bordo, con l'ombra che cade dentro */
+html body #app .die:is(.sel,.lp,.opa):not(.hole,.hid),html body.daily #grid .die.dyok{scale:.95;box-shadow:0 0 0 calc(var(--d)*.03) var(--prr),inset 0 calc(var(--d)*.06) calc(var(--d)*.08) rgba(0,0,0,.3),inset 0 calc(var(--d)*-.025) 0 rgba(255,255,255,.2)!important;animation:none;filter:brightness(.97)!important;overflow:visible!important}
+html body #app .die.pdn:not(.hole,.hid){animation:pdn .13s ease-out}
+html body #app .die.pup{animation:pup .2s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pdn{from{scale:1;filter:brightness(1)}}
+@keyframes pup{from{scale:.95}to{scale:1}}
+:root{--prr:rgba(0,0,0,.2)}
 :root{--wfill:rgba(19,19,22,.085);--wsh:rgba(0,0,0,.24);--wsh2:rgba(0,0,0,.1);--wlip:rgba(255,255,255,1)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wfill:rgba(0,0,0,.26);--wsh:rgba(0,0,0,.6);--wsh2:rgba(0,0,0,.3);--wlip:rgba(255,255,255,.09)}}
 :root[data-theme="dark"]{--wfill:rgba(0,0,0,.26);--wsh:rgba(0,0,0,.6);--wsh2:rgba(0,0,0,.3);--wlip:rgba(255,255,255,.09)}
@@ -1799,7 +1801,7 @@ html body #nh .nh-grid .die.nhg{-webkit-backdrop-filter:none!important;backdrop-
 
 /* durante l'entrata e l'uscita il riverbero dei dadi non resta sospeso nel vetro: compare quando i dadi sono al loro posto */
 
-/* selezione = solo il riverbero morbido del colore nel vetro (niente grana, niente punto di bianco) */
+/* il dado scelto non ha aloni né disegni sopra */
 html body .die.sel::before,html body .die.sel::after,html body .die.lp::before,html body .die.lp::after,html body #grid>.die.opa::before,html body #grid>.die.opa::after,html body.daily #grid .die.dyok::before,html body.daily #grid .die.dyok::after{content:none!important;display:none!important}
 
 /* pulsanti trasparenti come i box: stesso vetro; l'accento è lo stesso barlume leggero del box di turno, non un riempimento */
@@ -3767,6 +3769,10 @@ const IC={
 /* nel regolamento le icone sono le stesse del gioco: le prendo da qui, così restano sempre uguali */
 (function(){document.querySelectorAll('#rules [data-ic]').forEach(e=>{e.innerHTML=IC[e.dataset.ic]||''});
   document.querySelectorAll('#rules [data-pw]').forEach(e=>{e.innerHTML=POW[e.dataset.pw].ic})})();
+/* il gesto del tasto: scende solo il dado appena scelto e risale solo quello appena lasciato, anche se la griglia viene ridisegnata */
+let PRS=new Set();
+function pressMark(){const n=new Set();for(const h of ['grid','d0','d1'])[...$(h).children].forEach((e,i)=>{const k=h+i,on=e.matches('.sel,.opa');if(on)n.add(k);
+  e.classList.toggle('pdn',on&&!PRS.has(k));if(!on&&PRS.has(k)&&!e.matches('.empty,.hid,.flash,.intro,.ch'))e.classList.add('pup')});PRS=n}
 const PREV={pts:[0,0],kc:0};
 function render(){try{ringTrack()}catch(e){}try{glowSoon()}catch(e){}
   const s=S;
@@ -3811,6 +3817,7 @@ function render(){try{ringTrack()}catch(e){}try{glowSoon()}catch(e){}
     });
     /* un dado in mano non deve sparire sotto il dito: rimetto al suo posto l'elemento che sto trascinando */
     if(DR&&DR.p===p&&DR.el&&!DR.el.isConnected){const n=host.children[DR.i];if(n&&s.lab[p][DR.i]===DR.die){host.replaceChild(DR.el,n);if(DR.drag)DR.reslot=true}else if(DR.drag){dragAbort()}}
+    if(p===1)pressMark();
     const on=p===s.cur&&!s.over;
     $('lab'+SE(p)).classList.toggle('on',on||(s.swap!=null&&human(s.swap)&&!BUSY));
     const c=$('c'+p);c.classList.toggle('on',on);
@@ -3940,14 +3947,14 @@ function glowPaint(){
   /* scatola girata di 180° (a due, turno del secondo giocatore): le coordinate del gradiente vanno specchiate */
   const rot=T=>{for(let e=T;e&&e!==document.body;e=e.parentElement){const r=e.style.rotate||getComputedStyle(e).rotate;if(r&&/^180deg|^-180deg/.test(r))return true}return false};
   const paint=(dice,T,R)=>{if(!T)return;const fl=!R&&rot(T);if(!R)R=T.getBoundingClientRect();const g=[];
-    dice.forEach(d=>{if(d.matches('.empty,.hole,.hid'))return;const au=d.classList.contains('au'),on=au||d.matches('.sel,.opa,.dyok');const r=d.getBoundingClientRect();if(!r.width)return;
+    dice.forEach(d=>{if(d.matches('.empty,.hole,.hid'))return;const au=d.classList.contains('au'),on=au;const r=d.getBoundingClientRect();if(!r.width)return;
       let op=1;for(let e=d;e&&e.id!=='app';e=e.parentElement){const o=+getComputedStyle(e).opacity;op*=isNaN(o)?1:o;if(e.id==='grid'||e.classList.contains('lab'))break}if(op<.02)return;
       const hx=au?'#CC8E14':(d.style.getPropertyValue('--c')||getComputedStyle(d).getPropertyValue('--c')),k=(au?Math.min(.7,A*1.25):A)*op;
       const c1=hexA(hx,k),c2=hexA(hx,k*.62),c3=hexA(hx,k*.3),c4=hexA(hx,k*.1);if(!c1)return;
       let x=r.left+r.width/2-R.left,y=r.top+r.height/2-R.top;if(fl){x=R.width-x;y=R.height-y}const rad=r.width*(au?2.2:1.55);
       /* sfumatura lunga e dolce: il colore si stempera nel vetro come un gradiente */
       if(on)g.push(`radial-gradient(circle ${rad.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px,${c1} 28%,${c2} 44%,${c3} 62%,${c4} 80%,transparent 100%)`);
-      /* dado non selezionato: solo un alone cortissimo e appena percepibile */
+      /* tutti gli altri dadi, anche quelli scelti: solo un alone cortissimo e appena percepibile */
       else g.push(`radial-gradient(circle ${(r.width*.78).toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px,${hexA(hx,k*.22)} 62%,${hexA(hx,k*.08)} 78%,transparent 100%)`)});
     const v=g.length?g.join(','):'linear-gradient(#0000,#0000)';if(T._glw!==v){T._glw=v;T.style.setProperty('--glw',v)}};
   const gr=$('grid');if(gr){const be=getComputedStyle(gr,'::before'),r=gr.getBoundingClientRect(),l=parseFloat(be.left)||0,t=parseFloat(be.top)||0;
@@ -5221,7 +5228,7 @@ function slideEnd(D,commit){
 const oRow=i=>Math.floor(i/3),oCol=i=>i%3;
 function oCanAdd(sel,i){if(sel.includes(i)||sel.length>=3)return false;const a=sel.concat(i);return a.every(x=>oRow(x)===oRow(a[0]))||a.every(x=>oCol(x)===oCol(a[0]))}
 function oSync(P){P.line=P.sel.length===3?(oRow(P.sel[0])===oRow(P.sel[1])?['r',oRow(P.sel[0])]:['c',oCol(P.sel[0])]):null}
-function oPaint(){const P=S.oPick,cs=$('grid').children;for(let j=0;j<cs.length;j++){const i=GV(j),on=!!(P&&P.sel.includes(i));if(!S.grid[i])continue;cs[j].classList.toggle('opa',on);cs[j].classList.toggle('opk',!!P&&!on)}}
+function oPaint(){const P=S.oPick,cs=$('grid').children;for(let j=0;j<cs.length;j++){const i=GV(j),on=!!(P&&P.sel.includes(i));if(!S.grid[i])continue;cs[j].classList.toggle('opa',on);cs[j].classList.toggle('opk',!!P&&!on)}pressMark()}
 function oPickStart(idx,ev){
   const P=S.oPick,id=ev.pointerId;
   /* Tinta: un tocco prende la macchia, ogni altro tocco sulla macchia passa al colore successivo */
@@ -5338,9 +5345,9 @@ function bindDrag(e,p,i){
     if(!DR.drag){
       if(Math.hypot(ev.clientX-DR.x0,ev.clientY-DR.y0)<10)return;
       DR.drag=true;HAP.fire('light');
-      const r=e.getBoundingClientRect();DR.w=r.width;
+      const r=e.getBoundingClientRect();DR.w=parseFloat(getComputedStyle(e).width)||r.width;/* misura piena anche se il dado è premuto */
       const g=dieEl(S.lab[p][i],'drag','');g.classList.add('gh');
-      g.style.cssText+=`position:fixed;width:${r.width}px;height:${r.height}px;margin:0;pointer-events:none;z-index:15;--d:${r.width}px;`;
+      g.style.cssText+=`position:fixed;width:${DR.w}px;height:${DR.w}px;margin:0;pointer-events:none;z-index:15;--d:${DR.w}px;`;
       document.body.appendChild(g);DR.g=g;slotFramesOn(p);e.classList.add('hole');document.body.classList.add('aim');
       const cs=[...LD(p).children];DR.slots=cs.map(c=>c.getBoundingClientRect());
       DR.step=cs.length>1?cs[1].offsetLeft-cs[0].offsetLeft:0;
