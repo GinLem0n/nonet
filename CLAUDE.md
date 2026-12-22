@@ -62,11 +62,11 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
   - **Tinta (viola):** scegli un dado primario della griglia; lui e tutti i dadi dello stesso colore che si toccano (di lato o in verticale, non in diagonale) diventano di un altro primario a scelta. I numeri restano. Se si formano combinazioni, i punti sono di chi l'ha usata. Ha sostituito Blocca (salta turno), tolta perché bloccava l'avversario.
 - Le Super stanno **dietro il laboratorio**: si scorre il laboratorio (o si toccano i puntini), si tocca una Super e si conferma con il pulsante del laboratorio. La Super scelta si annulla toccandola di nuovo.
 - La selezione dei dadi per Mescola si fa passandoci sopra col pollice; si conferma solo con tutti e tre i dadi della fila selezionati.
-- Un dado scelto si vede **premuto come un tasto**: un filo più piccolo e incassato, senza alone colorato. Vale in laboratorio, in griglia e per il Re (`pressMark()` anima solo il dado appena scelto o lasciato).
+- Un dado scelto si vede **sceso a filo del vetro**: un po' più piccolo, senza ombra né luce sul bordo. Non deve sembrare incassato e non ha aloni. Vale in laboratorio, in griglia e per il Re (`pressMark()` anima solo il dado appena scelto o lasciato).
 - Per Tinta si tocca un dado: la macchia si vede già nel colore nuovo; ogni altro tocco passa al colore successivo; poi si conferma con il pulsante del laboratorio.
 
 **Dado energia**
-- Un secondario normale con un **gradiente interno** al posto del colore pieno (`d.e`, colori in `ENC`): centro profondo, bordo luminoso. Niente simboli sopra: Gioele ha scartato i fulmini, infantili e didascalici. Chi lo chiude in una combinazione, in griglia o in laboratorio, ricarica la Super di quel colore se l'aveva già usata. Fuso con un altro dado, perde la carica.
+- Un secondario normale con dentro una **sabbia colorata sempre in movimento** (`d.e`, colori in `ENC`, disegno in `enDraw`): macchie morbide e granelli finissimi. Il movimento si ferma quando il gioco non si vede. Niente simboli sopra: Gioele ha scartato i fulmini, infantili e didascalici. Chi lo chiude in una combinazione, in griglia o in laboratorio, ricarica la Super di quel colore se l'aveva già usata. Fuso con un altro dado, perde la carica.
 - Appare dopo un rinnovo della griglia, solo del colore di una Super già scarica (di uno dei due giocatori): uno alla volta, mai insieme all'oro, al massimo **due per partita** (`ENMAX`, probabilità `ENP`).
 - C'è dove ci sono le Super: Strategica e Versus.
 
