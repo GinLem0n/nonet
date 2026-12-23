@@ -2092,7 +2092,7 @@ html:not(#z#z) body .die.lp:not(.sel):not(.opa):not(.au)::before,html:not(#z#z) 
 html:not(#z#z) body :is(.nh-opt button,.seg button,[role=tab]){position:relative}
 html:not(#z#z) body :is(.nh-opt button,.seg button,[role=tab])::before{content:"";position:absolute;inset:-4px 0}
 
-/* Re dei dadi: Lampo e Strategica come i due pulsanti del Versus, a metà ciascuno */
+/* Re dei dadi: le modalità come i due pulsanti del Versus, a metà ciascuno */
 html:not(#z#z) body #nh .nh-opt.diff{grid-template-columns:repeat(3,1fr)!important}
 html:not(#z#z) body #nh .nh-opt.info span{font-size:13px;font-weight:500;color:var(--mute)}
 
@@ -2798,7 +2798,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
   <span class="kmode" data-m="hDayS"><i class="kico k-day" aria-hidden="true"><svg class="kg kx" viewBox="3.4 3.4 17.2 17.2" aria-hidden="true"><path class="ks" d="M9.1 4.9v14.2M14.9 4.9v14.2M4.9 9.1h14.2M4.9 14.9h14.2"/></svg></i><span><b>Enneade</b><small>Non perderti la sfida di oggi!</small></span></span>
   <span class="kmode" data-m="hImp"><i class="kico k-cpu" aria-hidden="true"><svg class="kg kx" viewBox="2.6 2.6 18.8 18.8" aria-hidden="true"><path class="kf" d="M12 4.4 2.9 8.7a.7.7 0 0 0 0 1.27L12 14.3l9.100-4.330a.7.7 0 0 0 0-1.270Z"/><path class="kf" d="M6.200 13.300v3.100c0 .5.24.95.66 1.200A10.300 10.300 0 0 0 12 19c1.900 0 3.600-.5 5.140-1.400.42-.25.66-.7.66-1.200v-3.100L12 16.050Z"/></svg></i><span><b>Impara</b><small>Mosse, trucchi e strategie, con calma.</small></span></span>
   <span class="kmode" data-m="hDuoS"><i class="kico k-duo" aria-hidden="true"><svg class="kg kx" viewBox="3.6 3.6 16.8 16.8" aria-hidden="true"><path class="kf" d="M13.4 3.9a.6.6 0 0 1 1.05.5l-1.55 6.1h4.6a.7.7 0 0 1 .55 1.13l-7.5 8.5a.6.6 0 0 1-1.05-.5l1.55-6.1H6.45a.7.7 0 0 1-.55-1.13Z"/></svg></i><span><b>Versus</b><small>Scontro frontale tra due giocatori.</small></span><i class="kdot" hidden></i><svg class="kchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></span>
-  <div id="diffSeg"><button type="button" data-d="easy">Zen</button><button type="button" data-d="normal">Lampo</button><button type="button" data-d="hard">Strategica</button></div>
+  <div id="diffSeg"><button type="button" data-d="easy">Zen</button><button type="button" data-d="normal">Classica</button><button type="button" data-d="hard">Strategica</button></div>
   <i id="stCpu" hidden></i><button type="button" id="hCpu"></button><button type="button" id="hCpuN" hidden></button>
   <i id="stDuo" hidden></i><button type="button" id="hDuo"></button><button type="button" id="hDuoN" hidden></button>
   <button type="button" id="hDay"></button>
@@ -2825,7 +2825,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
     <div class="lbl">Gioco</div>
     <div class="rows">
       <button id="hTut"><span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zm-1.6 5.7a1 1 0 0 0-1.5.86v5.88a1 1 0 0 0 1.5.86l4.9-2.94a1 1 0 0 0 0-1.72z"/></svg>Prime mosse</span></button>
-      <button id="hTut2"><span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zm-1.6 5.7a1 1 0 0 0-1.5.86v5.88a1 1 0 0 0 1.5.86l4.9-2.94a1 1 0 0 0 0-1.72z"/></svg>Lezione Super e oro</span></button>
+      <button id="hTut2"><span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zm-1.6 5.7a1 1 0 0 0-1.5.86v5.88a1 1 0 0 0 1.5.86l4.9-2.94a1 1 0 0 0 0-1.72z"/></svg>Lezione Super</span></button>
       <button id="hRules"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg>Regolamento</span></button>
       <button id="hTips"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-4 11.6c.6.5 1 1.2 1 2V16h6v-.1c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 12 2.5z"/></svg>Consigli</span></button>
     </div>
@@ -2931,7 +2931,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
   <header><button class="ib bk" data-back aria-label="Indietro" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Regolamento</h2><button class="ib" data-close aria-label="Chiudi">✕</button></header>
   <div class="body rl2">
     <section class="rs"><div class="rh"><span class="rn">1</span><h3>Obiettivo</h3></div>
-      <p>Fai combinazioni di tre dadi in fila e arriva per primo al traguardo: <b>100 punti</b> in Zen e in Lampo, <b>200</b> in Versus, <b>300</b> in Strategica.</p>
+      <p>Fai combinazioni di tre dadi in fila e arriva per primo al traguardo: <b>100 punti</b> in Zen, <b>200</b> in tutte le altre partite.</p>
       <p class="rm">Le combinazioni valgono in riga o in colonna della griglia, e anche con i tre dadi del tuo laboratorio.</p>
     </section>
     <section class="rs"><div class="rh"><span class="rn">2</span><h3>Combinazioni</h3></div>
@@ -2954,7 +2954,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
     <section class="rs"><div class="rh"><span class="rn">5</span><h3>Fusioni e grigio</h3></div>
       <div class="rfu"><div class="ex" data-ex="R3 + Y3 = O3"></div><div class="ex" data-ex="B3 + Y3 = G3"></div><div class="ex" data-ex="R3 + B3 = V3"></div>
       <div class="ex" data-ex="O3 + B3 = K3"></div><div class="ex" data-ex="G3 + R3 = K3"></div><div class="ex" data-ex="V3 + Y3 = K3"></div></div>
-      <p>Due primari danno un secondario. Un secondario con il primario che non contiene dà il <b>grigio</b>.</p>
+      <p>Due primari danno un secondario. Un secondario con il primario che non contiene dà il <b>grigio</b>, che c’è in tutte le partite tranne la Zen.</p>
       <p class="rm">Il grigio fa da <b>jolly</b> per qualsiasi colore, vale la sua cifra <b>×3</b> e non si fonde.</p>
       <div class="cbr"><div class="ex" data-ex="R6 K6 B6"></div><span>Grigio<small>Al posto del giallo</small></span><b>30</b></div>
       <div class="cbr"><div class="ex" data-ex="G2 G3 K4"></div><span>Grigio<small>Al posto del verde</small></span><b>22</b></div>
@@ -2976,7 +2976,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
       <p class="rm">Per la Mescola passa il dito su tre dadi in fila. Per lo Scambio tocca un tuo dado e uno dell’avversario. Per la Tinta tocca un dado qualsiasi della macchia: si colora tutta. Ritoccala per far girare i colori. Si conferma sempre con il pulsante a destra. Non puoi dare un secondario a chi non l’ha ancora sbloccato.</p>
     </section>
     <section class="rs"><div class="rh"><span class="rn">7</span><h3>Il dado d’oro</h3></div>
-      <p>Solo in Strategica. Arriva da solo, in un punto a caso della griglia, quando si riempie dopo una combinazione: uno alla volta, al massimo due a partita.</p>
+      <p>In Classica e in Strategica. Arriva da solo, in un punto a caso della griglia, quando si riempie dopo una combinazione: uno alla volta, al massimo due a partita.</p>
       <p class="rm">Fa da jolly come secondario (arancione, verde o viola) e vale la sua cifra <b>×10</b>. Resta in griglia: si sposta scorrendo righe e colonne, ma non si spinge fuori e non entra in laboratorio. È di chi lo chiude in una combinazione.</p>
     </section>
     <section class="rs"><div class="rh"><span class="rn">8</span><h3>Enneade</h3></div>
@@ -2984,7 +2984,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
       <ul class="rli"><li>Si muove solo <b>scorrendo</b> righe e colonne: niente laboratorio, niente fusioni.</li><li>È risolto quando <b>ogni dado</b> fa parte di un tris o di una scala, in riga o in colonna. Il tris cromatico qui non vale. I dadi già composti hanno il bordo chiaro.</li><li>In alto vedi le mosse fatte su quelle del livello, per esempio <b>0/4</b>. Hai due mosse in più; se finiscono, ricominci senza costi.</li><li>Stelle: <b>3</b> con le mosse del livello, <b>2</b> con una in più, <b>1</b> con due in più.</li><li>Ogni giorno arriva uno schema nuovo: la serie conta i giorni di fila risolti.</li></ul>
     </section>
     <section class="rs"><div class="rh"><span class="rn">9</span><h3>Modalità, coppe e leghe</h3></div>
-      <ul class="rli"><li><b>Zen</b>: 100 punti, senza tempo, senza Super e senza oro. Non si vincono e non si perdono coppe.</li><li><b>Lampo</b>: 100 punti, 15 secondi a mossa, senza Super e senza oro. Vittoria <b>+5 coppe</b>, sconfitta o ritiro <b>−5</b>.</li><li><b>Strategica</b>: 300 punti, 1 minuto a mossa, con le Super e due dadi d’oro. Vittoria <b>+10 coppe</b>, sconfitta o ritiro <b>−10</b>.</li><li><b>Impara</b>: lezioni, situazioni da risolvere e una partita guidata. Senza tempo e senza coppe.</li><li><b>Versus</b>: due giocatori sullo stesso telefono, 200 punti, 1 minuto a mossa.</li><li>Se il tempo finisce, il turno passa all’avversario.</li><li>In Lampo e Strategica, se vinci, ogni grigio che hai creato vale <b>1 coppa</b> in più.</li><li>Le coppe fanno salire di <b>lega</b>. Una lega raggiunta non si perde.</li></ul>
+      <ul class="rli"><li><b>Zen</b>: 100 punti, senza tempo, solo primari e secondari. Non si vincono e non si perdono coppe.</li><li><b>Classica</b>: 200 punti, 1 minuto a mossa, con il grigio e due dadi d’oro. Vittoria <b>+5 coppe</b>, sconfitta o ritiro <b>−5</b>.</li><li><b>Strategica</b>: come la Classica, con in più i dadi energia e le Super. Vittoria <b>+10 coppe</b>, sconfitta o ritiro <b>−10</b>.</li><li><b>Impara</b>: lezioni, situazioni da risolvere e una partita guidata. Senza tempo e senza coppe.</li><li><b>Versus</b>: due giocatori sullo stesso telefono, 200 punti, 1 minuto a mossa.</li><li>Se il tempo finisce, il turno passa all’avversario.</li><li>In Classica e Strategica, se vinci, ogni grigio che hai creato vale <b>1 coppa</b> in più.</li><li>Le coppe fanno salire di <b>lega</b>. Una lega raggiunta non si perde.</li></ul>
     </section>
   </div>
   <footer><button class="big" data-close>Ho capito</button></footer>
@@ -3500,11 +3500,11 @@ function labRefill(s,p,log){
 }
 /* dado dorato: una o due volte a partita un dado della griglia diventa d'oro per due turni (solo contro il Re dei dadi e in Versus).
    Fa da jolly e, se entra in una combinazione, vale dieci volte la sua cifra; poi torna normale. */
-/* dado d'oro solo in Strategica */
-const goldOn=()=>MODE==='cpu'&&(S.diff||DIFF)==='hard';
+/* dado d'oro in Classica e in Strategica */
+const goldOn=()=>MODE==='cpu'&&(S.diff||DIFF)!=='easy';
 /* le Super ci sono in Strategica e in Versus */
 const powOn=()=>MODE==='two'||(MODE==='cpu'&&((S&&S.diff)||DIFF)==='hard');
-const ENMAX=8,ENP=.8,ENGAP=4;
+const ENMAX=8,ENP=.8,ENGAP=2;
 function refill(s,holes,nosp){
   const placed=[];
   /* nelle lezioni arrivano i dadi del passo dopo; se il passo cambia griglia, dadi che non formano combinazioni da soli */
@@ -3520,7 +3520,7 @@ function refill(s,holes,nosp){
 
   /* dado energia: un secondario normale, fatto di vetro con un barlume dentro. Chi lo chiude in una combinazione usa subito la Super di quel colore.
      Al massimo due insieme, di colore diverso; tra uno e l'altro passano almeno ENGAP turni, al massimo ENMAX a partita.
-     Così se ne prendono 5 o 6 per Strategica (simulazione Re contro Re), 3 o 4 in Versus */
+     Così se ne prendono circa 4 a partita (simulazione Re contro Re, 200 punti) */
   if(powOn()&&placed.length&&(s.enN|0)<ENMAX&&(s.tn|0)>=(s.enAt|0)&&Math.random()<ENP&&s.grid.filter(d=>d&&d.e).length<2){
     const ks=SEC.filter(k=>s.bagP.includes(k)&&!s.grid.some(d=>d&&d.e&&d.c===k)),fr=placed.filter(i=>s.grid[i].c!=='D');
     if(ks.length&&fr.length){const c=ks[rnd(ks.length)],i=fr[rnd(fr.length)];s.bagP.splice(s.bagP.indexOf(c),1);s.bagP.push(s.grid[i].c);
@@ -3537,7 +3537,7 @@ function refill(s,holes,nosp){
 /* dadi speciali (bomba, elettrico): sospesi, da ripensare più avanti. Non ne compaiono di nuovi; quelli di una partita salvata finiscono il loro corso */
 /* con i dadi speciali sospesi, quelli rimasti in una partita salvata spariscono: in griglia al loro posto arriva un dado normale */
 function spPurge(s){
-  if(!s)return;const gi=[],gold=MODE==='cpu'&&(s.diff||'normal')==='hard';
+  if(!s)return;const gi=[],gold=MODE==='cpu'&&(s.diff||'normal')!=='easy';
   s.grid.forEach((d,i)=>{if(!d)return;if(d['sp']){s.grid[i]=null;gi.push(i)}else if(d.c==='D'&&!gold)d.c='Y'});
   if(gi.length)try{refill(s,gi,1)}catch(e){}
   [0,1].forEach(p=>s.lab[p].forEach((d,i)=>{if(d&&d['sp'])s.lab[p][i]=null}))}
@@ -3742,7 +3742,7 @@ function pot(s,p){
   sc+=partial(s.lab[p])*1.4;
   const L=s.lab[p].filter(Boolean);
   for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){
-    const r=FUSE[fk(L[i].c,L[j].c)];if(!r)continue;
+    const r=FUSE[fk(L[i].c,L[j].c)];if(!r||(r==='K'&&s.noK))continue;
     const kk=r==='K';
     sc+=L[i].v===L[j].v?(kk?9:4):(kk?2:.8);
   }
@@ -3794,9 +3794,10 @@ function cpuChoose(s,p){
    Difficile: sempre la mossa migliore che vede. */
 /* chi non ha ancora scelto parte da Zen (chiave storica: easy) */
 let DIFF='easy';try{const d=localStorage.getItem('complementary.diff');if(d==='normal'||d==='hard')DIFF=d}catch(e){}
-/* contro il Re: Zen e Lampo 100 punti, senza oro e senza Super (Zen anche senza tempo e senza coppe); Strategica 300 punti con Super, oro e il Re più forte; il grigio c'è sempre */
-const DRULE={easy:{t:100,k:true,d:false},normal:{t:100,k:true,d:false},hard:{t:300,k:true,d:true}};
-const DNAME={easy:'Zen',normal:'Lampo',hard:'Strategica'};
+/* contro il Re, dalla più semplice: Zen 100 punti, solo primari e secondari, senza tempo e senza coppe; Classica 200 punti, più grigio e oro, un minuto a mossa;
+   Strategica come la Classica, più dadi energia e Super, e il Re più forte. k = grigio, d = oro */
+const DRULE={easy:{t:100,k:false,d:false},normal:{t:200,k:true,d:true},hard:{t:200,k:true,d:true}};
+const DNAME={easy:'Zen',normal:'Classica',hard:'Strategica'};
 /* valutazione "da griglia": senza il valore delle coppie da fondere e con meno peso a sblocchi e grigi */
 /* valore del laboratorio: dadi che avvicinano una combinazione lì dentro e coppie pronte da fondere
    (soprattutto se danno un grigio o un secondario non ancora sbloccato) */
@@ -3804,7 +3805,7 @@ function labVal(s,p){
   let sc=partial(s.lab[p])*1.4;
   const L=s.lab[p].filter(d=>d);
   for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){
-    const r=FUSE[fk(L[i].c,L[j].c)];if(!r)continue;
+    const r=FUSE[fk(L[i].c,L[j].c)];if(!r||(r==='K'&&s.noK))continue;
     const kk=r==='K', nuovo=!kk&&!s.unl[p][r];
     sc+=kk?(L[i].v===L[j].v?9:5):nuovo?4.5:1;
   }
@@ -3841,7 +3842,7 @@ function cpuPickLvl(s,p,lvl){
   for(const m of rollMoves(s,p)){const v=rollVal(s,p,m[1],evalGrid)+Math.random()*1.5+dryBonus(s,m);if(v>best){best=v;bm=m}if(keep&&v>bestK){bestK=v;bmK=m}}
   return (keep&&bmK)?bmK:bm||cpuChoose(s,p);
 }
-/* Zen e Lampo: Re medio; Strategica: Re forte; partita guidata: Re gentile */
+/* Zen e Classica: Re medio; Strategica: Re forte; partita guidata: Re gentile */
 function cpuPick(s,p){return cpuPickLvl(s,p,S.im?'easy':(S.diff||DIFF)==='hard'?'hard':'normal')}
 /* ---------- Disegno ---------- */
 /* ---------- dado energia: il barlume nel vetro ----------
@@ -4249,25 +4250,30 @@ const TL={
   {cont:1,p:42,set:'G6 B1 V6 R5 R1 Y6 B2 R5 Y5|O6 R1 -',u:1,h:5000,m:['ins',0,'c',1,'v'],t:'Usalo subito',w:'Portalo tra il verde e il viola.',ok:{t:'Tris di secondari!'}},
   {cont:1,p:78,set:'O6 R6 O2 R5 B1 Y6 B2 R1 Y5|R5 R1 -',u:1,h:900,m:['draw'],draw:'Y4',t:'Un posto libero',w:'Tocca il + e pesca un dado.',ok:{t:'Un giallo 4',w:'Un dado che non serve si può rilanciare.'}},
   {cont:1,p:78,set:'O6 R6 O2 R5 B1 Y6 B2 R1 Y5|R5 R1 Y4',u:1,min:22,m:['slide','c',2,'^'],t:'Arriva a 100',w:'Arancione e rosso: quale giallo manca?',ok:{t:'Tris cromatico!',w:'Rosso, giallo e il loro arancione.'}}],
+ Z:[
+  {set:'B4 R1 Y4 Y2 B6 R5 R6 R3 B1|B4 Y4 B3',u:1,h:900,m:['fuse',0,1,1],t:'Crea il verde',w:['Blu e giallo: tocca prima il blu 4.','Tocca anche il giallo 4.','Ora il pulsante a destra.'],v:'R+Y=O B+Y=G R+B=V',ok:{t:'Ecco il verde',w:'Ogni secondario nasce da due primari.'}},
+  {cont:1,set:'B4 R1 Y4 Y2 B6 R5 R6 R3 B1|G4 B3 -',u:1,h:3000,m:['ins',0,'c',1,'v'],t:'Tris cromatico',w:'Due primari e il colore che formano.',v:'B4:primario G4:secondario Y4:primario',ok:{t:'Tris cromatico!',w:'Tra blu e giallo vale solo il verde.'}},
+  {cont:1,set:'G3 Y6 O3 Y2 R1 R5 R6 B6 B1|R3 B3 -',u:1,h:3000,m:['fuse',0,1,1],t:'Crea il viola',w:['Rosso e blu: tocca prima il rosso 3.','Tocca anche il blu 3.','Ora il pulsante a destra.'],v:'R+Y=O B+Y=G R+B=V',ok:{t:'Ecco il viola'}},
+  {cont:1,set:'G3 Y6 O3 Y2 R1 R5 R6 B6 B1|V3 - -',u:1,h:3500,m:['ins',0,'c',1,'v'],t:'Tris di secondari',w:'Stesso numero, punti doppi.',v:'G3 V3 O3',ok:{t:'Tutto doppio!'}}],
  C:[
-  {set:'B4 R1 Y4 Y2 B6 R5 R6 O3 B1|B4 Y4 B3',u:1,h:900,m:['fuse',0,1,1],t:'Altri due colori',w:['Blu e giallo fanno verde: tocca il blu 4.','Tocca anche il giallo 4.','Ora il pulsante a destra.'],v:'R+Y=O B+Y=G R+B=V',ok:{t:'Ecco il verde',w:'Ogni secondario nasce da due primari.'}},
-  {cont:1,set:'B4 R1 Y4 Y2 B6 R5 R6 O3 B1|G4 B3 -',u:1,h:3000,m:['ins',0,'c',1,'v'],t:'Tris cromatico',w:'Due primari e il colore che formano.',v:'B4:primario G4:secondario Y4:primario',ok:{t:'Tris cromatico!',w:'Tra blu e giallo vale solo il verde.'}},
-  {cont:1,set:'G3 Y6 O3 Y2 R1 R5 R6 B6 B1|O3 B3 -',u:1,h:900,m:['fuse',0,1,1],t:'Crea il grigio',w:['Arancione e blu: tocca l’arancione 3.','Tocca anche il blu 3.','Ora il pulsante a destra.'],v:'O3 + B3 = K3',ok:{t:'È un jolly',w:'Prende ogni colore e vale il triplo.',v:'O+B=K G+R=K V+Y=K'}},
-  {cont:1,set:'G3 Y6 O3 Y2 R1 R5 R6 B6 B1|K3 - -',u:1,h:3000,m:['ins',0,'c',1,'v'],t:'Usa il jolly',w:'Qui prende il posto del viola.',v:'G3 K3 O3',ok:{t:'Che colpo!'}}],
+  {set:'V5 R2 O5 B1 Y3 R6 Y1 B2 R4|G5 R5 Y1',u:1,h:900,m:['fuse',0,1,1],t:'Crea il grigio',w:['Verde e rosso: tocca prima il verde 5.','Tocca anche il rosso 5.','Ora il pulsante a destra.'],v:'G5 + R5 = K5',ok:{t:'È un jolly',w:'Un secondario più il primario che manca.',v:'O+B=K G+R=K V+Y=K'}},
+  {cont:1,set:'V5 R2 O5 B1 Y3 R6 Y1 B2 R4|K5 Y1 -',u:1,h:3000,m:['ins',0,'c',1,'v'],t:'Usa il jolly',w:'Prende ogni colore: qui fa da verde.',v:'V5 K5 O5',ok:{t:'Che colpo!',w:'Il grigio vale tre volte il suo numero.'}},
+  {set:'D5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 O5 Y3',u:3,h:3000,m:['ins',1,'r',0,'>'],t:'Il dado d’oro',w:'Un jolly che vale dieci volte il numero.',v:'O5 D5 V5',ok:{t:'70 punti!'}}],
  E:[
   {set:'Y5 Y6 B5 R6 Y2 B6 B3 R5 R2|Y3 R2 Y5',min:33,m:['slide','c',1,'v'],t:'Fai 33 punti',w:'Una colonna che scorre cambia tre righe.',ok:{t:'Doppietta!'}},
   {set:'B4 V3 Y2 Y4 R2 G2 V6 V4 V5|Y1 R4 R1',u:1,min:30,m:['slide','r',2,'<'],t:'Fai 30 punti',w:'Ce n’è una da 12, ma puoi fare di meglio.',ok:{t:'30 invece di 12!'}},
+  {set:'B1 D4 R2 O4 Y5 V4 Y6 R3 B2|R1 B5 Y2',u:3,min:56,m:['slide','c',1,'v'],t:'Fai 56 punti',w:'L’oro prende il colore che manca.',ok:{t:'Colpo d’oro!'}},
   {set:'R5 Y1 B2 Y4 B6 Y4 R3 Y2 B4|Y5 R4 Y3',min:24,m:['ins',1,'r',1,'>'],t:'Fai 24 punti',w:'Il dado che esce finisce nel laboratorio.',ok:{t:'Dentro e fuori!',w:'Tre dadi giusti valgono anche lì.'}},
   {set:'B1 R5 R1 B5 R2 R5 Y5 R2 Y6|B4 R4 Y1|Y5 Y3 Y2',def:14,m:['slide','c',1,'^'],t:'Ferma il Re',w:'Con 14 punti vince: rovinagli la mossa.',ok:{t:'Salvo!'}}],
  S:[
   {set:'O5e G5 B2 Y1 B4 R1 R3 Y6 V5|R6 B1 Y3',u:3,h:2500,m:['slide','c',2,'v'],t:'Il dado di vetro',w:'Ha dell’energia: chiudilo in un tris.',ok:{t:'Energia presa',w:'Arancione vuol dire Mescola.'}},
   {cont:1,set:'O3 G5 V1 Y1 B4 B2 R3 Y6 R1|R6 B1 Y3',u:3,h:900,sup:'O',m:['pow','O',['r',0]],mix:[4,4,4],t:'Mescola',w:['Rilancia una fila: passaci sopra il dito.','Conferma con il pulsante a destra.'],ok:{t:'Tutti e tre 4!',w:'In partita i numeri escono a caso.'}},
   {set:'B5 R5 B5 Y3 Y4 B5 Y1 B2 B3|R6 B1 Y3',u:3,h:900,sup:'V',m:['pow','V',2,'Y'],t:'Tinta',w:['Cambia una macchia: tocca il blu a destra.','Toccala ancora, fino al giallo.','Conferma con il pulsante a destra.'],ok:{t:'Tre file in un colpo!'}},
-  {set:'D5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 B1 Y3|O5 B4 R1',u:3,h:900,king:1,sup:'G',m:['pow','G',1,0],t:'Scambio',w:['Prendi un dado al Re: dagli il tuo blu 1.','Ora tocca il suo arancione 5.','Conferma con il pulsante a destra.'],ok:{t:'Affare fatto'}},
-  {cont:1,set:'D5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 O5 Y3',u:3,h:3000,m:['ins',1,'r',0,'>'],t:'Il dado d’oro',w:'È un jolly e vale dieci volte il suo numero.',ok:{t:'70 punti!'}}]};
+  {set:'G5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 B1 Y3|O5 B4 R1',u:3,h:900,king:1,sup:'G',m:['pow','G',1,0],t:'Scambio',w:['Prendi un dado al Re: dagli il tuo blu 1.','Ora tocca il suo arancione 5.','Conferma con il pulsante a destra.'],ok:{t:'Affare fatto'}},
+  {cont:1,set:'G5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 O5 Y3',u:3,h:3000,m:['ins',1,'r',0,'>'],t:'E ora usalo',w:'Portalo accanto al verde e al viola.',ok:{t:'Tris di secondari!'}}]};
 /* come si chiude ogni lezione: titolo, frase, pulsante, dove porta (modalità da giocare, oppure Impara) */
-const TLE={L:['Sai giocare','Una mossa a testa: vince chi arriva a 100.','Gioca','easy'],C:['Hai tutti i colori','I secondari valgono doppio, il grigio triplo.','Continua'],E:['Hai occhio','Conta, prepara e tieni d’occhio il Re.','Continua'],S:['Tutto qui','Se il Re prende il vetro, la Super è sua.','Gioca la Strategica','hard']};
-const TLN={L:'Prime mosse',C:'Colori e jolly',E:'Sfide',S:'Super e oro'};
+const TLE={L:['Sai giocare','Una mossa a testa: vince chi arriva a 100.','Gioca','easy'],Z:['Hai tutti i colori','I secondari valgono doppio: cercali sempre.','Continua'],C:['Pronti per la Classica','Un minuto a mossa: vince chi arriva a 200.','Gioca la Classica','normal'],E:['Hai occhio','Conta, prepara e tieni d’occhio il Re.','Continua'],S:['Tutto qui','Se il Re prende il vetro, la Super è sua.','Gioca la Strategica','hard']};
+const TLN={L:'Prime mosse',Z:'Tutti i colori',C:'Grigio e oro',E:'Sfide',S:'Super'};
 const TG=()=>{const k=S&&S.tg?S.tg.k:'L';return {kind:k,steps:TL[k]}};
 const tgSt=()=>TL[S.tg.k][S.tg.i];
 /* in Impara (lezioni e partita guidata) parla solo la scheda: niente avvisi, tempo, salvataggi e statistiche */
@@ -4405,7 +4411,7 @@ function tgKingBest(m){const c=clone(S);applyMove(c,0,m,()=>{});let b=0;for(cons
 function tgMark(k){try{const o=imRead();o[k]=1;localStorage.setItem(IMK,JSON.stringify(o))}catch(e){}}
 /* esce dalla lezione: resta segnata come vista, così non si ripresenta da sola */
 function tgSkip(){const k=S.tg.k,play=S.tg.play,hub=S.tg.hub;
-  try{if(k==='L'||k==='S')localStorage.setItem(k==='S'?TKD:TUTK,'1')}catch(e){}
+  try{if(TKS[k])localStorage.setItem(TKS[k],'1')}catch(e){}
   GEN++;BUSY=false;S.tg=null;S.over=true;tgClose();tutExit(play,hub)}
 function tgClose(){document.body.classList.remove('tutg','tgt1');const c=$('tgl');if(c)c.hidden=true;clearTimeout(TGN);TGA.forEach(clearTimeout);if($('tgo'))$('tgo').hidden=true;document.querySelectorAll('.tgdim').forEach(e=>e.classList.remove('tgdim'));tutHandStop();clearTimeout(TGH)}
 let TGH=0,TGN=0;
@@ -4484,17 +4490,17 @@ function tgCheck(m){const st=tgSt(),e=st.m;if(!e)return null;const mv=m[0]==='sl
   return JSON.stringify(m)===JSON.stringify(e)?e.slice():null}
 /* fine: niente finestre, la scheda saluta e il pulsante porta in partita */
 function tgEnd(){const k=S.tg.k,e=TLE[k];tgMark(k);
-  try{if(k==='L'||k==='S')localStorage.setItem(k==='S'?TKD:TUTK,'1')}catch(e){}
+  try{if(TKS[k])localStorage.setItem(TKS[k],'1')}catch(e){}
   GEN++;S.tg.end=true;S.tg.won=true;BUSY=true;tutHandStop();clearTimeout(TGH);SFX.win();try{winBurst(39)}catch(e){}
   tgText(e[0],e[1],true);tgVis('');tgSlot('',e[2]);render()}
 function tgLeave(){const e=TLE[S.tg.k],go=e[3];GEN++;BUSY=false;S.tg=null;S.over=true;tgClose();if(go)setDiff(go);tutExit(!!go,!go)}
 /* ---------- partita guidata: una partita vera contro un Re gentile, con i suoi dadi sempre in vista.
    A ogni turno la scheda dice cosa c'è da cercare; il pulsante mostra la mossa e la mano la indica. ---------- */
-const IMK='nonet.impara',IMP=['L','C','G','E','S'];
+const IMK='nonet.impara',IMP=['L','Z','G','C','E','S'];
 function imRead(){try{return JSON.parse(localStorage.getItem(IMK)||'{}')||{}}catch(e){return {}}}
 /* testi più lunghi che possono comparire: servono solo a fissare l'altezza della scheda */
 const IMS=[['Contro il Re dei dadi','Una mossa a testa. Vince chi arriva prima a 100 punti.'],['Questa fila non vale ancora','Contiene secondari non ancora sbloccati. Prima creane uno con una fusione.'],['Due combinazioni in una mossa','Valgono 36 punti. Si fa inserendo un dado del laboratorio.'],['Il Re è vicino a un tris','La prossima mossa può dargli 36 punti. Cambia una fila che gli serve.'],['Mossa del Re','Inserisce l’arancione 4 nella colonna a sinistra e chiude un tris di secondari.']];
-function startGuided(){imOpen(false);TARGET=100;S.tgt=100;S.im={intro:true,plan:null,shown:false,n:0,good:0};
+function startGuided(){imOpen(false);TARGET=100;S.tgt=100;S.noK=true;S.im={intro:true,plan:null,shown:false,n:0,good:0};
   imStage(()=>{const c=tgCard();c.hidden=false;c.querySelector('.tgX').textContent='Esci';imHead();tgText(IMS[0][0],IMS[0][1],true);tgSlot('','Inizia');imSync()})}
 function imHead(){const d=$('tgl').querySelector('.tgd');d.innerHTML='<b>Partita guidata</b>';$('tgl').querySelectorAll('.tgN').forEach(b=>b.hidden=true);d.setAttribute('aria-label','Partita guidata')}
 function imSync(){const c=$('tgl');if(!c||!S||!S.im)return;
@@ -4539,12 +4545,12 @@ function imEnd(){const w=S.pts[0]>=S.pts[1],p=S.pts.slice(),n=S.im.n,g=S.im.good
   ASKNO=()=>tutExit(false);$('askNo').textContent='Home'}
 /* icone piene, le stesse delle Impostazioni */
 const FI={grid:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2.4" y="2.4" width="5.6" height="5.6" rx="1.6"/><rect x="9.2" y="2.4" width="5.6" height="5.6" rx="1.6"/><rect x="16" y="2.4" width="5.6" height="5.6" rx="1.6"/><rect x="2.4" y="9.2" width="5.6" height="5.6" rx="1.6"/><rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.6"/><rect x="16" y="9.2" width="5.6" height="5.6" rx="1.6"/><rect x="2.4" y="16" width="5.6" height="5.6" rx="1.6"/><rect x="9.2" y="16" width="5.6" height="5.6" rx="1.6"/><rect x="16" y="16" width="5.6" height="5.6" rx="1.6"/></svg>',bulb:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a6.8 6.8 0 0 0-4.1 12.2c.6.5 1 1.2 1.1 2h6c.1-.8.5-1.5 1.1-2A6.8 6.8 0 0 0 12 2.5zM9.2 18.2h5.6v1.1a2.2 2.2 0 0 1-2.2 2.2h-1.2a2.2 2.2 0 0 1-2.2-2.2z"/></svg>',book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5.5A3 3 0 0 1 7 2.5h11.3c.9 0 1.7.8 1.7 1.7v13.1c0 .5-.3.9-.7 1.1-.4.3-.6.7-.6 1.1s.2.9.6 1.1c.6.4.4 1.4-.4 1.4H7a3 3 0 0 1-3-3zM7 18.2a1.1 1.1 0 0 0 0 2.2h9.6a3 3 0 0 1 0-2.2z"/></svg>'};
-/* pagina Impara: il percorso in cinque tappe e i testi da consultare */
+/* pagina Impara: il percorso, diviso per modalità: ognuna insegna solo quello che contiene; e i testi da consultare */
 function openImpara(){const o=imRead(),nx=IMP.find(k=>!o[k]);
-  const R={L:['Prime mosse','Arriva a 100 punti'],C:['Colori e jolly','Altri colori, altri punti'],G:['Partita guidata','Contro il Re, con i consigli'],E:['Sfide','Trova la mossa migliore'],S:['Super e oro','Per giocare la Strategica']},H=['#1FBFA2','#4C8DF6','#F58B3D','#F25C5C','#9F7AEA'];
+  const R={L:['Prime mosse','Arriva a 100 punti'],Z:['Tutti i colori','Verde, viola e tris cromatico'],C:['Grigio e oro','I due jolly'],G:['Partita guidata','Contro il Re, con i consigli'],E:['Sfide','Trova la mossa migliore'],S:['Super','I tre poteri dei dadi di vetro']},H=['#1FBFA2','#4C8DF6','#F58B3D','#8E8E93','#F25C5C','#9F7AEA'],GR=[['Zen',0,3],['Classica',3,5],['Strategica',5,6]];
   const ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const row=(at,tile,t,s,on,col)=>`<button type="button" class="p2-row" ${at}><span class="p2-tile" style="--tc:${col}">${tile}</span><span class="p2-t"><b>${t}</b><small>${s}</small></span>${on?'<span class="im-nx">Inizia</span>':lu('chevron-right','im-ch')}</button>`;
-  $('imBody').innerHTML=`<h4 class="p2-sh">Il percorso</h4><section class="p2-gl p2-list">${IMP.map((k,i)=>row(`data-l="${k}"`,o[k]?ck:i+1,R[k][0],R[k][1],k===nx,H[i])).join('')}</section>
+  $('imBody').innerHTML=`${GR.map(([n,a,z])=>`<h4 class="p2-sh">${n}</h4><section class="p2-gl p2-list">${IMP.slice(a,z).map((k,j)=>row(`data-l="${k}"`,o[k]?ck:a+j+1,R[k][0],R[k][1],k===nx,H[a+j])).join('')}</section>`).join('')}
     <h4 class="p2-sh">Da tenere a portata di mano</h4><section class="p2-gl p2-list">${row('data-o="combo"',FI.grid,'Combinazioni','Tutti i tris e le scale, con i punti',0,'#F25C5C')}${row('data-o="tipsov"',FI.bulb,'Consigli','Trucchi per ogni parte del gioco',0,'#F7C948')}${row('data-o="rules"',FI.book,'Regolamento','Le regole complete',0,'#8E8E93')}</section>`;
   $('imBody').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{SFX.click();const k=b.dataset.l;if(k==='G')startGuided();else startTutGame(k,false,true)});
   $('imBody').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{SFX.click();if(b.dataset.o==='tipsov')renderTips();openOv(b.dataset.o)});
@@ -4661,8 +4667,8 @@ function tutHand(h){
 /* la mano sparisce appena tocchi e torna se resti fermo */
 document.addEventListener('pointerup',()=>{if(LES()&&!S.over&&!BUSY)tgHandSoon(S.tg&&!S.tg.err&&(tgSt().h||0)>2000?4000:1400)},true);
 document.addEventListener('pointerdown',()=>{if(LES()){tutHandStop();tgHandSoon(5000)}},true);
-/* la lezione «Super e oro» si apre da sola alla prima Strategica: qui resta segnato che è già stata vista */
-const TKD='complementary.tut.d';
+/* «Grigio e oro» si apre da sola alla prima Classica, «Super» alla prima Strategica: qui resta segnato che sono già state viste */
+const TKD='complementary.tut.d',TKS={L:TUTK,C:'complementary.tut.c',S:TKD};
 /* fine di una lezione: subito in partita (play), oppure alla pagina Impara (hub), oppure in home */
 function tutExit(play,hub){
   tutHandStop();
@@ -5769,7 +5775,7 @@ async function showEnd(){
 }
 
 /* ---------- Avvio e menu ---------- */
-/* un salvataggio per ogni partita possibile: Versus, e contro il Re uno per ritmo (Zen, Lampo, Strategica) */
+/* un salvataggio per ogni partita possibile: Versus, e contro il Re uno per modalità (Zen, Classica, Strategica) */
 const SAVE='complementary.save', SK=(m,d)=>SAVE+'.'+m+(m==='cpu'?'.'+(DNAME[d]?d:'normal'):'');
 try{const old=JSON.parse(localStorage.getItem(SAVE)||'null');if(old&&(old.mode==='cpu'||old.mode==='two')&&!localStorage.getItem(SK(old.mode)))localStorage.setItem(SK(old.mode),JSON.stringify(old));localStorage.removeItem(SAVE)}catch(e){}
 /* prima c'era una sola partita contro il Re: passa al posto del suo ritmo */
@@ -5796,7 +5802,7 @@ function readSave(m,d){
 function resumeGame(m){
   const o=readSave(m);if(!o){startFromHome(m||MODE);return}
   ac();GEN++;BUSY=false;SEEN={};MODE=o.mode;savePrefs();HOLD=false;
-  RUN0=null;S=o.s;S.oPick=null;spPurge(S);applyLen(S.len||'full');S.len=LEN;if(S.tgt)TARGET=S.tgt;S.flash=new Set();S.fresh=new Set();S.sel=[];S.hide=null;S.fused=false;S.swap=null;S.swapPow=false;delete S.pow;S.sq=[];delete S.skip;delete S.vOn;if(!S.allU)S.allU=[0,1].map(q=>SEC.every(k=>S.unl[q][k])?1:0);S.swapSel={m:null,o:null};
+  RUN0=null;S=o.s;if(MODE==='cpu'&&S.diff==='easy')S.noK=true;S.oPick=null;spPurge(S);applyLen(S.len||'full');S.len=LEN;if(S.tgt)TARGET=S.tgt;S.flash=new Set();S.fresh=new Set();S.sel=[];S.hide=null;S.fused=false;S.swap=null;S.swapPow=false;delete S.pow;S.sq=[];delete S.skip;delete S.vOn;if(!S.allU)S.allU=[0,1].map(q=>SEC.every(k=>S.unl[q][k])?1:0);S.swapSel={m:null,o:null};
   S.last=['Partita ripresa. Tocca '+(MODE==='cpu'?(S.cur===0?'a te':'al Re dei dadi'):'a '+NAME(S.cur))+'.'];
   musGame();PREV.pts=S.pts.slice();PREV.kc=S.kc;
   const h=$('home');h.classList.add('out');setTimeout(()=>{h.classList.remove('show','out')},280);
@@ -6478,8 +6484,8 @@ function progGame(w){
 }
 /* ---------- tempo per la mossa (contro il Re dei dadi e nel Dado è tratto): 1 minuto, poi il turno passa ---------- */
 const MT={s:null,key:'',left:MOVE_T,last:0};
-/* tempo per la mossa: 15 secondi in Lampo, un minuto in Strategica e Versus, nessuno in Zen */
-function mtMax(){return MODE==='cpu'&&S&&(S.diff||DIFF)==='normal'?15:MOVE_T}
+/* tempo per la mossa: un minuto in Classica, Strategica e Versus, nessuno in Zen */
+const mtMax=()=>MOVE_T;
 function mtActive(){return (MODE==='cpu'||MODE==='two')&&S&&!S.over&&!LES()&&!(MODE==='cpu'&&(S.diff||DIFF)==='easy')&&human(S.cur)&&!HOLD&&!$('home').classList.contains('show')}
 /* il cronometro sta nella pillola dei punti; a due giocatori, nella scheda di chi deve muovere */
 function mtPlace(el){const sbx=$('sbx'),host=MODE==='two'&&(!sbx||!sbx.offsetParent)?$('c'+S.cur):el.dataset.home?document.querySelector(el.dataset.home):null;
@@ -6570,9 +6576,9 @@ const TIPC=[
   'L’oro non esce dalla griglia e non entra nel laboratorio: si sposta solo facendo scorrere la sua riga o la sua colonna.',
   'È di chi lo chiude per primo. Se l’avversario è più vicino a prenderlo, sposta la sua fila o cambia i dadi vicini prima che ci arrivi.']},
  {k:'cpu',n:'Contro il Re dei dadi',t:[
-  'Hai 15 secondi per ogni mossa in Lampo, un minuto in Strategica, tutto il tempo che vuoi in Zen: usa il turno del Re per arrivare con la mossa già pensata.',
+  'Hai un minuto per ogni mossa in Classica e in Strategica, tutto il tempo che vuoi in Zen: usa il turno del Re per arrivare con la mossa già pensata.',
   'Il Re punta alle file che segnano di più. A volte la tua mossa migliore è rompere quella che stava per chiudere.',
-  'Lampo vale 5 coppe in più o in meno, Strategica 10: in Zen non rischi niente.']},
+  'La Classica vale 5 coppe in più o in meno, la Strategica 10: in Zen non rischi niente.']},
  {k:'day',n:'Enneade',t:[
   'Uno scorrimento in un verso equivale a due nell’altro: scegli sempre il verso più corto.',
   'Parti dai dadi più vincolati: un numero o un colore che compare una volta sola ha poche combinazioni possibili.',
@@ -6596,9 +6602,10 @@ function endTip(w){
   if(MODE==='chal'&&CH)return tpick(TIPBY('day'));
   if(MODE!=='cpu')return tpick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus'),...TIPBY('sup')]);
   const k=S.kby[0]||0, unl=Object.keys(S.unl[0]||{}).length;
-  if(w!==0&&k===0)return 'Non hai creato grigi: fondere due complementari dà un dado che vale la sua cifra per tre e fa da jolly.';
+  const zen=(S.diff||DIFF)==='easy',nk=t=>!zen||!/grigi/i.test(t);
+  if(w!==0&&k===0&&!zen)return 'Non hai creato grigi: fondere due complementari dà un dado che vale la sua cifra per tre e fa da jolly.';
   if(w!==0&&unl===0)return 'Non hai sbloccato secondari: una fusione presto ti dà nuovi colori'+'.';
-  return tpick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus'),...(powOn()?[...TIPBY('sup'),...TIPBY('oro')]:[]),...TIPBY('cpu')]);
+  return tpick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus').filter(nk),...(powOn()?TIPBY('sup'):[]),...(zen?[]:TIPBY('oro')),...TIPBY('cpu')]);
 }
 /* pagina del compendio, divisa per argomenti */
 function renderTips(){
@@ -7087,10 +7094,10 @@ function nhInit(){
    nh.addEventListener('pointerup',end);nh.addEventListener('pointercancel',end);
    nh.addEventListener('click',e=>{if(Math.abs(dx)>8){e.stopPropagation();e.preventDefault();dx=0}},true)}
   $('nhGo').onclick=()=>{
-    /* prima partita Strategica: prima la lezione breve su Super e oro */
-    if(NH.ids[NH.i]==='hHero'&&!$('nhGo').classList.contains('res')&&DIFF==='hard'){
-      let kd=0;try{kd=localStorage.getItem(TKD)}catch(e){}
-      if(!kd){SFX.click();startTutGame('S',true);return}
+    /* prima Classica e prima Strategica: prima la lezione breve su quello che c'è di nuovo */
+    if(NH.ids[NH.i]==='hHero'&&!$('nhGo').classList.contains('res')&&DIFF!=='easy'){
+      const k=DIFF==='hard'?'S':'C';let kd=imRead()[k];try{kd=kd||localStorage.getItem(TKS[k])}catch(e){}
+      if(!kd){SFX.click();startTutGame(k,true);return}
     }
     const id=NH.ids[NH.i];if(id==='hImp'){SFX.click();openImpara();return}
     if(MINTRO[id]&&!$('nhGo').classList.contains('res')){mIntro(id,()=>nhPlay($(KM[id].go)));return}

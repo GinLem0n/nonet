@@ -68,23 +68,25 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 
 **Dado energia**
 - Un secondario normale fatto di **vetro come i dadi in home**, con lo stesso bordo sottile e discreto e solo un velo di tinta negli angoli (niente contorno colorato pieno), e dentro un **barlume** un po' più piccolo del dado (negli angoli si deve vedere il vetro), vaga piano e pulsa appena, del colore della Super che contiene (`d.e`, colori in `ENC`, disegno in `enDraw`). Si ferma quando il gioco non si vede. Scartati da Gioele: gradiente pieno e sabbia. Niente simboli sopra: Gioele ha scartato i fulmini, infantili e didascalici. Chi lo chiude in una combinazione usa subito la Super di quel colore. **Non può uscire dalla griglia**, come l'oro: si prende solo con una combinazione. In home non si vede mai: lì è un secondario normale.
-- Appare dopo un rinnovo della griglia: al massimo **due insieme**, di colore diverso, anche con l'oro in griglia. Almeno `ENGAP` turni tra uno e l'altro, probabilità `ENP`, tetto `ENMAX` a partita. Taratura fatta con partite simulate Re contro Re: se ne prendono 5–6 per Strategica, 3–4 in Versus.
+- Appare dopo un rinnovo della griglia: al massimo **due insieme**, di colore diverso, anche con l'oro in griglia. Almeno `ENGAP` turni tra uno e l'altro, probabilità `ENP`, tetto `ENMAX` a partita. Taratura fatta con partite simulate Re contro Re: se ne prendono circa 4 a partita, a 200 punti.
 - C'è dove ci sono le Super: Strategica e Versus.
 
 **Dado d'oro**
 - Appare da solo in griglia dopo un rinnovo, al massimo **due per partita**: il primo tra il 6° e il 13° turno, il secondo 24–35 turni dopo.
 - Fa da jolly **solo come secondario** e vale ×10.
 - Resta in griglia: non esce dai bordi e non entra in laboratorio. È di chi lo chiude in una combinazione.
-- C'è **solo in Strategica**.
+- C'è in **Classica e Strategica** (`goldOn()`).
 
 ## Modalità
 
 **Home:** carosello in questo ordine: Re dei dadi, Enneade, Impara, Versus. Ogni modalità ha la sua griglia dimostrativa. Le prime due righe hanno la stessa griglia: box largo a sinistra, box da 96 px a destra (vittorie di fila sopra, coppe sotto).
 
 **Re dei dadi** (contro la CPU):
-- **Zen:** 100 punti, niente oro, niente Super, Re medio, **senza tempo**, nessuna coppa in gioco. È la scelta iniziale.
-- **Lampo:** 100 punti, niente oro, niente Super, 15 secondi a mossa, +5/−5 coppe.
-- **Strategica:** 300 punti, Super, al massimo due dadi d'oro, Re più forte, 1 minuto a mossa, +10/−10 coppe.
+Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta di Gioele dopo un playtest; regole in `DRULE`):
+- **Zen**, propedeutica: 100 punti, **solo primari e secondari** (`S.noK`: niente grigio), niente oro, niente Super, Re medio, **senza tempo**, nessuna coppa in gioco. È la scelta iniziale.
+- **Classica** (prima si chiamava Lampo; la chiave resta `normal`): 200 punti, più **grigio** e al massimo due dadi d'oro, Re medio, 1 minuto a mossa, +5/−5 coppe.
+- **Strategica:** come la Classica, più **dadi energia e Super**, Re più forte, 200 punti, 1 minuto a mossa, +10/−10 coppe.
+- Le vecchie partite salvate riprendono con il loro traguardo (`S.tgt`) e senza oro (`S.noD`).
 - In vittoria, ogni grigio creato vale 1 coppa in più. Ritirarsi conta come una sconfitta.
 
 **Versus:** due giocatori sullo stesso telefono, 200 punti, 1 minuto a mossa. Lo schermo si gira verso chi muove. I giocatori si chiamano "Giocatore 1" e "Giocatore 2".
@@ -97,12 +99,13 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 
 **Leghe e coppe** (soglie 0/100/250/500/800/1200/1700): Novizio, Apprendista, Esperto, Alchimista, Maestro, Gran Maestro, Completista. Una lega raggiunta non si perde: le coppe non scendono sotto la sua soglia.
 
-**Impara** (pagina `#impov`, `openImpara()`): cinque tappe facoltative, senza tempo e senza coppe, più Combinazioni, Consigli e Regolamento. È la prima esperienza di chi apre il gioco: deve divertire e vendere il gioco. **Si impara facendo, non leggendo.**
-- **Prime mosse** (`startTutGame('L')`): sette mosse, una piccola corsa a 100 punti. Al primo avvio parte subito sotto il logo, senza home e senza benvenuto. Alla fine "Gioca" apre direttamente una Zen.
-- **Colori e jolly** (`'C'`): verde, tris cromatico, grigio, jolly.
-- **Partita guidata** (`startGuided()`, stato `S.im`): partita vera a 100 punti contro un Re gentile, con "Mostrami la mossa".
-- **Sfide** (`'E'`): quattro situazioni; si dà solo l'obiettivo, vale ogni mossa che lo raggiunge (`min` punti, oppure `def`: il Re non deve poter fare quei punti).
-- **Super e oro** (`'S'`): si apre anche da sola alla prima Strategica.
+**Impara** (pagina `#impov`, `openImpara()`): sei tappe facoltative in tre pacchetti, uno per modalità: ogni pacchetto insegna solo quello che quella modalità contiene. Senza tempo e senza coppe, più Combinazioni, Consigli e Regolamento. È la prima esperienza di chi apre il gioco: deve divertire e vendere il gioco. **Si impara facendo, non leggendo.**
+- *Zen* · **Prime mosse** (`startTutGame('L')`): sette mosse, una piccola corsa a 100 punti. Al primo avvio parte subito sotto il logo, senza home e senza benvenuto. Alla fine "Gioca" apre direttamente una Zen.
+- *Zen* · **Tutti i colori** (`'Z'`): verde, tris cromatico, viola, tris di secondari.
+- *Zen* · **Partita guidata** (`startGuided()`, stato `S.im`): partita vera a 100 punti, con le regole della Zen, contro un Re gentile, con "Mostrami la mossa".
+- *Classica* · **Grigio e oro** (`'C'`): si apre anche da sola alla prima Classica.
+- *Classica* · **Sfide** (`'E'`): cinque situazioni, una con l'oro; si dà solo l'obiettivo, vale ogni mossa che lo raggiunge (`min` punti, oppure `def`: il Re non deve poter fare quei punti).
+- *Strategica* · **Super** (`'S'`): si apre anche da sola alla prima Strategica.
 - **Regole dei passi** (`TL`): un titolo e **una frase sola**, su una riga anche a 360 px. Una cosa nuova per volta. Niente passi di solo testo: ogni passo è una mossa. Con `cont` i dadi che cadono sono già quelli del passo dopo, quindi la griglia non si azzera.
 - **Guida:** i dadi inutili si velano, un contorno segna dove arriva il dado (`tgLight`, `tgNeed`). La mano parte **dal dado che serve** (`tgUse`): subito se il gesto è nuovo, dopo qualche secondo se è già noto (`h`).
 - **Errore:** nessun suono e nessuna scossa. La griglia resta com'era, i dadi giusti fanno un battito, poi torna la mano. Nei passi da trovare da soli l'aiuto arriva dopo sei secondi (`tgHelp`).
@@ -131,7 +134,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 
 **Stato della partita**
 - `S` è la partita in corso: `grid` di 9 celle, `lab[0/1]`, `pts`, `cur`, `sup`, `diff`, `noD`, `tgt`.
-- `MODE` vale `'cpu'`, `'two'` o `'chal'` (Enneade). `DIFF` vale `'easy'` (Zen), `'normal'` (Lampo) o `'hard'` (Strategica).
+- `MODE` vale `'cpu'`, `'two'` o `'chal'` (Enneade). `DIFF` vale `'easy'` (Zen), `'normal'` (Classica) o `'hard'` (Strategica).
 - Colori dei dadi: `R`, `Y`, `B` (primari), `O`, `G`, `V` (secondari), `K` (grigio), `D` (oro).
 
 **Regole e turni**
@@ -150,7 +153,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - `TIPC`: elenco dei consigli. `endTip`/`tpick`: scelta del consiglio di fine partita.
 - Il regolamento è nell'HTML dentro `#rules`; le regole dell'Enneade sono in `#dyrov`.
 
-**Musica** (`MTH`, generata): `home`, `game` (Lampo, Strategica, Versus, lezioni), `chal` (Enneade). La **Zen** usa il brano scelto da Gioele, in `audio/zen-0…7.mp3`: otto parti tagliate senza ricomprimere, unite da `zenPlay`/`zenStart` con una dissolvenza tra fine e inizio. Senza rete parte `MTH.zen`, generata. `musGame()` sceglie la musica della partita.
+**Musica** (`MTH`, generata): `home`, `game` (Classica, Strategica, Versus, lezioni), `chal` (Enneade). La **Zen** usa il brano scelto da Gioele, in `audio/zen-0…7.mp3`: otto parti tagliate senza ricomprimere, unite da `zenPlay`/`zenStart` con una dissolvenza tra fine e inizio. Senza rete parte `MTH.zen`, generata. `musGame()` sceglie la musica della partita.
 
 **Icone:** piene e arrotondate ovunque (`FI`, `NI`); a tratto solo i segni che sono linee (frecce, ✕, +, rilancio).
 
@@ -159,9 +162,9 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 **Salvataggi in localStorage**
 - Prefissi `complementary.*` e `nonet.*`.
 - Partite: `complementary.save.cpu` e `complementary.save.two`. Tempo della mossa: `nonet.mt`.
-- Lezioni viste: `complementary.tutdone` e `complementary.tut.d`. Tappe di Impara completate: `nonet.impara`. Like ai consigli: `nonet.tiplike`. Prima apertura delle regole dell'Enneade: `nonet.dyrules1`.
+- Lezioni viste: `complementary.tutdone`, `complementary.tut.c`, `complementary.tut.d` (`TKS`). Tappe di Impara completate: `nonet.impara`. Like ai consigli: `nonet.tiplike`. Prima apertura delle regole dell'Enneade: `nonet.dyrules1`.
 - Contro il Re c'è una partita salvata **per ogni ritmo** (`complementary.save.cpu.easy/normal/hard`), più una per Versus. In home il pulsante dice sempre quale partita apre ("Riprendi Strategica", "Gioca Zen"), la scheda mostra il punteggio in corso e un puntino segna i ritmi con una partita a metà.
-- In partita il titolo ("Strategica · 300 punti", `#mtit`, `titSync`) sta sopra i box, scelto da Gioele tra tre prove. Non sposta il layout; in Enneade e nelle lezioni non c'è; in Versus si gira con i box.
+- In partita il titolo ("Strategica · 200 punti", `#mtit`, `titSync`) sta sopra i box, scelto da Gioele tra tre prove. Non sposta il layout; in Enneade e nelle lezioni non c'è; in Versus si gira con i box.
 - Non rompere mai i salvataggi esistenti: se cambia una regola, converti i dati vecchi al caricamento.
 
 ## Come verificare prima di consegnare
@@ -170,8 +173,8 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
   - 393×852 con l'app installata, cioè `navigator.standalone=true` e `--sat:59px; --sab:34px`;
   - e anche nel browser: 375×667 (iPhone SE), 360×800 e 412×915 (Android).
 - Controlla che non ci siano errori JavaScript. L'unico errore in console accettabile è il caricamento dei font da Google bloccato dalla rete.
-- Fai giocare da capo a fondo **le tre lezioni** seguendo `tgHint` (anche con mosse sbagliate) e almeno una **partita guidata**: scheda e griglia non devono spostarsi e nessun testo deve uscire.
-- Gioca almeno una partita CPU contro CPU in Lampo e una in Strategica fino alla fine.
+- Fai giocare da capo a fondo **tutte le lezioni** seguendo `tgHint` (anche con mosse sbagliate) e almeno una **partita guidata**: scheda e griglia non devono spostarsi e nessun testo deve uscire.
+- Gioca almeno una partita CPU contro CPU in Zen, una in Classica e una in Strategica fino alla fine.
 - Controlla la navigazione tra home, partita e pannelli, i salvataggi e la ripresa delle partite, e che non ci sia scorrimento orizzontale.
 - Per localStorage tra un ricaricamento e l'altro usa un server locale (`python3 -m http.server`), non `file://`.
 
