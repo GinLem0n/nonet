@@ -82,9 +82,9 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - Arriva ogni tanto con i dadi nuovi (`JOLP`) e sempre dopo `JOLD` mosse di fila senza punti: un dado della griglia perde il colore e tiene il numero (`zenJolly`). Dopo il doppio ne arriva un secondo. Non crea mai una combinazione già pronta.
 - Resta in griglia come l'oro. Aspetto: lo stesso vetro dei dadi energia e della home, senza barlume, pallini bianchi anche in chiaro (scelto da Gioele).
 
-**Secondari sbloccati**: tre dadini (`.ulk`: arancione, verde, viola) in orizzontale **accanto al nome** nei box dei punti, spenti finché il colore non è sbloccato (provati e scartati da Gioele: in colonna, sotto il nome). Nel box l'avversario si chiama **Re**; la modalità resta "Re dei dadi".
+**Secondari sbloccati**: tre dadini (`.ulk`: arancione, verde, viola) in orizzontale **accanto al nome** nei box dei punti, grigi appena visibili finché il colore non è sbloccato (provati e scartati da Gioele: in colonna, sotto il nome). Nel box l'avversario si chiama **Re**; la modalità resta "Re dei dadi".
 
-**Tempo per la mossa** (`#mtm`): prima informazione della **Cronaca**, tutto a sinistra, non più nei box dei punti. Rosso quando sta per finire; nel turno del Re resta al suo posto, velato. Quando si fanno punti, il **+punti** prende il suo posto per circa due secondi (`CRPT`), poi il tempo torna (idea di Gioele); in Zen resta fino alla mossa dopo.
+**Tempo per la mossa** (`#mtm`): nella **Cronaca**, tutto a **destra** (provato a sinistra, scartato da Gioele), non più nei box dei punti. Niente pallino. Gerarchia: a sinistra la mossa e poi i dettagli più leggeri, a destra tempo o punti. Rosso quando sta per finire; nel turno del Re resta al suo posto, velato. Quando si fanno punti, il **+punti** prende il suo posto per circa due secondi (`CRPT`), poi il tempo torna (idea di Gioele); in Zen resta fino alla mossa dopo.
 
 ## Modalità
 

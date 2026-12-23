@@ -2309,22 +2309,27 @@ html:not(#z#z#z) body #sbx .sbp .sd > em,html:not(#z#z#z) body #sbx .sbp .sd > .
   html:not(#z#z#z) body #sbx .sbp .sd b,html:not(#z#z#z) body #sbx .sbp .sd .mtm,html:not(#z#z#z) body #sbx .sbp .sd .mtm b{font-size:12px!important}
   html:not(#z#z#z) body #sbx .sbp .sd em{font-size:20px!important}}
 /* secondari sbloccati: tre dadini in fila accanto al nome; spenti finché il colore non è sbloccato */
-#sbx .ulk{flex:none;display:flex;gap:3px;margin:0 2px}
-#sbx .ulk i{display:block;width:9px;height:9px;border-radius:2.6px;background:var(--rimC);box-shadow:inset 0 0 0 1px var(--rimA);transition:background .3s}
-#sbx .ulk i.y{background:var(--c);box-shadow:none}
-/* tempo per la mossa: prima informazione della Cronaca, tutto a sinistra; velato quando non tocca a chi gioca */
-html:not(#z#z#z) body #cron .mtm{position:static;flex:none;width:auto;height:auto;margin:0 6px 0 -8px;background:none;border-radius:0;display:block;transition:opacity .25s}
+#sbx .ulk{flex:none;display:flex;gap:4px;margin:0 0 0 6px}
+#sbx .sd.op .ulk{margin:0 6px 0 0}
+#sbx .ulk i{display:block;width:12px;height:12px;border-radius:3.3px;background:color-mix(in srgb,var(--ink) 16%,transparent);transition:background .3s}
+#sbx .ulk i.y{background:var(--c)}
+/* tempo per la mossa: nella Cronaca, tutto a destra, a filo come i punti; velato quando non tocca a chi gioca */
+html:not(#z#z#z) body #cron .mtm{position:static;flex:none;width:auto;height:auto;order:2;margin:0 0 0 9px;background:none;border-radius:0;display:block;transition:opacity .25s}
 html:not(#z#z#z) body #cron .mtm[hidden]{display:none}
 html:not(#z#z#z) body #cron .mtm.wait{opacity:.4}
 html:not(#z#z#z) body #cron .mtm u{display:none}
-html:not(#z#z#z) body #cron .mtm b{position:static;transform:none;opacity:1;display:block;padding:0 8px;height:24px;border-radius:12px;font-size:14px!important;font-weight:700!important;line-height:24px;color:var(--ink);background:transparent;transition:background .2s,color .2s}
+html:not(#z#z#z) body #cron .mtm b{position:static;transform:none;opacity:1;display:block;box-sizing:border-box;min-width:calc(68px - 2*var(--crin,9px));text-align:center;padding:0;height:24px;border-radius:12px;font-size:14px!important;font-weight:700!important;line-height:24px;color:var(--ink);background:transparent;transition:background .2s,color .2s}
 html:not(#z#z#z) body #cron .mtm.low b{background:#E5484D;color:#fff}
 #cron .cr-r{flex:1;width:auto}
 /* i punti occupano la stessa casella del tempo, così la frase non si sposta */
-#cron .cr-pt{margin:0 6px 0 -8px;min-width:47px}
+#cron .cr-pt{order:2;margin:0 0 0 9px;min-width:calc(68px - 2*var(--crin,9px));font-size:14px}
+/* gerarchia: a sinistra la mossa, poi i dettagli (dove, da quanto) più leggeri; a destra tempo o punti. I dadi di una combinazione stanno vicini tra loro */
+#cron .cr-t{gap:7px;padding-right:0}
+#cron .cr-t>.cd+.cd{margin-left:-4px}
+#cron .cr-t>.cr-2,#cron .cr-t>.cd~span:not(.cr-op){color:var(--mute);font-weight:500}
 html:not(#z#z#z) body #cron .cr-pt~.mtm{display:none}
-@media (max-width:365px){#cron .mtm:not([hidden])~.cr-r{font-size:13px;gap:5px}#cron .mtm:not([hidden])~.cr-r .cr-t{gap:4px;padding-right:4px}#cron .mtm:not([hidden])~.cr-r .cr-dot{margin-right:1px}html:not(#z#z#z) body #cron .mtm,#cron .cr-pt{margin:0 5px 0 -8px}}
-@media (max-width:340px){#cron .mtm:not([hidden])~.cr-r{font-size:12px}#cron .mtm:not([hidden])~.cr-r .cd~.cd{display:none}#cron .mtm:not([hidden])~.cr-r .cr-dot{display:none}}
+@media (max-width:365px){#sbx .ulk{gap:3px;margin:0 0 0 5px}#sbx .sd.op .ulk{margin:0 5px 0 0}#sbx .ulk i{width:10.5px;height:10.5px;border-radius:2.9px}}
+@media (max-width:340px){html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp.sbp{padding:0!important}#sbx .ulk{gap:2px;margin:0!important}#sbx .ulk i{width:8px;height:8px;border-radius:2.2px}html:not(#z#z#z) body.sb:not(.chal) #sbx#sbx .sbp .sd>b{font-size:13px!important}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd em{font-size:19px!important}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd{justify-content:flex-start;gap:4px!important}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd>:is(em:last-child,.ulk+b){margin-left:auto}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd.op>.ulk{margin-left:auto!important}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd.op>b{margin-left:0}#cron .cr-r{font-size:12px}#cron .mtm:not([hidden])~.cr-r .cd~.cd{display:none}}
 html:not(#z#z#z) body #sbx .sbp .sd b.nsm{font-size:12.5px!important;letter-spacing:-.01em}
 /* nomi dei giocatori più grandi ed evidenti */
 html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd>b{font-size:18px!important;font-weight:700!important;letter-spacing:-.01em}
@@ -4976,8 +4981,8 @@ function crBody(text,ev){
     case 'arr':return `<span>Combinazione nel laboratorio</span>`;
     case 'skip':return `<span>Turno saltato</span>`;
     case 'tout':return `<span>Tempo scaduto</span>`;
-    case 'nounl':return `<span>Serve un secondario</span>${(ev.dice||[]).map(crDie).join('')}`;
-    case 'start':return `<span>${MODE==='two'?'Inizia '+NAME(ev.p):ME(ev.p)?'Inizi tu':'Inizia il Re'} · lancio ${ev.a} a ${ev.b}</span>`;
+    case 'nounl':return `<span>Serve un secondario</span>${innerWidth>340?(ev.dice||[]).map(crDie).join(''):''}`;
+    case 'start':return `<span>${MODE==='two'?'Inizia '+NAME(ev.p):ME(ev.p)?'Inizi tu':'Inizia il Re'}</span><span class="cr-2">lancio ${ev.a} a ${ev.b}</span>`;
   }
   return `<span>${text}</span>`}
 function cronPush(text,ev){
@@ -5002,7 +5007,7 @@ function cronDraw(anim){
   const e=CRON.e;
   const tm=el.querySelector('.mtm');/* il tempo sta nella Cronaca: ridisegnando la frase resta dov'è */
   if(!e){el.innerHTML=`<div class="cr-r idle"><span class="cr-t"><span>Qui la telecronaca della partita</span></span></div>`;if(tm)el.prepend(tm);return}
-  el.innerHTML=`<div class="cr-r ${ME(e.p)?'me':'op'}" aria-label="${e.x.replace(/"/g,'&quot;')}"><i class="cr-dot"></i><span class="cr-t">${e.h}</span></div>`;
+  el.innerHTML=`<div class="cr-r ${ME(e.p)?'me':'op'}" aria-label="${e.x.replace(/"/g,'&quot;')}"><span class="cr-t">${e.h}</span></div>`;
   if(tm)el.prepend(tm);
   /* punti appena fatti: prendono il posto del tempo per CRPT ms, poi il tempo torna; senza tempo (Zen) restano fino alla mossa dopo */
   const timed=!S.over&&(MODE==='two'||(S.diff||DIFF)!=='easy'),lf=e.v?(timed?e.pu-performance.now():1):0;
