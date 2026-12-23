@@ -1368,7 +1368,6 @@ body.gpre #gdock button{opacity:0}
 }
 .die .rlb{position:absolute;inset:0;display:grid;place-items:center;color:#fff;pointer-events:none;animation:rlb-in .22s cubic-bezier(.2,1.4,.4,1) both}
 .die .rlb svg{width:46%;height:46%;filter:drop-shadow(0 2px 0 rgba(0,0,0,.18))}
-.die.wh .rlb{color:#23222B}
 @keyframes rlb-in{from{opacity:0;transform:scale(.6) rotate(-60deg)}to{opacity:1;transform:none}}
 html body.sb:not(.chal) #z1{background:transparent!important;box-shadow:none!important;gap:8px!important;padding:0!important}
 html body.sb:not(.chal) #z1::after{display:none!important}
@@ -1689,9 +1688,21 @@ html body #app .die:is(.sel,.lp,.opa,.prs,.pu0):not(.hole,.hid,.pd0),html body.d
 body:has(#pwbg.on){--enb:rgba(255,255,255,.13)}
 /* dado energia: vetro come i dadi in home, con dentro un barlume del colore della Super (disegnato da enDraw) */
 html:not(#z#z) body .die.en:not(.hole,.hid){position:relative;background:var(--gnoise),var(--enb)!important;box-shadow:none!important}
-/* jolly trasparente: vetro senza colore e senza barlume, come i dadi in home */
-html:not(#z#z) body .die.wh:not(.hole,.hid){position:relative;background:var(--gnoise),var(--enb)!important;box-shadow:none!important}
-html:not(#z#z) body .die.wh:not(.hole,.hid)::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:1;border-radius:inherit;padding:1.3px;pointer-events:none;filter:none;background:linear-gradient(140deg,var(--rimA) 0%,var(--rimC) 40%,var(--rimC) 60%,var(--rimB) 100%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* grigio: vetro senza colore e senza barlume, ovunque compaia nel gioco (non nel logo e nelle Leghe): prende il colore che serve */
+html:not(#z#z) body .die.kk:not(.hole,.hid,.brand,.wait){position:relative;outline:0;background:var(--gnoise),var(--enb)!important;box-shadow:none!important}
+html:not(#z#z) body .die.kk:not(.hole,.hid,.brand,.wait)::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:1;border-radius:inherit;padding:1.3px;pointer-events:none;filter:none;background:linear-gradient(140deg,var(--rimA) 0%,var(--rimC) 40%,var(--rimC) 60%,var(--rimB) 100%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+html body .die.kk .pip{position:relative;z-index:1;box-shadow:0 0 calc(var(--d)*.045) rgba(0,0,0,.28)}
+/* oro: lo stesso vetro del grigio, ma dorato (stesso ruolo di jolly, vale di più) */
+:root{--aub:rgba(226,178,72,.42)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--aub:rgba(190,134,22,.56)}}
+:root[data-theme="light"]{--aub:rgba(190,134,22,.56)}
+body:has(#pwbg.on){--aub:rgba(226,178,72,.42)}
+html:not(#z#z) body .die.au:not(.hole,.hid){position:relative;outline:0;background:var(--gnoise),var(--aub)!important;box-shadow:none!important}
+html:not(#z#z) body .die.au:not(.hole,.hid)::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:1;border-radius:inherit;padding:1.3px;pointer-events:none;filter:none;background:linear-gradient(140deg,#FFEDBE 0%,rgba(255,226,150,.2) 40%,rgba(255,226,150,.2) 60%,#F0D08A 100%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+html body .die.au .pip{position:relative;z-index:1;box-shadow:0 0 calc(var(--d)*.045) rgba(0,0,0,.28)}
+html:not(#z#z) body :is(.cd,.tgc,.rpts i).ga{background:var(--aub)!important;box-shadow:inset 0 0 0 1px #F0D08A!important}
+/* il grigio nei quadratini piccoli: stesso vetro */
+html:not(#z#z) body :is(.cd,.tgc,.rpts i).gk{background:var(--enb)!important;box-shadow:inset 0 0 0 1px var(--rimA)!important}
 /* bordo: lo stesso filo dei dadi di vetro in home quando la luce ci passa sopra, con un velo di tinta negli angoli */
 html:not(#z#z) body .die.en:not(.hole,.hid)::after{content:""!important;display:block!important;position:absolute;inset:0;z-index:1;border-radius:inherit;padding:1.3px;pointer-events:none;filter:none;background:linear-gradient(140deg,color-mix(in srgb,var(--c) 45%,var(--rimA)) 0%,var(--rimC) 40%,var(--rimC) 60%,color-mix(in srgb,var(--c) 35%,var(--rimB)) 100%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .die>canvas.ens{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;pointer-events:none}
@@ -2965,7 +2976,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
       <div class="cbr"><div class="ex" data-ex="O4 G4 V4"></div><span>Tris di secondari</span><b>24</b></div>
       <div class="cbr"><div class="ex" data-ex="R2 Y2 O2"></div><span>Tris cromatico<small>Due primari e il secondario che formano insieme</small></span><b>8</b></div>
       <div class="cbr"><div class="ex" data-ex="B2 B3 B4"></div><span>Scala<small>Stesso colore, numeri in fila. Nel laboratorio l’ordine non conta</small></span><b>9</b></div>
-      <div class="rpts"><span><i style="--c:#F25C5C"></i><em>Primario</em><b>×1</b></span><span><i style="--c:#F58B3D"></i><em>Secondario</em><b>×2</b></span><span><i style="--c:#7E7E86"></i><em>Grigio</em><b>×3</b></span><span><i style="--c:#D8BF86"></i><em>Oro</em><b>×10</b></span></div>
+      <div class="rpts"><span><i style="--c:#F25C5C"></i><em>Primario</em><b>×1</b></span><span><i style="--c:#F58B3D"></i><em>Secondario</em><b>×2</b></span><span><i class="gk" style="--c:#7E7E86"></i><em>Grigio</em><b>×3</b></span><span><i class="ga" style="--c:#D8BF86"></i><em>Oro</em><b>×10</b></span></div>
       <p class="rm">Ogni dado vale la sua cifra moltiplicata per il suo colore. Dopo una combinazione i dadi spariscono e la griglia si riempie con dadi nuovi.</p>
     </section>
     <section class="rs"><div class="rh"><span class="rn">3</span><h3>Il tuo turno: una mossa</h3></div>
@@ -2980,8 +2991,8 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
     <section class="rs"><div class="rh"><span class="rn">5</span><h3>Fusioni e grigio</h3></div>
       <div class="rfu"><div class="ex" data-ex="R3 + Y3 = O3"></div><div class="ex" data-ex="B3 + Y3 = G3"></div><div class="ex" data-ex="R3 + B3 = V3"></div>
       <div class="ex" data-ex="O3 + B3 = K3"></div><div class="ex" data-ex="G3 + R3 = K3"></div><div class="ex" data-ex="V3 + Y3 = K3"></div></div>
-      <p>Due primari danno un secondario. Un secondario con il primario che non contiene dà il <b>grigio</b>, che c’è in tutte le partite tranne la Zen.</p>
-      <p class="rm">In <b>Zen</b> al suo posto c’è il <b>jolly trasparente</b>: vale come qualsiasi colore e conta la sua cifra. Esce a caso tra i dadi nuovi, quando la griglia si riempie. Al massimo due insieme, e non può uscire dalla griglia.</p>
+      <p>Due primari danno un secondario. Un secondario con il primario che non contiene dà il <b>grigio</b>.</p>
+      <p class="rm">In <b>Zen</b> il grigio non si crea: esce a caso tra i dadi nuovi, quando la griglia si riempie. Al massimo due insieme in griglia. Puoi spingerlo fuori e portarlo nel tuo laboratorio.</p>
       <p class="rm">Il grigio fa da <b>jolly</b> per qualsiasi colore, vale la sua cifra <b>×3</b> e non si fonde.</p>
       <div class="cbr"><div class="ex" data-ex="R6 K6 B6"></div><span>Grigio<small>Al posto del giallo</small></span><b>30</b></div>
       <div class="cbr"><div class="ex" data-ex="G2 G3 K4"></div><span>Grigio<small>Al posto del verde</small></span><b>22</b></div>
@@ -3011,7 +3022,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
       <ul class="rli"><li>Si muove solo <b>scorrendo</b> righe e colonne: niente laboratorio, niente fusioni.</li><li>È risolto quando <b>ogni dado</b> fa parte di un tris o di una scala, in riga o in colonna. Il tris cromatico qui non vale. I dadi già composti hanno il bordo chiaro.</li><li>In alto vedi le mosse fatte su quelle del livello, per esempio <b>0/4</b>. Hai due mosse in più; se finiscono, ricominci senza costi.</li><li>Stelle: <b>3</b> con le mosse del livello, <b>2</b> con una in più, <b>1</b> con due in più.</li><li>Ogni giorno arriva uno schema nuovo: la serie conta i giorni di fila risolti.</li></ul>
     </section>
     <section class="rs"><div class="rh"><span class="rn">9</span><h3>Modalità, coppe e leghe</h3></div>
-      <ul class="rli"><li><b>Zen</b>: 100 punti, senza tempo, con primari, secondari e un jolly trasparente. Non si vincono e non si perdono coppe.</li><li><b>Classica</b>: 200 punti, 30 secondi a mossa, con il grigio e due dadi d’oro. Vittoria <b>+5 coppe</b>, sconfitta o ritiro <b>−5</b>.</li><li><b>Strategica</b>: 300 punti, 1 minuto a mossa, con il grigio, due dadi d’oro, i dadi energia e le Super. Vittoria <b>+10 coppe</b>, sconfitta o ritiro <b>−10</b>.</li><li><b>Impara</b>: lezioni, situazioni da risolvere e una partita guidata. Senza tempo e senza coppe.</li><li><b>Versus</b>: due giocatori sullo stesso telefono, 200 punti, 1 minuto a mossa.</li><li>Se il tempo finisce, il turno passa all’avversario.</li><li>In Classica e Strategica, se vinci, ogni grigio che hai creato vale <b>1 coppa</b> in più.</li><li>Le coppe fanno salire di <b>lega</b>. Una lega raggiunta non si perde.</li></ul>
+      <ul class="rli"><li><b>Zen</b>: 100 punti, senza tempo, con primari, secondari e qualche grigio che esce a caso. Non si vincono e non si perdono coppe.</li><li><b>Classica</b>: 200 punti, 30 secondi a mossa, con il grigio da creare e due dadi d’oro. Vittoria <b>+5 coppe</b>, sconfitta o ritiro <b>−5</b>.</li><li><b>Strategica</b>: 300 punti, 1 minuto a mossa, con il grigio, due dadi d’oro, i dadi energia e le Super. Vittoria <b>+10 coppe</b>, sconfitta o ritiro <b>−10</b>.</li><li><b>Impara</b>: lezioni, situazioni da risolvere e una partita guidata. Senza tempo e senza coppe.</li><li><b>Versus</b>: due giocatori sullo stesso telefono, 200 punti, 1 minuto a mossa.</li><li>Se il tempo finisce, il turno passa all’avversario.</li><li>In Classica e Strategica, se vinci, ogni grigio che hai creato vale <b>1 coppa</b> in più.</li><li>Le coppe fanno salire di <b>lega</b>. Una lega raggiunta non si perde.</li></ul>
     </section>
   </div>
   <footer><button class="big" data-close>Ho capito</button></footer>
@@ -3086,12 +3097,12 @@ const COL={
   O:{hex:'#F58B3D',pip:'#FFFFFF',name:'Arancione'},
   G:{hex:'#1FBFA2',pip:'#FFFFFF',name:'Verde'},
   V:{hex:'#9F7AEA',pip:'#FFFFFF',name:'Viola'},
-  W:{hex:'#E4E4EA',pip:'#FFFFFF',name:'Jolly'},
+  W:{hex:'#7E7E86',pip:'#FFFFFF',name:'Grigio'},
   K:{hex:'#7E7E86',pip:'#FFFFFF',name:'Grigio'},
   /* oro: beige dorato opaco, unici con i puntini neri; vale dieci volte la cifra, compare solo in griglia */
   D:{hex:'#D8BF86',pip:'#FFFFFF',name:'Oro'}
 };
-const MUL={R:1,Y:1,B:1,O:2,G:2,V:2,W:1,K:3,D:10};
+const MUL={R:1,Y:1,B:1,O:2,G:2,V:2,W:3,K:3,D:10};
 /* punti di un dado: la cifra sulla faccia, ×2 per i secondari, ×3 per il grigio */
 /* un dado dorato (per una ventina di secondi) vale dieci volte tanto */
 const dpts=d=>d.v*MUL[d.c];
@@ -3470,7 +3481,7 @@ function combo(d3,ok){
     return tryC(0,d3)?tot:0;
   }
   const cols=d3.map(d=>d.c), nums=d3.map(d=>d.v);
-  /* il jolly trasparente vale anche per chi non ha ancora sbloccato un secondario */
+  /* il grigio della Zen (W) vale anche per chi non ha ancora sbloccato un secondario */
   if(!ok&&cols.some(c=>c!=='W'&&!PRIM.includes(c)))return 0;
   const tot=d3.reduce((a,d)=>a+dpts(d),0);
   /* grigio e dado dorato fanno da jolly: valgono come il colore che serve, tengono il loro numero */
@@ -3533,8 +3544,9 @@ const goldOn=()=>MODE==='cpu'&&(S.diff||DIFF)!=='easy';
 /* le Super ci sono in Strategica e in Versus */
 const powOn=()=>MODE==='two'||(MODE==='cpu'&&((S&&S.diff)||DIFF)==='hard');
 const ENMAX=8,ENP=.8,ENGAP=4;
-/* jolly trasparente, solo in Zen, dove il grigio non c'è: vale come qualsiasi colore e tiene il suo numero. Resta in griglia finché non si chiude.
-   Esce a caso quando la griglia si riempie: ogni dado nuovo ha probabilità JOLP di essere un jolly, al massimo JOLM insieme */
+/* grigio della Zen (W): lì non si crea fondendo ma si trova. Stesso vetro, stessi punti (×3) e stesse mosse del grigio K, così in Classica si impara solo come crearlo;
+   in più vale anche per chi non ha ancora sbloccato secondari.
+   Esce a caso quando la griglia si riempie: ogni dado nuovo ha probabilità JOLP di essere grigio, al massimo JOLM insieme */
 const JOLP=.35,JOLM=2;
 const jolOn=s=>MODE==='cpu'&&(s.diff||DIFF)==='easy'&&!s.tg;
 function refill(s,holes,nosp){
@@ -3558,7 +3570,7 @@ function refill(s,holes,nosp){
     if(ks.length&&fr.length){const c=ks[rnd(ks.length)],i=fr[rnd(fr.length)];s.bagP.splice(s.bagP.indexOf(c),1);s.bagP.push(s.grid[i].c);
       s.grid[i]={c,v:roll(),e:1};s.enN=(s.enN|0)+1;s.enAt=(s.tn|0)+ENGAP;s.enNew=i}
   }
-  /* jolly trasparente: ogni dado nuovo può esserlo */
+  /* Zen: ogni dado nuovo può essere grigio */
   if(jolOn(s)){let n=s.grid.filter(d=>d&&d.c==='W').length;for(const i of placed)if(n<JOLM&&Math.random()<JOLP){n++;s.bagP.push(s.grid[i].c);s.grid[i]={c:'W',v:roll()};s.jolNew=i}}
   let t=0;
   while(placed.length&&anyLineCombo(s)&&t++<200)for(const i of placed)s.grid[i].v=roll();
@@ -3582,8 +3594,8 @@ function spPurge(s){
 /* un inserimento è valido? L'elettrico non esce mai; la bomba che esce verso un laboratorio pieno non vale */
 function insOk(s,p,m){
   const [,,k,i,d]=m,ix=lineIdx(k,i),ej=s.grid[fwd(d)?ix[ix.length-1]:ix[0]];
-  /* oro, jolly e dado energia restano nel territorio comune: non si possono spingere fuori dalla griglia, si prendono solo con una combinazione */
-  return !(ej&&(ej.c==='D'||ej.c==='W'||ej.e))}
+  /* oro e dado energia restano nel territorio comune: non si possono spingere fuori dalla griglia, si prendono solo con una combinazione */
+  return !(ej&&(ej.c==='D'||ej.e))}
 /* a inizio di ogni turno: l'elettrico fa scorrere la sua linea (5 volte, poi si scarica); la bomba scala il conto e al quarto turno esplode,
    in griglia (sé stessa e i dadi accanto in orizzontale e verticale) o nel laboratorio dove si trova (tutti i suoi dadi) */
 
@@ -3907,7 +3919,7 @@ function dieEl(d,key,extra){
   if(!d){b.classList.add('empty');return b}
   
   b.style.setProperty('--c',COL[d.c].hex);b.style.setProperty('--p',COL[d.c].pip);
-  if(d.c==='W')b.classList.add('wh');if(d.c==='K')b.classList.add('kk');if(d.c==='D')b.classList.add('au');if(d.e)b.classList.add('en');
+  if(d.c==='K'||d.c==='W')b.classList.add('kk');if(d.c==='D')b.classList.add('au');if(d.e)b.classList.add('en');
   const on=new Set(PAT[d.v]);
   for(let i=0;i<9;i++){const s=document.createElement('span');if(on.has(i))s.className='pip';b.appendChild(s)}
   if(d.e&&ENC[d.c])enAdd(b,d.c);
@@ -4099,15 +4111,13 @@ function glowPaint(){
   /* scatola girata di 180° (a due, turno del secondo giocatore): le coordinate del gradiente vanno specchiate */
   const rot=T=>{for(let e=T;e&&e!==document.body;e=e.parentElement){const r=e.style.rotate||getComputedStyle(e).rotate;if(r&&/^180deg|^-180deg/.test(r))return true}return false};
   const paint=(dice,T,R)=>{if(!T)return;const fl=!R&&rot(T);if(!R)R=T.getBoundingClientRect();const g=[];
-    dice.forEach(d=>{if(d.matches('.empty,.hole,.hid'))return;const au=d.classList.contains('au'),on=au;const r=d.getBoundingClientRect();if(!r.width||d.classList.contains('en'))return;/* il dado di vetro non sparge colore: la luce sta tutta dentro */
+    dice.forEach(d=>{if(d.matches('.empty,.hole,.hid'))return;const r=d.getBoundingClientRect();if(!r.width||d.matches('.en,.kk,.au'))return;/* i dadi di vetro (energia, grigio, oro) non spargono colore attorno */
       let op=1;for(let e=d;e&&e.id!=='app';e=e.parentElement){const o=+getComputedStyle(e).opacity;op*=isNaN(o)?1:o;if(e.id==='grid'||e.classList.contains('lab'))break}if(op<.02)return;
-      const hx=au?'#CC8E14':(d.style.getPropertyValue('--c')||getComputedStyle(d).getPropertyValue('--c')),k=(au?Math.min(.7,A*1.25):A)*op;
-      const c1=hexA(hx,k),c2=hexA(hx,k*.62),c3=hexA(hx,k*.3),c4=hexA(hx,k*.1);if(!c1)return;
-      let x=r.left+r.width/2-R.left,y=r.top+r.height/2-R.top;if(fl){x=R.width-x;y=R.height-y}const rad=r.width*(au?2.2:1.55);
-      /* sfumatura lunga e dolce: il colore si stempera nel vetro come un gradiente */
-      if(on)g.push(`radial-gradient(circle ${rad.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px,${c1} 28%,${c2} 44%,${c3} 62%,${c4} 80%,transparent 100%)`);
-      /* tutti gli altri dadi, anche quelli scelti: solo un alone cortissimo e appena percepibile */
-      else g.push(`radial-gradient(circle ${(r.width*.78).toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px,${hexA(hx,k*.22)} 62%,${hexA(hx,k*.08)} 78%,transparent 100%)`)});
+      const hx=d.style.getPropertyValue('--c')||getComputedStyle(d).getPropertyValue('--c'),k=A*op;
+      if(!hexA(hx,k))return;
+      let x=r.left+r.width/2-R.left,y=r.top+r.height/2-R.top;if(fl){x=R.width-x;y=R.height-y}
+      /* tutti i dadi pieni, anche quelli scelti: solo un alone cortissimo e appena percepibile */
+      g.push(`radial-gradient(circle ${(r.width*.78).toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px,${hexA(hx,k*.22)} 62%,${hexA(hx,k*.08)} 78%,transparent 100%)`)});
     const v=g.length?g.join(','):'linear-gradient(#0000,#0000)';if(T._glw!==v){T._glw=v;T.style.setProperty('--glw',v)}};
   const gr=$('grid');if(gr){const be=getComputedStyle(gr,'::before'),r=gr.getBoundingClientRect(),l=parseFloat(be.left)||0,t=parseFloat(be.top)||0;
     paint([...gr.children],gr,{left:r.left+l,top:r.top+t})}
@@ -4289,7 +4299,7 @@ const TL={
   {cont:1,set:'B4 R1 Y4 Y2 B6 R5 R6 R3 B1|G4 B3 -',u:1,h:3000,m:['ins',0,'c',1,'v'],t:'Tris cromatico',w:'Due primari e il colore che formano.',v:'B4:primario G4:secondario Y4:primario',ok:{t:'Tris cromatico!',w:'Tra blu e giallo vale solo il verde.'}},
   {cont:1,set:'G3 Y6 O3 Y2 R1 R5 R6 B6 B1|R3 B3 -',u:1,h:3000,m:['fuse',0,1,1],t:'Crea il viola',w:['Rosso e blu: tocca prima il rosso 3.','Tocca anche il blu 3.','Ora il pulsante a destra.'],v:'R+Y=O B+Y=G R+B=V',ok:{t:'Ecco il viola'}},
   {cont:1,set:'G3 Y6 O3 Y2 R1 R5 R6 B6 B1|V3 - -',u:1,h:3500,m:['ins',0,'c',1,'v'],t:'Tris di secondari',w:'Stesso numero, punti doppi.',v:'G3 V3 O3',ok:{t:'Tutto doppio!'}},
-  {set:'R4 B1 Y2 B5 W4 Y4 Y6 R2 B3|R6 O5 Y1',u:3,h:2500,m:['slide','c',0,'v'],t:'Il jolly',w:'È trasparente: vale ogni colore.',v:'R4 W4 Y4',ok:{t:'Qui fa da blu',w:'Arriva a caso con i dadi nuovi.'}}],
+  {set:'R4 B1 Y2 B5 W4 Y4 Y6 R2 B3|R6 O5 Y1',u:3,h:2500,m:['slide','c',0,'v'],t:'Il grigio',w:'È un jolly: vale ogni colore.',v:'R4 W4 Y4',ok:{t:'Qui fa da blu',w:'E vale tre volte il suo numero.'}}],
  C:[
   {set:'V5 R2 O5 B1 Y3 R6 Y1 B2 R4|G5 R5 Y1',u:1,h:900,m:['fuse',0,1,1],t:'Crea il grigio',w:['Verde e rosso: tocca il verde 5.','Tocca anche il rosso 5.','Ora il pulsante a destra.'],v:'G5 + R5 = K5',ok:{t:'È un jolly',w:'Un secondario più il primario che manca.',v:'O+B=K G+R=K V+Y=K'}},
   {cont:1,set:'V5 R2 O5 B1 Y3 R6 Y1 B2 R4|K5 Y1 -',u:1,h:3000,m:['ins',0,'c',1,'v'],t:'Usa il jolly',w:'Prende ogni colore: qui fa da verde.',v:'V5 K5 O5',ok:{t:'Che colpo!',w:'Il grigio vale tre volte il suo numero.'}},
@@ -4380,7 +4390,7 @@ const tgDie=d=>dieEl(d,'tv').outerHTML.replace(/^<button/,'<span').replace(/butt
    R6 dado · R6:testo dado con didascalia (_ = spazio) · Y? numero ancora da scoprire · R+Y=O ricetta di un colore
    R,Y,B:×1 gruppo di colori · B5,R5,Y5:15 combinazione con i suoi punti · pO Super · #36 totale · il resto è testo */
 function tgDice(v){
-  const sq=x=>`<i class="tgc" style="background:${COL[x].hex}" role="img" aria-label="${COL[x].name}"></i>`,col=(h,t,c='')=>`<span class="tgs ${c}"><span>${h}</span>${t?`<small>${t.replace(/_/g,' ')}</small>`:''}</span>`;
+  const sq=x=>`<i class="tgc${x==='K'||x==='W'?' gk':x==='D'?' ga':''}" style="background:${COL[x].hex}" role="img" aria-label="${COL[x].name}"></i>`,col=(h,t,c='')=>`<span class="tgs ${c}"><span>${h}</span>${t?`<small>${t.replace(/_/g,' ')}</small>`:''}</span>`;
   const T=(v||'').split(' ').filter(Boolean);
   return T.map(x=>{let q;
     if(q=/^([RYBOGVKDW]\de?)(?::(.+))?$/.exec(x))return col(tgDie(tgCode(q[1])),q[2],q[2]?'cp'+(q[2].length<3?' d1':/^[a-z]/.test(q[2])?' nm':''):'');
@@ -4582,7 +4592,7 @@ function imEnd(){const w=S.pts[0]>=S.pts[1],p=S.pts.slice(),n=S.im.n,g=S.im.good
 const FI={grid:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2.4" y="2.4" width="5.6" height="5.6" rx="1.6"/><rect x="9.2" y="2.4" width="5.6" height="5.6" rx="1.6"/><rect x="16" y="2.4" width="5.6" height="5.6" rx="1.6"/><rect x="2.4" y="9.2" width="5.6" height="5.6" rx="1.6"/><rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.6"/><rect x="16" y="9.2" width="5.6" height="5.6" rx="1.6"/><rect x="2.4" y="16" width="5.6" height="5.6" rx="1.6"/><rect x="9.2" y="16" width="5.6" height="5.6" rx="1.6"/><rect x="16" y="16" width="5.6" height="5.6" rx="1.6"/></svg>',bulb:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a6.8 6.8 0 0 0-4.1 12.2c.6.5 1 1.2 1.1 2h6c.1-.8.5-1.5 1.1-2A6.8 6.8 0 0 0 12 2.5zM9.2 18.2h5.6v1.1a2.2 2.2 0 0 1-2.2 2.2h-1.2a2.2 2.2 0 0 1-2.2-2.2z"/></svg>',book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5.5A3 3 0 0 1 7 2.5h11.3c.9 0 1.7.8 1.7 1.7v13.1c0 .5-.3.9-.7 1.1-.4.3-.6.7-.6 1.1s.2.9.6 1.1c.6.4.4 1.4-.4 1.4H7a3 3 0 0 1-3-3zM7 18.2a1.1 1.1 0 0 0 0 2.2h9.6a3 3 0 0 1 0-2.2z"/></svg>'};
 /* pagina Impara: il percorso, diviso per modalità: ognuna insegna solo quello che contiene; e i testi da consultare */
 function openImpara(){const o=imRead(),nx=IMP.find(k=>!o[k]);
-  const R={L:['Prime mosse','Arriva a 100 punti'],Z:['Tutti i colori','Secondari, tris cromatico, jolly'],C:['Grigio e oro','I due jolly'],G:['Partita guidata','Contro il Re, con i consigli'],E:['Sfide','Trova la mossa migliore'],S:['Super','I tre poteri dei dadi di vetro']},H=['#1FBFA2','#4C8DF6','#F58B3D','#8E8E93','#F25C5C','#9F7AEA'],GR=[['Zen',0,3],['Classica',3,5],['Strategica',5,6]];
+  const R={L:['Prime mosse','Arriva a 100 punti'],Z:['Tutti i colori','Secondari, tris cromatico, grigio'],C:['Grigio e oro','Crea il grigio, usa l’oro'],G:['Partita guidata','Contro il Re, con i consigli'],E:['Sfide','Trova la mossa migliore'],S:['Super','I tre poteri dei dadi di vetro']},H=['#1FBFA2','#4C8DF6','#F58B3D','#8E8E93','#F25C5C','#9F7AEA'],GR=[['Zen',0,3],['Classica',3,5],['Strategica',5,6]];
   const ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const row=(at,tile,t,s,on,col)=>`<button type="button" class="p2-row" ${at}><span class="p2-tile" style="--tc:${col}">${tile}</span><span class="p2-t"><b>${t}</b><small>${s}</small></span>${on?'<span class="im-nx">Inizia</span>':lu('chevron-right','im-ch')}</button>`;
   $('imBody').innerHTML=`${GR.map(([n,a,z])=>`<h4 class="p2-sh">${n}</h4><section class="p2-gl p2-list">${IMP.slice(a,z).map((k,j)=>row(`data-l="${k}"`,o[k]?ck:a+j+1,R[k][0],R[k][1],k===nx,H[a+j])).join('')}</section>`).join('')}
@@ -4957,8 +4967,8 @@ async function dyWin(){
 /* ===== telecronaca: una sola frase, la mossa appena fatta; i punti che ne derivano si aggiungono in coda ===== */
 const CRON={s:null,e:null},CRPT=2200;
 function crDie(d){if(!d)return '';const c=COL[d.c]||COL.K;
-  return `<i class="cd" style="--c:${c.hex};--pc:${c.pip}">${d.v}</i>`}
-const crDot=c=>`<i class="tgc" style="background:${COL[c].hex}" role="img" aria-label="${COL[c].name}"></i>`;
+  return `<i class="cd${c===COL.K||c===COL.W?' gk':c===COL.D?' ga':''}" style="--c:${c.hex};--pc:${c.pip}">${d.v}</i>`}
+const crDot=c=>`<i class="tgc${c==='K'||c==='W'?' gk':c==='D'?' ga':''}" style="background:${COL[c].hex}" role="img" aria-label="${COL[c].name}"></i>`;
 function crBody(text,ev){
   /* niente soggetto: chi gioca si capisce dal turno; frasi brevi, all'impersonale */
   const ln=l=>`${l[0]==='r'?'riga':'colonna'} ${l[1]+1} <span class="cr-ar">${ARROW[l[2]]}</span>`,LN=l=>{const t=ln(l);return t[0].toUpperCase()+t.slice(1)};
@@ -5109,7 +5119,7 @@ async function finishTurn(p){
     TQ.push({h:`<i class="gpw" style="--c:${COL[d.c].hex}">${POW[d.c].ic}</i><span><small>Nuovo in griglia</small><b>Dado energia: chiudilo e usi ${POW[d.c].n}</b></span>`,rot:VFLIP&&nx===1});if(!TQON)toastNext()}}
   if(S.jolNew!=null){const el=$('grid').children[GV(S.jolNew)];S.jolNew=null;try{SFX.ok()}catch(e){}if(el)el.animate([{transform:'scale(1)',opacity:.35},{transform:'scale(1.12)',offset:.4},{transform:'scale(1)',opacity:1}],{duration:460,easing:'cubic-bezier(.2,.9,.25,1.2)'});
     let sn=0;try{sn=localStorage.getItem('nonet.jol')|0;localStorage.setItem('nonet.jol',sn+1)}catch(e){}
-    if(sn<2){TQ.push({h:'<span><small>Nuovo in griglia</small><b>Jolly: vale come qualsiasi colore</b></span>'});if(!TQON)toastNext()}}
+    if(sn<2){TQ.push({h:'<span><small>Nuovo in griglia</small><b>Grigio: vale come qualsiasi colore</b></span>'});if(!TQON)toastNext()}}
   if(S.goldNew!=null){const el=$('grid').children[S.goldNew];S.goldNew=null;try{SFX.ok()}catch(e){}if(el)el.animate([{transform:'scale(1)'},{transform:'scale(1.12)',offset:.4},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,.9,.25,1.2)'})}
   if(gen!==GEN)return;
   if(HOLD)return;/* si è usciti alla home a metà mossa: la partita è salvata, il Re gioca alla ripresa */
@@ -5156,7 +5166,7 @@ function ghost(d,r,rot){
 }
 function reface(g,d){
   g.style.setProperty('--c',COL[d.c].hex);g.style.setProperty('--p',COL[d.c].pip);
-  g.classList.toggle('wh',d.c==='W');g.classList.toggle('kk',d.c==='K');
+  g.classList.toggle('kk',d.c==='K'||d.c==='W');g.classList.toggle('au',d.c==='D');
   g.innerHTML='';const on=new Set(PAT[d.v]);
   for(let i=0;i<9;i++){const s=document.createElement('span');if(on.has(i))s.className='pip';g.appendChild(s)}
 }
@@ -5651,7 +5661,7 @@ function bindDrag(e,p,i){
     if(roNow&&ev.type==='pointerup'&&!S.over&&D.rj>=0&&D.rj!==i){settleGhost(D,D.slots[D.rj],()=>arrangeLab(p,i,D.rj,true));return}
     if(ok&&D.fj>=0){D.g.remove();e.classList.remove('hole');labShift(p,i,-1,true);doMove(p,['fuse',Math.min(i,D.fj),Math.max(i,D.fj),D.fj],{fromRect:D.rect})}
     else if(ok&&D.rj>=0&&D.rj!==i){settleGhost(D,D.slots[D.rj],()=>arrangeLab(p,i,D.rj))}
-    else if(ok&&D.t&&D.rj<0&&!insOk(S,p,['ins',i,VT.k,VT.i,VT.d])){SFX.err();toastQ(`<span><small>Mossa non valida</small><b>${(()=>{const ix=lineIdx(VT.k,VT.i),ej=S.grid[fwd(VT.d)?ix[2]:ix[0]];return ej&&ej.e?'Il dado energia non può uscire dalla griglia':ej&&ej.c==='D'?'Il dado d’oro non può uscire dalla griglia':ej&&ej.c==='W'?'Il jolly non può uscire dalla griglia':"Il laboratorio dove uscirebbe la bomba è pieno"})()}</b></span>`);labShift(p,i,-1);settleGhost(D,D.slots[i],()=>{e.classList.remove('hole');render()})}
+    else if(ok&&D.t&&D.rj<0&&!insOk(S,p,['ins',i,VT.k,VT.i,VT.d])){SFX.err();toastQ(`<span><small>Mossa non valida</small><b>${(()=>{const ix=lineIdx(VT.k,VT.i),ej=S.grid[fwd(VT.d)?ix[2]:ix[0]];return ej&&ej.e?'Il dado energia non può uscire dalla griglia':ej&&ej.c==='D'?'Il dado d’oro non può uscire dalla griglia':"Il laboratorio dove uscirebbe la bomba è pieno"})()}</b></span>`);labShift(p,i,-1);settleGhost(D,D.slots[i],()=>{e.classList.remove('hole');render()})}
     else if(ok&&D.t&&D.rj<0){D.g.remove();labShift(p,i,-1,true);doMove(p,['ins',i,VT.k,VT.i,VT.d],{fromRect:D.rect})}
     else{labShift(p,i,-1);settleGhost(D,D.slots[i],()=>{e.classList.remove('hole');render()})}
   };
@@ -6643,7 +6653,7 @@ const TIPC=[
   'Hai 30 secondi per ogni mossa in Classica, un minuto in Strategica, tutto il tempo che vuoi in Zen: usa il turno del Re per arrivare con la mossa già pensata.',
   'Il Re punta alle file che segnano di più. A volte la tua mossa migliore è rompere quella che stava per chiudere.',
   'La Classica vale 5 coppe in più o in meno, la Strategica 10: in Zen non rischi niente.',
-  'In Zen, tra i dadi nuovi può uscire un jolly trasparente: vale come qualsiasi colore. Resta in griglia finché qualcuno non lo chiude, quindi arrivaci prima del Re.']},
+  'In Zen, tra i dadi nuovi può uscire un grigio: vale come qualsiasi colore e tre volte il suo numero. Arrivaci prima del Re.']},
  {k:'day',n:'Enneade',t:[
   'Uno scorrimento in un verso equivale a due nell’altro: scegli sempre il verso più corto.',
   'Parti dai dadi più vincolati: un numero o un colore che compare una volta sola ha poche combinazioni possibili.',

@@ -77,10 +77,12 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - Resta in griglia: non esce dai bordi e non entra in laboratorio. È di chi lo chiude in una combinazione.
 - C'è in **Classica e Strategica** (`goldOn()`).
 
-**Jolly trasparente** (`W`, solo in Zen, `jolOn()`)
-- Prende il posto del grigio come via d'uscita quando la partita si blocca (Gioele: nella Zen si finiva a rilanciare sempre). Vale come qualsiasi colore, anche senza secondari sbloccati, e conta la sua cifra ×1.
-- Esce **a caso quando la griglia si riempie** (scelta di Gioele): ogni dado nuovo ha probabilità `JOLP`, al massimo `JOLM` insieme. Provato e tolto: un dado della griglia che perdeva il colore dopo alcune mosse senza punti. Non crea mai una combinazione già pronta.
-- Resta in griglia come l'oro. Aspetto: lo stesso vetro dei dadi energia e della home, senza barlume, pallini bianchi anche in chiaro (scelto da Gioele).
+**Grigio in Zen** (`W`, `jolOn()`)
+- In Zen il grigio **si trova, non si crea**: esce **a caso quando la griglia si riempie**, ogni dado nuovo ha probabilità `JOLP`, al massimo `JOLM` insieme. Non crea mai una combinazione già pronta. Serve a non restare bloccati a rilanciare.
+- **Il grigio è di vetro trasparente in tutte le modalità** (`.die.kk`, senza barlume; restano pieni logo e Leghe): scelta di Gioele, coerente col ruolo di jolly.
+- **Anche il dado d'oro è di vetro, in versione dorata** (`.die.au`, `--aub`): stesso ruolo di jolly, vale di più. **Senza alone attorno**: a Gioele confondeva.
+- **Stesso aspetto e stesse regole del grigio classico** (×3, qualsiasi colore, può entrare nel laboratorio, non si fonde): scelta di Gioele, così in Classica si impara solo come crearlo. Unica differenza: vale anche senza secondari sbloccati.
+- Provati e tolti: grigio pieno; un dado che perdeva il colore dopo alcune mosse senza punti.
 
 **Secondari sbloccati**: tre dadini (`.ulk`: arancione, verde, viola) in orizzontale **accanto al nome** nei box dei punti, grigi appena visibili finché il colore non è sbloccato (provati e scartati da Gioele: in colonna, sotto il nome). Nel box l'avversario si chiama **Re**; la modalità resta "Re dei dadi".
 
@@ -92,7 +94,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 
 **Re dei dadi** (contro la CPU):
 Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta di Gioele dopo un playtest; regole in `DRULE`):
-- **Zen**, propedeutica: 100 punti, **solo primari e secondari** (`S.noK`: niente grigio) più il **jolly trasparente**, niente oro, niente Super, Re medio, **senza tempo**, nessuna coppa in gioco. È la scelta iniziale.
+- **Zen**, propedeutica: 100 punti, **solo primari e secondari** (`S.noK`: il grigio non si crea) più qualche **grigio** che esce a caso, niente oro, niente Super, Re medio, **senza tempo**, nessuna coppa in gioco. È la scelta iniziale.
 - **Classica** (prima si chiamava Lampo; la chiave resta `normal`): 200 punti, più **grigio** e al massimo due dadi d'oro, Re medio, 30 secondi a mossa, +5/−5 coppe.
 - **Strategica:** come la Classica, più **dadi energia e Super**, Re più forte, 300 punti, 1 minuto a mossa, +10/−10 coppe.
 - Le vecchie partite salvate riprendono con il loro traguardo (`S.tgt`) e senza oro (`S.noD`).
@@ -110,7 +112,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 
 **Impara** (pagina `#impov`, `openImpara()`): sei tappe facoltative in tre pacchetti, uno per modalità: ogni pacchetto insegna solo quello che quella modalità contiene. Senza tempo e senza coppe, più Combinazioni, Consigli e Regolamento. È la prima esperienza di chi apre il gioco: deve divertire e vendere il gioco. **Si impara facendo, non leggendo.**
 - *Zen* · **Prime mosse** (`startTutGame('L')`): sette mosse, una piccola corsa a 100 punti. Al primo avvio parte subito sotto il logo, senza home e senza benvenuto. Alla fine "Gioca" apre direttamente una Zen.
-- *Zen* · **Tutti i colori** (`'Z'`): verde, tris cromatico, viola, tris di secondari, jolly trasparente.
+- *Zen* · **Tutti i colori** (`'Z'`): verde, tris cromatico, viola, tris di secondari, grigio.
 - *Zen* · **Partita guidata** (`startGuided()`, stato `S.im`): partita vera a 100 punti, con le regole della Zen, contro un Re gentile, con "Mostrami la mossa".
 - *Classica* · **Grigio e oro** (`'C'`): si apre anche da sola alla prima Classica.
 - *Classica* · **Sfide** (`'E'`): cinque situazioni, una con l'oro; si dà solo l'obiettivo, vale ogni mossa che lo raggiunge (`min` punti, oppure `def`: il Re non deve poter fare quei punti).
