@@ -1447,7 +1447,7 @@ html body.sb:not(.chal) #z1>.pnorm.on{box-shadow:0 3px 0 rgba(0,0,0,.13)!importa
 html body.sb:not(.chal) #z1>#lab1.on{box-shadow:0 3px 0 rgba(0,0,0,.13)!important}
 #turnRing{position:fixed;pointer-events:none;z-index:6;border:2px solid var(--ink);box-sizing:border-box;opacity:0;transition:opacity .22s ease}
 #turnRing.on{opacity:1}
-#tutHand{position:fixed;z-index:35;width:46px;height:46px;margin:0;border-radius:50%;pointer-events:none;background:color-mix(in srgb,var(--ink) 22%,transparent);box-shadow:0 0 0 3px #fff,0 6px 16px rgba(0,0,0,.25);opacity:0;transform:translate(-50%,-50%)}
+#tutHand{position:fixed;z-index:35;width:42px;height:42px;margin:0;border-radius:50%;pointer-events:none;background:rgba(255,255,255,.9);box-shadow:0 0 0 2px rgba(0,0,0,.55),0 6px 18px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,-50%)}
 html body.chal.daily #chz{border-radius:calc(var(--ps)*.27 + var(--zg))!important}
 html body.chal.daily #chz .tm small{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-right:6px}
 html #nh .nh-tcup{flex-direction:row-reverse}
@@ -2105,7 +2105,7 @@ html:not(#z#z) body #ask .aul li b{color:var(--ink);font-weight:600}
 /* tutorial come finale di partita: punteggio al posto dei puntini */
 
 /* lezione: scheda sopra la griglia, stessa larghezza e stesso vetro degli altri box; altezza fissa per tutta la lezione */
-#tgl{position:fixed;z-index:12;box-sizing:border-box;overflow:hidden;display:grid;grid-template:auto 1fr auto/minmax(0,1fr);row-gap:12px;padding:12px;border-radius:24px;background:var(--gnoise),var(--glass);color:var(--ink)}
+#tgl{position:fixed;z-index:12;box-sizing:border-box;overflow:hidden;display:grid;grid-template:auto 1fr auto/minmax(0,1fr);row-gap:10px;padding:12px;border-radius:24px;background:var(--gnoise),var(--glass);color:var(--ink)}
 #tgl[hidden]{display:none}
 #tgl::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;background:linear-gradient(140deg,var(--rimA) 0%,var(--rimC) 32%,var(--rimC) 68%,var(--rimB) 100%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor}
 #tgl .tgh{display:flex;align-items:center;gap:8px;height:32px}
@@ -2126,8 +2126,16 @@ html:not(#z#z) body #ask .aul li b{color:var(--ink);font-weight:600}
 #tgl p{margin:0;text-wrap:pretty}
 #tgl .tgt{font-size:20px;line-height:24px;font-weight:700;letter-spacing:-.01em}
 #tgl .tgw>span{display:block}
-#tgl .tgw{font-size:14px;line-height:20px;color:color-mix(in srgb,var(--ink) 68%,transparent)}
-#tgl .tgv{height:60px;display:flex;align-items:center;justify-content:center;gap:6px;--d:36px;padding:0 4px;font-variant-numeric:tabular-nums}
+#tgl .tgw{min-height:20px;font-size:14px;line-height:20px;color:color-mix(in srgb,var(--ink) 68%,transparent)}
+#tgl.nov .tgv{display:none}
+#tgl.nov{grid-template-rows:auto 1fr}
+#tgl .tgtr{display:flex;align-items:baseline;gap:12px}
+#tgl .tgtr .tgt{flex:1;min-width:0;white-space:nowrap}
+#tgl .tgsc{flex:none;font-variant-numeric:tabular-nums}
+#tgl .tgsc[hidden]{display:none}
+#tgl .tgsc b{display:inline-block;font-size:20px;line-height:24px;font-weight:700}
+#tgl .tgsc small{margin-left:1px;font-size:13px;font-weight:600;color:color-mix(in srgb,var(--ink) 55%,transparent)}
+#tgl .tgv{height:56px;display:flex;align-items:center;justify-content:center;gap:6px;--d:36px;padding:0 4px;font-variant-numeric:tabular-nums}
 #tgl .tgs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0}
 #tgl .tgs>span{display:flex;align-items:center;justify-content:center;gap:3px}
 #tgl .tgv:has(>em)>.tgs.cp,#tgl .tgs.cp.nm{min-width:62px}
@@ -2150,7 +2158,9 @@ html:not(#z#z) body #ask .aul li b{color:var(--ink);font-weight:600}
 #tgl .tgv:has(>.tgs>small)>.tgn{margin-bottom:20px}
 .tgq{display:grid;place-items:center;width:36px;height:36px;border-radius:27%;color:#fff;font-style:normal;font-size:18px;font-weight:700}
 #tgl .tgv .die{flex:none;pointer-events:none}
-#tgl .tgv .tgk{pointer-events:auto;cursor:pointer}
+#tgf .tga.cnt .die.tgk{--d:38px;position:relative;pointer-events:auto;cursor:pointer}
+#tgf .tga .tgk::before{content:"";position:absolute;inset:-4px -3px}
+#tgf .tga:has(.tgk)>small{margin-right:6px}
 #tgl .tgv small{color:color-mix(in srgb,var(--ink) 68%,transparent)}
 #tgl .tgv>small{margin-right:6px;font-size:13px;font-weight:600}
 #tgl .tgp small{font-size:13px;font-weight:600}
@@ -2160,14 +2170,30 @@ html:not(#z#z) body #ask .aul li b{color:var(--ink);font-weight:600}
 #tgl .tgp b{font-size:22px;line-height:1;min-width:2ch}
 #tgl .tgr{display:flex;gap:5px;margin-left:auto}
 #tgl .tge{width:36px;height:36px;border-radius:27%;background:color-mix(in srgb,var(--ink) 8%,transparent)}
-#tgl .tgd b{font-size:13px;font-weight:600;color:color-mix(in srgb,var(--ink) 68%,transparent)}
-#tgl .tgf{height:44px;display:grid;align-items:center}
-#tgl .tgf>*{grid-area:1/1}
-#tgl .tga{font-size:15px;line-height:20px;font-weight:600;padding:0 4px;white-space:pre-line}
-#tgl .tgGo{width:100%;height:44px;border:0;border-radius:12px;background:var(--ink);color:var(--on-ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
-#tgl .tgGo[hidden]{display:none}
-#tgl .tgGo.quiet{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
-#tgl .tgGo:active{transform:scale(.98)}
+#tgl .tgp+.tgp{margin-left:auto}
+#tgl .tgp+.tgp+.tgr{margin-left:0}
+#tgl .tgd b{margin-left:4px;font-size:13px;font-weight:600;color:color-mix(in srgb,var(--ink) 68%,transparent)}
+#tgf{position:fixed;z-index:12;display:none;place-items:center;box-sizing:border-box;border-radius:999px}
+body.tutg #tgf{display:grid}
+body:has(#home.show) #tgf,body:has(.ov.show) #tgf,body:has(#home.show) #tgo,body:has(.ov.show) #tgo{visibility:hidden}
+#tgf>*{grid-area:1/1}
+#tgf .tga{display:flex;align-items:center;justify-content:center;gap:6px;margin:0;font-size:15px;line-height:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;text-align:center;--d:22px}
+#tgf .tga[hidden]{display:none}
+#tgf .tga.cnt .die{flex:none;pointer-events:none}
+#tgf .tga em{font-style:normal;color:color-mix(in srgb,var(--ink) 60%,transparent)}
+#tgf .tga small{margin-left:-3px;font-size:13px;font-weight:600}
+#tgf .tga b{font-size:20px;font-weight:700}
+#tgf .tgGo{position:relative;width:100%;height:100%;border:0;border-radius:inherit;background:var(--ink);color:var(--on-ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+#tgf .tgGo::before{content:"";position:absolute;inset:-4px 0}
+#tgo{position:fixed;z-index:11;box-sizing:border-box;pointer-events:none;outline:2.5px solid var(--ink);outline-offset:2px;animation:tgo 1400ms ease-in-out infinite}
+#tgo[hidden]{display:none}
+@keyframes tgo{0%,100%{opacity:.35}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){#tgo{animation:none;opacity:.8}}
+html body.tutg.tgnp #a0 button{opacity:.36!important}
+html body.tutg:not(.tgt1) #app .die.tgdim{opacity:.36!important;transition:opacity .25s}
+#tgf .tgGo[hidden]{display:none}
+#tgf .tgGo.quiet{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
+#tgf .tgGo:active{transform:scale(.98)}
 /* pagina Impara */
 #imBody .im-in{margin:4px 4px 0;font-size:15px;line-height:1.4;color:var(--mute)}
 #imBody .p2-row{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
@@ -2798,7 +2824,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
     </div></div>
     <div class="lbl">Gioco</div>
     <div class="rows">
-      <button id="hTut"><span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zm-1.6 5.7a1 1 0 0 0-1.5.86v5.88a1 1 0 0 0 1.5.86l4.9-2.94a1 1 0 0 0 0-1.72z"/></svg>Lezione base</span></button>
+      <button id="hTut"><span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zm-1.6 5.7a1 1 0 0 0-1.5.86v5.88a1 1 0 0 0 1.5.86l4.9-2.94a1 1 0 0 0 0-1.72z"/></svg>Prime mosse</span></button>
       <button id="hTut2"><span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 0 1 0-19zm-1.6 5.7a1 1 0 0 0-1.5.86v5.88a1 1 0 0 0 1.5.86l4.9-2.94a1 1 0 0 0 0-1.72z"/></svg>Lezione Super e oro</span></button>
       <button id="hRules"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg>Regolamento</span></button>
       <button id="hTips"><span class="ri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-4 11.6c.6.5 1 1.2 1 2V16h6v-.1c0-.8.4-1.5 1-2A6.5 6.5 0 0 0 12 2.5z"/></svg>Consigli</span></button>
@@ -3456,8 +3482,9 @@ const powOn=()=>MODE==='two'||(MODE==='cpu'&&((S&&S.diff)||DIFF)==='hard');
 const ENMAX=8,ENP=.8,ENGAP=4;
 function refill(s,holes,nosp){
   const placed=[];
-  /* nelle lezioni i dadi nuovi non formano mai combinazioni da soli */
-  if(s.tg){let n=0;do{for(const i of holes)s.grid[i]={c:PRIM[Math.random()*3|0],v:roll()}}while(findCombos(s,0).pts&&++n<80);return holes.slice()}
+  /* nelle lezioni arrivano i dadi del passo dopo; se il passo cambia griglia, dadi che non formano combinazioni da soli */
+  if(s.tg){const nx=TL[s.tg.k][s.tg.i+1];if(nx&&nx.cont){const g=nx.set.split('|')[0].split(' ').map(tgCode);for(const i of holes)s.grid[i]=g[i];return holes.slice()}
+    let n=0;do{for(const i of holes)s.grid[i]={c:PRIM[Math.random()*3|0],v:roll()}}while(findCombos(s,0).pts&&++n<80);return holes.slice()}
   for(const i of holes){const c=drawCol(s);if(c==null)continue;s.grid[i]={c,v:roll()};placed.push(i)}
   /* dado d'oro: al massimo due a partita, entra al posto di un dado nuovo quando la griglia si riempie.
      Fa da jolly, vale dieci volte la cifra, resta in griglia finché qualcuno non lo chiude in una combinazione. */
@@ -4183,60 +4210,39 @@ function winBurst(z){
 
 /* ===== IMPARA =====
    Lezioni: una situazione alla volta, con la sua griglia. Nessun turno del Re: si fa la mossa, si legge perché vale, si va avanti.
-   Ogni passo: set = griglia | laboratorio | dadi del Re; m = mossa; t titolo, w spiegazione, a = una riga per gesto,
-   v = schema (vedi tgDice); ok = {t,w,v} dopo la mossa (senza v il conto dei punti si calcola da solo).
-   Nei testi ogni frase sta su una riga sua (\n), possibilmente entro 42 caratteri.
-   cont = arrivando dal passo prima si continua con i dadi che ci sono già; il set serve quando ci si arriva con le frecce.
-   sup = Super da usare in questo passo. min / def = strategia: vale qualunque mossa che raggiunge lo scopo. info = solo testo. */
+   Ogni passo: set = griglia | laboratorio | dadi del Re; m = mossa; t titolo, w una frase sola (o una per gesto, in elenco);
+   v = schema facoltativo (vedi tgDice); ok = {t,w,v} dopo la mossa: il conto dei punti esce da solo sotto la griglia.
+   cont = la griglia continua dal passo prima: i dadi nuovi che cadono sono già quelli di questo passo.
+   h = dopo quanti ms compare la mano (poco se il gesto è nuovo, tanto se si può trovare da soli); p = punti già fatti;
+   sup = Super da usare; min / def = qualunque mossa che raggiunge lo scopo, senza mano finché non si chiede aiuto. */
 const TL={
  L:[
-  {info:1,set:'Y4 B4 B6 B6 B1 B2 R6 Y6 Y4|R5 B5 B5',t:'Benvenuto in Nonet',w:'Metti in fila tre dadi giusti e fai punti.\nTi mostro come, una mossa alla volta.',b:'Inizia'},
-  {cont:1,set:'Y4 B4 B6 B6 B1 B2 R6 Y6 Y4|R5 B5 B5',m:['slide','c',2,'^'],t:'Il tris',w:'Rosso, giallo e blu con lo stesso numero.\nTi manca solo il blu 6.',v:'R6 Y6 B6',a:['Trascina il blu 6 verso l’alto:\nrientra dal basso.'],
-   ok:{t:'Tris!',w:'È un tris primario: rosso, giallo e blu.\nOgni dado vale il suo numero.'}},
-  {set:'R1 R2 R6 Y4 Y5 Y3 Y1 B3 Y5|R6 B2 R4',m:['slide','r',1,'>'],t:'La scala',w:'Tre numeri di fila dello stesso colore.\nIn ordine: 3-4-5 oppure 5-4-3.',v:'Y3 Y4 Y5',a:['Trascina il giallo 3 verso destra:\nrientra da sinistra.'],
-   ok:{t:'Scala!',w:'Righe e colonne girano in cerchio:\nciò che esce rientra dall’altra parte.'}},
-  {set:'R3 B6 B2 Y1 Y5 R5 R6 Y1 B2|B5 R6 B3',m:['ins',0,'r',1,'<'],t:'Il laboratorio',w:'I tre dadi in basso sono la tua scorta.\nPuoi spingerne uno in griglia, da un bordo.',v:'Y5 R5 B5',a:['Trascina il blu 5 nella riga centrale,\nda destra.'],
-   ok:{t:'Preso!',w:'Il dado uscito è ora nel tuo laboratorio.\nAnche lì tre dadi giusti fanno punti.'}},
-  {set:'B5 B4 Y1 Y6 R5 R4 R2 R2 B2|R2 Y5 B4',m:['roll',1],roll:2,t:'Rilancia',w:'Se un numero non ti serve, rilancialo.\nIl colore resta, il numero cambia.',v:'Y5 → Y?',a:['Tocca il giallo 5 nel laboratorio.','Ora tocca il pulsante a destra.'],
-   ok:{t:'Un 2, che fortuna',w:'Rosso 2 e giallo 2: due primari diversi.\nCon lo stesso numero si possono fondere.',v:'R2:primario + Y2:primario'}},
-  {cont:1,set:'B5 B4 Y1 Y6 R5 R4 R2 R2 B2|R2 Y2 B4',m:['fuse',0,1,1],t:'Fondi due primari',w:'Due colori ne creano uno nuovo.\nIl numero resta lo stesso.',v:'R2:primario + Y2:primario = O2:secondario',a:['Tocca il rosso 2.','Tocca anche il giallo 2.','Ora tocca il pulsante a destra.'],
-   ok:{t:'Ecco l’arancione',w:'È un secondario: nasce da due primari.\nI secondari sono tre e valgono doppio.',v:'R+Y=O B+Y=G R+B=V'}},
-  {cont:1,set:'B5 B4 Y1 Y6 R5 R4 R2 R2 B2|O2 B4 -',m:['draw'],draw:'R1',t:'Pesca',w:'La fusione ha liberato un posto.\nPuoi pescare un dado nuovo.',a:['Tocca il + a destra.'],
-   ok:{t:'Laboratorio pieno',w:'Scorri, inserisci, rilancia, fondi, pesca.\nSono le cinque mosse: una per turno.'}},
-  {set:'G6 B3 Y3 V4 R4 O6 V6 Y4 R1|B5 B6 B2',u:1,m:['slide','r',1,'>'],t:'Tris di secondari',w:'Arancione, verde e viola, stesso numero.\nOgni dado vale doppio.',v:'G6 O6 V6',a:['Trascina l’arancione 6 verso destra:\nrientra da sinistra.'],
-   ok:{t:'Che colpo!',w:'I secondari si sbloccano con una fusione.\nFinché non ne crei uno, non danno punti.'}},
-  {set:'B4 V4 B6 B1 V3 Y3 O5 R2 R4|Y4 Y1 B1',u:1,m:['slide','c',2,'v'],t:'Tris cromatico',w:'Due primari e il colore che formano.\nBlu e rosso fanno il viola: stesso numero.',v:'B4:primario V4:secondario R4:primario',a:['Trascina il rosso 4 verso il basso:\nrientra dall’alto.'],
-   ok:{t:'Il terzo tipo di tris',w:'Il secondario deve nascere da quei due.\nBlu, rosso e verde, per esempio, non vale.'}},
-  {set:'O4 G3 G4 Y2 R3 R5 R3 B3 Y2|O4 B4 R1',u:1,m:['fuse',0,1,1],t:'Crea il grigio',w:'Un secondario e il primario che gli manca.\nL’arancione ha rosso e giallo: serve il blu.',v:'O4 + B4 = K4',a:['Tocca l’arancione 4.','Tocca anche il blu 4.','Ora tocca il pulsante a destra.'],
-   ok:{t:'Il grigio è un jolly',w:'Prende il posto di qualsiasi colore.\nVale tre volte il suo numero.',v:'O+B=K G+R=K V+Y=K'}},
-  {cont:1,set:'O4 G3 G4 Y2 R3 R5 R3 B3 Y2|- K4 R1',u:1,m:['ins',1,'c',1,'v'],t:'Usa il jolly',w:'In alto ci sono arancione 4 e verde 4.\nIl grigio prende il posto del viola.',v:'O4 K4:jolly G4',a:['Trascina il grigio dall’alto\nnella colonna centrale.'],
-   ok:{t:'Perfetto!',w:'Il grigio vale tre volte il suo numero.\nI secondari due volte, i primari una.'}},
-  {info:1,set:'Y4 B4 B6 B6 B1 B2 R6 Y6 Y4|R5 B5 B5',cont:1,t:'Ora sai giocare',w:'Tu e il Re fate una mossa a testa.\nVince chi arriva prima a 100 punti.',v:'R,Y,B:×1 O,G,V:×2 K:×3',b:'Fine'}],
+  {set:'Y4 R4 Y5 R5 R5 B4 B2 Y6 Y6|R6 B5 R1',h:900,m:['slide','c',2,'^'],t:'Tre colori, un numero',w:'Porta su il blu 4 e chiudi il tris.',ok:{t:'Tris!'}},
+  {cont:1,p:12,set:'Y5 Y4 Y6 R5 R5 Y6 B2 Y6 Y5|R6 B5 R1',h:4500,m:['slide','r',0,'>'],t:'Ora una scala',w:'Scorri a destra: il 6 rientra a sinistra.',ok:{t:'Scala!',w:'Stesso colore, numeri in ordine.'}},
+  {cont:1,p:27,set:'B6 R1 B4 R5 R5 Y6 B2 Y6 Y5|R6 B5 R1',h:900,m:['ins',1,'c',1,'v'],t:'Usa i tuoi dadi',w:'Porta il blu 5 dal laboratorio alla griglia.',ok:{t:'Un’altra scala!',w:'Il dado uscito adesso è tuo.'}},
+  {cont:1,p:42,set:'G6 B1 V6 R5 R1 Y6 B2 R5 Y5|R6 Y6 R1',h:900,m:['fuse',0,1,1],t:'Fondi due primari',w:['Rosso e giallo: tocca prima il rosso 6.','Tocca anche il giallo 6.','Ora il pulsante a destra.'],ok:{t:'Arancione!',w:'È un secondario: vale doppio.'}},
+  {cont:1,p:42,set:'G6 B1 V6 R5 R1 Y6 B2 R5 Y5|O6 R1 -',u:1,h:5000,m:['ins',0,'c',1,'v'],t:'Usalo subito',w:'Portalo tra il verde e il viola.',ok:{t:'Tris di secondari!'}},
+  {cont:1,p:78,set:'O6 R6 O2 R5 B1 Y6 B2 R1 Y5|R5 R1 -',u:1,h:900,m:['draw'],draw:'Y4',t:'Un posto libero',w:'Tocca il + e pesca un dado.',ok:{t:'Un giallo 4',w:'Un dado che non serve si può rilanciare.'}},
+  {cont:1,p:78,set:'O6 R6 O2 R5 B1 Y6 B2 R1 Y5|R5 R1 Y4',u:1,min:22,m:['slide','c',2,'^'],t:'Arriva a 100',w:'Arancione e rosso: quale giallo manca?',ok:{t:'Tris cromatico!',w:'Rosso, giallo e il loro arancione.'}}],
+ C:[
+  {set:'B4 R1 Y4 Y2 B6 R5 R6 O3 B1|B4 Y4 B3',u:1,h:900,m:['fuse',0,1,1],t:'Altri due colori',w:['Blu e giallo fanno verde: tocca il blu 4.','Tocca anche il giallo 4.','Ora il pulsante a destra.'],v:'R+Y=O B+Y=G R+B=V',ok:{t:'Ecco il verde',w:'Ogni secondario nasce da due primari.'}},
+  {cont:1,set:'B4 R1 Y4 Y2 B6 R5 R6 O3 B1|G4 B3 -',u:1,h:3000,m:['ins',0,'c',1,'v'],t:'Tris cromatico',w:'Due primari e il colore che formano.',v:'B4:primario G4:secondario Y4:primario',ok:{t:'Tris cromatico!',w:'Tra blu e giallo vale solo il verde.'}},
+  {cont:1,set:'G3 Y6 O3 Y2 R1 R5 R6 B6 B1|O3 B3 -',u:1,h:900,m:['fuse',0,1,1],t:'Crea il grigio',w:['Arancione e blu: tocca l’arancione 3.','Tocca anche il blu 3.','Ora il pulsante a destra.'],v:'O3 + B3 = K3',ok:{t:'È un jolly',w:'Prende ogni colore e vale il triplo.',v:'O+B=K G+R=K V+Y=K'}},
+  {cont:1,set:'G3 Y6 O3 Y2 R1 R5 R6 B6 B1|K3 - -',u:1,h:3000,m:['ins',0,'c',1,'v'],t:'Usa il jolly',w:'Qui prende il posto del viola.',v:'G3 K3 O3',ok:{t:'Che colpo!'}}],
  E:[
-  {info:1,set:'B4 V3 Y2 Y4 R2 G2 V6 V4 V5|Y1 R4 R1',u:1,t:'Pensa come il Re',w:'Quattro situazioni da partita vera.\nTrova la mossa: se serve, te la mostro.',b:'Inizia'},
-  {cont:1,set:'B4 V3 Y2 Y4 R2 G2 V6 V4 V5|Y1 R4 R1',u:1,min:30,m:['slide','r',2,'<'],t:'Non la prima, la migliore',w:'Qui puoi fare 12 punti, ma c’è di meglio.\nCerca una scala di secondari da 30.',
-   ok:{t:'30 invece di 12',w:'Prima di muovere, conta.\nI secondari valgono doppio: cercali prima.'}},
-  {set:'Y5 Y6 B5 R6 Y2 B6 B3 R5 R2|Y3 R2 Y5',min:33,m:['slide','c',1,'v'],t:'Due in un colpo solo',w:'Una colonna che scorre cambia tre righe.\nTrova la mossa che chiude due tris.',
-   ok:{t:'Doppietta!',w:'Se muovi una colonna, guarda le righe.\nSe muovi una riga, guarda le colonne.'}},
-  {set:'R5 Y1 B2 Y4 B6 Y4 R3 Y2 B4|Y5 R4 Y3',min:24,m:['ins',1,'r',1,'>'],t:'Guarda cosa esce',w:'In laboratorio hai giallo 5 e giallo 3.\nInserisci il rosso 4 e fai uscire il 4 giallo.',
-   ok:{t:'Griglia e laboratorio',w:'Chi esce prende il posto di chi entra.\nCosì hai chiuso due scale insieme.'}},
-  {set:'B1 R5 R1 B5 R2 R5 Y5 R2 Y6|B4 R4 Y1|Y5 Y3 Y2',def:14,king:1,m:['slide','c',1,'^'],t:'Ferma il Re',w:'Al Re mancano 14 punti per vincere.\nCon la prima riga verso sinistra li fa.',
-   ok:{t:'Salvo!',w:'A volte la mossa giusta non fa punti:\ntoglie quelli dell’avversario.'}},
-  {info:1,cont:1,set:'B1 R2 R1 B5 R2 R5 Y5 R5 Y6|B4 R4 Y1',t:'Hai occhio',w:'Conta, cerca le doppie, guarda cosa esce.\nE controlla cosa lasci al Re.',b:'Fine'}],
+  {set:'Y5 Y6 B5 R6 Y2 B6 B3 R5 R2|Y3 R2 Y5',min:33,m:['slide','c',1,'v'],t:'Fai 33 punti',w:'Una colonna che scorre cambia tre righe.',ok:{t:'Doppietta!'}},
+  {set:'B4 V3 Y2 Y4 R2 G2 V6 V4 V5|Y1 R4 R1',u:1,min:30,m:['slide','r',2,'<'],t:'Fai 30 punti',w:'Ce n’è una da 12, ma puoi fare di meglio.',ok:{t:'30 invece di 12!'}},
+  {set:'R5 Y1 B2 Y4 B6 Y4 R3 Y2 B4|Y5 R4 Y3',min:24,m:['ins',1,'r',1,'>'],t:'Fai 24 punti',w:'Il dado che esce finisce nel laboratorio.',ok:{t:'Dentro e fuori!',w:'Tre dadi giusti valgono anche lì.'}},
+  {set:'B1 R5 R1 B5 R2 R5 Y5 R2 Y6|B4 R4 Y1|Y5 Y3 Y2',def:14,m:['slide','c',1,'^'],t:'Ferma il Re',w:'Con 14 punti vince: rovinagli la mossa.',ok:{t:'Salvo!'}}],
  S:[
-  {info:1,set:'O5e G5 B2 Y1 B4 R1 R3 Y6 V5|R6 B1 Y3',u:3,t:'Super e oro',w:'In Strategica ci sono due dadi speciali.\nSi prendono con una combinazione.',b:'Inizia'},
-  {cont:1,set:'O5e G5 B2 Y1 B4 R1 R3 Y6 V5|R6 B1 Y3',u:3,m:['slide','c',2,'v'],t:'Il dado energia',w:'È di vetro, con una luce dentro.\nChi lo chiude usa subito una Super.',v:'O5e G5 V5',a:['Trascina il viola 5 verso il basso:\nrientra dall’alto.'],
-   ok:{t:'Energia presa',w:'I punti sono tuoi, e in più hai una Super.\nQuale, lo dice il colore del dado.',v:'pO pG pV'}},
-  {set:'O3 G5 V1 B1 R1 Y4 B6 R5 Y6|R6 B1 Y3',u:3,sup:'O',m:['pow','O',['r',0]],mix:[4,4,4],t:'Arancione: Mescola',w:'Rilancia i numeri di una fila.\nQui i colori sono già quelli di un tris.',v:'O3 G5 V1',a:['Passa il dito sulla prima riga.','Conferma con il pulsante a destra.'],
-   ok:{t:'Tutti e tre 4!',w:'Usala dove i colori sono già giusti.\nIn partita i numeri escono a caso.',v:'O4:4×2_=_8 + G4:4×2_=_8 + V4:4×2_=_8 = #24'}},
-  {set:'B5 R5 B5 Y3 Y4 B5 Y1 B2 B3|R6 B1 Y3',u:3,sup:'V',m:['pow','V',2,'Y'],t:'Viola: Tinta',w:'Cambia colore a tutta una macchia:\ni dadi blu che si toccano, qui quattro.',v:'B,B,B,B → Y,Y,Y,Y',a:['Tocca un dado della macchia blu a destra.','Toccala ancora: i colori girano.\nFermati sul giallo.','Conferma con il pulsante a destra.'],
-   ok:{t:'Tre file in un colpo',w:'Il blu in alto a sinistra è rimasto blu:\nnon toccava la macchia.',v:'B5,R5,Y5:15 + Y3,Y4,Y5:12 + Y1,Y2,Y3:6 = #33'}},
-  {set:'D5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 B1 Y3|O5 B4 R1',u:3,king:1,sup:'G',m:['pow','G',1,0],t:'Verde: Scambio',w:'Dai un dado al Re e ne prendi uno suo.\nTi serve il suo arancione 5.',a:['Tocca il tuo blu 1.','Tocca l’arancione del Re, qui sopra.','Conferma con il pulsante a destra.'],
-   ok:{t:'Affare fatto',w:'Vale solo con colori già sbloccati.\nE ora guarda la prima riga.',v:'O5 D5 V5'}},
-  {cont:1,set:'D5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 O5 Y3',u:3,m:['ins',1,'r',0,'>'],t:'Il dado d’oro',w:'Fa da jolly tra i secondari.\nVale dieci volte il suo numero.',v:'O5 D5:jolly V5',a:['Trascina l’arancione nella prima riga,\nda sinistra.'],
-   ok:{t:'70 punti!',w:'Resta in griglia finché qualcuno lo chiude.\nIn una partita ne escono al massimo due.'}},
-  {info:1,cont:1,set:'O5e G5 B2 Y1 B4 R1 R3 Y6 V5|R6 B1 Y3',u:3,t:'Tutto qui',w:'Chiudi un dado energia e usi la sua Super.\nSe lo chiude il Re, la usa il Re.',v:'pO pG pV',b:'Fine'}]};
-const TLN={L:'Lezione base',E:'Strategie',S:'Super e oro'};
+  {set:'O5e G5 B2 Y1 B4 R1 R3 Y6 V5|R6 B1 Y3',u:3,h:2500,m:['slide','c',2,'v'],t:'Il dado di vetro',w:'Ha dell’energia: chiudilo in un tris.',ok:{t:'Energia presa',w:'Arancione vuol dire Mescola.'}},
+  {cont:1,set:'O3 G5 V1 Y1 B4 B2 R3 Y6 R1|R6 B1 Y3',u:3,h:900,sup:'O',m:['pow','O',['r',0]],mix:[4,4,4],t:'Mescola',w:['Rilancia una fila: passaci sopra il dito.','Conferma con il pulsante a destra.'],ok:{t:'Tutti e tre 4!',w:'In partita i numeri escono a caso.'}},
+  {set:'B5 R5 B5 Y3 Y4 B5 Y1 B2 B3|R6 B1 Y3',u:3,h:900,sup:'V',m:['pow','V',2,'Y'],t:'Tinta',w:['Cambia una macchia: tocca il blu a destra.','Toccala ancora, fino al giallo.','Conferma con il pulsante a destra.'],ok:{t:'Tre file in un colpo!'}},
+  {set:'D5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 B1 Y3|O5 B4 R1',u:3,h:900,king:1,sup:'G',m:['pow','G',1,0],t:'Scambio',w:['Prendi un dado al Re: dagli il tuo blu 1.','Ora tocca il suo arancione 5.','Conferma con il pulsante a destra.'],ok:{t:'Affare fatto'}},
+  {cont:1,set:'D5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 O5 Y3',u:3,h:3000,m:['ins',1,'r',0,'>'],t:'Il dado d’oro',w:'È un jolly e vale dieci volte il suo numero.',ok:{t:'70 punti!'}}]};
+/* come si chiude ogni lezione: titolo, frase, pulsante, dove porta (modalità da giocare, oppure Impara) */
+const TLE={L:['Sai giocare','Una mossa a testa: vince chi arriva a 100.','Gioca','easy'],C:['Hai tutti i colori','I secondari valgono doppio, il grigio triplo.','Continua'],E:['Hai occhio','Conta, prepara e tieni d’occhio il Re.','Continua'],S:['Tutto qui','Se il Re prende il vetro, la Super è sua.','Gioca la Strategica','hard']};
+const TLN={L:'Prime mosse',C:'Colori e jolly',E:'Sfide',S:'Super e oro'};
 const TG=()=>{const k=S&&S.tg?S.tg.k:'L';return {kind:k,steps:TL[k]}};
 const tgSt=()=>TL[S.tg.k][S.tg.i];
 /* in Impara (lezioni e partita guidata) parla solo la scheda: niente avvisi, tempo, salvataggi e statistiche */
@@ -4254,16 +4260,36 @@ function tgPhase(){
   return !S.oPick?2:!S.oPick.line||!tintGroup(S.grid,m[2]).includes(S.oPick.line[0])?0:tgPick(S.oPick.line)?2:1;
 }
 const tgCode=x=>x&&x!=='-'?{c:x[0],v:+x[1],...(x[2]==='e'?{e:1}:{})}:null;
-const tOpp=i=>{const e=document.querySelectorAll('#tgl .tgv .die')[i];return e?tC(e.getBoundingClientRect()):[0,0]};
+const tOpp=i=>{const e=document.querySelectorAll('#tgf .tgk')[i];return e?tC(e.getBoundingClientRect()):[0,0]};
 /* scorrimento: il dado da cui parte la mano è quello che serve alla combinazione, meglio se è quello che fa il giro */
 function tgUse(m){const [,k,i,d]=m,L=lineIdx(k,i),n=L.length,f=fwd(d),c=clone(S);applyMove(c,0,m,()=>{});
   const in3=new Set(findCombos(c,0).picks.filter(x=>x.t==='g').flatMap(x=>x.l)),to=j=>L[(j+(f?1:n-1))%n],ord=f?[n-1,n-2,0]:[0,1,n-1];
   const j=ord.find(j=>in3.has(to(j)));return L[j==null?(f?0:n-1):j]}
+/* luce: i dadi che servono restano pieni, gli altri si velano; un contorno segna dove deve arrivare il dado */
+function tgNeed(m){const g=new Set(),l=new Set();let to=null;
+  if(m[0]==='slide'||m[0]==='ins'){const k=m[0]==='ins'?m[2]:m[1],i=m[0]==='ins'?m[3]:m[2],f=fwd(m[0]==='ins'?m[4]:m[3]),L=lineIdx(k,i),n=L.length,c=clone(S);applyMove(c,0,m,()=>{});
+    for(const x of findCombos(c,0).picks)if(x.t==='g')for(const q of x.l){const j=L.indexOf(q);if(j<0){g.add(q);continue}
+      const o=f?j-1:j+1;if(o<0||o>=n){if(m[0]==='ins')l.add(m[1]);else g.add(L[(o+n)%n])}else g.add(L[o])}
+    if(m[0]==='ins')to=L[f?0:n-1];else{const j=L.indexOf(tgUse(m));to=L[(j+(f?1:n-1))%n]}}
+  else if(m[0]==='fuse'){l.add(m[1]);l.add(m[2])}
+  else if(m[0]==='roll')l.add(m[1]);
+  else if(m[0]==='pow'){if(m[1]==='O')lineIdx(m[2][0],m[2][1]).forEach(x=>g.add(x));else if(m[1]==='V')tintGroup(S.grid,m[2]).forEach(x=>g.add(x));else l.add(m[2])}
+  return {g,l,to}}
+function tgLight(){const G=$('grid'),L=LD(0);if(!G||!L)return;let o=$('tgo');
+  const st=S&&S.tg&&!S.tg.end?tgSt():null,on=!!(st&&S.tg.lit&&!S.tg.won&&!BUSY&&!S.over&&(st.a||S.tg.shown||S.tg.hot)),N=on?tgNeed(st.m):null;
+  const put=(e,d)=>{if(e.classList.contains('tgdim')!==d)e.classList.toggle('tgdim',d)};
+  [...G.children].forEach((e,i)=>put(e,on&&!N.g.has(i)));[...L.children].forEach((e,i)=>put(e,on&&!N.l.has(i)));
+  document.body.classList.toggle('tgnp',on&&S.lab[0].includes(null)&&st.m[0]!=='draw'&&!S.sel.length&&!S.sup);
+  const show=on&&N.to!=null&&(st.a||S.tg.shown);
+  if(!show){if(o)o.hidden=true;return}
+  if(!o){o=document.createElement('div');o.id='tgo';o.setAttribute('aria-hidden','true');document.body.appendChild(o)}
+  const c=G.children[N.to],r=c.getBoundingClientRect();if(!r.width)return;o.hidden=false;
+  Object.assign(o.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:getComputedStyle(c).borderRadius})}
 function tgHint(m){const C=i=>()=>tCell(i),E=(i,sd)=>()=>tEdge(i,sd);
   if(m[0]==='pow'){const k=m[1],ph=tgPhase();
     if(k==='O'&&!ph){const [lk,li]=m[2],ix=lk==='r'?[li*3,li*3+2]:[li,li+6];return {t:'drag',a:C(ix[0]),b:C(ix[1])}}
     return {t:'taps',pts:[k==='V'&&ph<2?C(m[2]):k==='G'&&!ph?()=>tLab(m[2]):k==='G'&&ph===1?()=>tOpp(m[3]):tAct]}}
-  if(m[0]==='slide'){const [,k,,d]=m,u=tgUse(m);return {t:'drag',a:C(u),b:()=>{const g=$('grid').children,st=.7*(g[1].getBoundingClientRect().left-g[0].getBoundingClientRect().left)*(fwd(d)?1:-1),[x,y]=tCell(u);return k==='r'?[x+st,y]:[x,y+st]}}}
+  if(m[0]==='slide'){const [,k,,d]=m,u=tgUse(m);return {t:'drag',ln:lineIdx(k,m[2]),ax:k==='r'?'X':'Y',sg:fwd(d)?1:-1,a:C(u),b:()=>{const g=$('grid').children,st=.7*(g[1].getBoundingClientRect().left-g[0].getBoundingClientRect().left)*(fwd(d)?1:-1),[x,y]=tCell(u);return k==='r'?[x+st,y]:[x,y+st]}}}
   if(m[0]==='ins'){const [,sl,k,i,d]=m;const e=k==='r'?E(i*3+(d==='>'?0:2),d==='>'?'l':'r'):E(i+(d==='v'?0:6),d==='v'?'t':'b');return {t:'drag',a:()=>tLab(sl),b:e}}
   if(m[0]==='roll')return {t:'taps',pts:[tgPhase()?tAct:()=>tLab(m[1])]};
   if(m[0]==='fuse'){const left=[m[1],m[2]].filter(i=>!S.sel.includes(i));return {t:'taps',pts:[left.length?()=>tLab(left[0]):tAct]}}
@@ -4273,13 +4299,14 @@ function tgCard(){
   c=document.createElement('div');c.id='tgl';c.setAttribute('role','region');c.setAttribute('aria-label','Impara');
   const ch=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
   c.innerHTML=`<div class="tgh"><button type="button" class="tgN" data-d="-1" aria-label="Passo precedente">${ch('M14.6 5.4 8 12l6.6 6.600')}</button><span class="tgd" role="img"></span><button type="button" class="tgN" data-d="1" aria-label="Passo successivo">${ch('M9.4 5.4 16 12l-6.600 6.600')}</button><button type="button" class="tgX">Esci</button></div>
-    <div class="tgb" aria-live="polite"><b class="tgt"></b><p class="tgw"></p></div>
-    <div class="tgv"></div>
-    <div class="tgf"><p class="tga" aria-live="polite"></p><button type="button" class="tgGo"></button></div>`;
+    <div class="tgb" aria-live="polite"><div class="tgtr"><b class="tgt"></b><span class="tgsc" hidden><b>0</b><small>/100</small></span></div><p class="tgw"></p></div>
+    <div class="tgv"></div>`;
   document.body.appendChild(c);
+  /* la barra sotto la griglia, al posto della telecronaca: il conto dei punti, un aiuto o il pulsante */
+  const f=document.createElement('div');f.id='tgf';f.innerHTML='<p class="tga" aria-live="polite"></p><button type="button" class="tgGo"></button>';document.body.appendChild(f);
   c.querySelector('.tgX').onclick=()=>{SFX.click();if(S&&S.im)imExit();else tgSkip()};
   c.querySelectorAll('.tgN').forEach(b=>b.onclick=()=>{if(S&&S.tg){SFX.click();tgStep(+b.dataset.d)}});
-  c.querySelector('.tgGo').onclick=()=>{if(!S)return;SFX.click();if(S.im)return imBtn();if(!S.tg)return;if(S.tg.won||tgSt().info)tgNext();else{S.tg.shown=true;tgSlot(tgSay(tgSt().m));tgHandSoon(100)}};
+  f.querySelector('.tgGo').onclick=()=>{if(!S)return;SFX.click();if(S.im)return imBtn();if(!S.tg)return;if(S.tg.end)return tgLeave();S.tg.shown=true;tgSlot('');tgSync();tgHandSoon(100)};
   return c}
 /* dado solo da guardare: stesso disegno, ma non è un pulsante */
 const tgDie=d=>dieEl(d,'tv').outerHTML.replace(/^<button/,'<span').replace(/button>$/,'span>');
@@ -4298,27 +4325,27 @@ function tgDice(v){
     if(q=/^p([OGV])$/.exec(x))return col(`<i class="gpw" style="--c:${COL[q[1]].hex}">${POW[q[1]].ic}</i>`,POW[q[1]].n,'pw');
     if(q=/^#(\d+)$/.exec(x))return `<b class="tgn">${q[1]}</b>`;
     return `<em>${x}</em>`}).join('')}
-/* il conto dei punti di una presa: dado per dado se è una sola, altrimenti una combinazione per volta */
-function tgCalc(m){const c=clone(S);applyMove(c,0,m,()=>{});const f=findCombos(c,0);if(!f.pts)return '';
-  const D=f.picks.map(k=>k.t==='g'?k.l.map(i=>c.grid[i]):(labComb(c.lab[0],true)||c.lab[0]).slice());
-  return (D.length===1?D[0].map(d=>`${d.c}${d.v}:${MUL[d.c]>1?`${d.v}×${MUL[d.c]}_=_${dpts(d)}`:d.v}`):D.map((q,i)=>q.map(d=>d.c+d.v).join(',')+':'+f.picks[i].v)).join(' + ')+' = #'+f.pts}
-/* le tre zone della scheda: testo, dadi, e in fondo l'istruzione oppure il pulsante (sempre nello stesso posto) */
+/* il conto dei punti di una presa, con i dadi veri: 4 + 4 + 4 = 12. Con più combinazioni insieme, una per volta */
+function tgCount(fc){const D=fc.picks.map(k=>k.t==='g'?k.l.map(i=>S.grid[i]):S.lab[0].slice()),one=D.length===1;
+  return D.map(q=>q.map(d=>tgDie(d)+(one&&MUL[d.c]>1?`<small>×${MUL[d.c]}</small>`:'')).join(one?'<em>+</em>':'')).join('<em>+</em>')+`<em>=</em><b>${fc.pts}</b>`}
 /* una frase per riga: si va a capo dopo ogni punto */
 function tgFill(e,w){e.innerHTML='';w.replace(/([.!?]) +/g,'$1\n').split('\n').forEach(x=>{const r=document.createElement('span');r.textContent=x;e.appendChild(r)})}
 function tgText(t,w,anim){const c=$('tgl');c.querySelector('.tgt').textContent=t;tgFill(c.querySelector('.tgw'),w);
   if(anim)c.querySelector('.tgb').animate([{opacity:0,transform:'translateX(10px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.25,1)'})}
 function tgVis(html){const v=$('tgl').querySelector('.tgv');if(v._h!==html){v._h=html;v.innerHTML=html}}
-function tgSlot(a,b,quiet){const c=$('tgl'),x=c.querySelector('.tga'),g=c.querySelector('.tgGo');
-  if(x.textContent!==(a||'')){x.textContent=a||'';if(a)x.animate([{opacity:.2},{opacity:1}],{duration:260})}
-  g.hidden=!b;g.textContent=b||'';g.classList.toggle('quiet',!!quiet)}
+function tgSlot(a,b,quiet,html){const f=$('tgf'),x=f.querySelector('.tga'),g=f.querySelector('.tgGo'),k=html||a||'';
+  if(x._k!==k){x._k=k;if(html)x.innerHTML=html;else x.textContent=k;x.classList.toggle('cnt',!!html);if(k)x.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.25,1)'})}
+  x.hidden=!k;g.hidden=!b;g.textContent=b||'';g.classList.toggle('quiet',!!quiet);f.classList.toggle('on',!!k)}
 /* altezza unica per tutta la lezione: quella del testo più lungo a questa larghezza. Così griglia e laboratorio non si muovono mai */
 let TGHT=0;
 /* risposte a una mossa che non risolve la situazione */
-const TGNO=[(n,m)=>`Questa mossa vale ${n} punti.\nCe n’è una da ${m||n}: riprova.`,(n,m)=>`Così non fai punti.\nNe cerchi una da ${m||n}: riprova.`,n=>`Il Re può ancora fare ${n} punti e vincere.\nCambia una fila che gli serve.`];
+const TGNO=[(n,m)=>`Così fai ${n} punti: ne servono ${m||n}.`,(n,m)=>`Niente punti: cerca una mossa da ${m||n}.`,n=>`Così il Re fa ancora ${n} punti e vince.`];
+const tgW=st=>[].concat(st.w);
 function tgMeasure(w){const c=tgCard(),b=c.querySelector('.tgb'),q=['.tgt','.tgw'].map(s=>c.querySelector(s)),old=q[0].textContent,ow=q[1].innerHTML;
   c.style.width=Math.round(w)+'px';c.style.height='auto';b.style.minHeight='0';let H=0;
   const put=(t,s)=>{q[0].textContent=t;tgFill(q[1],s);H=Math.max(H,b.offsetHeight)};
-  if(S.im)IMS.forEach(x=>put(x[0],x[1]));else TG().steps.forEach(s=>{put(s.t,s.w);if(s.ok)put(s.ok.t,s.ok.w);if(s.min||s.def)TGNO.forEach(x=>put(s.t,x(36)))});
+  c.classList.toggle('nov',!S.im&&!TG().steps.some(s=>s.v||s.ok.v));c.querySelector('.tgsc').hidden=!(S.tg&&S.tg.k==='L');
+  if(S.im)IMS.forEach(x=>put(x[0],x[1]));else{TG().steps.forEach(s=>{tgW(s).forEach(w=>put(s.t,w));put(s.ok.t,s.ok.w||'');if(s.min||s.def)TGNO.forEach(x=>put(s.t,x(36)))});put(TLE[S.tg.k][0],TLE[S.tg.k][1])}
   q[0].textContent=old;q[1].innerHTML=ow;
   b.style.minHeight=H+'px';TGHT=c.offsetHeight;return TGHT}
 /* la scheda sta sopra la griglia, larga quanto lei: la posizione la decide centerGame */
@@ -4333,12 +4360,17 @@ function tgSay(m){const L=S.lab[0];
   if(m[0]==='roll')return `Tocca ${dNm(L[m[1]])}, poi il pulsante a destra.`;
   if(m[0]==='fuse')return `Tocca ${dNm(L[m[1]])} e ${dNm(L[m[2]])}, poi il pulsante.`;
   return 'Tocca il + a destra.'}
-/* mossa diversa da quella del passo: la scheda lo fa capire e la mano torna subito */
-function tgNudge(m){SFX.err();const c=$('tgl');tutHandStop();
-  if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches)c.animate([{translate:'0 0'},{translate:'-6px 0'},{translate:'5px 0'},{translate:'-3px 0'},{translate:'0 0'}],{duration:320,easing:'ease-out'});
-  const st=tgSt();if(m&&(st.min||st.def)){const n=m[0]==='slide'||m[0]==='ins'?tgGain(S,0,m):0;
-    tgText(st.t,st.def?TGNO[2](tgKingBest(m)):n?TGNO[0](n,st.min):TGNO[1](n,st.min))}
-  if(!(st.min||st.def)||S.tg.shown)tgHandSoon(250)}
+/* mossa diversa da quella del passo: nessun rimprovero. I dadi giusti fanno un battito, poi torna la mano */
+function tgNudge(m){const st=tgSt();tutHandStop();S.tg.err=(S.tg.err|0)+1;
+  if(m&&(st.min||st.def)){const n=m[0]==='slide'||m[0]==='ins'?tgGain(S,0,m):0;tgText(st.t,st.def?TGNO[2](tgKingBest(m)):n?TGNO[0](n,st.min):TGNO[1](n,st.min),true)}
+  if((st.min||st.def)&&!S.tg.shown)return tgHelp(400);
+  tgSync();if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&st.m){const N=tgNeed(st.m),b=e=>e&&e.animate([{scale:1},{scale:1.06},{scale:1}],{duration:320,easing:'ease-out'});
+    N.g.forEach(i=>b($('grid').children[i]));N.l.forEach(i=>b(LD(0).children[i]))}
+  tgHandSoon(S.tg.err>1?500:1500)}
+/* nei passi da trovare da soli l'aiuto arriva dopo un po': prima il pulsante, poi si accendono i dadi giusti */
+let TGA=[];
+function tgHelp(ms){TGA.forEach(clearTimeout);const s=S,i=S.tg.i,ok=()=>S===s&&S.tg&&S.tg.i===i&&!S.tg.won&&!S.tg.end&&!S.tg.shown;
+  TGA=[setTimeout(()=>{if(ok())tgSlot('','Mostrami la mossa',true)},ms),setTimeout(()=>{if(ok()){S.tg.hot=true;tgSync()}},ms+9000)]}
 /* punti sicuri di una mossa: se il dado che esce è di un colore non ancora sbloccato, al suo posto ne arriva uno a caso, che qui non conta */
 function tgSure(s,p,m){const c=clone(s);applyMove(c,p,m,()=>{});
   if(m[0]==='ins'){const ix=lineIdx(m[2],m[3]),e=s.grid[ix[fwd(m[4])?ix.length-1:0]],d=c.lab[p][m[1]];if(!e||!d||e.c!==d.c||e.v!==d.v)c.lab[p][m[1]]=null}
@@ -4348,47 +4380,61 @@ function tgKingBest(m){const c=clone(S);applyMove(c,0,m,()=>{});let b=0;for(cons
 function tgMark(k){try{const o=imRead();o[k]=1;localStorage.setItem(IMK,JSON.stringify(o))}catch(e){}}
 /* esce dalla lezione: resta segnata come vista, così non si ripresenta da sola */
 function tgSkip(){const k=S.tg.k,play=S.tg.play,hub=S.tg.hub;
-  try{if(k!=='E')localStorage.setItem(k==='S'?TKD:TUTK,'1')}catch(e){}
+  try{if(k==='L'||k==='S')localStorage.setItem(k==='S'?TKD:TUTK,'1')}catch(e){}
   GEN++;BUSY=false;S.tg=null;S.over=true;tgClose();tutExit(play,hub)}
-function tgClose(){document.body.classList.remove('tutg');const c=$('tgl');if(c)c.hidden=true;tutHandStop();clearTimeout(TGH)}
-let TGH=0;
+function tgClose(){document.body.classList.remove('tutg','tgt1');const c=$('tgl');if(c)c.hidden=true;clearTimeout(TGN);TGA.forEach(clearTimeout);if($('tgo'))$('tgo').hidden=true;document.querySelectorAll('.tgdim').forEach(e=>e.classList.remove('tgdim'));tutHandStop();clearTimeout(TGH)}
+let TGH=0,TGN=0;
 function tgDots(n,i,won){const d=$('tgl').querySelector('.tgd');d.innerHTML=Array.from({length:n},(_,k)=>`<i class="${k<i||(k===i&&won)?'ok':k===i?'on':''}"></i>`).join('');d.setAttribute('aria-label',`Passo ${i+1} di ${n}`);
   $('tgl').querySelectorAll('.tgN').forEach(b=>{b.hidden=false;b.disabled=b.dataset.d<0?!i&&!won:i>=n-1})}
 function tgShow(){
   const c=tgCard();c.hidden=false;const st=tgSt();
-  tutHandStop();clearTimeout(TGH);S.tg.won=false;S.tg.shown=false;S.tg.ph=tgPhase();
-  c.querySelector('.tgX').textContent=S.tg.hub?'Esci':'Salta';tgDots(TG().steps.length,S.tg.i);tgText(st.t,st.w,true);
-  if(st.info)tgSlot('',st.b);else if(st.a){tgSlot(st.a[S.tg.ph]);tgHandSoon(1300)}else tgSlot('','Mostrami la mossa',true);
+  tutHandStop();clearTimeout(TGH);clearTimeout(TGN);S.tg.won=false;S.tg.shown=false;S.tg.hot=false;S.tg.err=0;S.tg.end=false;S.tg.ph=tgPhase();
+  st.a=!(st.min||st.def);
+  c.querySelector('.tgX').textContent=S.tg.hub?'Esci':'Salta';tgDots(TG().steps.length,S.tg.i);tgText(st.t,tgW(st)[S.tg.ph]||tgW(st)[0],true);tgSlot('');
+  /* prima si legge, poi si accendono i dadi, infine arriva la mano */
+  S.tg.lit=false;const s=S,i=S.tg.i;setTimeout(()=>{if(S===s&&S.tg&&S.tg.i===i){S.tg.lit=true;tgSync()}},S.tg.deal?1300:350);
+  if(st.a)tgHandSoon((S.tg.deal?1000:0)+st.h);else tgHelp(6000);S.tg.deal=false;
   tgSync();
 }
-/* a ogni ridisegno: dadi del Re quando servono, riga del gesto */
+/* a ogni ridisegno: punti, dadi del Re quando servono, frase del gesto, luce */
 function tgSync(){
-  const c=$('tgl');if(!c||!S||!S.tg)return;const st=tgSt();
-  if(st.king&&!S.tg.won){const v=c.querySelector('.tgv');v._h=null;v.innerHTML='<small>Dadi del Re</small>';
+  const c=$('tgl');if(!c||!S||!S.tg)return;if(S.tg.end)return tgLight();const st=tgSt();
+  if(S.tg.k==='L')spSet(c.querySelector('.tgsc b'),0,S.pts[0]);
+  /* Scambio: i dadi del Re stanno nella barra sotto la griglia, vicino ai propri */
+  tgVis(tgDice(S.tg.won&&st.ok.v||st.v));
+  if(st.king&&!S.tg.won){const v=$('tgf').querySelector('.tga');v._k='re';v.hidden=false;v.classList.add('cnt');v.innerHTML='<small>Dadi del Re</small>';
     S.lab[1].forEach((d,i)=>{const e=dieEl(d,'tk'+i,S.swap===0&&S.swapSel&&S.swapSel.o===i?'sel':'');e.classList.add('tgk');e.onclick=()=>{if(S.swap===0)onSwapPick('o',i);else tgNudge()};v.appendChild(e)})}
-  else tgVis(tgDice(S.tg.won?st.ok.v||S.tg.calc:st.v));
+  tgLight();
   if(S.tg.won||!st.a||S.over)return;
-  const ph=tgPhase();if(ph!==S.tg.ph&&!(BUSY&&ph<S.tg.ph)){S.tg.ph=ph;tgSlot(st.a[ph]);tutHandStop();if(!BUSY)tgHandSoon(700)}
+  const ph=tgPhase();if(ph!==S.tg.ph&&!(BUSY&&ph<S.tg.ph)){S.tg.ph=ph;const w=tgW(st);if(w[ph])tgText(st.t,w[ph]);tutHandStop();if(!BUSY)tgHandSoon(700)}
 }
-/* mossa giusta: la scheda dice perché vale e mostra il conto */
-function tgWin(){const st=tgSt();S.tg.won=true;BUSY=true;tutHandStop();clearTimeout(TGH);
-  tgDots(TG().steps.length,S.tg.i,true);tgText(st.ok.t,st.ok.w,true);tgSlot('','Avanti');tgSync();render();try{SFX.ok()}catch(e){}}
+/* la presa si accende: la scheda la chiama per nome e sotto la griglia compare il conto */
+function tgCheer(fc){const st=tgSt();if(!S.tg.won){S.tg.won=true;S.tg.t0=performance.now();tutHandStop();clearTimeout(TGH);TGA.forEach(clearTimeout);
+    tgDots(TG().steps.length,S.tg.i,true);tgText(st.ok.t,st.ok.w||'',true);tgSync()}
+  if(fc)tgSlot('','',false,tgCount(fc))}
+/* mossa giusta: si va avanti da soli, un tocco anticipa */
+function tgWin(){const st=tgSt(),sc=S.tg.won;BUSY=true;tgCheer();render();if(!sc)try{SFX.ok()}catch(e){}
+  clearTimeout(TGN);const s=S;TGN=setTimeout(()=>{if(S===s&&S.tg&&S.tg.won&&!S.tg.end)tgNext()},(sc?900:1300)+(st.ok.w?900:0))}
+document.addEventListener('pointerdown',e=>{if(!S||!S.tg)return;document.body.classList.add('tgt1');
+  if(S.tg.won&&!S.tg.end&&TGN&&BUSY&&performance.now()-S.tg.t0>1700&&!e.target.closest('button:not(.die)'))tgNext()},true);
+for(const n of ['pointerup','pointercancel'])document.addEventListener(n,()=>document.body.classList.remove('tgt1'),true);
 function tgSet(st){if(!st.set)return false;const [g,l,r]=st.set.split('|').map(x=>x.split(' ').map(tgCode)),u=st.u===3?{O:1,G:1,V:1}:st.u?{O:1}:{};
-  S.grid=g;S.lab=[l,r||[null,null,null]];S.unl=[{...u},{...u}];S.merged=!!st.u;S.swap=null;S.swapPow=false;S.swapSel={m:null,o:null};S.oPick=null;S.sq=[];S.sup=st.sup?{p:0,k:st.sup}:null;S.over=false;S.sel=[];S.last=[];S.cur=0;S.pts=st.def?[84,86]:[0,0];
+  S.grid=g;S.lab=[l,r||[null,null,null]];S.unl=[{...u},{...u}];S.merged=!!st.u;S.swap=null;S.swapPow=false;S.swapSel={m:null,o:null};S.oPick=null;S.sq=[];S.sup=st.sup?{p:0,k:st.sup}:null;S.over=false;S.sel=[];S.last=[];S.cur=0;S.pts=st.def?[84,86]:[st.p||0,0];
   if(st.sup==='G')powApply(S,0,'G',()=>{});else if(st.sup)S.oPick={p:0,k:st.sup,sel:[],line:null};return true}
 /* passo n; keep = si arriva giocando, e se il passo continua il precedente i dadi restano quelli */
 function tgOpen(n,keep){
-  GEN++;S.tg.i=n;S.tg.calc='';S.tg.won=false;S.tg.shown=false;S.tg.ph=0;powBg(null);S.fresh=new Set();S.flash=new Set();S.hide=null;
-  const st=tgSt();if(!(keep&&st.cont)){tgSet(st);S.grid.forEach((_,i)=>S.fresh.add('g'+i))}
-  BUSY=!!st.info;render();tgShow()}
-function tgNext(){const n=S.tg.i+1;if(n>=TG().steps.length)return tgEnd();tgOpen(n,true)}
+  GEN++;clearTimeout(TGN);TGN=0;TGA.forEach(clearTimeout);document.querySelectorAll('.ppop').forEach(e=>e.remove());
+  S.tg.i=n;S.tg.won=false;S.tg.end=false;S.tg.ph=0;powBg(null);S.fresh=new Set();S.flash=new Set();S.hide=null;
+  const st=tgSt(),go=keep&&st.cont;tgSet(st);if(!go)S.grid.forEach((_,i)=>S.fresh.add('g'+i));
+  BUSY=false;render();if(st.sup==='V'||st.sup==='O')powBg(st.sup);tgShow()}
+function tgNext(){const n=S.tg.i+1;clearTimeout(TGN);TGN=0;if(n>=TG().steps.length)return tgEnd();tgOpen(n,true)}
 /* frecce: indietro torna alla mossa appena fatta o al passo prima, avanti salta il passo. Mentre i dadi si muovono non fanno nulla */
-function tgStep(d){const st=tgSt(),won=S.tg.won;if(BUSY&&!won&&!st.info)return;if(DR)dragAbort();if(SD)slideAbort();
+function tgStep(d){const won=S.tg.won;if(BUSY&&(!won||!TGN)&&!S.tg.end)return;if(DR)dragAbort();if(SD)slideAbort();
   if(d>0&&won)return tgNext();
   const n=S.tg.i+(d<0&&won?0:d);if(n>=0&&n<TG().steps.length)tgOpen(n)}
 /* quando la mano deve comparire */
 function tgHandSoon(ms){clearTimeout(TGH);TGH=setTimeout(()=>{if(!S||BUSY||S.cur!==0||S.over)return;
-  if(S.tg&&!S.tg.won&&!tgSt().info&&(tgSt().a||S.tg.shown)){tutHandStop();tutHand(tgHint(tgSt().m))}
+  if(S.tg&&!S.tg.won&&!S.tg.end&&(tgSt().a||S.tg.shown)){tutHandStop();tutHand(tgHint(tgSt().m))}
   else if(S.im&&S.im.shown&&S.im.plan){tutHandStop();tutHand(imHint(S.im.plan.m))}},ms)}
 function imOpen(hard){
   runStop();GEN++;BUSY=false;HOLD=false;CH=null;MODE='cpu';TQ.length=0;
@@ -4397,30 +4443,32 @@ function imStage(show){
   document.body.classList.add('tutg');TGHT=0;
   const h=$('home');if(h.classList.contains('show')){h.classList.add('out');setTimeout(()=>{h.classList.remove('show','out')},280)}
   closeAll();musTheme('game');BUSY=true;render();show();try{centerGame()}catch(e){}
-  /* si comincia quando si tocca il pulsante: nel frattempo la griglia è ferma */
-  dealIn(false).then(()=>{if(S&&(S.im?S.im.intro:S.tg&&tgSt().info))BUSY=true})}
+  /* partita guidata: si comincia quando si tocca il pulsante, nel frattempo la griglia è ferma */
+  const g=GEN;dealIn(false).then(()=>{if(g===GEN&&S){BUSY=!!S.im;render()}})}
 function startTutGame(kind,play,hub){const k=TL[kind]?kind:'L';
-  imOpen(k==='S');TARGET=99999;S.tgt=TARGET;S.tg={k,i:0,calc:'',play:!!play,hub:!!hub};tgSet(tgSt());imStage(tgShow)}
-function tgAfterPow(){if(!S||!S.tg||S.tg.won)return;if(tgSt().m[0]!=='pow')return;tgWin()}
+  imOpen(k==='S');TARGET=99999;S.tgt=TARGET;S.tg={k,i:0,deal:true,play:!!play,hub:!!hub};tgSet(tgSt());imStage(tgShow)}
+function tgAfterPow(){if(!S||!S.tg||S.tg.end||tgSt().m[0]!=='pow')return;tgWin()}
 /* la mossa del giocatore deve essere quella che il passo insegna; nelle strategie basta che raggiunga lo scopo */
 function tgCheck(m){const st=tgSt(),e=st.m;if(!e)return null;const mv=m[0]==='slide'||m[0]==='ins';
   if(st.min)return mv&&tgGain(S,0,m)>=st.min?m:null;
   if(st.def)return mv&&tgKingBest(m)<st.def?m:null;
   if(m[0]==='fuse'&&e[0]==='fuse'){const a=[m[1],m[2]].sort().join(),b=[e[1],e[2]].sort().join();return a===b?e.slice():null}
+  /* stesso dado sulla stessa casella d'angolo: vale anche se il gesto arriva dall'altro lato */
+  const at=x=>{const L=lineIdx(x[2],x[3]);return L[fwd(x[4])?0:L.length-1]};
+  if(m[0]==='ins'&&e[0]==='ins')return m[1]===e[1]&&at(m)===at(e)?e.slice():null;
   return JSON.stringify(m)===JSON.stringify(e)?e.slice():null}
-function tgEnd(){
-  const k=S.tg.k,play=S.tg.play;tgClose();tgMark(k);
-  try{if(k!=='E')localStorage.setItem(k==='S'?TKD:TUTK,'1')}catch(e){}
-  GEN++;S.over=true;S.tg=null;SFX.win();try{winBurst(39)}catch(e){}
-  ask('Lezione completata',k==='S'?'Ora conosci le Super e il dado d’oro. Il passo dopo è una Strategica.':k==='E'?'Ora prova queste idee in una partita guidata: se ti blocchi, ti suggerisco la mossa.':'Conosci tutte le mosse e tutte le combinazioni. Il passo dopo è scegliere quella giusta.',play?'Gioca la Strategica':'Continua',()=>{if(play)setDiff('hard');tutExit(play,!play)});
-  ASKNO=()=>tutExit(false);$('askNo').textContent='Home';
-}
+/* fine: niente finestre, la scheda saluta e il pulsante porta in partita */
+function tgEnd(){const k=S.tg.k,e=TLE[k];tgMark(k);
+  try{if(k==='L'||k==='S')localStorage.setItem(k==='S'?TKD:TUTK,'1')}catch(e){}
+  GEN++;S.tg.end=true;S.tg.won=true;BUSY=true;tutHandStop();clearTimeout(TGH);SFX.win();try{winBurst(39)}catch(e){}
+  tgText(e[0],e[1],true);tgVis('');tgSlot('',e[2]);render()}
+function tgLeave(){const e=TLE[S.tg.k],go=e[3];GEN++;BUSY=false;S.tg=null;S.over=true;tgClose();if(go)setDiff(go);tutExit(!!go,!go)}
 /* ---------- partita guidata: una partita vera contro un Re gentile, con i suoi dadi sempre in vista.
    A ogni turno la scheda dice cosa c'è da cercare; il pulsante mostra la mossa e la mano la indica. ---------- */
-const IMK='nonet.impara',IMP=['L','E','G','S'];
+const IMK='nonet.impara',IMP=['L','C','G','E','S'];
 function imRead(){try{return JSON.parse(localStorage.getItem(IMK)||'{}')||{}}catch(e){return {}}}
 /* testi più lunghi che possono comparire: servono solo a fissare l'altezza della scheda */
-const IMS=[['Una partita con me accanto','Arriva a 100 punti prima del Re. A ogni turno ti dico cosa cercare.'],['Questa fila non vale ancora','Contiene secondari non ancora sbloccati. Prima creane uno con una fusione.'],['Due combinazioni in una mossa','Valgono 36 punti. Si fa inserendo un dado del laboratorio.'],['Il Re è vicino a un tris','La prossima mossa può dargli 36 punti. Cambia una fila che gli serve.'],['Mossa del Re','Inserisce l’arancione 4 nella colonna a sinistra e chiude un tris di secondari.']];
+const IMS=[['Contro il Re dei dadi','Una mossa a testa. Vince chi arriva prima a 100 punti.'],['Questa fila non vale ancora','Contiene secondari non ancora sbloccati. Prima creane uno con una fusione.'],['Due combinazioni in una mossa','Valgono 36 punti. Si fa inserendo un dado del laboratorio.'],['Il Re è vicino a un tris','La prossima mossa può dargli 36 punti. Cambia una fila che gli serve.'],['Mossa del Re','Inserisce l’arancione 4 nella colonna a sinistra e chiude un tris di secondari.']];
 function startGuided(){imOpen(false);TARGET=100;S.tgt=100;S.im={intro:true,plan:null,shown:false,n:0,good:0};
   imStage(()=>{const c=tgCard();c.hidden=false;c.querySelector('.tgX').textContent='Esci';imHead();tgText(IMS[0][0],IMS[0][1],true);tgSlot('','Inizia');imSync()})}
 function imHead(){const d=$('tgl').querySelector('.tgd');d.innerHTML='<b>Partita guidata</b>';$('tgl').querySelectorAll('.tgN').forEach(b=>b.hidden=true);d.setAttribute('aria-label','Partita guidata')}
@@ -4437,7 +4485,7 @@ function imPlan(){let b=null;const add=m=>{const v=imVal(m);if(!b||v>b.v)b={m,v}
   if(!b){const f=all.filter(m=>{if(m[0]!=='fuse')return false;const c=FUSE[fk(S.lab[0][m[1]].c,S.lab[0][m[2]].c)];return c==='K'||!S.unl[0][c]});f.forEach(add)}
   if(!b)add(cpuChoose(S,0)||['slide','r',0,'>']);
   const m=b.m,pts=imPts(0,m),L=S.lab[0];b.pts=pts;let kb=0;for(const x of legalMoves(S,1))kb=Math.max(kb,imPts(1,x));
-  if(pts){const n=imName(0,m);b.t=n==='due combinazioni insieme'?'Due combinazioni in una mossa':`C’è ${n}`;b.w=(n==='due combinazioni insieme'?`Valgono ${pts} punti. `:`Vale ${pts} punti. `)+(m[0]==='ins'?'Si fa inserendo un dado del laboratorio.':'Basta far scorrere una riga o una colonna.')}
+  if(pts){const n=imName(0,m);b.t=n==='due combinazioni insieme'?'Due combinazioni in una mossa':`C’è ${n}`;b.w=(n==='due combinazioni insieme'?`Valgono ${pts}: `:`Vale ${pts}: `)+(m[0]==='ins'?'inserisci un dado del laboratorio.':'fai scorrere una riga o una colonna.')}
   else if(m[0]==='fuse'){const c=FUSE[fk(L[m[1]].c,L[m[2]].c)];b.t=c==='K'?'Puoi creare un grigio':'Puoi creare un colore';b.w=c==='K'?'Due dadi del laboratorio danno il jolly. Vale il triplo, con ogni colore.':hasU(S,0)?'Due tuoi dadi hanno lo stesso numero. Il secondario che nasce vale doppio.':'Due tuoi dadi hanno lo stesso numero. Fondili e sblocchi i secondari.'}
   else if(m[0]==='draw'){b.t='Hai un posto libero';b.w='Un dado in più ti dà più scelta dopo.'}
   else if(m[0]==='roll'){b.t='Un numero da cambiare';b.w='Adesso non c’è molto da chiudere. Un altro numero può aprirti una fusione.'}
@@ -4466,12 +4514,12 @@ function imEnd(){const w=S.pts[0]>=S.pts[1],p=S.pts.slice(),n=S.im.n,g=S.im.good
   ASKNO=()=>tutExit(false);$('askNo').textContent='Home'}
 /* icone piene, le stesse delle Impostazioni */
 const FI={grid:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2.4" y="2.4" width="5.6" height="5.6" rx="1.6"/><rect x="9.2" y="2.4" width="5.6" height="5.6" rx="1.6"/><rect x="16" y="2.4" width="5.6" height="5.6" rx="1.6"/><rect x="2.4" y="9.2" width="5.6" height="5.6" rx="1.6"/><rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.6"/><rect x="16" y="9.2" width="5.6" height="5.6" rx="1.6"/><rect x="2.4" y="16" width="5.6" height="5.6" rx="1.6"/><rect x="9.2" y="16" width="5.6" height="5.6" rx="1.6"/><rect x="16" y="16" width="5.6" height="5.6" rx="1.6"/></svg>',bulb:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a6.8 6.8 0 0 0-4.1 12.2c.6.5 1 1.2 1.1 2h6c.1-.8.5-1.5 1.1-2A6.8 6.8 0 0 0 12 2.5zM9.2 18.2h5.6v1.1a2.2 2.2 0 0 1-2.2 2.2h-1.2a2.2 2.2 0 0 1-2.2-2.2z"/></svg>',book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5.5A3 3 0 0 1 7 2.5h11.3c.9 0 1.7.8 1.7 1.7v13.1c0 .5-.3.9-.7 1.1-.4.3-.6.7-.6 1.1s.2.9.6 1.1c.6.4.4 1.4-.4 1.4H7a3 3 0 0 1-3-3zM7 18.2a1.1 1.1 0 0 0 0 2.2h9.6a3 3 0 0 1 0-2.2z"/></svg>'};
-/* pagina Impara: il percorso in quattro tappe e i testi da consultare */
+/* pagina Impara: il percorso in cinque tappe e i testi da consultare */
 function openImpara(){const o=imRead(),nx=IMP.find(k=>!o[k]);
-  const R={L:['Lezione base','Mosse e combinazioni'],E:['Strategie','Quattro casi da risolvere'],G:['Partita guidata','Contro il Re, con i consigli'],S:['Super e oro','Per giocare la Strategica']},H=['#1FBFA2','#4C8DF6','#F58B3D','#9F7AEA'];
+  const R={L:['Prime mosse','Arriva a 100 punti'],C:['Colori e jolly','Altri colori, altri punti'],G:['Partita guidata','Contro il Re, con i consigli'],E:['Sfide','Trova la mossa migliore'],S:['Super e oro','Per giocare la Strategica']},H=['#1FBFA2','#4C8DF6','#F58B3D','#F25C5C','#9F7AEA'];
   const ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const row=(at,tile,t,s,on,col)=>`<button type="button" class="p2-row" ${at}><span class="p2-tile" style="--tc:${col}">${tile}</span><span class="p2-t"><b>${t}</b><small>${s}</small></span>${on?'<span class="im-nx">Inizia</span>':lu('chevron-right','im-ch')}</button>`;
-  $('imBody').innerHTML=`<p class="im-in">Un passo alla volta, senza tempo e senza coppe in gioco.</p><h4 class="p2-sh">Il percorso</h4><section class="p2-gl p2-list">${IMP.map((k,i)=>row(`data-l="${k}"`,o[k]?ck:i+1,R[k][0],o[k]?'Fatto · puoi rifarlo quando vuoi':R[k][1],k===nx,H[i])).join('')}</section>
+  $('imBody').innerHTML=`<h4 class="p2-sh">Il percorso</h4><section class="p2-gl p2-list">${IMP.map((k,i)=>row(`data-l="${k}"`,o[k]?ck:i+1,R[k][0],R[k][1],k===nx,H[i])).join('')}</section>
     <h4 class="p2-sh">Da tenere a portata di mano</h4><section class="p2-gl p2-list">${row('data-o="combo"',FI.grid,'Combinazioni','Tutti i tris e le scale, con i punti',0,'#F25C5C')}${row('data-o="tipsov"',FI.bulb,'Consigli','Trucchi per ogni parte del gioco',0,'#F7C948')}${row('data-o="rules"',FI.book,'Regolamento','Le regole complete',0,'#8E8E93')}</section>`;
   $('imBody').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{SFX.click();const k=b.dataset.l;if(k==='G')startGuided();else startTutGame(k,false,true)});
   $('imBody').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{SFX.click();if(b.dataset.o==='tipsov')renderTips();openOv(b.dataset.o)});
@@ -4565,12 +4613,15 @@ function tutHandStop(){if(TH){clearTimeout(TH.t);TH.el&&TH.el.remove();TH=null}}
 function tutHand(h){
   tutHandStop();if(!h)return;
   const el=document.createElement('div');el.id='tutHand';document.body.appendChild(el);TH={el,t:0};
-  const place=([x,y])=>{el.style.left=x+'px';el.style.top=y+'px'};
+  const place=([x,y])=>{el.style.left=x+14+'px';el.style.top=y+14+'px'};
+  /* la fila accenna il movimento insieme alla mano, poi torna */
+  const row=()=>{if(!h.ln||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const g=$('grid').children,st=.3*(g[1].getBoundingClientRect().left-g[0].getBoundingClientRect().left)*h.sg;
+    h.ln.forEach(i=>g[i].animate([{translate:'0 0'},{translate:h.ax==='X'?st+'px 0':'0 '+st+'px',offset:.62},{translate:'0 0'}],{duration:1450,easing:'cubic-bezier(.45,0,.25,1)'}))};
   const loop=async()=>{
     if(!TH||TH.el!==el)return;
     if(h.t==='drag'){const a=h.a(),b=h.b();place(a);
       await el.animate([{transform:'translate(-50%,-50%) scale(.6)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1,offset:.25},{transform:'translate(-50%,-50%) scale(.82)',opacity:1}],{duration:500,fill:'forwards'}).finished.catch(()=>{});
-      if(!TH||TH.el!==el)return;
+      if(!TH||TH.el!==el)return;row();
       await el.animate([{transform:'translate(-50%,-50%) scale(.82)'},{transform:`translate(calc(-50% + ${b[0]-a[0]}px),calc(-50% + ${b[1]-a[1]}px)) scale(.82)`}],{duration:900,easing:'cubic-bezier(.45,0,.25,1)',fill:'forwards'}).finished.catch(()=>{});
       if(!TH||TH.el!==el)return;
       await el.animate([{transform:`translate(calc(-50% + ${b[0]-a[0]}px),calc(-50% + ${b[1]-a[1]}px)) scale(.82)`,opacity:1},{transform:`translate(calc(-50% + ${b[0]-a[0]}px),calc(-50% + ${b[1]-a[1]}px)) scale(1.1)`,opacity:0}],{duration:400,fill:'forwards'}).finished.catch(()=>{});
@@ -4580,10 +4631,10 @@ function tutHand(h){
     }
     if(TH&&TH.el===el)TH.t=setTimeout(loop,700);
   };
-  TH.t=setTimeout(loop,500);
+  loop();
 }
 /* la mano sparisce appena tocchi e torna se resti fermo */
-document.addEventListener('pointerup',()=>{if(LES()&&!S.over&&!BUSY)tgHandSoon(1400)},true);
+document.addEventListener('pointerup',()=>{if(LES()&&!S.over&&!BUSY)tgHandSoon(S.tg&&!S.tg.err&&(tgSt().h||0)>2000?4000:1400)},true);
 document.addEventListener('pointerdown',()=>{if(LES()){tutHandStop();tgHandSoon(5000)}},true);
 /* la lezione «Super e oro» si apre da sola alla prima Strategica: qui resta segnato che è già stata vista */
 const TKD='complementary.tut.d';
@@ -4591,9 +4642,10 @@ const TKD='complementary.tut.d';
 function tutExit(play,hub){
   tutHandStop();
   if(S)S.over=true;CH=null;
+  /* in partita si va diretti, senza ripassare dalla home */
+  if(play){powBg(null);runStop();GEN++;BUSY=false;MODE='cpu';try{nhMode(-NH.i)}catch(e){}$('hCpu').onclick();return}
   $('mHome').onclick();
-  if(play)setTimeout(()=>{try{nhMode(-NH.i);$('nhGo').click()}catch(e){}},350);
-  else if(hub)setTimeout(openImpara,300);
+  if(hub)setTimeout(openImpara,300);
 }
 /* salvataggio della sfida: oltre a livello e vite, la griglia del livello in corso, l'obiettivo e il tempo rimasto.
    Uscendo e rientrando si ritrova lo stesso identico livello (niente cambio di livello "gratis") */
@@ -4903,7 +4955,7 @@ async function settle(p){
     S.flash=new Set();
     for(const c of fc.picks){if(c.t==='g')c.l.forEach(i=>S.flash.add('g'+i));else for(let i=0;i<3;i++)S.flash.add('l'+p+i)}
     {const au=fc.picks.some(c=>c.t==='g'&&c.l.some(i=>S.grid[i]&&S.grid[i].c==='D'));const ae=au&&document.querySelector('#grid > .die.au');const ar=ae&&ae.getBoundingClientRect();
-     SFX.score(fc.pts);render();popPts(fc,p);if(ar)try{goldBurst(ar)}catch(e){}}
+     SFX.score(fc.pts);if(S.tg&&!k)tgCheer(fc);render();popPts(fc,p);if(ar)try{goldBurst(ar)}catch(e){}}
     await sleep(950);
     S.flash=new Set();S.fresh=new Set();
     const holes=collect(S,p,fc,logTo);
@@ -4946,7 +4998,7 @@ function popPts(fc,p){
   k.animate([{transform:'scale(.82)',opacity:0},{transform:`scale(${big})`,opacity:1}],{duration:260,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'});
   if(lv>=2&&navigator.vibrate)try{navigator.vibrate(lv===3?18:12)}catch(e){}
   setTimeout(()=>{if(!el.isConnected)return;
-    const tg=S&&S.im?document.querySelectorAll('#tgl .tgp b')[p]:document.querySelector(MODE==='cpu'||!MIRROR?`#sp${p}`:`#c${p} .pt`)||document.querySelector(`#c${p} .pt`);
+    const tg=S&&S.im?document.querySelectorAll('#tgl .tgp b')[p]:S&&S.tg?document.querySelector('#tgl .tgsc b'):document.querySelector(MODE==='cpu'||!MIRROR?`#sp${p}`:`#c${p} .pt`)||document.querySelector(`#c${p} .pt`);
     const a=k.getBoundingClientRect(),b=tg&&tg.offsetParent?tg.getBoundingClientRect():null;
     if(!b){k.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'});return}
     const f=flip?-1:1,dx=((b.left+b.width/2)-(a.left+a.width/2))*f,dy=((b.top+b.height/2)-(a.top+a.height/2))*f,sc=Math.max(.25,b.height/a.height);
@@ -5116,7 +5168,7 @@ function drawLost(p,cols){
 async function doMove(p,m,opts){
   if(BUSY||S.over||S.sup)return;
   if(S.tg){const st=tgSt(),ok=tgCheck(m);if(!ok){S.sel=[];render();tgNudge(m);return}
-    m=ok;S.tg.calc=m[0]==='slide'||m[0]==='ins'?tgCalc(m):'';S.tg.draw=st.draw||null;S.tg.roll=st.roll||null;tutHandStop();clearTimeout(TGH)}
+    m=ok;S.tg.draw=st.draw||null;S.tg.roll=st.roll||null;tutHandStop();clearTimeout(TGH)}
   if(S.im&&p===0)imMine(m);
   BUSY=true;S.last=[];S.fresh=new Set();S.sel=[];if(S.oPick){S.oPick=null;powOff()}
   
@@ -6631,7 +6683,7 @@ function nhFill(el,idx,live){
   if(id==='hHero'){opt.className='nh-opt diff';opt.innerHTML=['easy','normal','hard'].map(d=>`<button type="button" data-d="${d}" aria-pressed="${DIFF===d}"${live?'':' tabindex="-1"'}>${DNAME[d]}${readSave('cpu',d)?'<i class="rsd" aria-label="partita in corso"></i>':''}</button>`).join('');
     if(live)opt.querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=document.querySelector(`#diffSeg button[data-d="${b.dataset.d}"]`);if(t)t.click();nhMode(0)})}
   else if(id==='hDuoS'){opt.className='nh-opt rec info';opt.innerHTML='<span>200 punti</span><span>1 minuto a mossa</span>'}
-  else if(id==='hImp'){const o=imRead();opt.className='nh-opt rec info';opt.innerHTML=`<span>Lezioni e strategie</span><span>${IMP.filter(k=>o[k]).length} di 4</span>`}
+  else if(id==='hImp'){const o=imRead();opt.className='nh-opt rec info';opt.innerHTML=`<span>Lezioni e strategie</span><span>${IMP.filter(k=>o[k]).length} di ${IMP.length}</span>`}
   else if(id==='hDayS'){opt.className='nh-opt rec day';
     const o=dyRead(),t=o.days[dyKey()],sk=dyStreak(o);
     opt.innerHTML=`<span class="dypill ${t?'ok':'no'}">${t?'Completata':'Incompleta'}</span><span class="dfc${sk>0?' on':''}" aria-label="Serie: ${sk} ${sk===1?'giorno':'giorni'}"><b>${sk}</b>${FLAME}</span>`}
@@ -6789,7 +6841,7 @@ function centerGame(){
   /* solo quando iPhone sbaglia l'altezza dell'app installata (fascia sfocata in alto): l'interfaccia parte un po' più in basso */
   const Tmin2=Math.round(vp.top+Math.max(6,PGT*.6)+(document.documentElement.style.getPropertyValue('--fullh')?24:0));
   /* lo, hi = posizioni possibili della griglia perché tutti i box (home e partita) ci stiano; si sceglie la più vicina al centro */
-  let lim=g=>TUTC?[Tmin2+TUTC+g,Math.min(vp.bot-6,Db)-TAB-LH-g-gh]:[Tmin2+Math.max(TB,hm.t)+g,Math.min(Db-TAB-CR()-g-LH-g-gh-g,Db-hm.d-g-hm.b-g-gh)];
+  let lim=g=>TUTC?[Tmin2+TUTC+g,Math.min(vp.bot-6,Db)-TAB-CR()-g-LH-g-gh]:[Tmin2+Math.max(TB,hm.t)+g,Math.min(Db-TAB-CR()-g-LH-g-gh-g,Db-hm.d-g-hm.b-g-gh)];
   /* Versus: girato verso il secondo giocatore, sopra la griglia stanno il suo laboratorio (coi puntini) e la telecronaca: la griglia resta dove ci stanno entrambi i versi */
   if(MODE==='two'){const l0=lim;lim=g=>{const r=l0(g);return [Math.max(r[0],Tmin2+LH+22+g+CR()+g),r[1]]}}
   const fits=g=>{const[l,h]=lim(g);return l<=h};
@@ -6823,10 +6875,10 @@ function centerGame(){
   app.style.setProperty('--tdy',Math.round(target-G-tb0)+'px');
   /* telecronaca tra la griglia e il laboratorio (solo contro il Re): il laboratorio scende di quanto serve */
   const B=document.body.classList,cronOn=B.contains('cpu')&&!B.contains('tutg')&&!chal&&!B.contains('chal');B.toggle('cronon',cronOn);
-  root.style.setProperty('--bdrop',(G-LG+(cronOn?CR()+G:0))+'px');
+  root.style.setProperty('--bdrop',(G-LG+(cronOn||TUTC?CR()+G:0))+'px');
   root.style.setProperty('--dockh','64px');root.style.setProperty('--dbh','48px');
   /* il menu aperto sta nella fascia sotto il laboratorio, senza coprirlo: i tasti si abbassano quanto serve */
-  try{const gd=$('gdock'),db=gd?gd.getBoundingClientRect().bottom:Db,lbot=target+gh+G+(cronOn?CR()+G:0)+LH,av=Math.floor(db-lbot-G);
+  try{const gd=$('gdock'),db=gd?gd.getBoundingClientRect().bottom:Db,lbot=target+gh+G+(cronOn||TUTC?CR()+G:0)+LH,av=Math.floor(db-lbot-G);
     root.style.setProperty('--gdbh',Math.max(30,Math.min(48,av-16))+'px');
     /* larghezza del menu uguale a quella del laboratorio */
     const lr2=(z0.querySelector('.lab')||z0).getBoundingClientRect(),ak=gd&&gd.querySelector('.nh-act2');
@@ -6834,7 +6886,7 @@ function centerGame(){
       ak.style.setProperty('left',Math.round(lr2.left-pr.left)+'px','important');ak.style.setProperty('right','auto','important');ak.style.setProperty('width',Math.round(lr2.width)+'px','important');ak.style.setProperty('max-width','none','important');ak.style.setProperty('box-sizing','border-box','important');ak.style.setProperty('margin','0','important')}}catch(e){}
   {const lr=z0.querySelector('.lab')||z0,lb=lr.getBoundingClientRect(),ct=target+gh+G;try{cronFit(ct,ct+CR(),lb.left,lb.width)}catch(e){}}
   root.style.setProperty('--ggap',G+'px');
-  if(TUTC){const r=$('grid').getBoundingClientRect();let w=r.width;if(w<W-1&&tgMeasure(w)>TUTC){w=W;tgMeasure(W)}TGHT=TUTC;tgPlace(target-G-TUTC,r.left+r.width/2-w/2,w)}
+  if(TUTC){const r=$('grid').getBoundingClientRect();let w=r.width;if(w<W-1&&tgMeasure(w)>TUTC){w=W;tgMeasure(W)}TGHT=TUTC;tgPlace(target-G-TUTC,r.left+r.width/2-w/2,w);Object.assign($('tgf').style,{top:Math.round(target+gh+G)+'px',left:Math.round(r.left+r.width/2-w/2)+'px',width:Math.round(w)+'px',height:CR()+'px'});tgLight()}
   try{const w=$('grid').getBoundingClientRect().width;if(w>60)boxW(w)}catch(e){}
   nameFit();
 }
@@ -7037,13 +7089,14 @@ setTimeout(()=>{try{dyPrep().then(()=>{try{if(NH.ids[NH.i]==='hDayS')nhMode(0)}c
   const sp=$('splash');let done=false;
   const end=()=>{
     if(done)return;done=true;
-    sp.classList.add('out');$('home').classList.add('enter');
+    const nw=sp.dataset.go==='new';
+    /* primo avvio: sotto il logo che sfuma c'è già la lezione, senza passare dalla home */
+    if(nw)try{startTutGame('L')}catch(e){console.error(e)}
+    sp.classList.add('out');if(!nw)$('home').classList.add('enter');
     /* la musica parte subito dopo il logo (se il telefono lo blocca, parte al primo tocco) */
     if(MUS.on){const a=ac();if(a&&a.state==='suspended')a.resume();/* la musica si prepara dopo la dissolvenza del logo: niente scatti all'entrata */setTimeout(()=>{try{musStart()}catch(e){}},420)}
     setTimeout(()=>{sp.classList.add('gone')},340);
     setTimeout(()=>{$('home').classList.remove('enter');reglass($('home'))},1400);
-    /* prima apertura: si parte dal tutorial (si può saltare con Home) */
-    if(sp.dataset.go==='new')setTimeout(()=>{try{startTutGame()}catch(e){console.error(e)}},700);
   };
   /* si entra con un tocco: Inizia al primo avvio (lezione), Continua le volte dopo */
   const go=k=>ev=>{ev.stopPropagation();sp.dataset.go=k;SFX.click&&SFX.click();

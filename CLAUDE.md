@@ -97,18 +97,19 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 
 **Leghe e coppe** (soglie 0/100/250/500/800/1200/1700): Novizio, Apprendista, Esperto, Alchimista, Maestro, Gran Maestro, Completista. Una lega raggiunta non si perde: le coppe non scendono sotto la sua soglia.
 
-**Impara** (pagina `#impov`, `openImpara()`): un percorso in quattro tappe, senza tempo e senza coppe, più Combinazioni, Consigli e Regolamento.
-- **Lezione base** (`startTutGame('L')`): mosse, tutti i tipi di tris, scale, fusioni, grigio e conto dei punti. Parte al primo avvio.
-- **Strategie** (`'E'`): quattro situazioni da risolvere; vale qualunque mossa che raggiunge lo scopo (`min` punti, oppure `def`: il Re non deve poter fare quei punti).
-- **Partita guidata** (`startGuided()`, stato `S.im`): partita vera a 100 punti contro un Re gentile. La scheda dice cosa cercare, "Mostrami la mossa" la indica, poi commenta. I dadi del Re sono sempre visibili nella scheda.
-- **Super e oro** (`'S'`): anche prima della prima Strategica.
-- **Nelle lezioni non c'è mai il turno del Re:** ogni passo prepara la sua griglia, si fa la mossa, la scheda spiega perché vale e mostra il conto dei punti.
-- Si può sempre uscire ("Salta" al primo avvio, "Esci" da Impara) e rifare da Impara o da Opzioni.
-- La scheda sta **sopra la griglia** e ha un'altezza sola, calcolata sul testo più lungo (`tgMeasure`): scheda, griglia e laboratorio non si spostano mai. Un testo nuovo della partita guidata più lungo degli altri va aggiunto a `IMS`.
-- **Impaginazione della scheda:** margine 12, raggio 24, pulsanti raggio 12 (concentrici). Titolo 20/24, testo 14/20, istruzione 15/20. **Una frase per riga**, due righe, entro 42 caratteri circa: mai un punto a metà riga. Schemi centrati con didascalia sotto; niente puntini come separatori.
-- Frecce ‹ › per tornare indietro o saltare un passo (`tgStep`). Ogni passo ha il suo `set`, così si può aprire da solo; `cont` = arrivando giocando si tengono i dadi già in griglia.
-- **La mano parte dal dado che serve** a completare la combinazione (`tgUse`), e il testo nomina quel dado.
-- Nelle lezioni una mossa sbagliata non fa niente: la scheda si scuote e la mano torna. Nessun avviso sopra la griglia.
+**Impara** (pagina `#impov`, `openImpara()`): cinque tappe facoltative, senza tempo e senza coppe, più Combinazioni, Consigli e Regolamento. È la prima esperienza di chi apre il gioco: deve divertire e vendere il gioco. **Si impara facendo, non leggendo.**
+- **Prime mosse** (`startTutGame('L')`): sette mosse, una piccola corsa a 100 punti. Al primo avvio parte subito sotto il logo, senza home e senza benvenuto. Alla fine "Gioca" apre direttamente una Zen.
+- **Colori e jolly** (`'C'`): verde, tris cromatico, grigio, jolly.
+- **Partita guidata** (`startGuided()`, stato `S.im`): partita vera a 100 punti contro un Re gentile, con "Mostrami la mossa".
+- **Sfide** (`'E'`): quattro situazioni; si dà solo l'obiettivo, vale ogni mossa che lo raggiunge (`min` punti, oppure `def`: il Re non deve poter fare quei punti).
+- **Super e oro** (`'S'`): si apre anche da sola alla prima Strategica.
+- **Regole dei passi** (`TL`): un titolo e **una frase sola**, su una riga anche a 360 px. Una cosa nuova per volta. Niente passi di solo testo: ogni passo è una mossa. Con `cont` i dadi che cadono sono già quelli del passo dopo, quindi la griglia non si azzera.
+- **Guida:** i dadi inutili si velano, un contorno segna dove arriva il dado (`tgLight`, `tgNeed`). La mano parte **dal dado che serve** (`tgUse`): subito se il gesto è nuovo, dopo qualche secondo se è già noto (`h`).
+- **Errore:** nessun suono e nessuna scossa. La griglia resta com'era, i dadi giusti fanno un battito, poi torna la mano. Nei passi da trovare da soli l'aiuto arriva dopo sei secondi (`tgHelp`).
+- **Mossa giusta:** la scheda chiama la combinazione per nome, sotto la griglia compare il conto con i dadi, poi si va avanti da soli. Un tocco anticipa.
+- Frecce ‹ › per ripassare o saltare; "Salta" al primo avvio, "Esci" da Impara. Alla fine nessuna finestra: saluta la scheda.
+- La scheda (`#tgl`) sta al posto dei punteggi, la barra (`#tgf`) al posto della telecronaca: griglia e laboratorio stanno dove stanno in partita e non si spostano mai (`tgMeasure`). Testi della partita guidata più lunghi degli altri vanno aggiunti a `IMS`.
+- **Impaginazione della scheda:** margine 12, raggio 24, pulsanti raggio 12 (concentrici). Titolo 20/24, testo 14/20. Niente puntini come separatori.
 
 **Altro**
 - **Profilo:** si può cambiare il nome.
@@ -153,7 +154,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 
 **Icone:** piene e arrotondate ovunque (`FI`, `NI`); a tratto solo i segni che sono linee (frecce, ✕, +, rilancio).
 
-**Esperto di impaginazione:** `.claude/agents/tipografo.md`. Da consultare prima di chiudere una schermata nuova o ridisegnata.
+**Esperti** in `.claude/agents/`: `tipografo` (testi e impaginazione), `ux` (percorsi e gesti), `gamedesign` (regole, ritmo, tutorial). Da consultare prima di chiudere una schermata o un percorso nuovo.
 
 **Salvataggi in localStorage**
 - Prefissi `complementary.*` e `nonet.*`.
