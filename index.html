@@ -1725,11 +1725,16 @@ html body #app :is(#d0,#d1,#grid)>.die{transition:transform .24s cubic-bezier(.2
 html body #app :is(#d0,#d1,#grid)>.die:is(.pd0,.pu0){transition:none}
 html body #app .die.pd0{box-shadow:0 calc(var(--d)*.06) calc(var(--d)*.16) calc(var(--d)*-.04) rgba(0,0,0,.22),inset 0 calc(var(--d)*.03) 0 rgba(255,255,255,.22)!important}
 html body #app .die.prs:active{transform:none}
-/* sotto un dado scelto la buca della griglia non si vede: il dado sta a filo, non incassato */
+/* dado scelto: attorno spunta la conca della casella, una cornicetta leggerissima, uguale in tutte le modalità (nata in Enneade).
+   In griglia le conche ci sono sempre; nel laboratorio si accendono solo sotto il dado scelto e si spengono quando è risalito */
 #gslot>i{transition:opacity .13s ease-out}
-#gslot>i.pr{opacity:0}
-/* box dorati: le conche risaltano scure sotto i dadi che scorrono, quindi si spengono finché dura la luce */
-body:has(>.gburst-w) #gslot{opacity:0}
+#app .lab>.lslot{position:absolute;inset:0;z-index:0;pointer-events:none}
+#app .lab>.lslot>i{position:absolute;opacity:0;transition:opacity .12s linear .16s;background:linear-gradient(180deg,var(--dvA) 0%,var(--dvF) 30%,transparent 62%,var(--dvL) 100%)}
+#lab0.pg1>.lslot{display:none}
+#app .lab:has(>.dice>.die:nth-child(1):is(.sel,.prs,.lp):not(.hole,.hid,.empty))>.lslot>i:nth-child(1),#app .lab:has(>.dice>.die:nth-child(2):is(.sel,.prs,.lp):not(.hole,.hid,.empty))>.lslot>i:nth-child(2),#app .lab:has(>.dice>.die:nth-child(3):is(.sel,.prs,.lp):not(.hole,.hid,.empty))>.lslot>i:nth-child(3){opacity:1;transition:none}
+#app .lab>.dice>.die{position:relative}
+/* box dorati: le conche risaltano scure sotto i dadi che scorrono, quindi si spengono finché dura la luce (tranne la cornicetta dei dadi scelti) */
+body:has(>.gburst-w) #gslot>i:not(.pr){opacity:0}
 :root{--wfill:rgba(19,19,22,.085);--wsh:rgba(0,0,0,.24);--wsh2:rgba(0,0,0,.1);--wlip:rgba(255,255,255,1)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wfill:rgba(0,0,0,.26);--wsh:rgba(0,0,0,.6);--wsh2:rgba(0,0,0,.3);--wlip:rgba(255,255,255,.09)}}
 :root[data-theme="dark"]{--wfill:rgba(0,0,0,.26);--wsh:rgba(0,0,0,.6);--wsh2:rgba(0,0,0,.3);--wlip:rgba(255,255,255,.09)}
@@ -4475,7 +4480,10 @@ function cardPlace(force){
     c.classList.add('on');c.classList.toggle('act',t.classList.contains('on'));
   }
 }
-function gslotSync(){try{const g=$('grid'),s=$('gslot');if(!g||!s)return;const d=g.querySelector('.die');if(!g.offsetWidth||!d)return;const c=getComputedStyle(g);
+function lslotSync(){for(const p of [0,1]){const d=$('d'+p),lab=$('lab'+p);if(!d||!lab||d.parentElement!==lab||!d.offsetWidth)continue;
+  let w=lab.querySelector(':scope>.lslot');if(!w){w=document.createElement('div');w.className='lslot';w.setAttribute('aria-hidden','true');w.innerHTML='<i></i><i></i><i></i>';lab.insertBefore(w,lab.firstChild)}
+  [...d.children].slice(0,3).forEach((e,i)=>{const v=`left:${e.offsetLeft}px;top:${e.offsetTop}px;width:${e.offsetWidth}px;height:${e.offsetHeight}px;border-radius:${getComputedStyle(e).borderRadius}`,x=w.children[i];if(x._v!==v){x._v=v;x.style.cssText=v}})}}
+function gslotSync(){try{lslotSync();const g=$('grid'),s=$('gslot');if(!g||!s)return;const d=g.querySelector('.die');if(!g.offsetWidth||!d)return;const c=getComputedStyle(g);
   Object.assign(s.style,{left:g.offsetLeft+'px',top:g.offsetTop+'px',width:g.offsetWidth+'px',height:g.offsetHeight+'px',padding:c.padding,gap:c.gap,gridTemplateColumns:c.gridTemplateColumns,gridTemplateRows:c.gridTemplateRows});
   s.style.setProperty('--sd',d.offsetWidth+'px');s.style.setProperty('--sr',getComputedStyle(d).borderRadius)}catch(e){}}
 function ringPlace(){
