@@ -150,7 +150,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - `TIPC`: elenco dei consigli. `endTip`/`tpick`: scelta del consiglio di fine partita.
 - Il regolamento è nell'HTML dentro `#rules`; le regole dell'Enneade sono in `#dyrov`.
 
-**Musica** (tutta generata, `MTH`): `home`, `game` (Lampo, Strategica, Versus, lezioni), `zen` (solo Zen: «Acqua ferma», senza battito, bordone, campana e kalimba), `chal` (Enneade). `musGame()` sceglie quella della partita.
+**Musica** (`MTH`, generata): `home`, `game` (Lampo, Strategica, Versus, lezioni), `chal` (Enneade). La **Zen** usa il brano scelto da Gioele, in `audio/zen-0…7.mp3`: otto parti tagliate senza ricomprimere, unite da `zenPlay`/`zenStart` con una dissolvenza tra fine e inizio. Senza rete parte `MTH.zen`, generata. `musGame()` sceglie la musica della partita.
 
 **Icone:** piene e arrotondate ovunque (`FI`, `NI`); a tratto solo i segni che sono linee (frecce, ✕, +, rilancio).
 
