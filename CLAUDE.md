@@ -151,6 +151,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - Partite: `complementary.save.cpu` e `complementary.save.two`. Tempo della mossa: `nonet.mt`.
 - Lezioni viste: `complementary.tutdone` e `complementary.tut.d`. Tappe di Impara completate: `nonet.impara`. Like ai consigli: `nonet.tiplike`. Prima apertura delle regole dell'Enneade: `nonet.dyrules1`.
 - Contro il Re c'è una partita salvata **per ogni ritmo** (`complementary.save.cpu.easy/normal/hard`), più una per Versus. In home il pulsante dice sempre quale partita apre ("Riprendi Strategica", "Gioca Zen"), la scheda mostra il punteggio in corso e un puntino segna i ritmi con una partita a metà.
+- In partita il titolo ("Strategica · 300 punti", `#mtit`, `titSync`) sta sopra i box, scelto da Gioele tra tre prove. Non sposta il layout; in Enneade e nelle lezioni non c'è; in Versus si gira con i box.
 - Non rompere mai i salvataggi esistenti: se cambia una regola, converti i dati vecchi al caricamento.
 
 ## Come verificare prima di consegnare
