@@ -45,6 +45,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 
 **Laboratorio**
 - Tiene tre dadi e si riordina quando vuoi, anche nel turno dell'avversario, senza che conti come mossa.
+- **L'ordine non conta:** tris e scale nel laboratorio si riconoscono da soli in qualunque ordine (`labComb`), anche subito dopo uno Scambio. In griglia le scale restano in ordine.
 - Una combinazione **completata durante il tuo turno** conta subito.
 - Una combinazione **già pronta a inizio turno** si raccoglie da sola e costa la mossa.
 - Dopo una combinazione nel laboratorio arrivano subito tre dadi nuovi, senza pescare.
@@ -59,14 +60,14 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - Solo in Strategica e in Versus (`powOn()`), ogni secondario sbloccato dà una **Super**. Si usa in aggiunta alla mossa, una volta sola, e si ricarica ricreando quel secondario:
   - **Mescola (arancione):** rilancia i numeri di una riga o colonna della griglia; i colori restano.
   - **Scambio (verde):** scambi un tuo dado con uno del laboratorio avversario. Non puoi dare un secondario a chi non l'ha sbloccato.
-  - **Tinta (viola):** scegli un dado primario della griglia; lui e tutti i dadi dello stesso colore che si toccano (di lato o in verticale, non in diagonale) diventano di un altro primario a scelta. I numeri restano. Se si formano combinazioni, i punti sono di chi l'ha usata. Ha sostituito Blocca (salta turno), tolta perché bloccava l'avversario.
+  - **Tinta (viola):** scegli un dado della griglia, primario o secondario (non grigio né oro); lui e tutti i dadi dello stesso colore che si toccano (di lato o in verticale, non in diagonale) cambiano colore a giro nella stessa famiglia: primari tra primari, secondari tra secondari (`tintFam`). I numeri restano. Se si formano combinazioni, i punti sono di chi l'ha usata. Ha sostituito Blocca (salta turno), tolta perché bloccava l'avversario.
 - Le Super stanno **dietro il laboratorio**: si scorre il laboratorio (o si toccano i puntini), si tocca una Super e si conferma con il pulsante del laboratorio. La Super scelta si annulla toccandola di nuovo.
 - La selezione dei dadi per Mescola si fa passandoci sopra col pollice; si conferma solo con tutti e tre i dadi della fila selezionati.
 - Un dado scelto si vede **sceso a filo del vetro**: un po' più piccolo, senza ombra né luce sul bordo. Il gesto è quello di un tasto: va giù e torna un poco in fuori. Non deve sembrare incassato e non ha aloni. Vale in laboratorio, in griglia e per il Re (`pressMark()` anima solo il dado appena scelto o lasciato).
 - Per Tinta si tocca un dado: la macchia si vede già nel colore nuovo; ogni altro tocco passa al colore successivo; poi si conferma con il pulsante del laboratorio.
 
 **Dado energia**
-- Un secondario normale fatto di **vetro come i dadi in home**, con lo stesso bordo sottile e discreto e solo un velo di tinta negli angoli (niente contorno colorato pieno), e dentro un **barlume** un po' più piccolo del dado (negli angoli si deve vedere il vetro), vaga piano e pulsa appena, del colore della Super da ricaricare (`d.e`, colori in `ENC`, disegno in `enDraw`). Si ferma quando il gioco non si vede. Scartati da Gioele: gradiente pieno e sabbia. Niente simboli sopra: Gioele ha scartato i fulmini, infantili e didascalici. Chi lo chiude in una combinazione, in griglia o in laboratorio, ricarica la Super di quel colore se l'aveva già usata. Fuso con un altro dado, perde la carica.
+- Un secondario normale fatto di **vetro come i dadi in home**, con lo stesso bordo sottile e discreto e solo un velo di tinta negli angoli (niente contorno colorato pieno), e dentro un **barlume** un po' più piccolo del dado (negli angoli si deve vedere il vetro), vaga piano e pulsa appena, del colore della Super da ricaricare (`d.e`, colori in `ENC`, disegno in `enDraw`). Si ferma quando il gioco non si vede. Scartati da Gioele: gradiente pieno e sabbia. Niente simboli sopra: Gioele ha scartato i fulmini, infantili e didascalici. Chi lo chiude in una combinazione, in griglia o in laboratorio, ricarica la Super di quel colore se l'aveva già usata. **Non può uscire dalla griglia**, come l'oro: si prende solo con una combinazione. In home non si vede mai: lì è un secondario normale.
 - Appare dopo un rinnovo della griglia, solo del colore di una Super già scarica (di uno dei due giocatori): uno alla volta, mai insieme all'oro, al massimo **due per partita** (`ENMAX`, probabilità `ENP`).
 - C'è dove ci sono le Super: Strategica e Versus.
 
