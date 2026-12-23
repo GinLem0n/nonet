@@ -1728,6 +1728,8 @@ html body #app .die.prs:active{transform:none}
 /* sotto un dado scelto la buca della griglia non si vede: il dado sta a filo, non incassato */
 #gslot>i{transition:opacity .13s ease-out}
 #gslot>i.pr{opacity:0}
+/* box dorati: le conche risaltano scure sotto i dadi che scorrono, quindi si spengono finché dura la luce */
+body:has(>.gburst-w) #gslot{opacity:0}
 :root{--wfill:rgba(19,19,22,.085);--wsh:rgba(0,0,0,.24);--wsh2:rgba(0,0,0,.1);--wlip:rgba(255,255,255,1)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--wfill:rgba(0,0,0,.26);--wsh:rgba(0,0,0,.6);--wsh2:rgba(0,0,0,.3);--wlip:rgba(255,255,255,.09)}}
 :root[data-theme="dark"]{--wfill:rgba(0,0,0,.26);--wsh:rgba(0,0,0,.6);--wsh2:rgba(0,0,0,.3);--wlip:rgba(255,255,255,.09)}
@@ -2920,7 +2922,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
       <div class="cbr"><div class="ex" data-ex="R4 Y4 B4"></div><span>Tris<small>Stesso numero, colori diversi</small></span><b>12</b></div>
       <div class="cbr"><div class="ex" data-ex="O4 G4 V4"></div><span>Tris di secondari</span><b>24</b></div>
       <div class="cbr"><div class="ex" data-ex="R2 Y2 O2"></div><span>Tris cromatico<small>Due primari e il secondario che formano insieme</small></span><b>8</b></div>
-      <div class="cbr"><div class="ex" data-ex="B2 B3 B4"></div><span>Scala<small>Stesso colore, numeri in fila e in ordine</small></span><b>9</b></div>
+      <div class="cbr"><div class="ex" data-ex="B2 B3 B4"></div><span>Scala<small>Stesso colore, numeri in fila. Nel laboratorio l’ordine non conta</small></span><b>9</b></div>
       <div class="rpts"><span><i style="--c:#F25C5C"></i><em>Primario</em><b>×1</b></span><span><i style="--c:#F58B3D"></i><em>Secondario</em><b>×2</b></span><span><i style="--c:#7E7E86"></i><em>Grigio</em><b>×3</b></span><span><i style="--c:#D8BF86"></i><em>Oro</em><b>×10</b></span></div>
       <p class="rm">Ogni dado vale la sua cifra moltiplicata per il suo colore. Dopo una combinazione i dadi spariscono e la griglia si riempie con dadi nuovi.</p>
     </section>
@@ -2929,7 +2931,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
       <p class="rm">Il pulsante del laboratorio cambia da solo secondo i dadi che tocchi: pesca, rilancia o fondi.</p>
     </section>
     <section class="rs"><div class="rh"><span class="rn">4</span><h3>Il laboratorio</h3></div>
-      <p>Tiene tre dadi: sono le tue scorte. Puoi riordinarli quando vuoi, anche nel turno dell’avversario, ed è gratis.</p>
+      <p>Tiene tre dadi: sono le tue scorte. Puoi riordinarli quando vuoi, anche nel turno dell’avversario, ed è gratis. Una combinazione si raccoglie da sola appena c’è, in qualunque ordine siano i dadi.</p>
       <p>Il dado pescato esce dal <b>+</b> e si mette nell’ultimo posto, spingendo a sinistra i dadi che trova. Quando inserisci un dado in griglia, quello che esce prende il suo posto.</p>
       <p class="rm">Dopo una combinazione nel laboratorio arrivano subito tre dadi nuovi, senza pescare. Se a inizio turno il laboratorio ha già una combinazione, si raccoglie da sola e vale come mossa.</p>
     </section>
@@ -2946,13 +2948,13 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
         <li>Quando crei un secondario con una fusione, quel colore è <b>sbloccato</b>: da allora puoi anche pescarlo.</li>
         <li>In griglia ne basta uno sbloccato per usare tutti i secondari nelle combinazioni.</li>
         <li>In <b>Strategica</b> e in <b>Versus</b> ogni secondario sbloccato ti dà una <b>Super</b>: una mossa speciale che si usa nel tuo turno, <b>in aggiunta</b> alla mossa normale. Dopo l’uso si scarica; si ricarica ogni volta che ricrei quel secondario, oppure con un <b>dado energia</b>.</li>
-        <li>Il <b>dado energia</b> è di vetro, con dentro un barlume che pulsa del colore della Super. È raro: compare in griglia dopo una combinazione, al massimo due volte a partita. Vale come un dado normale, ma chi lo chiude in una combinazione <b>ricarica la Super</b> di quel colore, se l’aveva già usata.</li>
+        <li>Il <b>dado energia</b> è di vetro, con dentro un barlume che pulsa del colore della Super. È raro: compare in griglia dopo una combinazione, al massimo due volte a partita. Non può uscire dalla griglia, come il dado d’oro: si prende solo con una combinazione. Vale come un dado normale, ma chi lo chiude in una combinazione <b>ricarica la Super</b> di quel colore, se l’aveva già usata.</li>
         <li>Le Super stanno <b>dietro il laboratorio</b>: scorri il laboratorio di lato (o tocca i puntini), scegli una Super e conferma con il pulsante a destra.</li>
       </ul>
       <ul class="rpw">
         <li><i class="gpw" data-pw="O" style="--c:#F58B3D"></i><span><b>Arancione · Mescola</b>Rilanci i numeri di una riga o colonna della griglia: i colori restano, il dado d’oro non cambia.</span></li>
         <li><i class="gpw" data-pw="G" style="--c:#1FBFA2"></i><span><b>Verde · Scambio</b>Scambi un tuo dado con uno del laboratorio avversario.</span></li>
-        <li><i class="gpw" data-pw="V" style="--c:#9F7AEA"></i><span><b>Viola · Tinta</b>Cambi colore a <b>tutta una macchia</b>: tutti i dadi rossi, gialli o blu attaccati tra loro, anche in catena, che siano due o sei. Di lato o in verticale, non in diagonale. I numeri restano.</span></li>
+        <li><i class="gpw" data-pw="V" style="--c:#9F7AEA"></i><span><b>Viola · Tinta</b>Cambi colore a <b>tutta una macchia</b>: tutti i dadi dello stesso colore attaccati tra loro, anche in catena, che siano due o sei. Un primario gira tra i primari, un secondario tra i secondari. Di lato o in verticale, non in diagonale. I numeri restano.</span></li>
       </ul>
       <p class="rm">Per lo Scambio, dopo aver attivato la Super verde tocca un tuo dado e uno dell’avversario, poi conferma. Per la Tinta tocca un dado qualsiasi della macchia: si colora tutta. Ritoccala per far girare i colori. Non puoi dare un secondario a chi non l’ha ancora sbloccato.</p>
     </section>
@@ -3385,10 +3387,12 @@ function combo(d3,ok){
   return 0;
 }
 function anyLineCombo(s){return LINES.some(l=>combo(l.map(i=>s.grid[i]),true))}
+/* laboratorio: conta quali dadi ci sono, non come sono messi. Torna i tre dadi in ordine di numero se fanno una combinazione, altrimenti null */
+function labComb(L,ok){if(L.some(d=>!d))return null;if(combo(L,ok))return L;const n=L.slice().sort((a,b)=>a.v-b.v);return combo(n,ok)?n:null}
 function findCombos(s,p){
   const ok=hasU(s,p), cand=[];
   LINES.forEach((l,i)=>{const v=combo(l.map(ix=>s.grid[ix]),ok);if(v)cand.push({t:'g',l,v})});
-  if(s.lab[p].every(Boolean)){const v=combo(s.lab[p],ok);if(v)cand.push({t:'l',v})}
+  {const n=labComb(s.lab[p],ok);if(n)cand.push({t:'l',v:combo(n,ok)})}
   let best={pts:0,picks:[]};
   for(let m=1;m<(1<<cand.length);m++){
     const used=new Set();let fine=true,tot=0,picks=[];
@@ -3407,7 +3411,7 @@ function collect(s,p,fc,log){
   for(const c of fc.picks){
     let dice;
     if(c.t==='g'){dice=c.l.map(i=>s.grid[i]);c.l.forEach(i=>{s.grid[i]=null;holes.push(i)})}
-    else{dice=s.lab[p].slice();s.lab[p]=[null,null,null]}
+    else{dice=(labComb(s.lab[p],true)||s.lab[p]).slice();s.lab[p]=[null,null,null]}
     for(const d of dice)if(d.c!=='K'&&d.c!=='D')s.bagP.push(d.c);
     s.pts[p]+=c.v;
     log&&log(`${NAME(p)} ${V(p,'fa','fai')} ${c.v} punti: ${dice.map(dl).join(', ')}`,{k:'pts',p,v:c.v,dice:dice.map(d=>({c:d.c,v:d.v}))});
@@ -3477,8 +3481,8 @@ function spPurge(s){
 /* un inserimento è valido? L'elettrico non esce mai; la bomba che esce verso un laboratorio pieno non vale */
 function insOk(s,p,m){
   const [,,k,i,d]=m,ix=lineIdx(k,i),ej=s.grid[fwd(d)?ix[ix.length-1]:ix[0]];
-  /* il dado d'oro resta nel territorio comune: non lo si può spingere fuori dalla griglia */
-  return !(ej&&ej.c==='D')}
+  /* oro e dado energia restano nel territorio comune: non si possono spingere fuori dalla griglia, si prendono solo con una combinazione */
+  return !(ej&&(ej.c==='D'||ej.e))}
 /* a inizio di ogni turno: l'elettrico fa scorrere la sua linea (5 volte, poi si scarica); la bomba scala il conto e al quarto turno esplode,
    in griglia (sé stessa e i dadi accanto in orizzontale e verticale) o nel laboratorio dove si trova (tutti i suoi dadi) */
 
@@ -3542,14 +3546,16 @@ const lu=(n,cls)=>`<svg${cls?` class="${cls}"`:''} viewBox="0 0 24 24" fill="non
 const POW={
   O:{n:'Mescola',t:'Rilanci i numeri di una riga o colonna della griglia.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.5A8 8 0 1 1 17.6 6.3"/><path d="M18.5 3.2v4.6h-4.6"/></svg>'},
   G:{n:'Scambio',t:'Scambi un tuo dado con uno del laboratorio avversario.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15.5"/><path d="M15.5 4l4 4-4 4"/><path d="M20 16H4.5"/><path d="M8.5 12l-4 4 4 4"/></svg>'},
-  V:{n:'Tinta',t:'Cambia colore a tutta una macchia: i dadi dello stesso colore primario che si toccano.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.7 4.1 6.8 7.9 6.8 11.3a6.8 6.8 0 0 1-13.6 0c0-3.4 3.1-7.2 6.8-11.3z"/></svg>'}
+  V:{n:'Tinta',t:'Cambia colore a tutta una macchia: i dadi dello stesso colore che si toccano.',ic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.7 4.1 6.8 7.9 6.8 11.3a6.8 6.8 0 0 1-13.6 0c0-3.4 3.1-7.2 6.8-11.3z"/></svg>'}
 };
-let PWF=0;
+let PWF=0,PWN=0;
 /* colore della Super attiva sullo sfondo */
 function powCur(s){return !s?null:MODE!=='chal'&&s.swap!=null&&s.swapPow?'G':s.oPick?s.oPick.k:null}
 function powBg(k){const e=$('pwbg');if(!e)return;if(k){e.style.setProperty('--pwc',COL[k].hex);document.body.style.setProperty('--pwc',COL[k].hex)}e.classList.toggle('on',!!k)}
+/* azione della Super compiuta: il colore di sfondo comincia subito a svanire */
+function powOff(){PWF=0;powBg(null)}
 /* lampo di colore per i poteri istantanei (rilancio, cambio di colore) */
-function powFlash(k,ms){PWF++;const id=PWF;powBg(k);setTimeout(()=>{if(id!==PWF)return;PWF=0;powBg(powCur(S))},ms)}
+function powFlash(k,ms){const id=PWF=++PWN;powBg(k);setTimeout(()=>{if(id!==PWF)return;PWF=0;powBg(powCur(S))},ms)}
 const powHas=(s,p,k)=>powOn()&&!!(s.unl[p][k]&&!(s.pow&&s.pow[p][k]));
 /* scambio possibile: ognuno deve poter tenere il dado che riceve */
 /* si riceve solo un dado che si può tenere: un secondario non ancora sbloccato non passa */
@@ -3557,7 +3563,9 @@ const powCanGet=(s,q,c)=>keepable(s,q,c,true);
 function powSwapOk(s,p,m,o){const a=s.lab[p][m],b=s.lab[1-p][o];return !!(a&&b&&(powCanGet(s,p,b.c))&&(powCanGet(s,1-p,a.c)))}
 function powSwapAny(s,p){for(let m=0;m<3;m++)for(let o=0;o<3;o++)if(powSwapOk(s,p,m,o))return true;return false}
 /* Tinta: la macchia di un dado = tutti i dadi dello stesso colore che si toccano, di lato o in alto e in basso, partendo da lui */
-function tintGroup(g,i){const c=g[i]&&g[i].c;if(!PRIM.includes(c))return [];const G=[i];
+/* i colori girano nella stessa famiglia: un primario tra i primari, un secondario tra i secondari (grigio e oro restano fuori) */
+const tintFam=c=>PRIM.includes(c)?PRIM:SEC.includes(c)?SEC:[];
+function tintGroup(g,i){const c=g[i]&&g[i].c;if(!tintFam(c).length)return [];const G=[i];
   for(const x of G)for(const [dr,dc] of [[0,1],[0,-1],[1,0],[-1,0]]){const a=oRow(x)+dr,b=oCol(x)+dc,j=a*3+b;if(a>=0&&a<3&&b>=0&&b<3&&!G.includes(j)&&g[j]&&g[j].c===c)G.push(j)}
   return G}
 function powApply(s,p,k,log,line){
@@ -4227,7 +4235,7 @@ const TL={
   {m:['ins',1,'r',0,'>'],t:'Il dado d’oro',w:'Fa da jolly tra i secondari e vale dieci volte il suo numero. In una partita ne escono al massimo due.',v:'O5 D5 V5',a:['Trascina l’arancione nella prima riga, da sinistra.'],
    ok:{t:'70 punti!',w:'L’oro resta in griglia finché qualcuno lo chiude in una combinazione. Arrivaci prima del Re.'}},
   {set:'B5 R5 B5 Y3 Y4 B5 Y1 B2 B3|R6 B1 Y3',u:3,m:['pow','V',2,'Y'],t:'Super viola: Tinta',w:'Cambia colore a tutta la macchia: tutti i dadi uguali attaccati tra loro. Qui sono quattro blu.',v:'B B B B → Y Y Y Y',a:['Tocca i puntini sotto i tuoi dadi.','Tocca la Super viola.','Attivala con il pulsante a destra.','Tocca un dado della macchia blu a destra.','Toccala ancora: i colori girano. Fermati sul giallo.','Conferma con il pulsante a destra.'],
-   ok:{t:'Quattro dadi, tre file!',w:'Il blu in alto a sinistra è rimasto blu: non toccava la macchia. Vale con rosso, giallo e blu.',v:'15 + 12 + 6 = 33'}},
+   ok:{t:'Quattro dadi, tre file!',w:'Il blu in alto a sinistra è rimasto blu: non toccava la macchia. Funziona anche con i secondari, che girano tra loro.',v:'15 + 12 + 6 = 33'}},
   {set:'O5e G5 B2 Y1 B4 R1 R3 Y6 V5|R6 B1 Y3',u:3,pw:'O',m:['slide','c',2,'v'],t:'Il dado energia',w:'Mescola è scarica. Chiudi il dado di vetro e ricarichi la Super del suo colore.',v:'O5e G5 V5',a:['Trascina la colonna a destra verso il basso.'],
    ok:{t:'Mescola è di nuovo pronta',w:'Vale i suoi punti normali, più la ricarica. Se lo chiude il Re, la ricarica è sua.'}},
   {info:1,t:'Sei pronto',w:'Una Super usata si ricarica così: rifai il suo colore, o chiudi il suo dado energia.',v:'R Y = O · B Y = G · R B = V',b:'Fine'}]};
@@ -4860,6 +4868,8 @@ function logTo(text,ev){S.log.push({t:S.tn,text,ev});S.last.push(text);cronPush(
 async function settle(p){
   for(let k=0;k<4;k++){
     const fc=findCombos(S,p);if(!fc.pts)break;
+    /* la scala del laboratorio si mette in ordine da sola prima di accendersi */
+    if(fc.picks.some(c=>c.t==='l'))S.lab[p]=labComb(S.lab[p],hasU(S,p))||S.lab[p];
     S.flash=new Set();
     for(const c of fc.picks){if(c.t==='g')c.l.forEach(i=>S.flash.add('g'+i));else for(let i=0;i<3;i++)S.flash.add('l'+p+i)}
     {const au=fc.picks.some(c=>c.t==='g'&&c.l.some(i=>S.grid[i]&&S.grid[i].c==='D'));const ae=au&&document.querySelector('#grid > .die.au');const ar=ae&&ae.getBoundingClientRect();
@@ -4947,7 +4957,7 @@ async function finishTurn(p){
   
   /* combinazione già pronta nel laboratorio a inizio turno: si raccoglie e vale come mossa */
   {const q=S.cur, L=S.lab[q];
-   if(!L.some(d=>!d)&&combo(L,hasU(S,q))){
+   if(labComb(L,hasU(S,q))){
      BUSY=true;S.last=[];logTo(`${NAME(q)} ${V(q,'ha','hai')} una combinazione pronta nel laboratorio: ${V(q,'fa','fai')} punto (vale come mossa)`,{k:'arr',p:q});
      if(S.im){tgText('Il laboratorio era pronto','Tre dadi giusti a inizio turno si raccolgono da soli, e valgono come mossa.',true);tgSlot('')}
      render();await sleep(S.im?2400:450);if(gen!==GEN)return;await finishTurn(q);return}}
@@ -5077,7 +5087,7 @@ async function doMove(p,m,opts){
   if(S.tg){const st=tgSt(),ok=tgCheck(m);if(!ok){S.sel=[];render();tgNudge(m);return}
     m=ok;S.tg.calc=m[0]==='slide'||m[0]==='ins'?tgCalc(m):'';S.tg.draw=st.draw||null;S.tg.roll=st.roll||null;tutHandStop();clearTimeout(TGH)}
   if(S.im&&p===0)imMine(m);
-  BUSY=true;S.last=[];S.fresh=new Set();S.sel=[];S.oSel=null;if(S.oPick){S.oPick=null;PWF++;powBg(powCur(S))}
+  BUSY=true;S.last=[];S.fresh=new Set();S.sel=[];S.oSel=null;if(S.oPick){S.oPick=null;powOff()}
   ARM=null;
   const an=(!(opts&&opts.skipAnim)&&(m[0]==='ins'||m[0]==='slide'))?captureAnim(p,m,opts):null;
   let fz=null;
@@ -5166,7 +5176,7 @@ function setNudge(t){
 function tintPick(s,p){
   const q=1-p,m0=nowPts(s,p),t0=threat(s,q),seen=new Set();let best=null,bv=12;
   for(let i=0;i<9;i++){if(seen.has(i))continue;const G=tintGroup(s.grid,i);if(!G.length)continue;G.forEach(j=>seen.add(j));
-    for(const to of PRIM){if(to===s.grid[i].c)continue;
+    for(const to of tintFam(s.grid[i].c)){if(to===s.grid[i].c)continue;
       const c=clone(s);G.forEach(j=>c.grid[j].c=to);const now=findCombos(c,p).pts;
       const v=now+(now?0:nowPts(c,p)-m0)+.5*(t0-(now?t0:threat(c,q)));if(v>=bv){bv=v+.01;best=[i,to]}}}
   return best}
@@ -5181,7 +5191,8 @@ async function cpuPowers(p){
       const c=clone(s),a=c.lab[p][m];c.lab[p][m]=c.lab[1-p][o];c.lab[1-p][o]=a;
       const g=(nowPts(c,p)-base)+.5*(val(s.lab[1-p][o])-val(s.lab[p][m]));
       if(g>bg){bg=g;best=[m,o]}}
-    if(best){await show('G');if(gen!==GEN)return;s.swapPow=true;s.swap=p;s.swapSel={m:best[0],o:best[1]};render();await sleep(650);if(gen!==GEN)return;doSwap(s,p,best[0],best[1],logTo);SFX.swap();render();await sleep(450);if(gen!==GEN)return}
+    if(best){await show('G');if(gen!==GEN)return;s.swapPow=true;s.swap=p;s.swapSel={m:best[0],o:best[1]};render();await sleep(650);if(gen!==GEN)return;doSwap(s,p,best[0],best[1],logTo);SFX.swap();powOff();render();await sleep(450);if(gen!==GEN)return;
+      await settle(p);if(gen!==GEN)return;if(endCheck()){BUSY=false;clearSave();render();showEnd();return}}
   }
   /* Mescola: quando non può fare punti, sceglie la riga o colonna che rende di più; se la griglia è ferma si accontenta di meno */
   if(powHas(s,p,'O')&&!nowPts(s,p)){
@@ -5190,13 +5201,13 @@ async function cpuPowers(p){
       let sum=0;for(let n=0;n<8;n++){const t=clone(s);lineIdx(lk,li).forEach(i=>{const d=t.grid[i];if(d&&d.c!=='D')d.v=roll()});settleSync(t,p);sum+=evalGrid(t,p)}
       const v=sum/8-base;if(v>bv){bv=v;best=[lk,li]}
     }
-    if(best){await show('O');if(gen!==GEN)return;powApply(s,p,'O',logTo,best);SFX.roll();render();await sleep(550);if(gen!==GEN)return;
+    if(best){await show('O');if(gen!==GEN)return;powApply(s,p,'O',logTo,best);SFX.roll();powOff();render();await sleep(550);if(gen!==GEN)return;
       await settle(p);if(gen!==GEN)return;if(endCheck()){BUSY=false;clearSave();render();showEnd();return}}
   }
   /* Tinta: per fare punti subito, per preparare un colpo o per togliere all'avversario una combinazione ricca */
   if(powHas(s,p,'V')){const b=tintPick(s,p);
     if(b){await show('V');if(gen!==GEN)return;s.oPick={p,k:'V',sel:tintGroup(s.grid,b[0]),to:b[1],line:b};render();await sleep(800);if(gen!==GEN)return;
-      s.oPick=null;powApply(s,p,'V',logTo,b);SFX.fuse();render();await sleep(550);if(gen!==GEN)return;
+      s.oPick=null;powApply(s,p,'V',logTo,b);SFX.fuse();powOff();render();await sleep(550);if(gen!==GEN)return;
       await settle(p);if(gen!==GEN)return;if(endCheck()){BUSY=false;clearSave();render();showEnd();return}}
   }
 }
@@ -5217,10 +5228,8 @@ async function cpuSwap(p){
 }
 function cpuArrangeCheck(s,p){const c=clone(s);return cpuArrange(c,p)}
 function cpuArrange(s,p){
-  const L=s.lab[p], ok=hasU(s,p);
-  if(L.some(d=>!d)||combo(L,ok))return false;
-  for(const o of [[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]]){const n=o.map(k=>L[k]);if(combo(n,ok)){s.lab[p]=n;return true}}
-  return false;
+  const n=labComb(s.lab[p],hasU(s,p));if(!n)return false;
+  s.lab[p]=n;return true;
 }
 async function cpuTurn(){
   const gen=GEN;
@@ -5236,7 +5245,7 @@ async function cpuTurn(){
     const pick=fm.find(x=>x.c==='K')||fm.find(x=>x.c!=='K'&&!S.unl[p][x.c]);
     if(pick&&!cpuArrangeCheck(S,p)&&!nowPts(S,p)){if(S.im)imKing(pick.m);const tg=pick.m[3],ot=tg===pick.m[1]?pick.m[2]:pick.m[1];S.sel=[ot];render();await sleep(300);if(gen!==GEN)return;S.sel=[ot,tg];render();await sleep(400);if(gen!==GEN)return;BUSY=false;await doMove(p,pick.m);return}
   }
-  if(cpuArrange(S,p)){S.last=[];logTo(`${NAME(p)} riordina il laboratorio e forma una combinazione (vale come mossa)`,{k:'arr',p});if(S.im){tgText(`Il Re fa ${findCombos(S,p).pts} punti`,'Ha messo in fila i tre dadi del suo laboratorio.',true);tgSlot('')}render();await sleep(S.im?1200:500);if(gen!==GEN)return;await finishTurn(p);return}
+  if(cpuArrange(S,p)){S.last=[];logTo(`${NAME(p)} ha una combinazione pronta nel laboratorio (vale come mossa)`,{k:'arr',p});if(S.im){tgText(`Il Re fa ${findCombos(S,p).pts} punti`,'Aveva una combinazione pronta nel suo laboratorio.',true);tgSlot('')}render();await sleep(S.im?1200:500);if(gen!==GEN)return;await finishTurn(p);return}
   const m=cpuPick(S,p)||['slide','r',0,'>'];
   if(S.im){imKing(m);await sleep(700);if(gen!==GEN)return}
   if(m[0]==='slide'||m[0]==='ins'){
@@ -5299,8 +5308,8 @@ function oPaint(){const P=S.oPick,cs=$('grid').children;for(let j=0;j<cs.length;
 function oPickStart(idx,ev){
   const P=S.oPick,id=ev.pointerId;
   /* Tinta: un tocco prende la macchia, ogni altro tocco sulla macchia passa al colore successivo */
-  if(P.k==='V'){const c=S.grid[idx]&&S.grid[idx].c;if(!PRIM.includes(c)){try{SFX.err()}catch(_){}return}
-    const o=PRIM.filter(x=>x!==c);P.to=P.sel.includes(idx)?o[(o.indexOf(P.to)+1)%2]:o[0];P.sel=tintGroup(S.grid,idx);P.line=[idx,P.to];try{SFX.click()}catch(_){}render();return}
+  if(P.k==='V'){const c=S.grid[idx]&&S.grid[idx].c;if(!tintFam(c).length){try{SFX.err()}catch(_){}return}
+    const o=tintFam(c).filter(x=>x!==c);P.to=P.sel.includes(idx)?o[(o.indexOf(P.to)+1)%2]:o[0];P.sel=tintGroup(S.grid,idx);P.line=[idx,P.to];try{SFX.click()}catch(_){}render();return}
   if(P.sel.includes(idx)){P.sel=[];oSync(P);try{SFX.click()}catch(_){}render();return}
   if(oCanAdd(P.sel,idx))P.sel.push(idx);else P.sel=[idx];
   oSync(P);try{SFX.click()}catch(_){}oPaint();
@@ -5310,10 +5319,18 @@ function oPickStart(idx,ev){
   const up=e=>{if(e.pointerId!==id)return;window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);render()};
   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 }
+/* dopo uno Scambio: se il dado preso completa il laboratorio la combinazione si raccoglie subito, senza toccare nulla */
+async function afterSwap(p){
+  const gen=GEN;powOff();render();
+  if(findCombos(S,p).pts){BUSY=true;render();await sleep(400);if(gen!==GEN)return;await settle(p);if(gen!==GEN)return;BUSY=false;
+    if(endCheck()){clearSave();render();showEnd();return}
+    render()}
+  saveGame();if(S.tg)tgAfterPow();
+}
 async function oPickGo(line){
   if(S.tg){const st=TG().steps[S.tg.i];if(!tgPick(line)){S.oPick={p:S.oPick.p,k:S.oPick.k,sel:[],line:null};render();tgNudge();return}S.tg.mix=(st.mix||[]).slice()}
   const p=S.oPick.p,k=S.oPick.k;S.oPick=null;S.last=[];BUSY=true;
-  powApply(S,p,k,logTo,line);if(k==='O')SFX.roll();else SFX.fuse();powFlash(k,1300);render();
+  powApply(S,p,k,logTo,line);if(k==='O')SFX.roll();else SFX.fuse();powOff();render();
   await sleep(500);
   /* se nascono combinazioni, i punti sono di chi ha usato la Super */
   await settle(p);
@@ -5463,7 +5480,7 @@ function bindDrag(e,p,i){
     if(roNow&&ev.type==='pointerup'&&!S.over&&D.rj>=0&&D.rj!==i){settleGhost(D,D.slots[D.rj],()=>arrangeLab(p,i,D.rj,true));return}
     if(ok&&D.fj>=0){D.g.remove();e.classList.remove('hole');labShift(p,i,-1,true);doMove(p,['fuse',Math.min(i,D.fj),Math.max(i,D.fj),D.fj],{fromRect:D.rect})}
     else if(ok&&D.rj>=0&&D.rj!==i){settleGhost(D,D.slots[D.rj],()=>arrangeLab(p,i,D.rj))}
-    else if(ok&&D.t&&D.rj<0&&!insOk(S,p,['ins',i,VT.k,VT.i,VT.d])){SFX.err();toastQ(`<span><small>Mossa non valida</small><b>${(()=>{const ix=lineIdx(VT.k,VT.i),ej=S.grid[fwd(VT.d)?ix[2]:ix[0]];return ej&&ej.c==='D'?'Il dado d’oro non può uscire dalla griglia':"Il laboratorio dove uscirebbe la bomba è pieno"})()}</b></span>`);labShift(p,i,-1);settleGhost(D,D.slots[i],()=>{e.classList.remove('hole');render()})}
+    else if(ok&&D.t&&D.rj<0&&!insOk(S,p,['ins',i,VT.k,VT.i,VT.d])){SFX.err();toastQ(`<span><small>Mossa non valida</small><b>${(()=>{const ix=lineIdx(VT.k,VT.i),ej=S.grid[fwd(VT.d)?ix[2]:ix[0]];return ej&&ej.e?'Il dado energia non può uscire dalla griglia':ej&&ej.c==='D'?'Il dado d’oro non può uscire dalla griglia':"Il laboratorio dove uscirebbe la bomba è pieno"})()}</b></span>`);labShift(p,i,-1);settleGhost(D,D.slots[i],()=>{e.classList.remove('hole');render()})}
     else if(ok&&D.t&&D.rj<0){D.g.remove();labShift(p,i,-1,true);doMove(p,['ins',i,VT.k,VT.i,VT.d],{fromRect:D.rect})}
     else{labShift(p,i,-1);settleGhost(D,D.slots[i],()=>{e.classList.remove('hole');render()})}
   };
@@ -5497,7 +5514,7 @@ async function arrangeLab(p,i,j,ro){
   if(!ro)S.sel=[];SFX.swap();
   /* fuori turno si riordina e basta: la combinazione si raccoglie all'inizio del proprio turno */
   if(ro){render();saveGame();return}
-  if(!L.some(d=>!d)&&combo(L,hasU(S,p))){
+  if(labComb(L,hasU(S,p))){
     BUSY=true;S.last=[];logTo(`${NAME(p)} ${V(p,'riordina','riordini')} il laboratorio e ${V(p,'forma','formi')} una combinazione (vale come mossa)`,{k:'arr',p});
     render();await sleep(300);await finishTurn(p);return;
   }
@@ -5538,7 +5555,7 @@ function usePow(p,k){
     const m=S.sel[0],o=S.oSel;
     if(!powSwapOk(S,p,m,o)){SFX.err();toastQ(`<i class="gpw" style="--c:${COL.G.hex}">${POW.G.ic}</i><span><small>Scambio non possibile</small><b>Si scambiano solo dadi di colori che l'altro ha già sbloccato</b></span>`);return}
     if(S.tg){const st=TG().steps[S.tg.i];if(m!==st.m[2]||o!==st.m[3]){S.sel=[];S.oSel=null;render();tgNudge();return}}
-    ARM=null;S.sel=[];S.oSel=null;S.last=[];S.swapPow=true;S.swap=p;S.swapSel={m,o};doSwap(S,p,m,o,logTo);SFX.swap();render();saveGame();if(S.tg)tgAfterPow();return}
+    ARM=null;S.sel=[];S.oSel=null;S.last=[];S.swapPow=true;S.swap=p;S.swapSel={m,o};doSwap(S,p,m,o,logTo);SFX.swap();afterSwap(p);return}
   if(k==='G'&&!powSwapAny(S,p)){
     SFX.err();ARM=null;
     /* spiega perché: lo scambio vale solo con dadi che l'altro ha già sbloccato */
@@ -5557,9 +5574,9 @@ function usePow(p,k){
   /* Mescola e Tinta: un tocco le attiva, poi si sceglie in griglia (tre dadi in fila, oppure una macchia di colore) e si conferma */
   if(S.oPick&&S.oPick.k===k&&S.oPick.p===p){
     if(S.oPick.line){oPickGo(S.oPick.line);return}
-    SFX.err();toastQ(`<span><b>${k==='O'?'Seleziona tre dadi in fila, in riga o in colonna':'Tocca una macchia rossa, gialla o blu'}</b></span>`);return}
-  ARM=null;S.oPick={p,k,sel:[],line:null};S.last=[];SFX.click();PWF++;powBg(k);render();
-  toastQ(`<span><b>${k==='O'?'Passa il dito su tre dadi in fila da rilanciare':'Tocca una macchia rossa, gialla o blu. Ritoccala per cambiare colore'}</b></span>`);
+    SFX.err();toastQ(`<span><b>${k==='O'?'Seleziona tre dadi in fila, in riga o in colonna':'Tocca una macchia di colore'}</b></span>`);return}
+  ARM=null;S.oPick={p,k,sel:[],line:null};S.last=[];SFX.click();PWF=++PWN;powBg(k);render();
+  toastQ(`<span><b>${k==='O'?'Passa il dito su tre dadi in fila da rilanciare':'Tocca una macchia di colore. Ritoccala per cambiare tinta'}</b></span>`);
 }
 let ARM=null;
 /* tocco su una Super nel box in alto: primo tocco la prepara, secondo la usa (come dal pulsante azione) */
@@ -5632,13 +5649,13 @@ function onAct(p){
   if(performance.now()-SUPSW<450)return;
   ac();
   if(LPG===1&&SE(p)===0&&supOn()&&!(S.oPick&&S.oPick.p===p)&&!(ARM&&ARM.p===p)&&S.swap==null){supGo(p);return}
-  if(S.oPick&&S.oPick.p===p){if(S.oPick.line){oPickGo(S.oPick.line);return}S.oPick=null;PWF++;powBg(powCur(S));SFX.click();render();return}
+  if(S.oPick&&S.oPick.p===p){if(S.oPick.line){oPickGo(S.oPick.line);return}S.oPick=null;powOff();SFX.click();render();return}
   if(ARM&&ARM.p===p){ARM=null;SFX.click();render();return}
   if(S.swap!=null){
     const r=S.swapSel.m!=null&&S.swapSel.o!=null;
     S.last=[];
-    if(r){doSwap(S,p,S.swapSel.m,S.swapSel.o,logTo);SFX.swap()}else{skipSwap(S,p,logTo);SFX.click()}
-    render();saveGame();if(r&&S.tg)tgAfterPow();return;
+    if(r){doSwap(S,p,S.swapSel.m,S.swapSel.o,logTo);SFX.swap();afterSwap(p);return}
+    skipSwap(S,p,logTo);SFX.click();render();saveGame();return;
   }
   const n=S.sel.length;
   if(MODE==='chal'&&n!==2){SFX.err();return}
@@ -6556,7 +6573,7 @@ const TIPC=[
   'Uno scorrimento di riga cambia tutte e tre le colonne, e viceversa. Prima di muovere guarda anche le file che incroci: spesso la mossa migliore ne chiude una che non stavi guardando.',
   'Prima di confermare, guarda cosa lasci all’avversario: se dopo la tua mossa gli basta uno scorrimento per chiudere una fila ricca, cerca un’alternativa.']},
  {k:'lab',n:'Laboratorio',t:[
-  'Puoi riordinare il laboratorio quando vuoi, anche nel turno dell’avversario, ed è gratis: usa quel tempo per preparare la mossa.',
+  'Nel laboratorio l’ordine non conta: un 3, un 1 e un 2 dello stesso colore sono già una scala, e si raccoglie da sola.',
   'Inserire è uno scambio: il dado che esce dalla griglia prende il posto di quello che hai inserito. Scegli la fila guardando cosa esce, non solo cosa entra.',
   'Una combinazione fatta nel laboratorio, oltre ai punti, te lo riempie con tre dadi nuovi: è il modo più rapido per avere scorte fresche.',
   'Una combinazione già pronta nel laboratorio all’inizio del tuo turno si raccoglie da sola ma ti costa la mossa. Meglio completarla durante il tuo turno, insieme a una fila in griglia.',
@@ -6577,14 +6594,14 @@ const TIPC=[
   'Tinta cambia sempre tutta la macchia, non uno o due dadi: più dadi uguali si toccano, più file cambiano insieme. Controlla sempre l’anteprima.',
   'Tinta serve anche a difendersi: se all’avversario manca un colore preciso, cambialo prima che chiuda la fila.',
   'Una Super usata si ricarica quando ricrei quel secondario: fondere di nuovo il verde ricarica Scambio. Non tenerle da parte troppo a lungo.',
-  'Il dado energia ricarica la Super solo se lo chiudi in una combinazione: se lo usi in una fusione, la carica va persa.',
+  'Il dado energia non esce dalla griglia, come l’oro: si sposta solo facendo scorrere la sua riga o la sua colonna, e si prende chiudendolo in una combinazione.',
   'Compare un dado energia del colore di una Super del Re? Chiudilo tu, anche se non ti serve: gli togli la ricarica.']},
  {k:'oro',n:'Dado d’oro',t:[
   'Il dado d’oro vale dieci volte la sua cifra e fa da jolly come secondario: un oro 6 vale 60 punti da solo.',
   'L’oro non esce dalla griglia e non entra nel laboratorio: si sposta solo facendo scorrere la sua riga o la sua colonna.',
   'È di chi lo chiude per primo. Se l’avversario è più vicino a prenderlo, sposta la sua fila o cambia i dadi vicini prima che ci arrivi.']},
  {k:'cpu',n:'Contro il Re dei dadi',t:[
-  'Hai 15 secondi per ogni mossa in Lampo, un minuto in Strategica, tutto il tempo che vuoi in Zen: usa il turno del Re per riordinare il laboratorio e arrivare con la mossa già pensata.',
+  'Hai 15 secondi per ogni mossa in Lampo, un minuto in Strategica, tutto il tempo che vuoi in Zen: usa il turno del Re per arrivare con la mossa già pensata.',
   'Il Re punta alle file che segnano di più. A volte la tua mossa migliore è rompere quella che stava per chiudere.',
   'Lampo vale 5 coppe in più o in meno, Strategica 10: in Zen non rischi niente.']},
  {k:'day',n:'Enneade',t:[
@@ -6753,7 +6770,7 @@ function nhDraw(prev){
 NH.st={};
 /* in home la griglia è un'anteprima vera: la partita da riprendere, lo schema di oggi dell'Enneade, oppure nove cavità vuote da riempire */
 function nhPrev(id){
-  const E=()=>({grid:Array(9).fill(null),empty:true}),cp=g=>({grid:g.map(d=>d?{...d}:null),empty:false});
+  const E=()=>({grid:Array(9).fill(null),empty:true}),cp=g=>({grid:g.map(d=>{if(!d)return null;const x={...d};delete x.e;return x}),empty:false});/* in home il dado energia è un secondario normale: il barlume vive solo in partita */
   try{
     if(id==='hHero'||id==='hDuoS'){const o=readSave(id==='hHero'?'cpu':'two');if(o&&o.s&&o.s.grid&&!o.s.over)return cp(o.s.grid)}
     if(id==='hDayS'&&MODE==='chal'&&CH&&S&&S.grid&&!S.over&&!CH.out)return cp(S.grid);
