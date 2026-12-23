@@ -2981,7 +2981,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
       <div class="rfu"><div class="ex" data-ex="R3 + Y3 = O3"></div><div class="ex" data-ex="B3 + Y3 = G3"></div><div class="ex" data-ex="R3 + B3 = V3"></div>
       <div class="ex" data-ex="O3 + B3 = K3"></div><div class="ex" data-ex="G3 + R3 = K3"></div><div class="ex" data-ex="V3 + Y3 = K3"></div></div>
       <p>Due primari danno un secondario. Un secondario con il primario che non contiene dà il <b>grigio</b>, che c’è in tutte le partite tranne la Zen.</p>
-      <p class="rm">In <b>Zen</b> al suo posto c’è il <b>jolly trasparente</b>: vale come qualsiasi colore e conta la sua cifra. Arriva da solo in griglia, soprattutto quando nessuno segna da qualche mossa. Al massimo due insieme, e non può uscire dalla griglia.</p>
+      <p class="rm">In <b>Zen</b> al suo posto c’è il <b>jolly trasparente</b>: vale come qualsiasi colore e conta la sua cifra. Esce a caso tra i dadi nuovi, quando la griglia si riempie. Al massimo due insieme, e non può uscire dalla griglia.</p>
       <p class="rm">Il grigio fa da <b>jolly</b> per qualsiasi colore, vale la sua cifra <b>×3</b> e non si fonde.</p>
       <div class="cbr"><div class="ex" data-ex="R6 K6 B6"></div><span>Grigio<small>Al posto del giallo</small></span><b>30</b></div>
       <div class="cbr"><div class="ex" data-ex="G2 G3 K4"></div><span>Grigio<small>Al posto del verde</small></span><b>22</b></div>
@@ -3534,14 +3534,9 @@ const goldOn=()=>MODE==='cpu'&&(S.diff||DIFF)!=='easy';
 const powOn=()=>MODE==='two'||(MODE==='cpu'&&((S&&S.diff)||DIFF)==='hard');
 const ENMAX=8,ENP=.8,ENGAP=4;
 /* jolly trasparente, solo in Zen, dove il grigio non c'è: vale come qualsiasi colore e tiene il suo numero. Resta in griglia finché non si chiude.
-   Arriva ogni tanto con i dadi nuovi (JOLP) e sempre quando la partita si blocca: dopo JOLD mosse senza punti un dado della griglia perde il colore, dopo il doppio un secondo */
-const JOLP=.25,JOLD=3;
+   Esce a caso quando la griglia si riempie: ogni dado nuovo ha probabilità JOLP di essere un jolly, al massimo JOLM insieme */
+const JOLP=.35,JOLM=2;
 const jolOn=s=>MODE==='cpu'&&(s.diff||DIFF)==='easy'&&!s.tg;
-function zenJolly(s){
-  if(!jolOn(s)||(s.dry|0)<JOLD||s.grid.some(d=>!d)||s.grid.filter(d=>d.c==='W').length>=((s.dry|0)>=JOLD*2?2:1))return;
-  const ok=shuffle([0,1,2,3,4,5,6,7,8]).filter(i=>{const o=s.grid[i];if(o.c==='W')return false;s.grid[i]={c:'W',v:o.v};const y=!anyLineCombo(s);s.grid[i]=o;return y});
-  if(!ok.length)return;
-  s.bagP.push(s.grid[ok[0]].c);s.grid[ok[0]]={c:'W',v:s.grid[ok[0]].v};s.jolNew=ok[0]}
 function refill(s,holes,nosp){
   const placed=[];
   /* nelle lezioni arrivano i dadi del passo dopo; se il passo cambia griglia, dadi che non formano combinazioni da soli */
@@ -3563,8 +3558,8 @@ function refill(s,holes,nosp){
     if(ks.length&&fr.length){const c=ks[rnd(ks.length)],i=fr[rnd(fr.length)];s.bagP.splice(s.bagP.indexOf(c),1);s.bagP.push(s.grid[i].c);
       s.grid[i]={c,v:roll(),e:1};s.enN=(s.enN|0)+1;s.enAt=(s.tn|0)+ENGAP;s.enNew=i}
   }
-  /* jolly trasparente: ogni tanto uno dei dadi nuovi */
-  if(jolOn(s)&&placed.length&&!s.grid.some(d=>d&&d.c==='W')&&Math.random()<JOLP){const i=placed[rnd(placed.length)];s.bagP.push(s.grid[i].c);s.grid[i]={c:'W',v:roll()};s.jolNew=i}
+  /* jolly trasparente: ogni dado nuovo può esserlo */
+  if(jolOn(s)){let n=s.grid.filter(d=>d&&d.c==='W').length;for(const i of placed)if(n<JOLM&&Math.random()<JOLP){n++;s.bagP.push(s.grid[i].c);s.grid[i]={c:'W',v:roll()};s.jolNew=i}}
   let t=0;
   while(placed.length&&anyLineCombo(s)&&t++<200)for(const i of placed)s.grid[i].v=roll();
   return placed;
@@ -4294,7 +4289,7 @@ const TL={
   {cont:1,set:'B4 R1 Y4 Y2 B6 R5 R6 R3 B1|G4 B3 -',u:1,h:3000,m:['ins',0,'c',1,'v'],t:'Tris cromatico',w:'Due primari e il colore che formano.',v:'B4:primario G4:secondario Y4:primario',ok:{t:'Tris cromatico!',w:'Tra blu e giallo vale solo il verde.'}},
   {cont:1,set:'G3 Y6 O3 Y2 R1 R5 R6 B6 B1|R3 B3 -',u:1,h:3000,m:['fuse',0,1,1],t:'Crea il viola',w:['Rosso e blu: tocca prima il rosso 3.','Tocca anche il blu 3.','Ora il pulsante a destra.'],v:'R+Y=O B+Y=G R+B=V',ok:{t:'Ecco il viola'}},
   {cont:1,set:'G3 Y6 O3 Y2 R1 R5 R6 B6 B1|V3 - -',u:1,h:3500,m:['ins',0,'c',1,'v'],t:'Tris di secondari',w:'Stesso numero, punti doppi.',v:'G3 V3 O3',ok:{t:'Tutto doppio!'}},
-  {set:'R4 B1 Y2 B5 W4 Y4 Y6 R2 B3|R6 O5 Y1',u:3,h:2500,m:['slide','c',0,'v'],t:'Il jolly',w:'È trasparente: vale ogni colore.',v:'R4 W4 Y4',ok:{t:'Qui fa da blu',w:'Arriva quando la partita si blocca.'}}],
+  {set:'R4 B1 Y2 B5 W4 Y4 Y6 R2 B3|R6 O5 Y1',u:3,h:2500,m:['slide','c',0,'v'],t:'Il jolly',w:'È trasparente: vale ogni colore.',v:'R4 W4 Y4',ok:{t:'Qui fa da blu',w:'Arriva a caso con i dadi nuovi.'}}],
  C:[
   {set:'V5 R2 O5 B1 Y3 R6 Y1 B2 R4|G5 R5 Y1',u:1,h:900,m:['fuse',0,1,1],t:'Crea il grigio',w:['Verde e rosso: tocca il verde 5.','Tocca anche il rosso 5.','Ora il pulsante a destra.'],v:'G5 + R5 = K5',ok:{t:'È un jolly',w:'Un secondario più il primario che manca.',v:'O+B=K G+R=K V+Y=K'}},
   {cont:1,set:'V5 R2 O5 B1 Y3 R6 Y1 B2 R4|K5 Y1 -',u:1,h:3000,m:['ins',0,'c',1,'v'],t:'Usa il jolly',w:'Prende ogni colore: qui fa da verde.',v:'V5 K5 O5',ok:{t:'Che colpo!',w:'Il grigio vale tre volte il suo numero.'}},
@@ -4987,12 +4982,12 @@ function crBody(text,ev){
   return `<span>${text}</span>`}
 function cronPush(text,ev){
   try{const el=$('cron');if(!el||(MODE!=='cpu'&&MODE!=='two')||!ev)return;
-    if(CRON.s!==S){CRON.s=S;CRON.e=null}
+    if(CRON.s!==S){CRON.s=S;CRON.e=null;CRON.lp=0}
     const e=CRON.e,same=e&&e.t===S.tn&&e.p===ev.p;
     if(ev.k==='pts'){
       /* se la mossa porta punti, conta di più la combinazione fatta che la mossa: la frase diventa la combinazione */
       const d3=(ev.dice||[]).slice(0,3),nc=Math.max(1,Math.floor((ev.dice||[]).length/3));
-      const E=same?e:(CRON.e={t:S.tn,p:ev.p,v:0,n:0});E.v+=ev.v;E.pu=CRON.rb?0:performance.now()+CRPT;E.n=(E.n||0)+nc;E.x=text;
+      const E=same?e:(CRON.e={t:S.tn,p:ev.p,v:0,n:0});E.v+=ev.v;CRON.lp=E.v;E.pu=CRON.rb?0:performance.now()+CRPT;E.n=(E.n||0)+nc;E.x=text;
       const nm=d3.length===3?presaName(d3).toLowerCase():'combinazione',art=/^scala/.test(nm)?'una':'un';
       E.h=E.n>1?`<span>${E.n} combinazioni</span>`:`<span>${nm[0].toUpperCase()+nm.slice(1)}</span>${d3.map(crDie).join('')}`;
       cronDraw('new');return}
@@ -5003,20 +4998,20 @@ function cronPush(text,ev){
 function cronDraw(anim){
   const el=$('cron');if(!el||CRON.rb)return;
   /* partita ripresa (o caricata): la telecronaca si ricostruisce dal registro, così mostra l'ultima mossa o chi ha iniziato */
-  if(CRON.s!==S){CRON.s=S;CRON.e=null;if(S&&S.log&&S.log.length){CRON.rb=true;try{for(const L of S.log)if(L&&L.ev)cronPush(L.text,L.ev)}catch(err){}CRON.rb=false}}
+  if(CRON.s!==S){CRON.s=S;CRON.e=null;CRON.lp=0;if(S&&S.log&&S.log.length){CRON.rb=true;try{for(const L of S.log)if(L&&L.ev)cronPush(L.text,L.ev)}catch(err){}CRON.rb=false}}
   const e=CRON.e;
   const tm=el.querySelector('.mtm');/* il tempo sta nella Cronaca: ridisegnando la frase resta dov'è */
   if(!e){el.innerHTML=`<div class="cr-r idle"><span class="cr-t"><span>Qui la telecronaca della partita</span></span></div>`;if(tm)el.prepend(tm);return}
   el.innerHTML=`<div class="cr-r ${ME(e.p)?'me':'op'}" aria-label="${e.x.replace(/"/g,'&quot;')}"><span class="cr-t">${e.h}</span></div>`;
   if(tm)el.prepend(tm);
-  /* punti appena fatti: prendono il posto del tempo per CRPT ms, poi il tempo torna; senza tempo (Zen) restano fino alla mossa dopo */
-  const timed=!S.over&&(MODE==='two'||(S.diff||DIFF)!=='easy'),lf=e.v?(timed?e.pu-performance.now():1):0;
-  if(lf>0){el.insertAdjacentHTML('afterbegin',`<b class="cr-pt">+${e.v}</b>`);
+  /* punti appena fatti: prendono il posto del tempo per CRPT ms, poi il tempo torna; senza tempo (Zen) gli ultimi punti fatti restano e cambiano quando se ne fanno altri */
+  const timed=!S.over&&(MODE==='two'||(S.diff||DIFF)!=='easy'),pv=e.v||(timed?0:CRON.lp|0),lf=pv?(timed?e.pu-performance.now():1):0;
+  if(lf>0){el.insertAdjacentHTML('afterbegin',`<b class="cr-pt">+${pv}</b>`);
     clearTimeout(CRON.to);if(timed)CRON.to=setTimeout(()=>{const p=el.querySelector('.cr-pt'),m=el.querySelector('.mtm');if(CRON.e!==e||!p||S.over)return;p.remove();if(m&&!m.hidden)m.animate([{opacity:0},{}],{duration:260,easing:'ease-out'})},lf+20)}
   if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const r=el.querySelector('.cr-r');
   if(anim==='new')r.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.25,1)'});
-  {const pt=el.querySelector('.cr-pt');pt&&pt.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.25,1)'})}}
+  if(e.v){const pt=el.querySelector('.cr-pt');pt&&pt.animate([{opacity:0,transform:'scale(.7)'},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.8,.25,1)'})}}
 function cronFit(top,bot,left,width){const el=$('cron');if(!el)return;
   const h=Math.round(bot-top);el.classList.toggle('ok',h>=36);if(h<36)return;
   Object.assign(el.style,{top:Math.round(top)+'px',left:Math.round(left)+'px',width:Math.round(width)+'px',height:h+'px'});
@@ -5099,7 +5094,7 @@ async function finishTurn(p){
       cronPush(`Questa fila non vale ancora per ${p===0&&MODE==='cpu'?'te':NAME(p)}: serve almeno un secondario sbloccato`,{k:'nounl',p,dice:d.map(x=>({c:x.c,v:x.v}))});
       if(S.im)tgText(IMS[1][0],IMS[1][1],true);try{SFX.err()}catch(e){}await sleep(S.im?3000:1100);if(gen!==GEN)return}}}}catch(e){}
   S.fused=false;S.turns[p]++;S.tn++;SEEN[sKey(S)]=(SEEN[sKey(S)]||0)+1;
-  {const tot=S.pts[0]+S.pts[1];S.dry=tot===(S._pt|0)?(S.dry|0)+1:0;S._pt=tot;zenJolly(S)}
+  {const tot=S.pts[0]+S.pts[1];S.dry=tot===(S._pt|0)?(S.dry|0)+1:0;S._pt=tot}
   S.sel=[];S.flash=new Set();
   if(S.tg){S.last=[];tgWin();return}
   if(endCheck()){BUSY=false;if(S.im){BUSY=true;render();setTimeout(()=>{if(gen===GEN&&S.im)imEnd()},1800);return}clearSave();render();showEnd();return}
@@ -6639,7 +6634,7 @@ const TIPC=[
   'Hai 30 secondi per ogni mossa in Classica, un minuto in Strategica, tutto il tempo che vuoi in Zen: usa il turno del Re per arrivare con la mossa già pensata.',
   'Il Re punta alle file che segnano di più. A volte la tua mossa migliore è rompere quella che stava per chiudere.',
   'La Classica vale 5 coppe in più o in meno, la Strategica 10: in Zen non rischi niente.',
-  'In Zen, se nessuno segna per qualche mossa, un dado della griglia diventa trasparente: è un jolly, vale come qualsiasi colore.']},
+  'In Zen, tra i dadi nuovi può uscire un jolly trasparente: vale come qualsiasi colore. Resta in griglia finché qualcuno non lo chiude, quindi arrivaci prima del Re.']},
  {k:'day',n:'Enneade',t:[
   'Uno scorrimento in un verso equivale a due nell’altro: scegli sempre il verso più corto.',
   'Parti dai dadi più vincolati: un numero o un colore che compare una volta sola ha poche combinazioni possibili.',
