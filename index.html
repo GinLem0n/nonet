@@ -5020,6 +5020,7 @@ $('cron').onclick=()=>{try{$('mLog').click()}catch(e){}};
 
 function logTo(text,ev){S.log.push({t:S.tn,text,ev});S.last.push(text);cronPush(text,ev);try{progEv(ev)}catch(e){console.error(e)}}
 async function settle(p){
+  const s0=S;
   for(let k=0;k<4;k++){
     const fc=findCombos(S,p);if(!fc.pts)break;
     /* la scala del laboratorio si mette in ordine da sola prima di accendersi */
@@ -5028,12 +5029,12 @@ async function settle(p){
     for(const c of fc.picks){if(c.t==='g')c.l.forEach(i=>S.flash.add('g'+i));else for(let i=0;i<3;i++)S.flash.add('l'+p+i)}
     {const au=fc.picks.some(c=>c.t==='g'&&c.l.some(i=>S.grid[i]&&S.grid[i].c==='D'));const ae=au&&document.querySelector('#grid > .die.au');const ar=ae&&ae.getBoundingClientRect();
      SFX.score(fc.pts);if(S.tg&&!k)tgCheer(fc);render();popPts(fc,p);if(ar)try{goldBurst(ar)}catch(e){}}
-    await sleep(950);
+    await sleep(950);if(S!==s0)return;
     S.flash=new Set();S.fresh=new Set();
     const holes=collect(S,p,fc,logTo);
     const placed=refill(S,holes);
     placed.forEach(i=>S.fresh.add('g'+i));
-    render();await sleep(600);
+    render();await sleep(600);if(S!==s0)return;
   }
 }
 /* punti della presa, alla maniera di Complementary: i tre dadi della presa si avvicinano e si fondono
@@ -5084,9 +5085,9 @@ function endCheck(){
 }
 async function finishTurn(p){
   if(MODE==='chal'){S.tn++;return chAfter(p)}
-  const gen=GEN;
+  const gen=GEN,s0=S;
   await settle(p);
-  if(gen!==GEN)return;
+  if(gen!==GEN||S!==s0)return;
   if(await supNext(p)||gen!==GEN)return;
   /* fila completa che per chi ha mosso non vale ancora (secondari o oro senza aver sbloccato): lo dice la telecronaca */
   try{if(!S.tg&&human(p)&&!hasU(S,p)){const l=LINES.find(l=>{const d=l.map(i=>S.grid[i]);return combo(d,true)>0&&combo(d,false)===0});
@@ -5111,6 +5112,7 @@ async function finishTurn(p){
     if(sn<2){TQ.push({h:'<span><small>Nuovo in griglia</small><b>Jolly: vale come qualsiasi colore</b></span>'});if(!TQON)toastNext()}}
   if(S.goldNew!=null){const el=$('grid').children[S.goldNew];S.goldNew=null;try{SFX.ok()}catch(e){}if(el)el.animate([{transform:'scale(1)'},{transform:'scale(1.12)',offset:.4},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,.9,.25,1.2)'})}
   if(gen!==GEN)return;
+  if(HOLD)return;/* si è usciti alla home a metà mossa: la partita è salvata, il Re gioca alla ripresa */
   if(!human(S.cur)){cpuTurn();return}
   
   /* combinazione già pronta nel laboratorio a inizio turno: si raccoglie e vale come mossa */
@@ -5258,6 +5260,8 @@ async function doMove(p,m,opts){
   let flip=null;
   if(m[0]==='draw'&&!(opts&&opts.skipAnim)){flip=new Map();[...LD(p).children].forEach((c,k)=>{const d=S.lab[p][k];if(d)flip.set(d,c.getBoundingClientRect())});
     const pb=LD(p).closest('.lab')&&LD(p).closest('.lab').querySelector('.acts button');if(pb&&pb.offsetParent)flip.set('plus',pb.getBoundingClientRect())}
+  /* se durante l'animazione si esce e si riprende, S è un'altra partita: la mossa rimasta in sospeso non deve toccarla */
+  const s0=S;
   {const k0=S.kc;
   applyMove(S,p,m,logTo);
   ({slide:()=>SFX.slide(),ins:()=>SFX.insert(),roll:()=>SFX.roll(),fuse:()=>(S.kc>k0?SFX.black():SFX.fuse()),draw:()=>(S.lastDraw&&!S.lastDraw.got?SFX.err():SFX.draw())})[m[0]]();}
@@ -5278,6 +5282,7 @@ async function doMove(p,m,opts){
   }else if(an){
     S.hide=an.hide;render();
     try{await runAnim(an,p)}catch(e){}
+    if(S!==s0)return;
     /* i dadi sono già arrivati al loro posto con l'animazione: niente secondo "pop" in griglia */
     an.ix.forEach(j=>S.fresh&&S.fresh.delete('g'+j));
     document.querySelectorAll('.gh.gmv').forEach(g=>g.remove());
@@ -5301,6 +5306,7 @@ async function doMove(p,m,opts){
       c.animate([{translate:`${dx}px ${dy}px`},{translate:'0px 0px'}],{duration:340,easing:'cubic-bezier(.25,.8,.25,1)'})})}
     await sleep(m[0]==='fuse'?450:250);
   }
+  if(S!==s0)return;
   await finishTurn(p);
 }
 function setHover(t){
@@ -5399,7 +5405,10 @@ function cpuArrange(s,p){
   const n=labComb(s.lab[p],hasU(s,p));if(!n)return false;
   s.lab[p]=n;return true;
 }
+/* il turno del Re parte una volta sola per ogni turno della partita */
+const CPT={s:null,k:''};
 async function cpuTurn(){
+  {const k=GEN+'|'+S.tn;if(CPT.s===S&&CPT.k===k)return;CPT.s=S;CPT.k=k}
   const gen=GEN;
   BUSY=true;S.last=[];render();
   await sleep(S.im?2300:750);
