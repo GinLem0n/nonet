@@ -1324,6 +1324,7 @@ body.homeon #app{visibility:hidden}
 #nh .nh-rail>.nh-card{flex:0 0 100%;min-width:0;transform:none!important}
 #nh .nh-side{pointer-events:none}
 #nh .nh-card .nh-opt.diff{overflow:hidden}
+#nh .nh-opt.diff .rsd{display:inline-block;width:6px;height:6px;border-radius:50%;background:#F25C5C;margin-left:6px;vertical-align:middle;position:relative;top:-1px}
 #nh .nh-opt.diff button{height:auto!important;align-self:stretch;border-radius:calc(44px*.27)!important;}
 #nh .nh-opt.diff button[data-d="easy"][aria-pressed="true"]{background:#1FBFA2!important}
 #nh .nh-opt.diff button[data-d="normal"][aria-pressed="true"]{background:#F7C948!important}
@@ -1585,6 +1586,11 @@ html body #dyrov .body :is(.cbi,.cbn){white-space:normal!important;overflow:visi
 /* stessa conca del posto vuoto nel laboratorio: ombra che sfuma dall'alto, luce che risale dal basso */
 #gslot>i{border-radius:var(--sr,20px);box-shadow:none;background:linear-gradient(180deg,var(--dvA) 0%,var(--dvF) 30%,transparent 62%,var(--dvL) 100%)}
 body.homeon #gslot,body.gexit #gslot{opacity:0}
+/* titolo della partita: una riga sola sopra i box, senza spostare nulla (in Enneade c'è già il suo, nelle lezioni non serve) */
+#mtit{position:fixed;left:0;right:0;z-index:1;text-align:center;white-space:nowrap;pointer-events:none;font:600 13px/16px var(--sf);letter-spacing:-.005em;color:var(--mute);transition:opacity .25s ease}
+#mtit b{font-weight:600;color:var(--ink)}
+#mtit:empty,body.chal #mtit{display:none}
+body.homeon #mtit,body.gexit #mtit{opacity:0}
 /* uscita verso la home: i vetri dei box restano e svaniscono insieme al loro contenuto */
 html body.gexit.sb:not(.chal) .cardG{display:block!important}
 body:not(.sb) .cardG,body.chal .cardG,body.homeon .cardG{display:none!important}
@@ -2700,6 +2706,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
 </style>
 <div id="gbg" aria-hidden="true"><i class="R"><b></b></i><i class="Y"><b></b></i><i class="B"><b></b></i><i class="O"><b></b></i><i class="G"><b></b></i><i class="V"><b></b></i></div>
 <div id="bgl" aria-hidden="true"><div class="bgs"></div></div>
+<div id="mtit"></div>
 <div id="cron" role="log" aria-live="polite" aria-label="Telecronaca: tocca per lo storico delle mosse"></div>
 <div id="gtl" role="group" aria-label="Menu di gioco"><i role="button" tabindex="0" data-a="home" aria-label="Home"></i><i role="button" tabindex="0" data-a="new" aria-label="Ricomincia"></i><i role="button" tabindex="0" data-a="set" aria-label="Opzioni"></i></div>
 <nav id="gdock" aria-label="Navigazione di gioco"><button type="button" id="gdTab" aria-label="Apri il menù" aria-expanded="false" aria-controls="gdock"><svg viewBox="0 0 34 12" aria-hidden="true"><path d="M2 10.5 17 1.5 32 10.5"/></svg></button><div class="nh-act2 gdk"><button type="button" id="gdHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.6 12 3.6l8.5 7v9.1a1.8 1.8 0 0 1-1.8 1.8H15v-5.8a1.2 1.2 0 0 0-1.2-1.2h-3.6A1.2 1.2 0 0 0 9 15.7v5.8H5.3a1.8 1.8 0 0 1-1.8-1.8Z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Home</b></button><button type="button" id="gdNew"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 3.8v4.6h4.6" /></svg><b>Riavvia</b></button><button type="button" id="gdSet"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2.2h3.4l.6 2.6a7.6 7.6 0 0 1 1.9 1.1l2.5-.9 1.7 2.9-2 1.8a7.7 7.7 0 0 1 0 2.2l2 1.8-1.7 2.9-2.5-.9a7.6 7.6 0 0 1-1.9 1.1l-.6 2.6h-3.4l-.6-2.6a7.6 7.6 0 0 1-1.9-1.1l-2.5.9-1.7-2.9 2-1.8a7.7 7.7 0 0 1 0-2.2l-2-1.8 1.7-2.9 2.5.9a7.6 7.6 0 0 1 1.9-1.1ZM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg><b>Opzioni</b></button></div></nav>
@@ -4483,7 +4490,12 @@ function cardPlace(force){
 function lslotSync(){for(const p of [0,1]){const d=$('d'+p),lab=$('lab'+p);if(!d||!lab||d.parentElement!==lab||!d.offsetWidth)continue;
   let w=lab.querySelector(':scope>.lslot');if(!w){w=document.createElement('div');w.className='lslot';w.setAttribute('aria-hidden','true');w.innerHTML='<i></i><i></i><i></i>';lab.insertBefore(w,lab.firstChild)}
   [...d.children].slice(0,3).forEach((e,i)=>{const v=`left:${e.offsetLeft}px;top:${e.offsetTop}px;width:${e.offsetWidth}px;height:${e.offsetHeight}px;border-radius:${getComputedStyle(e).borderRadius}`,x=w.children[i];if(x._v!==v){x._v=v;x.style.cssText=v}})}}
-function gslotSync(){try{lslotSync();const g=$('grid'),s=$('gslot');if(!g||!s)return;const d=g.querySelector('.die');if(!g.offsetWidth||!d)return;const c=getComputedStyle(g);
+function titSync(){const e=$('mtit');if(!e)return;const on=S&&S.grid&&MODE!=='chal'&&!LES(),h=on?`<b>${MODE==='two'?'Versus':DNAME[S.diff||DIFF]}</b> · ${TARGET} punti`:'';
+  if(e._h!==h){e._h=h;e.innerHTML=h}if(!on)return;
+  const c=[...document.querySelectorAll('.cardG')].find(x=>x.offsetWidth);if(!c)return;const r=c.getBoundingClientRect();
+  /* Versus, turno del secondo giocatore: i box sono in basso, girati verso di lui, e il titolo li segue */
+  const fl=r.top>$('grid').getBoundingClientRect().top,t=(fl?r.bottom+8:r.top-24).toFixed(1)+'px',ro=fl?'180deg':'';if(e.style.top!==t)e.style.top=t;if(e.style.rotate!==ro)e.style.rotate=ro}
+function gslotSync(){try{titSync();lslotSync();const g=$('grid'),s=$('gslot');if(!g||!s)return;const d=g.querySelector('.die');if(!g.offsetWidth||!d)return;const c=getComputedStyle(g);
   Object.assign(s.style,{left:g.offsetLeft+'px',top:g.offsetTop+'px',width:g.offsetWidth+'px',height:g.offsetHeight+'px',padding:c.padding,gap:c.gap,gridTemplateColumns:c.gridTemplateColumns,gridTemplateRows:c.gridTemplateRows});
   s.style.setProperty('--sd',d.offsetWidth+'px');s.style.setProperty('--sr',getComputedStyle(d).borderRadius)}catch(e){}}
 function ringPlace(){
@@ -5762,21 +5774,24 @@ async function showEnd(){
 }
 
 /* ---------- Avvio e menu ---------- */
-/* un salvataggio per ogni modalità: si possono avere in sospeso CPU, due giocatori e sfida insieme */
-const SAVE='complementary.save', SK=m=>SAVE+'.'+m;
+/* un salvataggio per ogni partita possibile: Versus, e contro il Re uno per ritmo (Zen, Lampo, Strategica) */
+const SAVE='complementary.save', SK=(m,d)=>SAVE+'.'+m+(m==='cpu'?'.'+(DNAME[d]?d:'normal'):'');
 try{const old=JSON.parse(localStorage.getItem(SAVE)||'null');if(old&&(old.mode==='cpu'||old.mode==='two')&&!localStorage.getItem(SK(old.mode)))localStorage.setItem(SK(old.mode),JSON.stringify(old));localStorage.removeItem(SAVE)}catch(e){}
+/* prima c'era una sola partita contro il Re: passa al posto del suo ritmo */
+try{const k=SAVE+'.cpu',t=localStorage.getItem(k),o=JSON.parse(t||'null');if(o&&o.s){const n=SK('cpu',o.s.diff||DIFF);if(!localStorage.getItem(n))localStorage.setItem(n,t);if(localStorage.getItem(n))localStorage.removeItem(k)}}catch(e){}
 function saveGame(){
   try{
     if((!S||S.over||HOLD||MODE==='chal')||LES()){return}
     const o={...S,ms:elapsed(),sel:[],last:[],flash:[],fresh:[],hide:null};
-    localStorage.setItem(SK(MODE),JSON.stringify({v:1,mode:MODE,s:o,t:Date.now()}));
+    localStorage.setItem(SK(MODE,S.diff||DIFF),JSON.stringify({v:1,mode:MODE,s:o,t:Date.now()}));
   }catch(e){}
 }
-function clearSave(m){try{localStorage.removeItem(SK(m||MODE))}catch(e){}}
-function readSave(m){
+function clearSave(m){try{localStorage.removeItem(SK(m||MODE,S&&S.diff||DIFF))}catch(e){}}
+/* contro il Re si legge la partita del ritmo selezionato, o di quello chiesto */
+function readSave(m,d){
   m=m||MODE;if(m!=='cpu'&&m!=='two')return null;
   try{
-    const o=JSON.parse(localStorage.getItem(SK(m))||'null');
+    const o=JSON.parse(localStorage.getItem(SK(m,d||DIFF))||'null');
     if(!o||o.v!==1||!o.s||!Array.isArray(o.s.grid)||o.s.grid.length!==9||o.s.over)return null;
     if(o.mode!=='cpu'&&o.mode!=='two')return null;
     if(o.s.len&&o.s.len!=='full')return null;
@@ -6114,7 +6129,7 @@ $('lgBack').onclick=()=>{SFX.click();const back=LGFROM;LGFROM=false;
 /* schede delle modalità: statistiche, partita in sospeso, pulsanti */
 function syncCards(){
   /* partite in sospeso */
-  for(const [m,st,nw] of [['cpu','stCpu','hCpuN'],['two','stDuo','hDuoN']]){const on=!!readSave(m);$(st).hidden=!on;$(nw).hidden=!on}
+  syncSaves()
 }
 /* la scheda delle modalità sta tutta nello schermo: altezza = spazio sotto il carosello, meno i puntini */
 /* ---------- home semplice: pulsanti delle modalità e pannello dal basso ---------- */
@@ -6269,7 +6284,7 @@ $('cheAgain').onclick=()=>{closeOv('chend');dyLevel(false)};
 $('cheHome').onclick=()=>{closeOv('chend');$('mHome').onclick()};
 
 const fromHome=m=>()=>{
-  {const o=readSave(m),rc=m==='cpu'&&o&&retCounts(o.s);if(o)ask(rc?'Ritirarti dalla partita?':'Iniziare una nuova partita?',rc?`La partita salvata conta come persa: −${lossT(o.s.diff)} coppe.`:'La partita salvata andrà persa.',rc?'Ritirati':'Inizia',()=>{if(rc)retire(o.s);startFromHome(m)});
+  {const o=readSave(m),rc=m==='cpu'&&o&&retCounts(o.s);if(o)ask(rc?`Ritirarti dalla ${DNAME[o.s.diff]||'partita'}?`:'Iniziare una nuova partita?',rc?`La partita salvata conta come persa: −${lossT(o.s.diff)} coppe.`:'La partita salvata andrà persa.',rc?'Ritirati':'Inizia',()=>{if(rc)retire(o.s);startFromHome(m)});
   else startFromHome(m);}
 };
 $('hCpu').onclick=()=>{if(readSave('cpu')){SFX.click();resumeGame('cpu')}else fromHome('cpu')()};
@@ -6331,7 +6346,8 @@ $('bRules').onclick=()=>{SFX.click();openOv('combo')};
 $('bRules').setAttribute('aria-label','Combinazioni possibili');
 $('cbRules').onclick=()=>{SFX.click();closeOv('combo');openOv('rules')};
 function syncDiff(){document.querySelectorAll('#diffSeg button').forEach(b=>{const on=b.dataset.d===DIFF;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});syncCards()}
-function setDiff(d){DIFF=d;try{localStorage.setItem('complementary.diff',d)}catch(e){}syncDiff()}
+function syncSaves(){for(const [m,st,nw] of [['cpu','stCpu','hCpuN'],['two','stDuo','hDuoN']]){const on=!!readSave(m);$(st).hidden=!on;$(nw).hidden=!on}}
+function setDiff(d){DIFF=d;try{localStorage.setItem('complementary.diff',d)}catch(e){}syncDiff();syncSaves();try{if(NH.ids[NH.i]==='hHero'){nhUse('hHero');nhDraw(null)}}catch(e){}}
 document.querySelectorAll('#diffSeg button').forEach(b=>b.onclick=()=>{SFX.click();setDiff(b.dataset.d)});
 syncDiff();
 $('mRules').onclick=()=>{SFX.click();openFrom('rules','menu')};
@@ -6741,14 +6757,16 @@ function nhFill(el,idx,live){
   const icw=el.querySelector('.nh-ic');icw.innerHTML='';icw.appendChild(ic);
   el.querySelector('.nh-t').textContent=src.querySelector('b').textContent;el.querySelector('.nh-d').textContent=src.querySelector('small').textContent;
   const opt=el.querySelector('.nh-opt');opt.hidden=false;
-  if(id==='hHero'){opt.className='nh-opt diff';opt.innerHTML=['easy','normal','hard'].map(d=>`<button type="button" data-d="${d}" aria-pressed="${DIFF===d}"${live?'':' tabindex="-1"'}>${DNAME[d]}</button>`).join('');
+  if(id==='hHero'){opt.className='nh-opt diff';opt.innerHTML=['easy','normal','hard'].map(d=>`<button type="button" data-d="${d}" aria-pressed="${DIFF===d}"${live?'':' tabindex="-1"'}>${DNAME[d]}${readSave('cpu',d)?'<i class="rsd" aria-label="partita in corso"></i>':''}</button>`).join('');
     if(live)opt.querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=document.querySelector(`#diffSeg button[data-d="${b.dataset.d}"]`);if(t)t.click();nhMode(0)})}
   else if(id==='hDuoS'){opt.className='nh-opt rec info';opt.innerHTML='<span>200 punti</span><span>1 minuto a mossa</span>'}
   else if(id==='hImp'){const o=imRead();opt.className='nh-opt rec info';opt.innerHTML=`<span>Lezioni e strategie</span><span>${IMP.filter(k=>o[k]).length} di 4</span>`}
   else if(id==='hDayS'){opt.className='nh-opt rec day';
     const o=dyRead(),t=o.days[dyKey()],sk=dyStreak(o);
     opt.innerHTML=`<span class="dypill ${t?'ok':'no'}">${t?'Completata':'Incompleta'}</span><span class="dfc${sk>0?' on':''}" aria-label="Serie: ${sk} ${sk===1?'giorno':'giorni'}"><b>${sk}</b>${FLAME}</span>`}
-  const inPlay=k.st&&!$(k.st).hidden;el.querySelector('.nh-res').hidden=!inPlay;
+  /* partita a metà: la scheda dice quale e com'è il punteggio; contro il Re il puntino sta sul ritmo che ha la partita */
+  const inPlay=k.st&&!$(k.st).hidden;el.querySelector('.nh-res').hidden=!inPlay||id==='hHero';
+  if(inPlay){const o=readSave(id==='hHero'?'cpu':'two');if(o)el.querySelector('.nh-d').textContent=`In corso: ${o.s.pts[0]} a ${o.s.pts[1]}`}
 }
 function nhMode(dir){
   const L=NH.ids.length;
@@ -6758,7 +6776,7 @@ function nhMode(dir){
   const cards=[...$('nhRail').children];
   nhFill(cards[1],NH.i,true);nhFill(cards[0],(NH.i-1+L)%L,false);nhFill(cards[2],(NH.i+1)%L,false);
   const k=KM[NH.ids[NH.i]],inPlay=k.st&&!$(k.st).hidden;
-  $('nhGo').querySelector('b').textContent=inPlay?'Riprendi':NH.ids[NH.i]==='hImp'?'Impara':'Gioca';$('nhGo').classList.toggle('res',!!inPlay);
+  $('nhGo').querySelector('b').textContent=NH.ids[NH.i]==='hImp'?'Impara':(inPlay?'Riprendi ':'Gioca ')+({hHero:DNAME[DIFF],hDuoS:'Versus',hDayS:'Enneade'}[NH.ids[NH.i]]||'');$('nhGo').classList.toggle('res',!!inPlay);
   $('nhNew').hidden=!(k.nw&&inPlay&&!$(k.nw).hidden);
 }
 /* griglia dimostrativa: due CPU giocano una mossa ogni tanto */
