@@ -57,18 +57,18 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 **Secondari e Super**
 - Fondendo un secondario sblocchi quel colore: da quel momento puoi anche pescarlo.
 - Finché non ne sblocchi uno, le file con secondari **non valgono per te**: restano in griglia e la cronaca lo segnala ("serve almeno un secondario sbloccato").
-- Solo in Strategica e in Versus (`powOn()`), ogni secondario sbloccato dà una **Super**. Si usa in aggiunta alla mossa, una volta sola, e si ricarica ricreando quel secondario:
+- Solo in Strategica e in Versus (`powOn()`), chi chiude un **dado energia** usa **subito la Super** del suo colore, in aggiunta alla mossa e prima che il turno passi. Non si tiene da parte e non si carica con le fusioni (scelta di Gioele: prima le Super stavano in una seconda pagina del laboratorio, tolta):
   - **Mescola (arancione):** rilancia i numeri di una riga o colonna della griglia; i colori restano.
   - **Scambio (verde):** scambi un tuo dado con uno del laboratorio avversario. Non puoi dare un secondario a chi non l'ha sbloccato.
   - **Tinta (viola):** scegli un dado della griglia, primario o secondario (non grigio né oro); lui e tutti i dadi dello stesso colore che si toccano (di lato o in verticale, non in diagonale) cambiano colore a giro nella stessa famiglia: primari tra primari, secondari tra secondari (`tintFam`). I numeri restano. Se si formano combinazioni, i punti sono di chi l'ha usata. Ha sostituito Blocca (salta turno), tolta perché bloccava l'avversario.
-- Le Super stanno **dietro il laboratorio**: si scorre il laboratorio (o si toccano i puntini), si tocca una Super e si conferma con il pulsante del laboratorio. La Super scelta si annulla toccandola di nuovo.
+- Durante la Super le altre mosse sono ferme. Il pulsante del laboratorio conferma; con una scelta a metà la toglie; senza scelta **salta** la Super. Scambio impossibile: si salta da solo con un avviso. In Versus e contro il tempo parte un minuto nuovo.
 - La selezione dei dadi per Mescola si fa passandoci sopra col pollice; si conferma solo con tutti e tre i dadi della fila selezionati.
 - Un dado scelto si vede **sceso a filo del vetro**: un po' più piccolo, senza ombra né luce sul bordo, con attorno la conca della casella che spunta come una **cornicetta leggerissima** (voluta da Gioele, uguale a Enneade in tutte le modalità: `#gslot` in griglia, `.lslot` nei laboratori). Il gesto è quello di un tasto: va giù e torna un poco in fuori. Non ha aloni. Vale in laboratorio, in griglia e per il Re (`pressMark()` anima solo il dado appena scelto o lasciato).
 - Per Tinta si tocca un dado: la macchia si vede già nel colore nuovo; ogni altro tocco passa al colore successivo; poi si conferma con il pulsante del laboratorio.
 
 **Dado energia**
-- Un secondario normale fatto di **vetro come i dadi in home**, con lo stesso bordo sottile e discreto e solo un velo di tinta negli angoli (niente contorno colorato pieno), e dentro un **barlume** un po' più piccolo del dado (negli angoli si deve vedere il vetro), vaga piano e pulsa appena, del colore della Super da ricaricare (`d.e`, colori in `ENC`, disegno in `enDraw`). Si ferma quando il gioco non si vede. Scartati da Gioele: gradiente pieno e sabbia. Niente simboli sopra: Gioele ha scartato i fulmini, infantili e didascalici. Chi lo chiude in una combinazione, in griglia o in laboratorio, ricarica la Super di quel colore se l'aveva già usata. **Non può uscire dalla griglia**, come l'oro: si prende solo con una combinazione. In home non si vede mai: lì è un secondario normale.
-- Appare dopo un rinnovo della griglia, solo del colore di una Super già scarica (di uno dei due giocatori): uno alla volta, mai insieme all'oro, al massimo **due per partita** (`ENMAX`, probabilità `ENP`).
+- Un secondario normale fatto di **vetro come i dadi in home**, con lo stesso bordo sottile e discreto e solo un velo di tinta negli angoli (niente contorno colorato pieno), e dentro un **barlume** un po' più piccolo del dado (negli angoli si deve vedere il vetro), vaga piano e pulsa appena, del colore della Super che contiene (`d.e`, colori in `ENC`, disegno in `enDraw`). Si ferma quando il gioco non si vede. Scartati da Gioele: gradiente pieno e sabbia. Niente simboli sopra: Gioele ha scartato i fulmini, infantili e didascalici. Chi lo chiude in una combinazione usa subito la Super di quel colore. **Non può uscire dalla griglia**, come l'oro: si prende solo con una combinazione. In home non si vede mai: lì è un secondario normale.
+- Appare dopo un rinnovo della griglia: al massimo **due insieme**, di colore diverso, anche con l'oro in griglia. Almeno `ENGAP` turni tra uno e l'altro, probabilità `ENP`, tetto `ENMAX` a partita. Taratura fatta con partite simulate Re contro Re: se ne prendono 5–6 per Strategica, 3–4 in Versus.
 - C'è dove ci sono le Super: Strategica e Versus.
 
 **Dado d'oro**
@@ -105,6 +105,9 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - **Nelle lezioni non c'è mai il turno del Re:** ogni passo prepara la sua griglia, si fa la mossa, la scheda spiega perché vale e mostra il conto dei punti.
 - Si può sempre uscire ("Salta" al primo avvio, "Esci" da Impara) e rifare da Impara o da Opzioni.
 - La scheda sta **sopra la griglia** e ha un'altezza sola, calcolata sul testo più lungo (`tgMeasure`): scheda, griglia e laboratorio non si spostano mai. Un testo nuovo della partita guidata più lungo degli altri va aggiunto a `IMS`.
+- **Impaginazione della scheda:** margine 12, raggio 24, pulsanti raggio 12 (concentrici). Titolo 20/24, testo 14/20, istruzione 15/20. **Una frase per riga**, due righe, entro 42 caratteri circa: mai un punto a metà riga. Schemi centrati con didascalia sotto; niente puntini come separatori.
+- Frecce ‹ › per tornare indietro o saltare un passo (`tgStep`). Ogni passo ha il suo `set`, così si può aprire da solo; `cont` = arrivando giocando si tengono i dadi già in griglia.
+- **La mano parte dal dado che serve** a completare la combinazione (`tgUse`), e il testo nomina quel dado.
 - Nelle lezioni una mossa sbagliata non fa niente: la scheda si scuote e la mano torna. Nessun avviso sopra la griglia.
 
 **Altro**
@@ -126,7 +129,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 ## Come è fatto il codice (punti utili)
 
 **Stato della partita**
-- `S` è la partita in corso: `grid` di 9 celle, `lab[0/1]`, `pts`, `cur`, `pow`, `skip`, `diff`, `noD`, `tgt`.
+- `S` è la partita in corso: `grid` di 9 celle, `lab[0/1]`, `pts`, `cur`, `sup`, `diff`, `noD`, `tgt`.
 - `MODE` vale `'cpu'`, `'two'` o `'chal'` (Enneade). `DIFF` vale `'easy'` (Zen), `'normal'` (Lampo) o `'hard'` (Strategica).
 - Colori dei dadi: `R`, `Y`, `B` (primari), `O`, `G`, `V` (secondari), `K` (grigio), `D` (oro).
 
@@ -134,7 +137,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - `DRULE`: traguardo, grigio e oro per difficoltà. `mtMax()`: tempo per mossa.
 - `combo()` e `trisOk()`: validità delle combinazioni. `hasU(s,p)`: il giocatore ha almeno un secondario sbloccato.
 - `finishTurn()`: chiusura del turno e avviso sul secondario mancante.
-- `usePow`, `supGo`, `oPickGo` (Mescola e Tinta, `S.oPick.k`), `tintGroup` (la macchia), `tintPick` (la scelta del Re), `doSwap`: le Super. `LPG` è la pagina del carosello del laboratorio (0 laboratorio, 1 Super), `SUPSEL` la Super scelta.
+- Super: `collect` mette in `S.sq` quelle guadagnate; `finishTurn` chiama `supNext`, che fa partire `supStart` (persona, stato `S.sup`) o `cpuSuper` (Re, scelta in `supPick`); `supEnd` richiude il turno. `oPickGo`: Mescola e Tinta (`S.oPick.k`). `tintGroup`: la macchia. `doSwap`: Scambio. `S.sup` si salva: chi esce a metà la ritrova.
 
 **Layout e home**
 - `centerGame()` calcola tutto il layout della partita: dimensione dei dadi, margini `PG` e `PGV`, spazi `G`, altezza della scheda delle lezioni `TUTC` (da `tgMeasure`). Il risultato si salva in localStorage con la chiave `nonet.layout5`.
@@ -145,6 +148,12 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - `LES()`: siamo in una lezione o nella partita guidata (niente avvisi, tempo, salvataggi, statistiche). `imPlan`: mossa suggerita. `tgSure`: punti certi di una mossa.
 - `TIPC`: elenco dei consigli. `endTip`/`tpick`: scelta del consiglio di fine partita.
 - Il regolamento è nell'HTML dentro `#rules`; le regole dell'Enneade sono in `#dyrov`.
+
+**Musica** (tutta generata, `MTH`): `home`, `game` (Lampo, Strategica, Versus, lezioni), `zen` (solo Zen: «Acqua ferma», senza battito, bordone, campana e kalimba), `chal` (Enneade). `musGame()` sceglie quella della partita.
+
+**Icone:** piene e arrotondate ovunque (`FI`, `NI`); a tratto solo i segni che sono linee (frecce, ✕, +, rilancio).
+
+**Esperto di impaginazione:** `.claude/agents/tipografo.md`. Da consultare prima di chiudere una schermata nuova o ridisegnata.
 
 **Salvataggi in localStorage**
 - Prefissi `complementary.*` e `nonet.*`.

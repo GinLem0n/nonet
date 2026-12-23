@@ -612,13 +612,6 @@ body.cpu #app>#gw,body.two #app>#gw,body.chal #app>#gw{--d:calc(var(--dd)*.86);-
 .card .ul .kch{flex:none;display:grid;place-items:center;width:24px;height:24px;margin-left:0;border-radius:7px;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);opacity:.4;font-size:13.5px;font-weight:650;line-height:1;font-variant-numeric:tabular-nums;text-box:trim-both cap alphabetic}
 .card .ul .kch.has{background:#17171B;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14);opacity:1}
 .card .ul .kch.new{animation:pwnew .7s cubic-bezier(.2,1.4,.4,1)}
-.card .ul .pwr{flex:none;display:grid;place-items:center;width:24px;height:24px;padding:0;margin:0;border:0;border-radius:7px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--c);color:var(--c);opacity:.45;font:inherit;cursor:default;transition:background .3s,opacity .3s,transform .15s;-webkit-tap-highlight-color:transparent}
-.card .ul .pwr svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.card .ul .pwr.av{background:var(--c);color:#fff;opacity:1;box-shadow:none}
-.card .ul .pwr.used{background:var(--slot);color:var(--mute);box-shadow:none;opacity:.8}
-.card .ul .pwr.go{cursor:pointer;animation:pwgo 2.6s ease-in-out infinite}
-.card .ul .pwr.go:active{transform:scale(.88)}
-.card .ul .pwr.new{animation:pwnew .7s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pwgo{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 32%,transparent)}}
 @keyframes pwnew{0%{transform:scale(.4)}100%{transform:scale(1)}}
 .rpw{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -629,7 +622,6 @@ body.cpu #app>#gw,body.two #app>#gw,body.chal #app>#gw{--d:calc(var(--dd)*.86);-
 .rpw b{font-weight:800}
 .gpw{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;border-radius:6px;background:var(--c);color:#fff}
 .gpw svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-@media (prefers-reduced-motion:reduce){.card .ul .pwr.go,.card .ul .pwr.new{animation:none}}
 .mx{display:grid!important;align-content:stretch;}
 .mx .dseg{height:44px;align-self:center}
 .mx{grid-template-areas:"top" "art" "head" "stats" "sp" "res" "ctrl" "act";grid-template-rows:22px 150px auto auto 1fr auto 44px auto!important;gap:12px!important;padding:16px 18px 18px!important}
@@ -747,31 +739,14 @@ body.cpu:not(.chal){--dd:min(21.5vw,calc((100vh - 360px)/5.68),100px)}
 @supports (height:100dvh){body.cpu:not(.chal){--dd:min(21.5vw,calc((100dvh - 360px)/5.68),100px)}}
 body.cpu:not(.chal) #app{padding-top:72px!important;justify-content:center!important;gap:6px!important}
 :is(#statBody,#lgBody,#imBody)>*{flex-shrink:0}
-.pbar2{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--dd)*.08);width:100%;flex:none}
-.pbar2[hidden]{display:none!important}
-.pt2{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;height:46px;padding:0 8px;border:0;border-radius:14px;font:inherit;cursor:pointer; -webkit-tap-highlight-color:transparent}
-.pt2 .pic{flex:none;display:grid;place-items:center}
-.pt2 .pic svg{width:17px;height:17px}
-.pt2 b{font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pt2.lk{background:var(--panel);color:var(--mute)}
-.pt2.av{background:var(--c);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
-.pt2.used{background:var(--c);color:#fff;opacity:.38;box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
-.pt2.av{animation:ptbounce 5s ease-in-out infinite}
-.pt2.av.arm{animation:ptarm 1s ease-in-out infinite;box-shadow:inset 0 -3px 0 rgba(0,0,0,.14),0 0 0 3px var(--panel),0 0 0 5px var(--c)}
-.pt2.arm b{font-size:15px;letter-spacing:.02em}
 @keyframes ptarm{50%{transform:scale(1.04)}}
 @keyframes ptbounce{0%,86%,100%{transform:translateY(0)}90%{transform:translateY(-4px)}94%{transform:translateY(0)}97%{transform:translateY(-1.5px)}}
-@media (prefers-reduced-motion:reduce){.pt2.av{animation:none}}
-.pt2.new{animation:pwnew .7s cubic-bezier(.2,1.4,.4,1)}
-.pt2.nope{animation:ptnope .35s}
 @keyframes ptnope{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 body.cpu #c0 .ul .pwr,body.cpu #c1 .ul .pwr,body.two #c0 .ul .pwr,body.two #c1 .ul .pwr{display:none!important}
-body.chal .pbar2{display:none!important}
 body.cpu:not(.chal) #app>*{--F:190px}
 body.cpu #app>*,body.two #app>*{--l:min(calc(100cqw/4.6),calc(var(--dd)*.7609),120px);--w:min(100cqw,calc(var(--l)*4.6))}
 body.cpu #app,body.two #app{padding-bottom:calc(max(12px,var(--sab,env(safe-area-inset-bottom,0px))) + 6px)!important}
 body.two #app>*{--F:274px}
-body.two #z1 .pbar2{order:1}
 .pnorm{display:none}
 #sbx{display:none}
 body.sb:not(.chal) #sbx:not([hidden]){display:flex;gap:6px;width:var(--w);flex:none;height:50px}
@@ -888,13 +863,8 @@ html body #lab0 .acts button:disabled,html body.two #lab1 .acts button:disabled{
 .pnorm i.used{background:var(--c);color:#fff;opacity:.38}
 .sbp .op.goal em{opacity:.35}
 .sbp .op.goal .dot{display:none}
-.pt2.av.na{opacity:.55;animation:none!important;box-shadow:none}
 #lab0 .acts button:not(:disabled):not(.fz),body.two #lab1 .acts button:not(:disabled):not(.fz){background:#fff!important;color:#131316!important;box-shadow:inset 0 0 0 1.5px rgba(19,19,22,.12),inset 0 -4px 0 rgba(19,19,22,.08)!important}
 body.two:not(.mir) #z1{transform:none!important}
-body.two.sb:not(.mir) #z1 .pbar2{order:-1}
-.pbar2{container-type:inline-size}
-@container (max-width:330px){.pt2{gap:4px;padding:0 4px}.pt2 b{font-size:11.5px}.pt2 .pic svg{width:15px;height:15px}}
-@container (max-width:270px){.pt2:not(.arm) b{display:none}.pt2 .pic svg{width:18px;height:18px}}
 #sbx .sbp{container-type:inline-size}
 @container (max-width:260px){.sbp{padding:0 10px}.sbp .sd{gap:5px}.sbp .sd b{font-size:13px}.sbp .sd em{font-size:24px}.sbp .sep{margin:0 8px}}
 @container (max-width:200px){.sbp .sd b{display:none}}
@@ -1341,8 +1311,6 @@ html body.cpu:not(.z) #app,html body.two:not(.chal) #app{gap:8px!important}
 body.sb:not(.chal) #z1:has(#lab1.on){box-shadow:var(--dsh),inset 0 0 0 2px var(--ink)!important}
 #lab0.on{box-shadow:var(--dsh),inset 0 0 0 2px var(--ink)!important}
 #lab0{box-shadow:var(--dsh)!important}
-#pb0>.pt2,#pb1>.pt2{border-radius:calc(46px*.27)!important;box-shadow:var(--dsh)!important;font-size:15px!important;font-weight:800!important}
-#pb0>.pt2:active,#pb1>.pt2:active{box-shadow:0 1px 0 rgba(0,0,0,.13),inset 0 3px 0 rgba(255,255,255,.22)!important}
 #a0>button,#a1>button{box-shadow:var(--dsh)!important}
 .pnorm>i{border-radius:calc(48px*.27)!important}
 :root{--dockh:80px}
@@ -1364,7 +1332,6 @@ body.gpre #gdock button{opacity:0}
 #nh .nh-act2{--bh:var(--dbh,64px)!important}
 #gdock .nh-act2{--bh:var(--gdbh,var(--dbh,64px))!important}
 #gdock b{display:block}
-#pb0,#pb1{display:none!important}
 @media (max-height:700px){#nh .nh-tx small{display:none!important}
 #nh .nh-bot{bottom:calc(max(12px,var(--sab,env(safe-area-inset-bottom))) + var(--dockh) + 12px - var(--ddrop))!important}}
 @media (max-height:640px){#nh .nh-card{padding:8px!important;gap:8px!important}
@@ -1713,6 +1680,8 @@ html:not(#z#z):root body #nh .nh-r1>.nh-id{background:var(--gnoise),var(--glass)
 :root[data-theme="dark"]{--sga:.72;--sgr:.38;--sgm:#FFFFFF 6%}
 body:has(#pwbg.on){--sga:.72;--sgr:.38;--sgm:#FFFFFF 6%}
 /* selezione = il dado scende a filo del vetro: un po' più piccolo, senza più ombra sotto né luce sul bordo */
+/* i dadi appena entrati hanno opacità 0 di base: senza la loro animazione vanno resi visibili qui, o spariscono sotto il dito */
+html body #app .die.intro:is(.sel,.lp,.opa,.prs,.pu0):not(.hole,.hid,.pd0){opacity:1}
 html body #app .die:is(.sel,.lp,.opa,.prs,.pu0):not(.hole,.hid,.pd0),html body.daily #grid .die.dyok{scale:.94;box-shadow:0 0 calc(var(--d)*.02) 0 rgba(0,0,0,.1),inset 0 0 0 rgba(255,255,255,0)!important;animation:none;filter:brightness(.97)!important;overflow:visible!important}
 /* vetro del dado energia: più chiaro del fondo nel tema scuro, più scuro in quello chiaro */
 :root{--enb:rgba(255,255,255,.13)}
@@ -1736,7 +1705,6 @@ html body #app .die.prs:active{transform:none}
 #gslot>i{transition:opacity .13s ease-out}
 #app .lab>.lslot{position:absolute;inset:0;z-index:0;pointer-events:none}
 #app .lab>.lslot>i{position:absolute;opacity:0;transition:opacity .12s linear .16s;background:linear-gradient(180deg,var(--dvA) 0%,var(--dvF) 30%,transparent 62%,var(--dvL) 100%)}
-#lab0.pg1>.lslot{display:none}
 #app .lab:has(>.dice>.die:nth-child(1):is(.sel,.prs,.lp):not(.hole,.hid,.empty))>.lslot>i:nth-child(1),#app .lab:has(>.dice>.die:nth-child(2):is(.sel,.prs,.lp):not(.hole,.hid,.empty))>.lslot>i:nth-child(2),#app .lab:has(>.dice>.die:nth-child(3):is(.sel,.prs,.lp):not(.hole,.hid,.empty))>.lslot>i:nth-child(3){opacity:1;transition:none}
 #app .lab>.dice>.die{position:relative}
 /* box dorati: le conche risaltano scure sotto i dadi che scorrono, quindi si spengono finché dura la luce (tranne la cornicetta dei dadi scelti) */
@@ -2137,36 +2105,65 @@ html:not(#z#z) body #ask .aul li b{color:var(--ink);font-weight:600}
 /* tutorial come finale di partita: punteggio al posto dei puntini */
 
 /* lezione: scheda sopra la griglia, stessa larghezza e stesso vetro degli altri box; altezza fissa per tutta la lezione */
-#tgl{position:fixed;z-index:12;box-sizing:border-box;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;row-gap:8px;padding:12px 16px 14px;border-radius:24px;background:var(--gnoise),var(--glass);color:var(--ink)}
+#tgl{position:fixed;z-index:12;box-sizing:border-box;overflow:hidden;display:grid;grid-template:auto 1fr auto/minmax(0,1fr);row-gap:12px;padding:12px;border-radius:24px;background:var(--gnoise),var(--glass);color:var(--ink)}
 #tgl[hidden]{display:none}
 #tgl::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;background:linear-gradient(140deg,var(--rimA) 0%,var(--rimC) 32%,var(--rimC) 68%,var(--rimB) 100%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor}
-#tgl .tgh{display:flex;align-items:center;gap:14px;height:32px}
-#tgl .tgd{flex:1;display:flex;gap:4px}
+#tgl .tgh{display:flex;align-items:center;gap:8px;height:32px}
+#tgl .tgd{flex:1;display:flex;gap:3px;min-width:0}
+#tgl .tgN{position:relative;flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);cursor:pointer}
+#tgl .tgN[hidden]{display:none}
+#tgl .tgN svg{width:16px;height:16px}
+#tgl .tgN::before{content:"";position:absolute;inset:-8px -4px}
+#tgl .tgN:disabled{opacity:.3;cursor:default}
+#tgl .tgN:not(:disabled):active{transform:scale(.95)}
 #tgl .tgd i{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,transparent);transition:background .3s}
 #tgl .tgd i.ok{background:color-mix(in srgb,var(--ink) 42%,transparent)}
 #tgl .tgd i.on{background:var(--ink)}
-#tgl .tgX{position:relative;flex:none;height:32px;margin-right:-6px;padding:0 12px;border:0;border-radius:9px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
-#tgl .tgX::before{content:"";position:absolute;inset:-8px -6px}
+#tgl .tgX{position:relative;flex:none;height:32px;padding:0 12px;border:0;border-radius:12px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+#tgl .tgX::before{content:"";position:absolute;inset:-8px -4px}
 #tgl .tgX:active{transform:scale(.95)}
-#tgl .tgb{align-self:start;display:flex;flex-direction:column;gap:3px;box-sizing:border-box}
+#tgl .tgb{align-self:start;display:flex;flex-direction:column;gap:4px;box-sizing:border-box;padding:0 4px}
 #tgl p{margin:0;text-wrap:pretty}
-#tgl .tgt{font-size:18px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
-#tgl .tgw{font-size:14px;line-height:1.35;color:color-mix(in srgb,var(--ink) 68%,transparent)}
-#tgl .tgv{height:34px;display:flex;align-items:center;justify-content:center;gap:5px;--d:30px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+#tgl .tgt{font-size:20px;line-height:24px;font-weight:700;letter-spacing:-.01em}
+#tgl .tgw>span{display:block}
+#tgl .tgw{font-size:14px;line-height:20px;color:color-mix(in srgb,var(--ink) 68%,transparent)}
+#tgl .tgv{height:60px;display:flex;align-items:center;justify-content:center;gap:6px;--d:36px;padding:0 4px;font-variant-numeric:tabular-nums}
+#tgl .tgs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0}
+#tgl .tgs>span{display:flex;align-items:center;justify-content:center;gap:3px}
+#tgl .tgv:has(>em)>.tgs.cp,#tgl .tgs.cp.nm{min-width:62px}
+#tgl .tgv:has(>em)>.tgs.cp.d1{min-width:36px}
+#tgl .tgs>small{font-size:12px;line-height:16px;font-weight:500;white-space:nowrap}
+#tgl .tgv em{font-style:normal;font-size:15px;font-weight:600;color:color-mix(in srgb,var(--ink) 68%,transparent)}
+#tgl .tgv>em{align-self:center}
+/* con le didascalie i segni restano all'altezza dei dadi */
+#tgl .tgv:has(>.tgs:not(.sq):not(.pw)>small)>em,#tgl .tgv:has(>.tgs>small)>.tgs:not(:has(>small)){margin-bottom:20px}
+#tgl .tgv:has(>.gr){--d:22px;gap:5px}
+#tgl .tgv:has(>.gr) .tgs>span{gap:2px}
+#tgl .tgv:has(>.rc),#tgl .tgv:has(>.sq>small),#tgl .tgv:has(>.pw){justify-content:space-evenly}
+#tgl .tgs.rc,#tgl .tgs.sq,#tgl .tgs.pw{gap:6px}
+#tgl .rc em{font-size:13px}
+#tgl .rc>span{gap:2px}
+#tgl .rc .tgc{width:min(18px,4.4vw);height:min(18px,4.4vw)}
+#tgl .pw .gpw{width:34px;height:34px;border-radius:27%}
+#tgl .pw .gpw svg{width:18px;height:18px}
+#tgl .tgn{font-size:28px;line-height:36px;font-weight:700;letter-spacing:-.02em}
+#tgl .tgv:has(>.tgs>small)>.tgn{margin-bottom:20px}
+.tgq{display:grid;place-items:center;width:36px;height:36px;border-radius:27%;color:#fff;font-style:normal;font-size:18px;font-weight:700}
 #tgl .tgv .die{flex:none;pointer-events:none}
 #tgl .tgv .tgk{pointer-events:auto;cursor:pointer}
-#tgl .tgv small{font-size:13px;font-weight:600;color:color-mix(in srgb,var(--ink) 68%,transparent)}
-#tgl .tgv>small{margin-right:6px}
-.tgc{display:inline-block;flex:none;width:16px;height:16px;border-radius:27%}
+#tgl .tgv small{color:color-mix(in srgb,var(--ink) 68%,transparent)}
+#tgl .tgv>small{margin-right:6px;font-size:13px;font-weight:600}
+#tgl .tgp small{font-size:13px;font-weight:600}
+.tgc{display:inline-block;flex:none;width:20px;height:20px;border-radius:27%}
 #tgl .tgp{display:flex;align-items:baseline;gap:6px;padding-right:12px;opacity:.6;transition:opacity .25s}
 #tgl .tgp.on{opacity:1}
 #tgl .tgp b{font-size:22px;line-height:1;min-width:2ch}
 #tgl .tgr{display:flex;gap:5px;margin-left:auto}
-#tgl .tge{width:30px;height:30px;border-radius:27%;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+#tgl .tge{width:36px;height:36px;border-radius:27%;background:color-mix(in srgb,var(--ink) 8%,transparent)}
 #tgl .tgd b{font-size:13px;font-weight:600;color:color-mix(in srgb,var(--ink) 68%,transparent)}
 #tgl .tgf{height:44px;display:grid;align-items:center}
 #tgl .tgf>*{grid-area:1/1}
-#tgl .tga{font-size:15px;line-height:1.35;font-weight:600}
+#tgl .tga{font-size:15px;line-height:20px;font-weight:600;padding:0 4px;white-space:pre-line}
 #tgl .tgGo{width:100%;height:44px;border:0;border-radius:12px;background:var(--ink);color:var(--on-ink);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
 #tgl .tgGo[hidden]{display:none}
 #tgl .tgGo.quiet{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
@@ -2188,8 +2185,6 @@ html:not(#z#z) body #ask .aul li b{color:var(--ink);font-weight:600}
 html:not(#z#z#z) body.tutg :is(#sbx,#z1,.cardG,#turnRing){visibility:hidden!important;pointer-events:none!important}
 html:not(#z#z#z) body.tutg #z1 *{visibility:hidden!important;pointer-events:none!important}
 html:not(#z#z#z) body.tutg #cron{display:none!important}
-#ldots i{position:relative}
-#ldots i::before{content:"";position:absolute;inset:-12px -8px -20px}
 #toast.rot>*{rotate:180deg}
 #mintro .dlg.mi{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;}
 #mintro .mi-ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center}
@@ -2417,24 +2412,8 @@ html body #gtl>i.tl:active{transform:scale(.96)!important;background:linear-grad
 body.supl #gtl{display:none!important}
 /* laboratorio a due pagine: dadi e Super, si passa dall'una all'altra scorrendo */
 html body #app#app #lab0#lab0{position:relative}
-#sl0{position:absolute;left:var(--gap);top:var(--gap);display:none;gap:var(--gap);z-index:1}
-#lab0.pg1 #sl0{display:flex}
-#lab0.pg1 #d0{opacity:0;pointer-events:none}
 /* scorrendo, il box intero esce e ne entra un altro: la copia che esce è solo un'immagine */
-#lab0.lghost{position:absolute!important;margin:0!important;pointer-events:none!important;z-index:2;will-change:transform}
 html,body{overflow-x:hidden}
-#lab0.lghost *{pointer-events:none!important}
-#sl0>i{flex:none;width:var(--sps,56px);height:var(--sps,56px);border-radius:calc(var(--sps,56px)*.24);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;position:relative;transition:transform .2s cubic-bezier(.3,1.4,.5,1),background .25s,opacity .25s,box-shadow .2s}
-#sl0>i svg{width:calc(var(--sps,56px)*.44);height:calc(var(--sps,56px)*.44);stroke-width:2.4}
-#sl0>i.av{background:var(--c);color:#fff;box-shadow:0 calc(var(--sps)*.06) calc(var(--sps)*.16) calc(var(--sps)*-.04) rgba(0,0,0,.22),inset 0 calc(var(--sps)*.03) 0 rgba(255,255,255,.22)}
-#sl0>i.used{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--c);box-shadow:none}
-#sl0>i.lk{background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);opacity:.32}
-#sl0>i:active{transform:scale(.94)}
-#ldots{display:none;justify-content:center;gap:6px;padding:10px 0 0;flex:none}
-body.supl #ldots{display:flex}
-#ldots i{cursor:pointer;transition:width .25s,background .25s;width:6px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 20%,transparent)}
-#ldots i.on{width:18px;background:color-mix(in srgb,var(--ink) 70%,transparent)}
-html body #z0>#ldots{position:absolute;left:0;right:0;top:calc(var(--ldy,100%) + 2px);margin:0!important}
 html body.supl #z0{position:relative}
 
 
@@ -2725,7 +2704,6 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
   <section class="zone" id="z1">
     <div class="msg" id="msg1"></div>
     <section class="lab" id="lab1"><div class="dice" id="d1"></div><div class="acts" id="a1"><button type="button">Pesca</button></div></section>
-    <div class="pbar2" id="pb1" role="group" aria-label="Super del Giocatore 2"></div>
     <div class="pnorm" id="pn1" role="group" aria-label="Menu di gioco"><i role="button" tabindex="0" data-a="home" aria-label="Home"></i><i role="button" tabindex="0" data-a="new" aria-label="Ricomincia"></i><i role="button" tabindex="0" data-a="set" aria-label="Opzioni"></i></div>
     <button class="ib" id="bRules" aria-label="Combinazioni possibili">?</button>
     <div id="chz" aria-live="polite"><div class="r1"><span class="lv"></span><span class="lf" aria-label="Vite"></span><span class="tm"></span></div><div class="r2"><div class="g"></div></div><div class="r3"><span class="mw"><span class="mt"></span><span class="mv" aria-hidden="true"></span></span><div class="tb"><i></i></div></div></div>
@@ -2736,8 +2714,8 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
 
   <section class="zone" id="z0">
     <div class="msg" id="msg0"></div>
-    <section class="lab" id="lab0"><div class="dice" id="d0"></div><div class="spg" id="sl0" role="group" aria-label="Le tue Super"><i role="button" tabindex="0"></i><i role="button" tabindex="0"></i><i role="button" tabindex="0"></i></div><div class="acts" id="a0"><button type="button">Pesca</button></div><div id="dyCal" aria-label="Calendario della serie"></div></section>
-    <div id="ldots" role="tablist" aria-label="Pagine del laboratorio"><i role="tab" aria-label="Dadi" class="on"></i><i role="tab" aria-label="Super"></i></div><div class="pbar2" id="pb0" role="group" aria-label="Le tue Super"></div>
+    <section class="lab" id="lab0"><div class="dice" id="d0"></div><div class="acts" id="a0"><button type="button">Pesca</button></div><div id="dyCal" aria-label="Calendario della serie"></div></section>
+    
     <div class="prow">
       <div class="card" id="c0"><span class="who"><i class="dot"></i><span class="nm"></span></span><span class="ul"></span><span class="ptw"><b class="pt">0</b><span class="of"></span></span><div class="bar"><i></i></div></div>
       <div id="chm"><span class="mv"></span><span class="mt"></span><button type="button" class="chr" id="chRetry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.400-5.700"/><path d="M3.500 4v4.500H8"/></svg>Riprova</button></div>
@@ -2959,16 +2937,17 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
       <ul>
         <li>Quando crei un secondario con una fusione, quel colore è <b>sbloccato</b>: da allora puoi anche pescarlo.</li>
         <li>In griglia ne basta uno sbloccato per usare tutti i secondari nelle combinazioni.</li>
-        <li>In <b>Strategica</b> e in <b>Versus</b> ogni secondario sbloccato ti dà una <b>Super</b>: una mossa speciale che si usa nel tuo turno, <b>in aggiunta</b> alla mossa normale. Dopo l’uso si scarica; si ricarica ogni volta che ricrei quel secondario, oppure con un <b>dado energia</b>.</li>
-        <li>Il <b>dado energia</b> è di vetro, con dentro un barlume che pulsa del colore della Super. È raro: compare in griglia dopo una combinazione, al massimo due volte a partita. Non può uscire dalla griglia, come il dado d’oro: si prende solo con una combinazione. Vale come un dado normale, ma chi lo chiude in una combinazione <b>ricarica la Super</b> di quel colore, se l’aveva già usata.</li>
-        <li>Le Super stanno <b>dietro il laboratorio</b>: scorri il laboratorio di lato (o tocca i puntini), scegli una Super e conferma con il pulsante a destra.</li>
+        <li>In <b>Strategica</b> e in <b>Versus</b> compare ogni tanto un <b>dado energia</b>: è di vetro, con dentro una luce. Vale come un dado normale.</li>
+        <li>Chi lo chiude in una combinazione usa <b>subito la Super</b> del suo colore, in più rispetto alla mossa. Poi il turno passa: una Super non si può tenere da parte.</li>
+        <li>Se la Super non ti serve, il pulsante a destra la <b>salta</b>. Se non si può usare, si salta da sola.</li>
+        <li>Il dado energia non può uscire dalla griglia, come il dado d’oro. Ce ne sono al massimo due insieme.</li>
       </ul>
       <ul class="rpw">
         <li><i class="gpw" data-pw="O" style="--c:#F58B3D"></i><span><b>Arancione · Mescola</b>Rilanci i numeri di una riga o colonna della griglia: i colori restano, il dado d’oro non cambia.</span></li>
         <li><i class="gpw" data-pw="G" style="--c:#1FBFA2"></i><span><b>Verde · Scambio</b>Scambi un tuo dado con uno del laboratorio avversario.</span></li>
         <li><i class="gpw" data-pw="V" style="--c:#9F7AEA"></i><span><b>Viola · Tinta</b>Cambi colore a <b>tutta una macchia</b>: tutti i dadi dello stesso colore attaccati tra loro, anche in catena, che siano due o sei. Un primario gira tra i primari, un secondario tra i secondari. Di lato o in verticale, non in diagonale. I numeri restano.</span></li>
       </ul>
-      <p class="rm">Per lo Scambio, dopo aver attivato la Super verde tocca un tuo dado e uno dell’avversario, poi conferma. Per la Tinta tocca un dado qualsiasi della macchia: si colora tutta. Ritoccala per far girare i colori. Non puoi dare un secondario a chi non l’ha ancora sbloccato.</p>
+      <p class="rm">Per la Mescola passa il dito su tre dadi in fila. Per lo Scambio tocca un tuo dado e uno dell’avversario. Per la Tinta tocca un dado qualsiasi della macchia: si colora tutta. Ritoccala per far girare i colori. Si conferma sempre con il pulsante a destra. Non puoi dare un secondario a chi non l’ha ancora sbloccato.</p>
     </section>
     <section class="rs"><div class="rh"><span class="rn">7</span><h3>Il dado d’oro</h3></div>
       <p>Solo in Strategica. Arriva da solo, in un punto a caso della griglia, quando si riempie dopo una combinazione: uno alla volta, al massimo due a partita.</p>
@@ -3014,7 +2993,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
     <div id="endSt"></div>
   </div>
   <footer>
-    <div class="efoot"><button class="big sec ehome" id="endHome" aria-label="Schermata iniziale"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-5.5H9v5.5H5.5A1.5 1.5 0 0 1 4 19z"/></svg></button>
+    <div class="efoot"><button class="big sec ehome" id="endHome" aria-label="Schermata iniziale"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round" d="M12 4.2 4.4 10.6V19a1.4 1.4 0 0 0 1.4 1.4h3.8V15h4.8v5.4h3.8a1.4 1.4 0 0 0 1.4-1.4v-8.4z"/></svg></button>
     <button class="big" id="endOk">Nuova partita</button></div>
     <button id="endCopy" hidden></button>
   </footer>
@@ -3100,8 +3079,8 @@ const MUS={on:false,g:null,t:[],step:0,th:'home',cur:'home',nt:0};
 MUS.on=true;try{const m=localStorage.getItem('complementary.music');if(m!==null)MUS.on=m==='1'}catch(e){}
 if(VOL.mus===0)MUS.on=false;
 if(!MUS.on)VOL.mus=0;
-function musRev(a){
-  const n=a.sampleRate*3.2, b=a.createBuffer(2,n,a.sampleRate);
+function musRev(a,l){
+  const n=Math.round(a.sampleRate*(l||3.2)), b=a.createBuffer(2,n,a.sampleRate);
   for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}
   const cv=a.createConvolver();cv.buffer=b;return cv;
 }
@@ -3182,6 +3161,27 @@ const MTH={
       if(sec==='C')for(let e=0;e<8;e++)musNoise(a,P,at(e),.03,e%2?.008:.012,4500);
     }
   }},
+  /* Zen: «Acqua ferma». Re dorico, senza battito: battute da 9,6 secondi, giro di 8 battute.
+     Un bordone di re che respira, accordi che si aprono e si chiudono uno dentro l'altro, una campana tibetana ogni due battute,
+     poche note di kalimba lontane e un soffio come di onda. Tutto in dissolvenza: nessun attacco secco tranne la kalimba, che è piano. */
+  zen:{len:9.6,lp:1900,wet:.6,rev:6,bar(a,t,k){
+    const P=MUS.pad,n=k%8,L=9.6;
+    const env=(tt,v,att,hold,rel)=>{const g=a.createGain();g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(v,tt+att);g.gain.setValueAtTime(v,tt+att+hold);g.gain.linearRampToValueAtTime(0,tt+att+hold+rel);g.connect(P);return g};
+    const osc=(f,tt,dur,g,type='sine',det=0)=>{const o=a.createOscillator();o.type=type;o.frequency.value=f;o.detune.value=det;o.connect(g);o.start(tt);o.stop(tt+dur+.1)};
+    /* bordone: re e la, si rinnova a ogni battuta prima che il precedente finisca */
+    {const g=env(t,.028,3.2,L-3.2,3.2);osc(mf(38),t,L+3.2,g);osc(mf(38),t,L+3.2,g,'sine',5);const h=env(t,.026,3.6,L-3.6,3.2);osc(mf(45),t,L+3.2,h);osc(mf(50),t,L+3.2,h,'triangle',-4)}
+    /* accordi larghi: re minore 9 · sol su re · la minore 7 · do 9 · re minore 9 · fa maggiore 7 · sol su re · la sospeso */
+    const C=[[57,60,64,65],[55,59,62,69],[57,60,64,67],[55,60,62,64],[57,60,64,65],[57,60,64,69],[55,59,62,67],[57,62,64,69]][n];
+    C.forEach((m,i)=>{const d=i*.55,g=env(t+d,.013,3.4,L-4.4,4);osc(mf(m),t+d,L+3.2,g,'triangle',-5);osc(mf(m),t+d,L+3.2,g,'sine',6)});
+    /* campana: parziali non armoniche a coppie appena stonate, che ondeggiano */
+    if(n%2===0){const f=mf(n===4?57:62);[[1,.05,9],[2.71,.018,6.5],[5.15,.006,3.6]].forEach(([r,v,d])=>[0,1].forEach(j=>{const g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v/2,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(P);osc(f*r+(j?.9:0),t,d,g)}))}
+    /* kalimba: pentatonica di re minore, frasi brevi con molto silenzio; l'ultima battuta di ogni quattro tace */
+    const M=[[[2.4,74],[3.6,77],[6,81]],[[1.8,79],[4.8,74]],[[2.4,72],[3.6,74],[7.2,69]],[],[[1.2,81],[2.4,84],[4.8,79]],[[3,77],[6,76]],[[1.8,74],[4.2,79],[5.4,77]],[]][n];
+    M.forEach(([d,m])=>{const tt=t+d+Math.random()*.08;[[1,.03,2.6],[2,.006,.9]].forEach(([r,v,l])=>{const g=a.createGain();g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(v,tt+.012);g.gain.exponentialRampToValueAtTime(.0001,tt+l);g.connect(P);osc(mf(m)*r,tt,l,g)})});
+    /* onda: rumore scuro che sale e scende */
+    {const b=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();b.buffer=noiseBuf(a);b.loop=true;fl.type='lowpass';fl.Q.value=.4;fl.frequency.setValueAtTime(180,t);fl.frequency.linearRampToValueAtTime(620,t+4.6);fl.frequency.linearRampToValueAtTime(180,t+L);
+      g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+4.6);g.gain.linearRampToValueAtTime(0,t+L);b.connect(fl);fl.connect(g);g.connect(P);b.start(t);b.stop(t+L)}
+  }},
   /* home: arpeggio pizzicato in fa maggiore, 100 bpm, basso morbido */
   home:{len:2.4,lp:2600,wet:.22,bar(a,t,k){
     const C=[[65,69,72,77],[60,64,67,72],[62,65,69,74],[58,62,65,70]][k%4], R=[41,36,38,34][k%4], b=.3;
@@ -3209,10 +3209,10 @@ function musStart(){
   const th=MTH[MUS.th]||MTH.game;MUS.cur=MUS.th in MTH?MUS.th:'game';
   const g=a.createGain();g.gain.value=0;g.connect(a.destination);MUS.lv=()=>.7*VOL.mus;
   const lp=a.createBiquadFilter();lp.type='lowpass';lp.frequency.value=th.lp;lp.Q.value=.3;
-  const rv=musRev(a), wet=a.createGain();wet.gain.value=th.wet;
+  const rv=musRev(a,th.rev), wet=a.createGain();wet.gain.value=th.wet;
   lp.connect(g);lp.connect(rv);rv.connect(wet);wet.connect(g);
   MUS.g=g;MUS.pad=lp;MUS.bell=lp;MUS.step=0;MUS.nt=a.currentTime+.15;
-  g.gain.linearRampToValueAtTime(.7*VOL.mus,a.currentTime+(MUS.cur==='game'?2:.8));
+  g.gain.linearRampToValueAtTime(.7*VOL.mus,a.currentTime+(MUS.cur==='zen'?4:MUS.cur==='game'?2:.8));
   musTick();MUS.t.push(setInterval(musTick,150));
 }
 function musStop(){
@@ -3221,6 +3221,8 @@ function musStop(){
   g.gain.cancelScheduledValues(a.currentTime);g.gain.setValueAtTime(g.gain.value,a.currentTime);g.gain.linearRampToValueAtTime(0,a.currentTime+.9);
   setTimeout(()=>{try{g.disconnect()}catch(e){}},1500);
 }
+/* musica della partita: in Zen la sua, altrimenti quella di sempre */
+const musGame=()=>musTheme(MODE==='cpu'&&((S&&!S.over&&S.diff)||DIFF)==='easy'?'zen':'game');
 /* cambio di tema con dissolvenza */
 function musTheme(th){
   if(MUS.th===th&&(!MUS.g||MUS.cur===th))return;
@@ -3350,14 +3352,14 @@ const vtd=t=>t;
 function newState(){
   const bagP=shuffle(PRIM.flatMap(c=>Array(10).fill(c)));
   const bagS=shuffle(SEC.flatMap(c=>Array(10).fill(c)));
-  const s={grid:[],lab:[[],[]],bagP,bagS,merged:false,unl:[{},{}],allU:[0,0],kby:[0,0],kc:0,pts:[0,0],turns:[0,0],cur:0,fused:false,swap:null,swapSel:{m:null,o:null},pow:[{},{}],swapPow:false,over:false,tn:0,ms:0,len:LEN,kept:[0,0],log:[],kev:[],sel:[],flash:new Set(),fresh:new Set(),last:[]};
+  const s={grid:[],lab:[[],[]],bagP,bagS,merged:false,unl:[{},{}],allU:[0,0],kby:[0,0],kc:0,pts:[0,0],turns:[0,0],cur:0,fused:false,swap:null,swapSel:{m:null,o:null},swapPow:false,over:false,tn:0,ms:0,len:LEN,kept:[0,0],log:[],kev:[],sel:[],flash:new Set(),fresh:new Set(),last:[]};
   for(let i=0;i<9;i++)s.grid.push({c:s.bagP.pop(),v:roll()});
   for(let p=0;p<2;p++)for(let k=0;k<3;k++)s.lab[p].push({c:s.bagP.pop(),v:roll()});
   return s;
 }
 function clone(s){
   return {...s,grid:s.grid.map(x=>x&&{...x}),lab:s.lab.map(l=>l.map(x=>x&&{...x})),bagP:s.bagP.slice(),bagS:s.bagS.slice(),
-    unl:s.unl.map(o=>({...o})),allU:s.allU.slice(),kby:s.kby.slice(),pts:s.pts.slice(),kept:(s.kept||[0,0]).slice(),pow:s.pow&&s.pow.map(o=>({...o})),turns:s.turns.slice(),log:[],kev:[],sel:[],flash:new Set(),fresh:new Set(),last:[]};
+    unl:s.unl.map(o=>({...o})),allU:s.allU.slice(),kby:s.kby.slice(),pts:s.pts.slice(),kept:(s.kept||[0,0]).slice(),turns:s.turns.slice(),log:[],kev:[],sel:[],flash:new Set(),fresh:new Set(),last:[]};
 }
 const hasU=(s,p)=>Object.keys(s.unl[p]).length>0;
 function drawCol(s){
@@ -3427,9 +3429,9 @@ function collect(s,p,fc,log){
     for(const d of dice)if(d.c!=='K'&&d.c!=='D')s.bagP.push(d.c);
     s.pts[p]+=c.v;
     log&&log(`${NAME(p)} ${V(p,'fa','fai')} ${c.v} punti: ${dice.map(dl).join(', ')}`,{k:'pts',p,v:c.v,dice:dice.map(d=>({c:d.c,v:d.v}))});
-    /* dado energia chiuso: ricarica la Super di quel colore a chi l'ha preso; enW serve al Re per dargli valore (metà se lo toglie soltanto) */
-    for(const d of dice)if(d.e){const P=s.pow&&s.pow[p],got=!!(P&&s.unl[p][d.c]&&P[d.c]);s.enW=(s.enW||[0,0]).slice();s.enW[p]+=got?1:.5;
-      if(got){delete P[d.c];log&&log(`${NAME(p)} ${V(p,'ricarica','ricarichi')} la Super ${POW[d.c].n} con un dado energia`,{k:'chg',p,c:d.c})}}
+    /* dado energia chiuso: chi l'ha preso usa subito la Super di quel colore (s.sq = Super da usare adesso); enW serve al Re per dargli valore */
+    for(const d of dice)if(d.e){s.sq=(s.sq||[]).concat(d.c);s.enW=(s.enW||[0,0]).slice();s.enW[p]++;
+      log&&log(`${NAME(p)} ${V(p,'prende','prendi')} un dado energia: Super ${POW[d.c].n}`,{k:'chg',p,c:d.c})}
     if(c.t!=='g')labRefill(s,p,log);
   }
   return holes;
@@ -3451,7 +3453,7 @@ function labRefill(s,p,log){
 const goldOn=()=>MODE==='cpu'&&(S.diff||DIFF)==='hard';
 /* le Super ci sono in Strategica e in Versus */
 const powOn=()=>MODE==='two'||(MODE==='cpu'&&((S&&S.diff)||DIFF)==='hard');
-const ENMAX=2,ENP=.3;
+const ENMAX=8,ENP=.8,ENGAP=4;
 function refill(s,holes,nosp){
   const placed=[];
   /* nelle lezioni i dadi nuovi non formano mai combinazioni da soli */
@@ -3459,17 +3461,18 @@ function refill(s,holes,nosp){
   for(const i of holes){const c=drawCol(s);if(c==null)continue;s.grid[i]={c,v:roll()};placed.push(i)}
   /* dado d'oro: al massimo due a partita, entra al posto di un dado nuovo quando la griglia si riempie.
      Fa da jolly, vale dieci volte la cifra, resta in griglia finché qualcuno non lo chiude in una combinazione. */
-  if(goldOn()&&!s.noD&&placed.length&&!s.grid.some(d=>d&&(d.c==='D'||d.e))){
+  if(goldOn()&&!s.noD&&placed.length&&!s.grid.some(d=>d&&d.c==='D')){
     if(!s.goldAt){/* due dadi d'oro a partita: il primo presto, il secondo a metà partita */let a=6+Math.floor(Math.random()*8);s.goldAt=[a];for(let k=1;k<2;k++){a+=24+Math.floor(Math.random()*12);s.goldAt.push(a)}}
     if(s.goldAt.length&&(s.tn|0)>=s.goldAt[0]){s.goldAt=s.goldAt.slice(1);const i=placed[rnd(placed.length)],old=s.grid[i];if(old&&old.c!=='K')s.bagP.push(old.c);s.grid[i]={c:'D',v:roll()};s.goldNew=i}
   }
 
-  /* dado energia: un secondario normale, fatto di vetro con un barlume dentro. Chi lo chiude in una combinazione ricarica la Super di quel colore.
-     Raro: al massimo ENMAX a partita, uno alla volta, mai insieme all'oro, e solo del colore di una Super già scarica (di uno dei due) */
-  if(powOn()&&placed.length&&(s.enN|0)<ENMAX&&(s.tn|0)>=(s.enAt|0)&&Math.random()<ENP&&!s.grid.some(d=>d&&(d.c==='D'||d.e))&&!s.lab.some(l=>l.some(d=>d&&d.e))){
-    const ks=SEC.filter(k=>s.bagP.includes(k)&&[0,1].some(q=>s.unl[q][k]&&s.pow&&s.pow[q]&&s.pow[q][k]));
-    if(ks.length){const c=ks[rnd(ks.length)],i=placed[rnd(placed.length)];s.bagP.splice(s.bagP.indexOf(c),1);s.bagP.push(s.grid[i].c);
-      s.grid[i]={c,v:roll(),e:1};s.enN=(s.enN|0)+1;s.enAt=(s.tn|0)+14;s.enNew=i}
+  /* dado energia: un secondario normale, fatto di vetro con un barlume dentro. Chi lo chiude in una combinazione usa subito la Super di quel colore.
+     Al massimo due insieme, di colore diverso; tra uno e l'altro passano almeno ENGAP turni, al massimo ENMAX a partita.
+     Così se ne prendono 5 o 6 per Strategica (simulazione Re contro Re), 3 o 4 in Versus */
+  if(powOn()&&placed.length&&(s.enN|0)<ENMAX&&(s.tn|0)>=(s.enAt|0)&&Math.random()<ENP&&s.grid.filter(d=>d&&d.e).length<2){
+    const ks=SEC.filter(k=>s.bagP.includes(k)&&!s.grid.some(d=>d&&d.e&&d.c===k)),fr=placed.filter(i=>s.grid[i].c!=='D');
+    if(ks.length&&fr.length){const c=ks[rnd(ks.length)],i=fr[rnd(fr.length)];s.bagP.splice(s.bagP.indexOf(c),1);s.bagP.push(s.grid[i].c);
+      s.grid[i]={c,v:roll(),e:1};s.enN=(s.enN|0)+1;s.enAt=(s.tn|0)+ENGAP;s.enNew=i}
   }
   let t=0;
   while(placed.length&&anyLineCombo(s)&&t++<200)for(const i of placed)s.grid[i].v=roll();
@@ -3546,13 +3549,13 @@ function legalMoves(s,p){
 function doSwap(s,p,m,o,log){
   const a=s.lab[p][m], b=s.lab[1-p][o];
   s.lab[p][m]=b;s.lab[1-p][o]=a;s.swap=null;s.swapSel={m:null,o:null};
-  const pw=!!s.swapPow;if(pw){(s.pow||(s.pow=[{},{}]))[p].G=1;s.swapPow=false}
+  const pw=!!s.swapPow;s.swapPow=false;
   log(`${NAME(p)} ${pw?V(p,'usa','usi')+' Scambio: ':''}${V(p,'scambia','scambi')} ${dl(a)} con ${OF(1-p,dl(b))}`,{k:'swap',p,pw,a:a&&{c:a.c,v:a.v},b:b&&{c:b.c,v:b.v}});
 }
 function skipSwap(s,p,log){
   if(s.swapPow){s.swapPow=false;s.swap=null;s.swapSel={m:null,o:null};return}
   s.swap=null;s.swapSel={m:null,o:null};log(`${NAME(p)} ${V(p,'rinuncia','rinunci')} allo scambio`,{k:'noswap',p})}
-/* ---------- poteri dei secondari: ogni colore sbloccato dà un potere da usare una volta, in aggiunta alla mossa ---------- */
+/* ---------- Super: una per colore secondario. Si usano nel momento in cui si chiude un dado energia, in aggiunta alla mossa ---------- */
 const LU={'chevron-right':'<path d="M9.5 5.5 16 12l-6.5 6.5"/>','user':'<circle cx="12" cy="8" r="4.2"/><path d="M4.5 20.5c.9-3.7 3.9-6 7.5-6s6.6 2.3 7.5 6"/>','book':'<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>','settings':'<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>','chevron-left':'<path d="m15 18-6-6 6-6"/>','arrow-down':'<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>','play':'<path d="M6 4.8v14.4a1 1 0 0 0 1.5.86l11.6-7.2a1 1 0 0 0 0-1.72L7.5 3.94A1 1 0 0 0 6 4.8z" fill="currentColor"/>','rotate':'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>','house':'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>','grid':'<rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/>','list':'<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>','menu':'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>','volume':'<path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/>','music':'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>','bot':'<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>','lock':'<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>','shuffle':'<path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-7.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/>','swap':'<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>','skip':'<path d="M5 4.5v15l10-7.5z"/><path d="M19 5v14"/>'};
 const lu=(n,cls)=>`<svg${cls?` class="${cls}"`:''} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LU[n]||''}</svg>`;
 const POW={
@@ -3568,7 +3571,6 @@ function powBg(k){const e=$('pwbg');if(!e)return;if(k){e.style.setProperty('--pw
 function powOff(){PWF=0;powBg(null)}
 /* lampo di colore per i poteri istantanei (rilancio, cambio di colore) */
 function powFlash(k,ms){const id=PWF=++PWN;powBg(k);setTimeout(()=>{if(id!==PWF)return;PWF=0;powBg(powCur(S))},ms)}
-const powHas=(s,p,k)=>powOn()&&!!(s.unl[p][k]&&!(s.pow&&s.pow[p][k]));
 /* scambio possibile: ognuno deve poter tenere il dado che riceve */
 /* si riceve solo un dado che si può tenere: un secondario non ancora sbloccato non passa */
 const powCanGet=(s,q,c)=>keepable(s,q,c,true);
@@ -3581,15 +3583,14 @@ function tintGroup(g,i){const c=g[i]&&g[i].c;if(!tintFam(c).length)return [];con
   for(const x of G)for(const [dr,dc] of [[0,1],[0,-1],[1,0],[-1,0]]){const a=oRow(x)+dr,b=oCol(x)+dc,j=a*3+b;if(a>=0&&a<3&&b>=0&&b<3&&!G.includes(j)&&g[j]&&g[j].c===c)G.push(j)}
   return G}
 function powApply(s,p,k,log,line){
-  if(!s.pow)s.pow=[{},{}];
   if(k==='O'){
     /* Mescola: rilancia i numeri di una riga o colonna; i colori restano, il dado d'oro e gli speciali non cambiano */
     const [lk,li]=line||['r',1], ix=lineIdx(lk,li);
-    s.pow[p].O=1;const mx=s.tg&&s.tg.mix?s.tg.mix.slice():null;if(s.tg)s.tg.mix=null;ix.forEach((i,k)=>{const d=s.grid[i];if(d&&d.c!=='D'){d.v=mx&&mx[k]?mx[k]:roll();s.fresh.add('g'+i)}});
+    const mx=s.tg&&s.tg.mix?s.tg.mix.slice():null;if(s.tg)s.tg.mix=null;ix.forEach((i,k)=>{const d=s.grid[i];if(d&&d.c!=='D'){d.v=mx&&mx[k]?mx[k]:roll();s.fresh.add('g'+i)}});
     log(`${NAME(p)} ${V(p,'usa','usi')} Mescola su ${lk==='r'?'riga':'colonna'} ${li+1}: ${ix.map(i=>s.grid[i]).filter(Boolean).map(dl).join(', ')}`,{k:'pow',p,c:'O',d:ix.map(i=>{const d=s.grid[i];return d&&{c:d.c,v:d.v}})});
   }else if(k==='V'){
     /* line = [dado, colore nuovo]; la sacca compensa, così i colori restano in equilibrio */
-    const [i,to]=line,from=s.grid[i].c,G=tintGroup(s.grid,i);s.pow[p].V=1;
+    const [i,to]=line,from=s.grid[i].c,G=tintGroup(s.grid,i);
     G.forEach(j=>{s.grid[j].c=to;s.fresh.add('g'+j);const b=s.bagP.indexOf(to);if(b>=0)s.bagP[b]=from});
     log(`${NAME(p)} ${V(p,'usa','usi')} Tinta: ${G.length} ${G.length===1?'dado':'dadi'} da ${COL[from].name.toLowerCase()} a ${COL[to].name.toLowerCase()}`,{k:'pow',p,c:'V',n:G.length,a:from,b:to});
   }else if(k==='G'){s.swap=p;s.swapPow=true;s.swapSel={m:null,o:null};s.sel=[]}
@@ -3631,8 +3632,6 @@ function applyMove(s,p,m,log){
       if(first){s.bagP.push(...s.bagS);s.bagS=[];s.merged=true;extra=` — sbloccato il ${COL[nc].name.toLowerCase()}: la sacca dei secondari si unisce all'altra`}
       else if(nw)extra=` — sbloccato il ${COL[nc].name.toLowerCase()}`;
       unl=nw?1:0;
-      /* ogni secondario creato ricarica il suo potere, se era già stato usato */
-      if(!nw&&s.pow&&s.pow[p]&&s.pow[p][nc]){delete s.pow[p][nc];extra+=` — Super ${POW[nc].n} ricaricata`;unl=2}
     }
     log(`${who} ${V(p,'fonde','fondi')} ${COL[x.c].name} + ${COL[y.c].name} ${x.v} = ${dl(nd)}${extra}`,{k:'fuse',p,a:{c:x.c,v:x.v},b:{c:y.c,v:y.v},r:{c:nd.c,v:nd.v},unl,kn:nc==='K'?s.kc:0});
   }else if(t==='draw'){
@@ -3714,7 +3713,7 @@ function evaluate(s,p){
   v+=25*s.kby[p]-10*s.kby[q];
   v+=2*s.lab[p].filter(Boolean).length;
   v-=7*threat(s,q);v+=2.5*threat(s,p);
-  if(s.enW)v+=14*(s.enW[p]-s.enW[q]);
+  if(s.enW)v+=18*(s.enW[p]-s.enW[q]);
   v-=9*(SEEN[sKey(s)]||0);
   return v;
 }
@@ -3770,7 +3769,7 @@ function evalGrid(s,p){
   v+=10*s.kby[p]-10*s.kby[q];
   v+=2*s.lab[p].filter(Boolean).length;
   v-=7*threat(s,q);v+=2.5*threat(s,p);
-  if(s.enW)v+=14*(s.enW[p]-s.enW[q]);
+  if(s.enW)v+=18*(s.enW[p]-s.enW[q]);
   v-=9*(SEEN[sKey(s)]||0);
   return v;
 }
@@ -3831,6 +3830,7 @@ function dieEl(d,key,extra){
 }
 function human(p){return MODE==='two'||p===0}
 const IC={
+  skip:'<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5v13l9.500-6.500z" fill="currentColor"/><path d="M19 5.500v13"/></svg>',
   fuse:'<svg class="bi" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 7.500h14L12 18.500z"/></svg>',
   no:'<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>',
   draw:'<svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 4.500v15M4.500 12h15"/></svg>',
@@ -3894,7 +3894,6 @@ function render(){try{ringTrack()}catch(e){}try{glowSoon()}catch(e){}
       else if(p===s.cur&&s.sel.includes(i)&&d)ex.push('sel');
       const e=dieEl(d,key,ex.join(' '));
       if(d)bindDrag(e,p,i);
-      if(d&&p!==s.cur&&s.swap==null&&s.oSel===i&&!s.over)e.classList.add('sel');
       host.appendChild(e);
     });
     /* un dado in mano non deve sparire sotto il dito: rimetto al suo posto l'elemento che sto trascinando */
@@ -3916,19 +3915,6 @@ function render(){try{ringTrack()}catch(e){}try{glowSoon()}catch(e){}
     {const pc=Math.min(100,s.pts[p]/TARGET*100);c.querySelector('.bar i').style.width=pc+'%';c.style.setProperty('--pc',Math.max(1,pc));c.classList.toggle('fin',s.pts[p]>=TARGET*.7)}
     c.setAttribute('aria-label',`${NAME(p)}: ${s.pts[p]} punti su ${TARGET}`);
     const ul=c.querySelector('.ul');ul.innerHTML='';
-    const pst=ul._st||{};
-    SEC.forEach(k=>{
-      const st=!s.unl[p][k]?'lk':(s.pow&&s.pow[p][k])?'used':'av';
-      const e=document.createElement('button');e.type='button';e.className='pwr '+st;e.style.setProperty('--c',COL[k].hex);e.innerHTML=POW[k].ic;
-      const can=st==='av'&&p===s.cur&&human(p)&&!BUSY&&!s.over&&s.swap==null&&MODE!=='chal';
-      if(can)e.classList.add('go');else e.tabIndex=-1;
-      if(pst[k]==='lk'&&st==='av')e.classList.add('new');
-      const lb=`${POW[k].n} (${COL[k].name.toLowerCase()}): ${st==='lk'?'da sbloccare con una fusione':st==='used'?'già usato':'disponibile'}`;
-      e.title=lb;e.setAttribute('aria-label',lb);
-      e.onclick=()=>usePow(p,k);
-      ul.appendChild(e);pst[k]=st;
-    });
-    ul._st=pst;
     {const kn=s.kby[p], b=document.createElement('span');b.className='kch'+(kn?' has':'');b.textContent=kn;
      if(kn>(ul._kn||0))b.classList.add('new');ul._kn=kn;
      const lb=`Grigi creati: ${kn}`;b.title=lb;b.setAttribute('aria-label',lb);ul.appendChild(b);}
@@ -3944,10 +3930,9 @@ function render(){try{ringTrack()}catch(e){}try{glowSoon()}catch(e){}
     if(s.over){lab='Partita finita';ic=''}
     else if(act&&s.swap!=null){
       const r=s.swapSel.m!=null&&s.swapSel.o!=null;
-      on=true;lab=r?'Scambia':(s.swapPow?'Annulla':'Salta lo scambio');ic=r?POW.G.ic.replace('<svg ','<svg class="bi" '):(s.swapPow?IC.no:'');
+      on=true;const h=s.swapSel.m!=null||s.swapSel.o!=null;lab=r?'Scambia':h?'Togli la scelta':'Salta Scambio';ic=r?POW.G.ic.replace('<svg ','<svg class="bi" '):h?IC.no:IC.skip;
     }
-    else if(act&&s.oPick&&s.oPick.p===p){on=true;const r=!!s.oPick.line;lab=!r?'Annulla '+POW[s.oPick.k].n:s.oPick.to?'Conferma: '+COL[s.oPick.to].name.toLowerCase():'Rilancia i tre dadi scelti';ic=r?POW[s.oPick.k].ic.replace('<svg ','<svg class="bi" '):IC.no}
-    else if(act&&ARM&&ARM.p===p){on=true;lab='Annulla la Super';ic=IC.no}
+    else if(act&&s.oPick&&s.oPick.p===p){on=true;const r=!!s.oPick.line;lab=!r?(s.oPick.sel.length?'Togli la scelta':'Salta '+POW[s.oPick.k].n):s.oPick.to?'Conferma: '+COL[s.oPick.to].name.toLowerCase():'Rilancia i tre dadi scelti';ic=r?POW[s.oPick.k].ic.replace('<svg ','<svg class="bi" '):s.oPick.sel.length?IC.no:IC.skip}
     else if(!act){lab=p===s.cur?'':('Turno di '+NAME(s.cur));ic=S.tg?'':'<span class="wt"><i></i><i></i><i></i></span>'}
     else if(n===2){
       const A=s.lab[p][s.sel[0]],B=s.lab[p][s.sel[1]];
@@ -3968,12 +3953,10 @@ function render(){try{ringTrack()}catch(e){}try{glowSoon()}catch(e){}
       /* pulsante quadrato nel laboratorio: solo icona, il nome resta per chi usa il lettore di schermo */
       let ico=ic, bg='';
       if(act&&s.oPick&&s.oPick.p===p&&s.oPick.line){bg=COL[s.oPick.to||'O'].hex}
+      else if(act&&s.swap===p&&s.swapSel.m!=null&&s.swapSel.o!=null)bg=COL.G.hex;
       else if(act&&n===2&&canFuse(s,p,s.sel[0],s.sel[1])){const fz=FUSE[fk(s.lab[p][s.sel[0]].c,s.lab[p][s.sel[1]].c)];bg=COL[fz].hex;ico=IC.fuse}
       else if(act&&n===2)ico=IC.no;
       else if(s.over)ico='';
-      /* pagina delle Super: il pulsante azione diventa «Attiva» */
-      if(LPG===1&&supOn()&&!s.over&&!(act&&(s.swap!=null||(s.oPick&&s.oPick.p===p)||(ARM&&ARM.p===p)))){const k=SUPSEL==null?null:SEC[SUPSEL];on=!!(act&&k&&powHas(s,p,k)&&s.swap==null);
-        ico=IC.fuse.replace('<svg class="bi" ','<svg class="bi" style="transform:rotate(180deg)" ');bg=on?COL[k].hex:'';lab=k?('Attiva '+POW[k].n):'Scegli una Super'}
       bt.style.setProperty('--fb',bg);bt.classList.toggle('fz',!!bg);bt.classList.toggle('pu',false);
       bt.disabled=!on;bt.innerHTML=ico;bt.setAttribute('aria-label',lab||'Attendi');bt.title=lab||'';
     }else{bt.disabled=!on;bt.classList.toggle('go',go);bt.innerHTML=ic+(lab?`<span>${lab}</span>`:'');}
@@ -4041,7 +4024,7 @@ function glowPaint(){
     const v=g.length?g.join(','):'linear-gradient(#0000,#0000)';if(T._glw!==v){T._glw=v;T.style.setProperty('--glw',v)}};
   const gr=$('grid');if(gr){const be=getComputedStyle(gr,'::before'),r=gr.getBoundingClientRect(),l=parseFloat(be.left)||0,t=parseFloat(be.top)||0;
     paint([...gr.children],gr,{left:r.left+l,top:r.top+t})}
-  paint([...document.querySelectorAll('#lab0:not(.lghost) #d0 .die,#lab0:not(.lghost) #sl0>i.av,#lab0:not(.lghost) #sl0>i.used')],$('lab0'));
+  paint([...document.querySelectorAll('#d0 .die')],$('lab0'));
   const d1=[...document.querySelectorAll('#d1 .die')];if(d1.length){const r1=d1[0].getBoundingClientRect();
     const cg=[...document.querySelectorAll('.cardG')].find(c=>{const q=c.getBoundingClientRect();return q.width&&r1.left>=q.left-2&&r1.right<=q.right+2&&r1.top>=q.top-2&&r1.bottom<=q.bottom+2});
     paint(d1,cg||$('lab1'))}
@@ -4201,56 +4184,58 @@ function winBurst(z){
 /* ===== IMPARA =====
    Lezioni: una situazione alla volta, con la sua griglia. Nessun turno del Re: si fa la mossa, si legge perché vale, si va avanti.
    Ogni passo: set = griglia | laboratorio | dadi del Re; m = mossa; t titolo, w spiegazione, a = una riga per gesto,
-   v = esempio con i dadi; ok = {t,w,v} dopo la mossa (senza v il conto dei punti si calcola da solo).
-   min / def = passo di strategia: vale qualunque mossa che raggiunge lo scopo. info = solo testo. */
+   v = schema (vedi tgDice); ok = {t,w,v} dopo la mossa (senza v il conto dei punti si calcola da solo).
+   Nei testi ogni frase sta su una riga sua (\n), possibilmente entro 42 caratteri.
+   cont = arrivando dal passo prima si continua con i dadi che ci sono già; il set serve quando ci si arriva con le frecce.
+   sup = Super da usare in questo passo. min / def = strategia: vale qualunque mossa che raggiunge lo scopo. info = solo testo. */
 const TL={
  L:[
-  {info:1,set:'Y4 B4 B6 B6 B1 B2 R6 Y6 Y4|R5 B5 B5',t:'Benvenuto in Nonet',w:'Metti in fila tre dadi che stanno bene insieme e fai punti. Ti mostro come, una mossa alla volta.',b:'Inizia'},
-  {m:['slide','c',2,'^'],t:'Il tris',w:'Tre dadi con lo stesso numero: un rosso, un giallo e un blu. Ti manca solo il blu 6.',v:'R6 Y6 B6',a:['Trascina la colonna a destra verso l’alto.'],
-   ok:{t:'Tris!',w:'Questo è un tris primario: rosso, giallo e blu. Ogni dado vale il suo numero.'}},
-  {set:'R1 R2 R6 Y4 Y5 Y3 Y1 B3 Y5|R6 B2 R4',m:['slide','r',1,'>'],t:'La scala',w:'Tre numeri di fila dello stesso colore. L’ordine conta: 3-4-5 o 5-4-3, non 4-5-3.',v:'Y3 Y4 Y5',a:['Trascina la riga centrale verso destra.'],
-   ok:{t:'Scala!',w:'Righe e colonne girano in cerchio: il dado che esce rientra dall’altra parte.'}},
-  {set:'R3 B6 B2 Y1 Y5 R5 R6 Y1 B2|B5 R6 B3',m:['ins',0,'r',1,'<'],t:'Il laboratorio',w:'I tre dadi in basso sono la tua scorta. Puoi spingerne uno nella griglia, da un bordo.',v:'Y5 R5 B5',a:['Trascina il blu 5 nella riga centrale, da destra.'],
-   ok:{t:'Preso!',w:'Il dado uscito dalla griglia è finito nel tuo laboratorio. E tre dadi giusti lì dentro fanno punti.'}},
-  {set:'B5 B4 Y1 Y6 R5 R4 R2 R2 B2|R2 Y5 B4',m:['roll',1],roll:2,t:'Rilancia',w:'Non ti serve un numero? Rilancia il dado: il colore resta, il numero cambia.',v:'Y5 → Y ?',a:['Tocca il giallo 5 nel laboratorio.','Ora tocca il pulsante a destra.'],
-   ok:{t:'Un 2, che fortuna',w:'Ora hai due 2 di colore diverso. Due dadi con lo stesso numero si possono fondere.',v:'R2 + Y2'}},
-  {m:['fuse',0,1,1],t:'Fondi due colori',w:'Come con le tempere: due colori primari con lo stesso numero ne creano uno nuovo.',v:'R2 + Y2 = O2',a:['Tocca il rosso 2.','Tocca anche il giallo 2.','Ora tocca il pulsante a destra.'],
-   ok:{t:'Ecco l’arancione',w:'È un secondario: vale il doppio. Gli altri due sono il verde e il viola.',v:'B Y = G · R B = V'}},
-  {m:['draw'],draw:'R1',t:'Pesca',w:'La fusione ha liberato un posto. Quando c’è un posto vuoto puoi pescare un dado nuovo.',a:['Tocca il + a destra.'],
-   ok:{t:'Laboratorio pieno',w:'Scorri, inserisci, rilancia, fondi, pesca: sono le cinque mosse. Se ne fa una per turno.'}},
-  {set:'G6 B3 Y3 V4 R4 O6 V6 Y4 R1|B5 B6 B2',u:1,m:['slide','r',1,'>'],t:'Tris di secondari',w:'Arancione, verde e viola con lo stesso numero. Ogni dado vale doppio.',v:'G6 O6 V6',a:['Trascina la riga centrale verso destra.'],
-   ok:{t:'Che colpo!',w:'I secondari valgono per te solo dopo averne creato almeno uno con una fusione.'}},
-  {set:'B4 V4 B6 B1 V3 Y3 O5 R2 R4|Y4 Y1 B1',u:1,m:['slide','c',2,'v'],t:'Tris cromatico',w:'Due primari e il colore che nasce da loro. Blu e rosso fanno il viola.',v:'B4 V4 R4',a:['Trascina la colonna a destra verso il basso.'],
-   ok:{t:'Terzo tipo di tris',w:'Primario, secondario, cromatico: ora li conosci tutti. Due secondari e un primario non valgono.'}},
-  {set:'O4 G3 G4 Y2 R3 R5 R3 B3 Y2|O4 B4 R1',u:1,m:['fuse',0,1,1],t:'Crea il grigio',w:'Un secondario con il primario che gli manca. Nell’arancione ci sono rosso e giallo: manca il blu.',v:'O4 + B4 = K4',a:['Tocca l’arancione 4.','Tocca anche il blu 4.','Ora tocca il pulsante a destra.'],
-   ok:{t:'Il grigio è un jolly',w:'Prende il posto di qualsiasi colore e vale tre volte il suo numero.',v:'O B · G R · V Y = K'}},
-  {m:['ins',1,'c',1,'v'],t:'Usa il jolly',w:'In alto ci sono arancione 4 e verde 4. Manca il viola: ci pensa il grigio.',v:'O4 K4 G4',a:['Trascina il grigio nella colonna centrale, dall’alto.'],
-   ok:{t:'Perfetto!',w:'Primario ×1, secondario ×2, grigio ×3: guarda il conto qui sotto.'}},
-  {info:1,t:'Ora sai giocare',w:'In partita tu e il Re fate una mossa a testa, sulla stessa griglia. Vince chi arriva prima a 100 punti.',v:'×1 R Y B ×2 O G V ×3 K',b:'Fine'}],
+  {info:1,set:'Y4 B4 B6 B6 B1 B2 R6 Y6 Y4|R5 B5 B5',t:'Benvenuto in Nonet',w:'Metti in fila tre dadi giusti e fai punti.\nTi mostro come, una mossa alla volta.',b:'Inizia'},
+  {cont:1,set:'Y4 B4 B6 B6 B1 B2 R6 Y6 Y4|R5 B5 B5',m:['slide','c',2,'^'],t:'Il tris',w:'Rosso, giallo e blu con lo stesso numero.\nTi manca solo il blu 6.',v:'R6 Y6 B6',a:['Trascina il blu 6 verso l’alto:\nrientra dal basso.'],
+   ok:{t:'Tris!',w:'È un tris primario: rosso, giallo e blu.\nOgni dado vale il suo numero.'}},
+  {set:'R1 R2 R6 Y4 Y5 Y3 Y1 B3 Y5|R6 B2 R4',m:['slide','r',1,'>'],t:'La scala',w:'Tre numeri di fila dello stesso colore.\nIn ordine: 3-4-5 oppure 5-4-3.',v:'Y3 Y4 Y5',a:['Trascina il giallo 3 verso destra:\nrientra da sinistra.'],
+   ok:{t:'Scala!',w:'Righe e colonne girano in cerchio:\nciò che esce rientra dall’altra parte.'}},
+  {set:'R3 B6 B2 Y1 Y5 R5 R6 Y1 B2|B5 R6 B3',m:['ins',0,'r',1,'<'],t:'Il laboratorio',w:'I tre dadi in basso sono la tua scorta.\nPuoi spingerne uno in griglia, da un bordo.',v:'Y5 R5 B5',a:['Trascina il blu 5 nella riga centrale,\nda destra.'],
+   ok:{t:'Preso!',w:'Il dado uscito è ora nel tuo laboratorio.\nAnche lì tre dadi giusti fanno punti.'}},
+  {set:'B5 B4 Y1 Y6 R5 R4 R2 R2 B2|R2 Y5 B4',m:['roll',1],roll:2,t:'Rilancia',w:'Se un numero non ti serve, rilancialo.\nIl colore resta, il numero cambia.',v:'Y5 → Y?',a:['Tocca il giallo 5 nel laboratorio.','Ora tocca il pulsante a destra.'],
+   ok:{t:'Un 2, che fortuna',w:'Rosso 2 e giallo 2: due primari diversi.\nCon lo stesso numero si possono fondere.',v:'R2:primario + Y2:primario'}},
+  {cont:1,set:'B5 B4 Y1 Y6 R5 R4 R2 R2 B2|R2 Y2 B4',m:['fuse',0,1,1],t:'Fondi due primari',w:'Due colori ne creano uno nuovo.\nIl numero resta lo stesso.',v:'R2:primario + Y2:primario = O2:secondario',a:['Tocca il rosso 2.','Tocca anche il giallo 2.','Ora tocca il pulsante a destra.'],
+   ok:{t:'Ecco l’arancione',w:'È un secondario: nasce da due primari.\nI secondari sono tre e valgono doppio.',v:'R+Y=O B+Y=G R+B=V'}},
+  {cont:1,set:'B5 B4 Y1 Y6 R5 R4 R2 R2 B2|O2 B4 -',m:['draw'],draw:'R1',t:'Pesca',w:'La fusione ha liberato un posto.\nPuoi pescare un dado nuovo.',a:['Tocca il + a destra.'],
+   ok:{t:'Laboratorio pieno',w:'Scorri, inserisci, rilancia, fondi, pesca.\nSono le cinque mosse: una per turno.'}},
+  {set:'G6 B3 Y3 V4 R4 O6 V6 Y4 R1|B5 B6 B2',u:1,m:['slide','r',1,'>'],t:'Tris di secondari',w:'Arancione, verde e viola, stesso numero.\nOgni dado vale doppio.',v:'G6 O6 V6',a:['Trascina l’arancione 6 verso destra:\nrientra da sinistra.'],
+   ok:{t:'Che colpo!',w:'I secondari si sbloccano con una fusione.\nFinché non ne crei uno, non danno punti.'}},
+  {set:'B4 V4 B6 B1 V3 Y3 O5 R2 R4|Y4 Y1 B1',u:1,m:['slide','c',2,'v'],t:'Tris cromatico',w:'Due primari e il colore che formano.\nBlu e rosso fanno il viola: stesso numero.',v:'B4:primario V4:secondario R4:primario',a:['Trascina il rosso 4 verso il basso:\nrientra dall’alto.'],
+   ok:{t:'Il terzo tipo di tris',w:'Il secondario deve nascere da quei due.\nBlu, rosso e verde, per esempio, non vale.'}},
+  {set:'O4 G3 G4 Y2 R3 R5 R3 B3 Y2|O4 B4 R1',u:1,m:['fuse',0,1,1],t:'Crea il grigio',w:'Un secondario e il primario che gli manca.\nL’arancione ha rosso e giallo: serve il blu.',v:'O4 + B4 = K4',a:['Tocca l’arancione 4.','Tocca anche il blu 4.','Ora tocca il pulsante a destra.'],
+   ok:{t:'Il grigio è un jolly',w:'Prende il posto di qualsiasi colore.\nVale tre volte il suo numero.',v:'O+B=K G+R=K V+Y=K'}},
+  {cont:1,set:'O4 G3 G4 Y2 R3 R5 R3 B3 Y2|- K4 R1',u:1,m:['ins',1,'c',1,'v'],t:'Usa il jolly',w:'In alto ci sono arancione 4 e verde 4.\nIl grigio prende il posto del viola.',v:'O4 K4:jolly G4',a:['Trascina il grigio dall’alto\nnella colonna centrale.'],
+   ok:{t:'Perfetto!',w:'Il grigio vale tre volte il suo numero.\nI secondari due volte, i primari una.'}},
+  {info:1,set:'Y4 B4 B6 B6 B1 B2 R6 Y6 Y4|R5 B5 B5',cont:1,t:'Ora sai giocare',w:'Tu e il Re fate una mossa a testa.\nVince chi arriva prima a 100 punti.',v:'R,Y,B:×1 O,G,V:×2 K:×3',b:'Fine'}],
  E:[
-  {info:1,set:'B4 V3 Y2 Y4 R2 G2 V6 V4 V5|Y1 R4 R1',u:1,t:'Pensa come il Re',w:'Quattro situazioni da partita vera. Prova a trovare la mossa da solo; se ti serve, te la mostro.',b:'Inizia'},
-  {min:30,m:['slide','r',2,'<'],t:'Non la prima, la migliore',w:'Qui puoi fare 12 punti. Ma c’è una scala che ne vale 30: cercala tra i secondari.',
-   ok:{t:'30 invece di 12',w:'Prima di muovere, conta. I secondari valgono doppio: cercali per primi.'}},
-  {set:'Y5 Y6 B5 R6 Y2 B6 B3 R5 R2|Y3 R2 Y5',min:33,m:['slide','c',1,'v'],t:'Due in un colpo solo',w:'Una colonna che scorre cambia tutte e tre le righe. Trova la mossa che chiude due tris insieme.',
-   ok:{t:'Doppietta!',w:'Quando muovi una colonna guarda le righe, e quando muovi una riga guarda le colonne.'}},
-  {set:'R5 Y1 B2 Y4 B6 Y4 R3 Y2 B4|Y5 R4 Y3',min:24,m:['ins',1,'r',1,'>'],t:'Guarda cosa esce',w:'Nel laboratorio hai giallo 5 e giallo 3. Inserisci il rosso 4 e fai uscire il dado che ti manca.',
-   ok:{t:'Griglia e laboratorio',w:'Il dado che esce prende il posto di quello inserito: così hai chiuso due scale insieme.'}},
-  {set:'B1 R5 R1 B5 R2 R5 Y5 R2 Y6|B4 R4 Y1|Y5 Y3 Y2',def:14,king:1,m:['slide','c',1,'^'],t:'Ferma il Re',w:'Al Re mancano 14 punti. Con la prima riga verso sinistra chiude un tris di 5 e vince. Rovinagli il piano.',
-   ok:{t:'Salvo!',w:'A volte la mossa giusta non fa punti: toglie quelli dell’avversario.'}},
-  {info:1,t:'Hai occhio',w:'Conta prima di muovere, cerca le doppie, guarda cosa esce e controlla cosa lasci al Re.',b:'Fine'}],
+  {info:1,set:'B4 V3 Y2 Y4 R2 G2 V6 V4 V5|Y1 R4 R1',u:1,t:'Pensa come il Re',w:'Quattro situazioni da partita vera.\nTrova la mossa: se serve, te la mostro.',b:'Inizia'},
+  {cont:1,set:'B4 V3 Y2 Y4 R2 G2 V6 V4 V5|Y1 R4 R1',u:1,min:30,m:['slide','r',2,'<'],t:'Non la prima, la migliore',w:'Qui puoi fare 12 punti, ma c’è di meglio.\nCerca una scala di secondari da 30.',
+   ok:{t:'30 invece di 12',w:'Prima di muovere, conta.\nI secondari valgono doppio: cercali prima.'}},
+  {set:'Y5 Y6 B5 R6 Y2 B6 B3 R5 R2|Y3 R2 Y5',min:33,m:['slide','c',1,'v'],t:'Due in un colpo solo',w:'Una colonna che scorre cambia tre righe.\nTrova la mossa che chiude due tris.',
+   ok:{t:'Doppietta!',w:'Se muovi una colonna, guarda le righe.\nSe muovi una riga, guarda le colonne.'}},
+  {set:'R5 Y1 B2 Y4 B6 Y4 R3 Y2 B4|Y5 R4 Y3',min:24,m:['ins',1,'r',1,'>'],t:'Guarda cosa esce',w:'In laboratorio hai giallo 5 e giallo 3.\nInserisci il rosso 4 e fai uscire il 4 giallo.',
+   ok:{t:'Griglia e laboratorio',w:'Chi esce prende il posto di chi entra.\nCosì hai chiuso due scale insieme.'}},
+  {set:'B1 R5 R1 B5 R2 R5 Y5 R2 Y6|B4 R4 Y1|Y5 Y3 Y2',def:14,king:1,m:['slide','c',1,'^'],t:'Ferma il Re',w:'Al Re mancano 14 punti per vincere.\nCon la prima riga verso sinistra li fa.',
+   ok:{t:'Salvo!',w:'A volte la mossa giusta non fa punti:\ntoglie quelli dell’avversario.'}},
+  {info:1,cont:1,set:'B1 R2 R1 B5 R2 R5 Y5 R5 Y6|B4 R4 Y1',t:'Hai occhio',w:'Conta, cerca le doppie, guarda cosa esce.\nE controlla cosa lasci al Re.',b:'Fine'}],
  S:[
-  {info:1,set:'O3 G5 V1 B1 R1 Y4 B6 R5 Y6|R6 B1 Y3',u:3,t:'Le Super e l’oro',w:'Ci sono in Strategica. Ogni secondario che crei ti carica una Super: si usa in più, senza perdere la mossa.',b:'Inizia'},
-  {m:['pow','O',['r',0]],mix:[4,4,4],t:'Super arancione: Mescola',w:'Rilancia i numeri di una fila, i colori restano. Qui i colori sono già quelli di un tris.',v:'O3 G5 V1',a:['Le Super stanno dietro i tuoi dadi: tocca i puntini.','Tocca la Super arancione.','Attivala con il pulsante a destra.','Passa il dito sulla prima riga.','Conferma con il pulsante a destra.'],
-   ok:{t:'Tutti e tre 4!',w:'Usala sulle file che hanno già i colori giusti. In partita i numeri escono a caso.',v:'O4 G4 V4 4×2 + 4×2 + 4×2 = 24'}},
-  {set:'D5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 B1 Y3|O5 B4 R1',u:3,king:1,m:['pow','G',1,0],t:'Super verde: Scambio',w:'Prendi un dado al Re e gliene dai uno tuo. Ti serve il suo arancione 5.',a:['Tocca i puntini sotto i tuoi dadi.','Tocca la Super verde.','Attivala con il pulsante a destra.','Tocca il tuo blu 1.','Tocca l’arancione del Re, qui sopra.','Conferma con il pulsante a destra.'],
-   ok:{t:'Affare fatto',w:'Puoi scambiare solo colori che l’altro ha già sbloccato. E ora guarda la prima riga.',v:'O5 D5 V5'}},
-  {m:['ins',1,'r',0,'>'],t:'Il dado d’oro',w:'Fa da jolly tra i secondari e vale dieci volte il suo numero. In una partita ne escono al massimo due.',v:'O5 D5 V5',a:['Trascina l’arancione nella prima riga, da sinistra.'],
-   ok:{t:'70 punti!',w:'L’oro resta in griglia finché qualcuno lo chiude in una combinazione. Arrivaci prima del Re.'}},
-  {set:'B5 R5 B5 Y3 Y4 B5 Y1 B2 B3|R6 B1 Y3',u:3,m:['pow','V',2,'Y'],t:'Super viola: Tinta',w:'Cambia colore a tutta la macchia: tutti i dadi uguali attaccati tra loro. Qui sono quattro blu.',v:'B B B B → Y Y Y Y',a:['Tocca i puntini sotto i tuoi dadi.','Tocca la Super viola.','Attivala con il pulsante a destra.','Tocca un dado della macchia blu a destra.','Toccala ancora: i colori girano. Fermati sul giallo.','Conferma con il pulsante a destra.'],
-   ok:{t:'Quattro dadi, tre file!',w:'Il blu in alto a sinistra è rimasto blu: non toccava la macchia. Funziona anche con i secondari, che girano tra loro.',v:'15 + 12 + 6 = 33'}},
-  {set:'O5e G5 B2 Y1 B4 R1 R3 Y6 V5|R6 B1 Y3',u:3,pw:'O',m:['slide','c',2,'v'],t:'Il dado energia',w:'Mescola è scarica. Chiudi il dado di vetro e ricarichi la Super del suo colore.',v:'O5e G5 V5',a:['Trascina la colonna a destra verso il basso.'],
-   ok:{t:'Mescola è di nuovo pronta',w:'Vale i suoi punti normali, più la ricarica. Se lo chiude il Re, la ricarica è sua.'}},
-  {info:1,t:'Sei pronto',w:'Una Super usata si ricarica così: rifai il suo colore, o chiudi il suo dado energia.',v:'R Y = O · B Y = G · R B = V',b:'Fine'}]};
+  {info:1,set:'O5e G5 B2 Y1 B4 R1 R3 Y6 V5|R6 B1 Y3',u:3,t:'Super e oro',w:'In Strategica ci sono due dadi speciali.\nSi prendono con una combinazione.',b:'Inizia'},
+  {cont:1,set:'O5e G5 B2 Y1 B4 R1 R3 Y6 V5|R6 B1 Y3',u:3,m:['slide','c',2,'v'],t:'Il dado energia',w:'È di vetro, con una luce dentro.\nChi lo chiude usa subito una Super.',v:'O5e G5 V5',a:['Trascina il viola 5 verso il basso:\nrientra dall’alto.'],
+   ok:{t:'Energia presa',w:'I punti sono tuoi, e in più hai una Super.\nQuale, lo dice il colore del dado.',v:'pO pG pV'}},
+  {set:'O3 G5 V1 B1 R1 Y4 B6 R5 Y6|R6 B1 Y3',u:3,sup:'O',m:['pow','O',['r',0]],mix:[4,4,4],t:'Arancione: Mescola',w:'Rilancia i numeri di una fila.\nQui i colori sono già quelli di un tris.',v:'O3 G5 V1',a:['Passa il dito sulla prima riga.','Conferma con il pulsante a destra.'],
+   ok:{t:'Tutti e tre 4!',w:'Usala dove i colori sono già giusti.\nIn partita i numeri escono a caso.',v:'O4:4×2_=_8 + G4:4×2_=_8 + V4:4×2_=_8 = #24'}},
+  {set:'B5 R5 B5 Y3 Y4 B5 Y1 B2 B3|R6 B1 Y3',u:3,sup:'V',m:['pow','V',2,'Y'],t:'Viola: Tinta',w:'Cambia colore a tutta una macchia:\ni dadi blu che si toccano, qui quattro.',v:'B,B,B,B → Y,Y,Y,Y',a:['Tocca un dado della macchia blu a destra.','Toccala ancora: i colori girano.\nFermati sul giallo.','Conferma con il pulsante a destra.'],
+   ok:{t:'Tre file in un colpo',w:'Il blu in alto a sinistra è rimasto blu:\nnon toccava la macchia.',v:'B5,R5,Y5:15 + Y3,Y4,Y5:12 + Y1,Y2,Y3:6 = #33'}},
+  {set:'D5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 B1 Y3|O5 B4 R1',u:3,king:1,sup:'G',m:['pow','G',1,0],t:'Verde: Scambio',w:'Dai un dado al Re e ne prendi uno suo.\nTi serve il suo arancione 5.',a:['Tocca il tuo blu 1.','Tocca l’arancione del Re, qui sopra.','Conferma con il pulsante a destra.'],
+   ok:{t:'Affare fatto',w:'Vale solo con colori già sbloccati.\nE ora guarda la prima riga.',v:'O5 D5 V5'}},
+  {cont:1,set:'D5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 O5 Y3',u:3,m:['ins',1,'r',0,'>'],t:'Il dado d’oro',w:'Fa da jolly tra i secondari.\nVale dieci volte il suo numero.',v:'O5 D5:jolly V5',a:['Trascina l’arancione nella prima riga,\nda sinistra.'],
+   ok:{t:'70 punti!',w:'Resta in griglia finché qualcuno lo chiude.\nIn una partita ne escono al massimo due.'}},
+  {info:1,cont:1,set:'O5e G5 B2 Y1 B4 R1 R3 Y6 V5|R6 B1 Y3',u:3,t:'Tutto qui',w:'Chiudi un dado energia e usi la sua Super.\nSe lo chiude il Re, la usa il Re.',v:'pO pG pV',b:'Fine'}]};
 const TLN={L:'Lezione base',E:'Strategie',S:'Super e oro'};
 const TG=()=>{const k=S&&S.tg?S.tg.k:'L';return {kind:k,steps:TL[k]}};
 const tgSt=()=>TL[S.tg.k][S.tg.i];
@@ -4264,20 +4249,21 @@ function tgPhase(){
   if(m[0]==='roll')return S.sel.length===1&&S.sel[0]===m[1]?1:0;
   if(m[0]==='fuse')return Math.min(2,S.sel.length);
   if(m[0]!=='pow')return 0;
-  const k=m[1];
-  if(S.oPick)return k==='O'?(S.oPick.line?4:3):!S.oPick.line||!tintGroup(S.grid,m[2]).includes(S.oPick.line[0])?3:tgPick(S.oPick.line)?5:4;
-  if(k==='G'&&S.swap===0){const q=S.swapSel||{};return q.m==null?3:q.o==null?4:5}
-  return LPG!==1?0:SUPSEL!==SEC.indexOf(k)?1:2;
+  if(m[1]==='O')return S.oPick&&!S.oPick.line?0:1;
+  if(m[1]==='G'){const q=S.swapSel||{};return q.m==null?0:q.o==null?1:2}
+  return !S.oPick?2:!S.oPick.line||!tintGroup(S.grid,m[2]).includes(S.oPick.line[0])?0:tgPick(S.oPick.line)?2:1;
 }
-const tgCode=x=>x?{c:x[0],v:+x[1],...(x[2]==='e'?{e:1}:{})}:null;
-const tPow=k=>{const e=$('sl0').children[SEC.indexOf(k)];return e?tC(e.getBoundingClientRect()):[0,0]};
-const tDots=()=>tC($('ldots').children[1].getBoundingClientRect());
+const tgCode=x=>x&&x!=='-'?{c:x[0],v:+x[1],...(x[2]==='e'?{e:1}:{})}:null;
 const tOpp=i=>{const e=document.querySelectorAll('#tgl .tgv .die')[i];return e?tC(e.getBoundingClientRect()):[0,0]};
+/* scorrimento: il dado da cui parte la mano è quello che serve alla combinazione, meglio se è quello che fa il giro */
+function tgUse(m){const [,k,i,d]=m,L=lineIdx(k,i),n=L.length,f=fwd(d),c=clone(S);applyMove(c,0,m,()=>{});
+  const in3=new Set(findCombos(c,0).picks.filter(x=>x.t==='g').flatMap(x=>x.l)),to=j=>L[(j+(f?1:n-1))%n],ord=f?[n-1,n-2,0]:[0,1,n-1];
+  const j=ord.find(j=>in3.has(to(j)));return L[j==null?(f?0:n-1):j]}
 function tgHint(m){const C=i=>()=>tCell(i),E=(i,sd)=>()=>tEdge(i,sd);
   if(m[0]==='pow'){const k=m[1],ph=tgPhase();
-    if(ph===3&&k==='O'){const [lk,li]=m[2],ix=lk==='r'?[li*3,li*3+2]:[li,li+6];return {t:'drag',a:C(ix[0]),b:C(ix[1])}}
-    return {t:'taps',pts:[ph===0?tDots:ph===1?()=>tPow(k):k==='V'&&(ph===3||ph===4)?C(m[2]):ph===3?()=>tLab(m[2]):ph===4&&k==='G'?()=>tOpp(m[3]):tAct]}}
-  if(m[0]==='slide'){const [,k,i,d]=m;if(k==='r'){const a=i*3+(d==='>'?0:1),b=i*3+(d==='>'?1:0);return {t:'drag',a:C(a),b:C(b)}}const a=i+(d==='v'?0:3),b=i+(d==='v'?3:0);return {t:'drag',a:C(a),b:C(b)}}
+    if(k==='O'&&!ph){const [lk,li]=m[2],ix=lk==='r'?[li*3,li*3+2]:[li,li+6];return {t:'drag',a:C(ix[0]),b:C(ix[1])}}
+    return {t:'taps',pts:[k==='V'&&ph<2?C(m[2]):k==='G'&&!ph?()=>tLab(m[2]):k==='G'&&ph===1?()=>tOpp(m[3]):tAct]}}
+  if(m[0]==='slide'){const [,k,,d]=m,u=tgUse(m);return {t:'drag',a:C(u),b:()=>{const g=$('grid').children,st=.7*(g[1].getBoundingClientRect().left-g[0].getBoundingClientRect().left)*(fwd(d)?1:-1),[x,y]=tCell(u);return k==='r'?[x+st,y]:[x,y+st]}}}
   if(m[0]==='ins'){const [,sl,k,i,d]=m;const e=k==='r'?E(i*3+(d==='>'?0:2),d==='>'?'l':'r'):E(i+(d==='v'?0:6),d==='v'?'t':'b');return {t:'drag',a:()=>tLab(sl),b:e}}
   if(m[0]==='roll')return {t:'taps',pts:[tgPhase()?tAct:()=>tLab(m[1])]};
   if(m[0]==='fuse'){const left=[m[1],m[2]].filter(i=>!S.sel.includes(i));return {t:'taps',pts:[left.length?()=>tLab(left[0]):tAct]}}
@@ -4285,24 +4271,41 @@ function tgHint(m){const C=i=>()=>tCell(i),E=(i,sd)=>()=>tEdge(i,sd);
 function tgCard(){
   let c=$('tgl');if(c)return c;
   c=document.createElement('div');c.id='tgl';c.setAttribute('role','region');c.setAttribute('aria-label','Impara');
-  c.innerHTML=`<div class="tgh"><span class="tgd" role="img"></span><button type="button" class="tgX">Esci</button></div>
+  const ch=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
+  c.innerHTML=`<div class="tgh"><button type="button" class="tgN" data-d="-1" aria-label="Passo precedente">${ch('M14.6 5.4 8 12l6.6 6.600')}</button><span class="tgd" role="img"></span><button type="button" class="tgN" data-d="1" aria-label="Passo successivo">${ch('M9.4 5.4 16 12l-6.600 6.600')}</button><button type="button" class="tgX">Esci</button></div>
     <div class="tgb" aria-live="polite"><b class="tgt"></b><p class="tgw"></p></div>
     <div class="tgv"></div>
     <div class="tgf"><p class="tga" aria-live="polite"></p><button type="button" class="tgGo"></button></div>`;
   document.body.appendChild(c);
   c.querySelector('.tgX').onclick=()=>{SFX.click();if(S&&S.im)imExit();else tgSkip()};
+  c.querySelectorAll('.tgN').forEach(b=>b.onclick=()=>{if(S&&S.tg){SFX.click();tgStep(+b.dataset.d)}});
   c.querySelector('.tgGo').onclick=()=>{if(!S)return;SFX.click();if(S.im)return imBtn();if(!S.tg)return;if(S.tg.won||tgSt().info)tgNext();else{S.tg.shown=true;tgSlot(tgSay(tgSt().m));tgHandSoon(100)}};
   return c}
 /* dado solo da guardare: stesso disegno, ma non è un pulsante */
 const tgDie=d=>dieEl(d,'tv').outerHTML.replace(/^<button/,'<span').replace(/button>$/,'span>');
-/* testo con i dadi: «R6» diventa un dado piccolo, «R» una macchia di colore, il resto resta testo */
-function tgDice(v){return (v||'').split(' ').filter(Boolean).map(x=>/^[RYBOGVKD]\de?$/.test(x)?tgDie(tgCode(x)):/^[RYBOGVKD]$/.test(x)?`<i class="tgc" style="background:${COL[x].hex}" role="img" aria-label="${COL[x].name}"></i>`:`<span>${x}</span>`).join('')}
-/* il conto dei punti di una presa, dado per dado */
+/* schemi della scheda, un pezzo per spazio:
+   R6 dado · R6:testo dado con didascalia (_ = spazio) · Y? numero ancora da scoprire · R+Y=O ricetta di un colore
+   R,Y,B:×1 gruppo di colori · B5,R5,Y5:15 combinazione con i suoi punti · pO Super · #36 totale · il resto è testo */
+function tgDice(v){
+  const sq=x=>`<i class="tgc" style="background:${COL[x].hex}" role="img" aria-label="${COL[x].name}"></i>`,col=(h,t,c='')=>`<span class="tgs ${c}"><span>${h}</span>${t?`<small>${t.replace(/_/g,' ')}</small>`:''}</span>`;
+  const T=(v||'').split(' ').filter(Boolean);
+  return T.map(x=>{let q;
+    if(q=/^([RYBOGVKD]\de?)(?::(.+))?$/.exec(x))return col(tgDie(tgCode(q[1])),q[2],q[2]?'cp'+(q[2].length<3?' d1':/^[a-z]/.test(q[2])?' nm':''):'');
+    if(q=/^([RYBOGVKD])\?$/.exec(x))return col(`<i class="tgq" style="background:${COL[q[1]].hex}">?</i>`);
+    if(q=/^([RYBOGVKD])\+([RYBOGVKD])=([RYBOGVKD])$/.exec(x))return col(sq(q[1])+'<em>+</em>'+sq(q[2])+'<em>=</em>'+sq(q[3]),q[3]==='K'?'':COL[q[3]].name.toLowerCase(),'rc');
+    if(q=/^((?:[RYBOGVKD]\de?,)+[RYBOGVKD]\d)(?::(.+))?$/.exec(x))return col(q[1].split(',').map(d=>tgDie(tgCode(d))).join(''),q[2],'gr');
+    if(q=/^([RYBOGVKD](?:,[RYBOGVKD])*)(?::(.+))?$/.exec(x))return col(q[1].split(',').map(sq).join(''),q[2],'sq');
+    if(q=/^p([OGV])$/.exec(x))return col(`<i class="gpw" style="--c:${COL[q[1]].hex}">${POW[q[1]].ic}</i>`,POW[q[1]].n,'pw');
+    if(q=/^#(\d+)$/.exec(x))return `<b class="tgn">${q[1]}</b>`;
+    return `<em>${x}</em>`}).join('')}
+/* il conto dei punti di una presa: dado per dado se è una sola, altrimenti una combinazione per volta */
 function tgCalc(m){const c=clone(S);applyMove(c,0,m,()=>{});const f=findCombos(c,0);if(!f.pts)return '';
-  const D=f.picks.map(k=>k.t==='g'?k.l.map(i=>c.grid[i]):c.lab[0].slice()),one=d=>d.v+(MUL[d.c]>1?'×'+MUL[d.c]:'');
-  return D.length===1?D[0].map(d=>d.c+d.v).join(' ')+' '+D[0].map(one).join(' + ')+' = '+f.pts:D.map(q=>q.map(d=>d.c+d.v).join(' ')).join(' + ')+' = '+f.pts}
+  const D=f.picks.map(k=>k.t==='g'?k.l.map(i=>c.grid[i]):(labComb(c.lab[0],true)||c.lab[0]).slice());
+  return (D.length===1?D[0].map(d=>`${d.c}${d.v}:${MUL[d.c]>1?`${d.v}×${MUL[d.c]}_=_${dpts(d)}`:d.v}`):D.map((q,i)=>q.map(d=>d.c+d.v).join(',')+':'+f.picks[i].v)).join(' + ')+' = #'+f.pts}
 /* le tre zone della scheda: testo, dadi, e in fondo l'istruzione oppure il pulsante (sempre nello stesso posto) */
-function tgText(t,w,anim){const c=$('tgl');c.querySelector('.tgt').textContent=t;c.querySelector('.tgw').textContent=w;
+/* una frase per riga: si va a capo dopo ogni punto */
+function tgFill(e,w){e.innerHTML='';w.replace(/([.!?]) +/g,'$1\n').split('\n').forEach(x=>{const r=document.createElement('span');r.textContent=x;e.appendChild(r)})}
+function tgText(t,w,anim){const c=$('tgl');c.querySelector('.tgt').textContent=t;tgFill(c.querySelector('.tgw'),w);
   if(anim)c.querySelector('.tgb').animate([{opacity:0,transform:'translateX(10px)'},{opacity:1,transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.25,1)'})}
 function tgVis(html){const v=$('tgl').querySelector('.tgv');if(v._h!==html){v._h=html;v.innerHTML=html}}
 function tgSlot(a,b,quiet){const c=$('tgl'),x=c.querySelector('.tga'),g=c.querySelector('.tgGo');
@@ -4311,12 +4314,12 @@ function tgSlot(a,b,quiet){const c=$('tgl'),x=c.querySelector('.tga'),g=c.queryS
 /* altezza unica per tutta la lezione: quella del testo più lungo a questa larghezza. Così griglia e laboratorio non si muovono mai */
 let TGHT=0;
 /* risposte a una mossa che non risolve la situazione */
-const TGNO=[(n,m)=>`Questa mossa vale ${n} punti. Ce n’è una da ${m||n}: riprova con calma.`,(n,m)=>`Così non fai punti. Ne cerchi una da ${m||n}: riprova con calma.`,n=>`Così il Re può ancora fare ${n} punti e vincere. Cambia una fila che gli serve.`];
-function tgMeasure(w){const c=tgCard(),b=c.querySelector('.tgb'),q=['.tgt','.tgw'].map(s=>c.querySelector(s)),old=q.map(e=>e.textContent);
+const TGNO=[(n,m)=>`Questa mossa vale ${n} punti.\nCe n’è una da ${m||n}: riprova.`,(n,m)=>`Così non fai punti.\nNe cerchi una da ${m||n}: riprova.`,n=>`Il Re può ancora fare ${n} punti e vincere.\nCambia una fila che gli serve.`];
+function tgMeasure(w){const c=tgCard(),b=c.querySelector('.tgb'),q=['.tgt','.tgw'].map(s=>c.querySelector(s)),old=q[0].textContent,ow=q[1].innerHTML;
   c.style.width=Math.round(w)+'px';c.style.height='auto';b.style.minHeight='0';let H=0;
-  const put=(t,s)=>{q[0].textContent=t;q[1].textContent=s;H=Math.max(H,b.offsetHeight)};
+  const put=(t,s)=>{q[0].textContent=t;tgFill(q[1],s);H=Math.max(H,b.offsetHeight)};
   if(S.im)IMS.forEach(x=>put(x[0],x[1]));else TG().steps.forEach(s=>{put(s.t,s.w);if(s.ok)put(s.ok.t,s.ok.w);if(s.min||s.def)TGNO.forEach(x=>put(s.t,x(36)))});
-  q.forEach((e,i)=>e.textContent=old[i]);
+  q[0].textContent=old;q[1].innerHTML=ow;
   b.style.minHeight=H+'px';TGHT=c.offsetHeight;return TGHT}
 /* la scheda sta sopra la griglia, larga quanto lei: la posizione la decide centerGame */
 function tgPlace(top,left,w){const c=$('tgl');if(!c)return;c.style.top=Math.round(top)+'px';c.style.left=Math.round(left)+'px';c.style.width=Math.round(w)+'px';c.style.height=TGHT+'px'}
@@ -4349,7 +4352,8 @@ function tgSkip(){const k=S.tg.k,play=S.tg.play,hub=S.tg.hub;
   GEN++;BUSY=false;S.tg=null;S.over=true;tgClose();tutExit(play,hub)}
 function tgClose(){document.body.classList.remove('tutg');const c=$('tgl');if(c)c.hidden=true;tutHandStop();clearTimeout(TGH)}
 let TGH=0;
-function tgDots(n,i,won){const d=$('tgl').querySelector('.tgd');d.innerHTML=Array.from({length:n},(_,k)=>`<i class="${k<i||(k===i&&won)?'ok':k===i?'on':''}"></i>`).join('');d.setAttribute('aria-label',`Passo ${i+1} di ${n}`)}
+function tgDots(n,i,won){const d=$('tgl').querySelector('.tgd');d.innerHTML=Array.from({length:n},(_,k)=>`<i class="${k<i||(k===i&&won)?'ok':k===i?'on':''}"></i>`).join('');d.setAttribute('aria-label',`Passo ${i+1} di ${n}`);
+  $('tgl').querySelectorAll('.tgN').forEach(b=>{b.hidden=false;b.disabled=b.dataset.d<0?!i&&!won:i>=n-1})}
 function tgShow(){
   const c=tgCard();c.hidden=false;const st=tgSt();
   tutHandStop();clearTimeout(TGH);S.tg.won=false;S.tg.shown=false;S.tg.ph=tgPhase();
@@ -4370,17 +4374,24 @@ function tgSync(){
 function tgWin(){const st=tgSt();S.tg.won=true;BUSY=true;tutHandStop();clearTimeout(TGH);
   tgDots(TG().steps.length,S.tg.i,true);tgText(st.ok.t,st.ok.w,true);tgSlot('','Avanti');tgSync();render();try{SFX.ok()}catch(e){}}
 function tgSet(st){if(!st.set)return false;const [g,l,r]=st.set.split('|').map(x=>x.split(' ').map(tgCode)),u=st.u===3?{O:1,G:1,V:1}:st.u?{O:1}:{};
-  S.grid=g;S.lab=[l,r||[null,null,null]];S.unl=[{...u},{...u}];S.pow=[st.pw?{[st.pw]:1}:{},{}];S.merged=!!st.u;S.swap=null;S.oPick=null;S.sel=[];S.last=[];S.cur=0;S.pts=st.def?[84,86]:[0,0];LPG=0;SUPSEL=null;return true}
-function tgNext(){const n=S.tg.i+1;if(n>=TG().steps.length)return tgEnd();
-  S.tg.i=n;S.tg.calc='';S.tg.won=false;S.tg.shown=false;S.tg.ph=0;powBg(null);LPG=0;SUPSEL=null;S.fresh=new Set();
-  if(tgSet(tgSt()))S.grid.forEach((_,i)=>S.fresh.add('g'+i));
-  BUSY=!!tgSt().info;render();tgShow()}
+  S.grid=g;S.lab=[l,r||[null,null,null]];S.unl=[{...u},{...u}];S.merged=!!st.u;S.swap=null;S.swapPow=false;S.swapSel={m:null,o:null};S.oPick=null;S.sq=[];S.sup=st.sup?{p:0,k:st.sup}:null;S.over=false;S.sel=[];S.last=[];S.cur=0;S.pts=st.def?[84,86]:[0,0];
+  if(st.sup==='G')powApply(S,0,'G',()=>{});else if(st.sup)S.oPick={p:0,k:st.sup,sel:[],line:null};return true}
+/* passo n; keep = si arriva giocando, e se il passo continua il precedente i dadi restano quelli */
+function tgOpen(n,keep){
+  GEN++;S.tg.i=n;S.tg.calc='';S.tg.won=false;S.tg.shown=false;S.tg.ph=0;powBg(null);S.fresh=new Set();S.flash=new Set();S.hide=null;
+  const st=tgSt();if(!(keep&&st.cont)){tgSet(st);S.grid.forEach((_,i)=>S.fresh.add('g'+i))}
+  BUSY=!!st.info;render();tgShow()}
+function tgNext(){const n=S.tg.i+1;if(n>=TG().steps.length)return tgEnd();tgOpen(n,true)}
+/* frecce: indietro torna alla mossa appena fatta o al passo prima, avanti salta il passo. Mentre i dadi si muovono non fanno nulla */
+function tgStep(d){const st=tgSt(),won=S.tg.won;if(BUSY&&!won&&!st.info)return;if(DR)dragAbort();if(SD)slideAbort();
+  if(d>0&&won)return tgNext();
+  const n=S.tg.i+(d<0&&won?0:d);if(n>=0&&n<TG().steps.length)tgOpen(n)}
 /* quando la mano deve comparire */
 function tgHandSoon(ms){clearTimeout(TGH);TGH=setTimeout(()=>{if(!S||BUSY||S.cur!==0||S.over)return;
   if(S.tg&&!S.tg.won&&!tgSt().info&&(tgSt().a||S.tg.shown)){tutHandStop();tutHand(tgHint(tgSt().m))}
   else if(S.im&&S.im.shown&&S.im.plan){tutHandStop();tutHand(imHint(S.im.plan.m))}},ms)}
 function imOpen(hard){
-  runStop();GEN++;BUSY=false;HOLD=false;CH=null;MODE='cpu';ARM=null;LPG=0;SUPSEL=null;TQ.length=0;
+  runStop();GEN++;BUSY=false;HOLD=false;CH=null;MODE='cpu';TQ.length=0;
   applyLen('full');S=newState();S.diff=hard?'hard':'easy';S.noD=true;S.cur=0;S.log=[];PREV.pts=[0,0];PREV.kc=0}
 function imStage(show){
   document.body.classList.add('tutg');TGHT=0;
@@ -4390,10 +4401,7 @@ function imStage(show){
   dealIn(false).then(()=>{if(S&&(S.im?S.im.intro:S.tg&&tgSt().info))BUSY=true})}
 function startTutGame(kind,play,hub){const k=TL[kind]?kind:'L';
   imOpen(k==='S');TARGET=99999;S.tgt=TARGET;S.tg={k,i:0,calc:'',play:!!play,hub:!!hub};tgSet(tgSt());imStage(tgShow)}
-/* Super nella lezione: solo quella del passo, sulla riga o sui dadi del copione */
-function tgPowOk(k){if(!S||!S.tg)return true;const m=tgSt().m;if(m&&m[0]==='pow'&&m[1]===k)return true;
-  SUPSEL=null;tgNudge();render();return false}
-function tgAfterPow(){if(!S||!S.tg||S.tg.won)return;if(tgSt().m[0]!=='pow')return;LPG=0;SUPSEL=null;tgWin()}
+function tgAfterPow(){if(!S||!S.tg||S.tg.won)return;if(tgSt().m[0]!=='pow')return;tgWin()}
 /* la mossa del giocatore deve essere quella che il passo insegna; nelle strategie basta che raggiunga lo scopo */
 function tgCheck(m){const st=tgSt(),e=st.m;if(!e)return null;const mv=m[0]==='slide'||m[0]==='ins';
   if(st.min)return mv&&tgGain(S,0,m)>=st.min?m:null;
@@ -4404,7 +4412,7 @@ function tgEnd(){
   const k=S.tg.k,play=S.tg.play;tgClose();tgMark(k);
   try{if(k!=='E')localStorage.setItem(k==='S'?TKD:TUTK,'1')}catch(e){}
   GEN++;S.over=true;S.tg=null;SFX.win();try{winBurst(39)}catch(e){}
-  ask('Lezione completata',k==='S'?'Conosci le Super e il dado d’oro: sei pronto per la Strategica.':k==='E'?'Ora prova queste idee in una partita guidata: se ti blocchi, ti suggerisco la mossa.':'Conosci tutte le mosse e tutte le combinazioni. Il passo dopo è scegliere quella giusta.',play?'Gioca la Strategica':'Continua',()=>{if(play)setDiff('hard');tutExit(play,!play)});
+  ask('Lezione completata',k==='S'?'Ora conosci le Super e il dado d’oro. Il passo dopo è una Strategica.':k==='E'?'Ora prova queste idee in una partita guidata: se ti blocchi, ti suggerisco la mossa.':'Conosci tutte le mosse e tutte le combinazioni. Il passo dopo è scegliere quella giusta.',play?'Gioca la Strategica':'Continua',()=>{if(play)setDiff('hard');tutExit(play,!play)});
   ASKNO=()=>tutExit(false);$('askNo').textContent='Home';
 }
 /* ---------- partita guidata: una partita vera contro un Re gentile, con i suoi dadi sempre in vista.
@@ -4412,10 +4420,10 @@ function tgEnd(){
 const IMK='nonet.impara',IMP=['L','E','G','S'];
 function imRead(){try{return JSON.parse(localStorage.getItem(IMK)||'{}')||{}}catch(e){return {}}}
 /* testi più lunghi che possono comparire: servono solo a fissare l'altezza della scheda */
-const IMS=[['Una partita con me accanto','Arriva a 100 punti prima del Re. A ogni turno ti dico cosa cercare; se vuoi, ti mostro la mossa.'],['Questa fila non vale ancora','Contiene dadi secondari: valgono per te solo dopo averne creato uno con una fusione.'],['Due combinazioni in una mossa','Valgono 36 punti. Si fa inserendo un dado del laboratorio: guarda anche come si spostano gli altri.'],['Il Re è vicino a un tris','La prossima mossa può dargli 36 punti. Cambiare una fila che gli serve vale quanto segnare.'],['Buona, ma c’era di più','C’erano 36 punti con una scala secondaria. Se il Re non la tocca, la ritrovi al prossimo turno.']];
+const IMS=[['Una partita con me accanto','Arriva a 100 punti prima del Re. A ogni turno ti dico cosa cercare.'],['Questa fila non vale ancora','Contiene secondari non ancora sbloccati. Prima creane uno con una fusione.'],['Due combinazioni in una mossa','Valgono 36 punti. Si fa inserendo un dado del laboratorio.'],['Il Re è vicino a un tris','La prossima mossa può dargli 36 punti. Cambia una fila che gli serve.'],['Mossa del Re','Inserisce l’arancione 4 nella colonna a sinistra e chiude un tris di secondari.']];
 function startGuided(){imOpen(false);TARGET=100;S.tgt=100;S.im={intro:true,plan:null,shown:false,n:0,good:0};
   imStage(()=>{const c=tgCard();c.hidden=false;c.querySelector('.tgX').textContent='Esci';imHead();tgText(IMS[0][0],IMS[0][1],true);tgSlot('','Inizia');imSync()})}
-function imHead(){const d=$('tgl').querySelector('.tgd');d.innerHTML='<b>Partita guidata</b>';d.setAttribute('aria-label','Partita guidata')}
+function imHead(){const d=$('tgl').querySelector('.tgd');d.innerHTML='<b>Partita guidata</b>';$('tgl').querySelectorAll('.tgN').forEach(b=>b.hidden=true);d.setAttribute('aria-label','Partita guidata')}
 function imSync(){const c=$('tgl');if(!c||!S||!S.im)return;
   const side=(p,n)=>`<span class="tgp${S.cur===p&&!S.im.intro?' on':''}"><small>${n}</small><b>${S.pts[p]}</b></span>`;
   tgVis(side(0,'Tu')+side(1,'Re')+`<span class="tgr" role="group" aria-label="Dadi del Re">${S.lab[1].map((d,i)=>d?tgDie(d):'<i class="tge"></i>').join('')}</span>`)}
@@ -4429,13 +4437,13 @@ function imPlan(){let b=null;const add=m=>{const v=imVal(m);if(!b||v>b.v)b={m,v}
   if(!b){const f=all.filter(m=>{if(m[0]!=='fuse')return false;const c=FUSE[fk(S.lab[0][m[1]].c,S.lab[0][m[2]].c)];return c==='K'||!S.unl[0][c]});f.forEach(add)}
   if(!b)add(cpuChoose(S,0)||['slide','r',0,'>']);
   const m=b.m,pts=imPts(0,m),L=S.lab[0];b.pts=pts;let kb=0;for(const x of legalMoves(S,1))kb=Math.max(kb,imPts(1,x));
-  if(pts){const n=imName(0,m);b.t=n==='due combinazioni insieme'?'Due combinazioni in una mossa':`C’è ${n}`;b.w=(n==='due combinazioni insieme'?`Valgono ${pts} punti. `:`Vale ${pts} punti. `)+(m[0]==='ins'?'Si fa inserendo un dado del laboratorio: guarda anche come si spostano gli altri.':'Basta far scorrere una riga o una colonna: guarda anche le file che incrocia.')}
-  else if(m[0]==='fuse'){const c=FUSE[fk(L[m[1]].c,L[m[2]].c)];b.t=c==='K'?'Puoi creare un grigio':'Puoi creare un colore';b.w=c==='K'?'Due dadi del laboratorio danno il jolly: vale il triplo e va bene con ogni colore.':hasU(S,0)?'Due dadi del laboratorio hanno lo stesso numero. Il secondario che nasce vale doppio.':'Due dadi hanno lo stesso numero. Da qui in poi valgono per te anche i secondari in griglia.'}
-  else if(m[0]==='draw'){b.t='Hai un posto libero';b.w='Un dado in più nel laboratorio ti dà più scelta al prossimo turno.'}
-  else if(m[0]==='roll'){b.t='Un numero da cambiare';b.w='Adesso non c’è molto da chiudere. Un numero diverso nel laboratorio può aprirti una fusione.'}
-  else if(kb>=12){b.t='Attento al Re';b.w=`La prossima mossa può dargli ${kb} punti. Cambiare una fila che gli serve vale quanto segnare.`}
+  if(pts){const n=imName(0,m);b.t=n==='due combinazioni insieme'?'Due combinazioni in una mossa':`C’è ${n}`;b.w=(n==='due combinazioni insieme'?`Valgono ${pts} punti. `:`Vale ${pts} punti. `)+(m[0]==='ins'?'Si fa inserendo un dado del laboratorio.':'Basta far scorrere una riga o una colonna.')}
+  else if(m[0]==='fuse'){const c=FUSE[fk(L[m[1]].c,L[m[2]].c)];b.t=c==='K'?'Puoi creare un grigio':'Puoi creare un colore';b.w=c==='K'?'Due dadi del laboratorio danno il jolly. Vale il triplo, con ogni colore.':hasU(S,0)?'Due tuoi dadi hanno lo stesso numero. Il secondario che nasce vale doppio.':'Due tuoi dadi hanno lo stesso numero. Fondili e sblocchi i secondari.'}
+  else if(m[0]==='draw'){b.t='Hai un posto libero';b.w='Un dado in più ti dà più scelta dopo.'}
+  else if(m[0]==='roll'){b.t='Un numero da cambiare';b.w='Adesso non c’è molto da chiudere. Un altro numero può aprirti una fusione.'}
+  else if(kb>=12){b.t='Attento al Re';b.w=`La prossima mossa può dargli ${kb} punti. Cambia una fila che gli serve.`}
   else{const c=clone(S);applyMove(c,0,m,()=>{});let n=0;for(const x of legalMoves(c,0))if(x[0]==='slide'||x[0]==='ins')n=Math.max(n,tgGain(c,0,x));
-    b.t='Prepara la prossima';b.w=n?`Niente punti subito, ma una mossa ti lascia pronta una combinazione da ${n}.`:'Qui non ci sono punti sicuri. Avvicina dadi dello stesso numero o dello stesso colore.'}
+    b.t='Prepara la prossima';b.w=n?`Niente punti subito. Così prepari una combinazione da ${n}.`:'Qui non ci sono punti sicuri. Avvicina dadi di numero o colore uguale.'}
   return b}
 function imTurn(){if(!S||!S.im||S.over||S.cur!==0)return;S.im.plan=imPlan();S.im.shown=false;tgText(S.im.plan.t,S.im.plan.w,true);tgSlot('','Mostrami la mossa',true);imSync()}
 function imBtn(){if(S.im.intro){S.im.intro=false;BUSY=false;render();imTurn();return}
@@ -4456,13 +4464,15 @@ function imEnd(){const w=S.pts[0]>=S.pts[1],p=S.pts.slice(),n=S.im.n,g=S.im.good
   if(w){SFX.win();try{winBurst(39)}catch(e){}}
   ask(w?'Hai vinto!':'Vince il Re, stavolta',`${p[0]} a ${p[1]}. ${g?`Da solo hai trovato la mossa migliore ${g} ${g===1?'volta':'volte'} su ${n}.`:'La prossima volta prova qualche mossa senza suggerimenti.'}`+(w?' Sei pronto per una partita Zen.':' Rigioca quando vuoi: ogni volta ne vedrai di più.'),'Continua',()=>tutExit(false,true));
   ASKNO=()=>tutExit(false);$('askNo').textContent='Home'}
+/* icone piene, le stesse delle Impostazioni */
+const FI={grid:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2.4" y="2.4" width="5.6" height="5.6" rx="1.6"/><rect x="9.2" y="2.4" width="5.6" height="5.6" rx="1.6"/><rect x="16" y="2.4" width="5.6" height="5.6" rx="1.6"/><rect x="2.4" y="9.2" width="5.6" height="5.6" rx="1.6"/><rect x="9.2" y="9.2" width="5.6" height="5.6" rx="1.6"/><rect x="16" y="9.2" width="5.6" height="5.6" rx="1.6"/><rect x="2.4" y="16" width="5.6" height="5.6" rx="1.6"/><rect x="9.2" y="16" width="5.6" height="5.6" rx="1.6"/><rect x="16" y="16" width="5.6" height="5.6" rx="1.6"/></svg>',bulb:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a6.8 6.8 0 0 0-4.1 12.2c.6.5 1 1.2 1.1 2h6c.1-.8.5-1.5 1.1-2A6.8 6.8 0 0 0 12 2.5zM9.2 18.2h5.6v1.1a2.2 2.2 0 0 1-2.2 2.2h-1.2a2.2 2.2 0 0 1-2.2-2.2z"/></svg>',book:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5.5A3 3 0 0 1 7 2.5h11.3c.9 0 1.7.8 1.7 1.7v13.1c0 .5-.3.9-.7 1.1-.4.3-.6.7-.6 1.1s.2.9.6 1.1c.6.4.4 1.4-.4 1.4H7a3 3 0 0 1-3-3zM7 18.2a1.1 1.1 0 0 0 0 2.2h9.6a3 3 0 0 1 0-2.2z"/></svg>'};
 /* pagina Impara: il percorso in quattro tappe e i testi da consultare */
 function openImpara(){const o=imRead(),nx=IMP.find(k=>!o[k]);
-  const R={L:['Lezione base','Mosse, combinazioni e punti'],E:['Strategie','Quattro casi da risolvere'],G:['Partita guidata','Contro il Re, con i consigli'],S:['Super e oro','Per giocare la Strategica']},H=['#1FBFA2','#4C8DF6','#F58B3D','#9F7AEA'];
+  const R={L:['Lezione base','Mosse e combinazioni'],E:['Strategie','Quattro casi da risolvere'],G:['Partita guidata','Contro il Re, con i consigli'],S:['Super e oro','Per giocare la Strategica']},H=['#1FBFA2','#4C8DF6','#F58B3D','#9F7AEA'];
   const ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const row=(at,tile,t,s,on,col)=>`<button type="button" class="p2-row" ${at}><span class="p2-tile" style="--tc:${col}">${tile}</span><span class="p2-t"><b>${t}</b><small>${s}</small></span>${on?'<span class="im-nx">Inizia</span>':lu('chevron-right','im-ch')}</button>`;
   $('imBody').innerHTML=`<p class="im-in">Un passo alla volta, senza tempo e senza coppe in gioco.</p><h4 class="p2-sh">Il percorso</h4><section class="p2-gl p2-list">${IMP.map((k,i)=>row(`data-l="${k}"`,o[k]?ck:i+1,R[k][0],o[k]?'Fatto · puoi rifarlo quando vuoi':R[k][1],k===nx,H[i])).join('')}</section>
-    <h4 class="p2-sh">Da tenere a portata di mano</h4><section class="p2-gl p2-list">${row('data-o="combo"',lu('book'),'Combinazioni','Tutti i tris e le scale, con i punti',0,'#F25C5C')}${row('data-o="tipsov"',lu('book'),'Consigli','Trucchi per ogni parte del gioco',0,'#F7C948')}${row('data-o="rules"',lu('book'),'Regolamento','Le regole complete',0,'#8E8E93')}</section>`;
+    <h4 class="p2-sh">Da tenere a portata di mano</h4><section class="p2-gl p2-list">${row('data-o="combo"',FI.grid,'Combinazioni','Tutti i tris e le scale, con i punti',0,'#F25C5C')}${row('data-o="tipsov"',FI.bulb,'Consigli','Trucchi per ogni parte del gioco',0,'#F7C948')}${row('data-o="rules"',FI.book,'Regolamento','Le regole complete',0,'#8E8E93')}</section>`;
   $('imBody').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{SFX.click();const k=b.dataset.l;if(k==='G')startGuided();else startTutGame(k,false,true)});
   $('imBody').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{SFX.click();if(b.dataset.o==='tipsov')renderTips();openOv(b.dataset.o)});
   $('impov').style.setProperty('--lc',KM.hImp.c);p2top('imBody');pgOpen('impov','home')}
@@ -4844,7 +4854,7 @@ function crBody(text,ev){
     case 'swap':return `<span>Scambio</span>${crDie(ev.a)}<span class="cr-op">⇄</span>${crDie(ev.b)}`;
     case 'noswap':return `<span>Nessuno scambio</span>`;
     case 'pow':return ev.b?`<span>Tinta</span>${crDot(ev.a)}<span class="cr-op">→</span>${crDot(ev.b)}`:`<span>${ev.c==='O'?'Mescola':POW[ev.c].n}</span>`;
-    case 'chg':return `<span>Super ricaricata: ${POW[ev.c].n}</span>`;
+    case 'chg':return `<span>Dado energia: ${POW[ev.c].n}</span>`;
     case 'arr':return `<span>Combinazione nel laboratorio</span>`;
     case 'skip':return `<span>Turno saltato</span>`;
     case 'tout':return `<span>Tempo scaduto</span>`;
@@ -4953,6 +4963,7 @@ async function finishTurn(p){
   const gen=GEN;
   await settle(p);
   if(gen!==GEN)return;
+  if(await supNext(p)||gen!==GEN)return;
   /* fila completa che per chi ha mosso non vale ancora (secondari o oro senza aver sbloccato): lo dice la telecronaca */
   try{if(!S.tg&&human(p)&&!hasU(S,p)){const l=LINES.find(l=>{const d=l.map(i=>S.grid[i]);return combo(d,true)>0&&combo(d,false)===0});
     if(l){const d=l.map(i=>S.grid[i]),k=d.map(x=>x.c+x.v).join()+'|'+p;if(CRON.nu!==k){CRON.nu=k;
@@ -4970,7 +4981,7 @@ async function finishTurn(p){
   /* Versus: a ogni cambio turno un avviso breve, girato verso chi deve muovere */
   if(MODE==='two'&&!S.over){const t=`Tocca ${PP('a',NAME(nx))}`;TQ.push({h:`<span><b>${t}</b></span>`,rot:VFLIP&&nx===1});if(!TQON)toastNext()}
   if(S.enNew!=null){const el=$('grid').children[GV(S.enNew)],d=S.grid[S.enNew];S.enNew=null;if(el&&d&&d.e){try{SFX.ok()}catch(e){}el.animate([{transform:'scale(1)'},{transform:'scale(1.12)',offset:.4},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,.9,.25,1.2)'});
-    TQ.push({h:`<i class="gpw" style="--c:${COL[d.c].hex}">${POW[d.c].ic}</i><span><small>Nuovo in griglia</small><b>Dado energia: ricarica ${POW[d.c].n}</b></span>`,rot:VFLIP&&nx===1});if(!TQON)toastNext()}}
+    TQ.push({h:`<i class="gpw" style="--c:${COL[d.c].hex}">${POW[d.c].ic}</i><span><small>Nuovo in griglia</small><b>Dado energia: chiudilo e usi ${POW[d.c].n}</b></span>`,rot:VFLIP&&nx===1});if(!TQON)toastNext()}}
   if(S.goldNew!=null){const el=$('grid').children[S.goldNew];S.goldNew=null;try{SFX.ok()}catch(e){}if(el)el.animate([{transform:'scale(1)'},{transform:'scale(1.12)',offset:.4},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,.9,.25,1.2)'})}
   if(gen!==GEN)return;
   if(!human(S.cur)){cpuTurn();return}
@@ -4979,7 +4990,7 @@ async function finishTurn(p){
   {const q=S.cur, L=S.lab[q];
    if(labComb(L,hasU(S,q))){
      BUSY=true;S.last=[];logTo(`${NAME(q)} ${V(q,'ha','hai')} una combinazione pronta nel laboratorio: ${V(q,'fa','fai')} punto (vale come mossa)`,{k:'arr',p:q});
-     if(S.im){tgText('Il laboratorio era pronto','Tre dadi giusti a inizio turno si raccolgono da soli, e valgono come mossa.',true);tgSlot('')}
+     if(S.im){tgText('Il laboratorio era pronto','Tre dadi giusti si raccolgono da soli. Valgono come mossa.',true);tgSlot('')}
      render();await sleep(S.im?2400:450);if(gen!==GEN)return;await finishTurn(q);return}}
   /* partita guidata: il tempo di leggere cosa ha fatto il Re, poi il consiglio per il nuovo turno */
   if(S.im){BUSY=true;render();await sleep(1900);if(gen!==GEN)return;BUSY=false;render();imTurn()}
@@ -5103,12 +5114,12 @@ function drawLost(p,cols){
   setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),300)},2200);
 }
 async function doMove(p,m,opts){
-  if(BUSY||S.over)return;
+  if(BUSY||S.over||S.sup)return;
   if(S.tg){const st=tgSt(),ok=tgCheck(m);if(!ok){S.sel=[];render();tgNudge(m);return}
     m=ok;S.tg.calc=m[0]==='slide'||m[0]==='ins'?tgCalc(m):'';S.tg.draw=st.draw||null;S.tg.roll=st.roll||null;tutHandStop();clearTimeout(TGH)}
   if(S.im&&p===0)imMine(m);
-  BUSY=true;S.last=[];S.fresh=new Set();S.sel=[];S.oSel=null;if(S.oPick){S.oPick=null;powOff()}
-  ARM=null;
+  BUSY=true;S.last=[];S.fresh=new Set();S.sel=[];if(S.oPick){S.oPick=null;powOff()}
+  
   const an=(!(opts&&opts.skipAnim)&&(m[0]==='ins'||m[0]==='slide'))?captureAnim(p,m,opts):null;
   let fz=null;
   if(m[0]==='fuse'){
@@ -5192,44 +5203,54 @@ function setNudge(t){
     e.style.translate=`${(v[0]*px).toFixed(1)}px ${(v[1]*px).toFixed(1)}px`;
     e.style.opacity=j===out?'.5':''});
 }
-/* la Tinta migliore: punti immediati, più quanto migliora la mossa dopo, meno quello che l'avversario può fare; null se non conviene ancora */
-function tintPick(s,p){
-  const q=1-p,m0=nowPts(s,p),t0=threat(s,q),seen=new Set();let best=null,bv=12;
-  for(let i=0;i<9;i++){if(seen.has(i))continue;const G=tintGroup(s.grid,i);if(!G.length)continue;G.forEach(j=>seen.add(j));
-    for(const to of tintFam(s.grid[i].c)){if(to===s.grid[i].c)continue;
-      const c=clone(s);G.forEach(j=>c.grid[j].c=to);const now=findCombos(c,p).pts;
-      const v=now+(now?0:nowPts(c,p)-m0)+.5*(t0-(now?t0:threat(c,q)));if(v>=bv){bv=v+.01;best=[i,to]}}}
+/* ---------- la Super si usa quando si chiude un dado energia, prima che il turno passi ----------
+   S.sq = Super guadagnate e ancora da usare · S.sup = {p,k}: una persona la sta usando adesso */
+/* Scambio può non essere possibile (dadi che l'altro non può tenere): allora si salta */
+const supCan=(s,p,k)=>k==='G'?powSwapAny(s,p):k==='V'?s.grid.some(d=>d&&tintFam(d.c).length):true;
+const supToast=(k,a,b,p)=>{TQ.push({h:`<i class="gpw" style="--c:${COL[k].hex}">${POW[k].ic}</i><span><small>${a}</small><b>${b}</b></span>`,rot:VFLIP&&p===1});if(!TQON)toastNext()};
+/* prossima Super da usare; true = il gioco aspetta la scelta di una persona (poi si torna in finishTurn) */
+async function supNext(p){
+  const gen=GEN;
+  while(S.sq&&S.sq.length){
+    if(S.tg||!powOn()||Math.max(...S.pts)>=TARGET){S.sq=[];break}
+    const k=S.sq[0];S.sq=S.sq.slice(1);
+    if(!supCan(S,p,k)){if(human(p)){supToast(k,POW[k].n,'Nessun dado da scambiare adesso',p);render();await sleep(900);if(gen!==GEN)return true}continue}
+    if(human(p)){supStart(p,k);return true}
+    await cpuSuper(p,k);if(gen!==GEN)return true;
+  }
+  return false;
+}
+/* cosa toccare, detto in una riga */
+const SUPT={O:'Passa il dito su tre dadi in fila',G:'Tocca un tuo dado e uno avversario',V:'Tocca una macchia di colore'};
+function supStart(p,k){
+  S.sup={p,k};S.sel=[];S.last=[];S.oPick=null;S.fresh=new Set();
+  if(k==='G')powApply(S,p,'G',logTo);else S.oPick={p,k,sel:[],line:null};
+  BUSY=false;powFlash(k,900);render();
+  if(!LES())supToast(k,`Usa ${POW[k].n}`,SUPT[k],p);
+  saveGame();
+}
+/* Super usata o saltata: il turno si chiude come sempre */
+async function supEnd(p){S.sup=null;S.oPick=null;S.swap=null;S.swapPow=false;S.swapSel={m:null,o:null};powOff();await finishTurn(p)}
+/* quanto vale la situazione dopo una Super: punti fatti, più la mia prossima mossa, meno quella dell'avversario che sta per giocare */
+function supVal(s,p){const c=clone(s);settleSync(c,p);return c.pts[p]-s.pts[p]+.35*nowPts(c,p)-.6*nowPts(c,1-p)}
+/* la scelta del Re: [fila] per Mescola, [mio,suo] per Scambio, [dado,colore] per Tinta; null se è meglio non toccare niente */
+function supPick(s,p,k){
+  const b0=supVal(s,p);let best=null,bv=b0+.5;const add=(v,x)=>{if(v>bv){bv=v;best=x}};
+  if(k==='O')for(const lk of ['r','c'])for(let li=0;li<3;li++){let sum=0;
+    for(let n=0;n<6;n++){const t=clone(s);lineIdx(lk,li).forEach(i=>{const d=t.grid[i];if(d&&d.c!=='D')d.v=roll()});sum+=supVal(t,p)}add(sum/6,[lk,li])}
+  else if(k==='G'){const val=d=>dpts(d)+(d.c==='K'?6:0);
+    for(let m=0;m<3;m++)for(let o=0;o<3;o++)if(powSwapOk(s,p,m,o)){const c=clone(s),a=c.lab[p][m],b=c.lab[1-p][o];c.lab[p][m]=b;c.lab[1-p][o]=a;add(supVal(c,p)+.3*(val(b)-val(a)),[m,o])}}
+  else{const seen=new Set();for(let i=0;i<9;i++){if(seen.has(i))continue;const G=tintGroup(s.grid,i);G.forEach(j=>seen.add(j));
+    for(const to of tintFam(s.grid[i]&&s.grid[i].c)){if(!G.length||to===s.grid[i].c)continue;const c=clone(s);G.forEach(j=>c.grid[j].c=to);add(supVal(c,p),[i,to])}}}
   return best}
-async function cpuPowers(p){
-  const gen=GEN, s=S;if(!s.pow)s.pow=[{},{}];
-  const show=async k=>{powFlash(k,k==='G'?2100:1500);render();await chBadge(`<b>${NAME(p)} usa ${POW[k].n}</b>`,1300)};
-  /* scambio: prende dall'avversario un dado che vale chiaramente più del suo */
-  if(powHas(s,p,'G')){
-    /* valuta ogni scambio: punti che può fare subito dopo, più il valore dei dadi guadagnati */
-    const val=d=>d?dpts(d)+(d.c==='K'?6:0):0, base=nowPts(s,p);let best=null,bg=3;
-    for(let m=0;m<3;m++)for(let o=0;o<3;o++)if(powSwapOk(s,p,m,o)){
-      const c=clone(s),a=c.lab[p][m];c.lab[p][m]=c.lab[1-p][o];c.lab[1-p][o]=a;
-      const g=(nowPts(c,p)-base)+.5*(val(s.lab[1-p][o])-val(s.lab[p][m]));
-      if(g>bg){bg=g;best=[m,o]}}
-    if(best){await show('G');if(gen!==GEN)return;s.swapPow=true;s.swap=p;s.swapSel={m:best[0],o:best[1]};render();await sleep(650);if(gen!==GEN)return;doSwap(s,p,best[0],best[1],logTo);SFX.swap();powOff();render();await sleep(450);if(gen!==GEN)return;
-      await settle(p);if(gen!==GEN)return;if(endCheck()){BUSY=false;clearSave();render();showEnd();return}}
-  }
-  /* Mescola: quando non può fare punti, sceglie la riga o colonna che rende di più; se la griglia è ferma si accontenta di meno */
-  if(powHas(s,p,'O')&&!nowPts(s,p)){
-    const base=evalGrid(s,p);let best=null,bv=(s.dry|0)>=4?-3:4;
-    for(const lk of ['r','c'])for(let li=0;li<3;li++){
-      let sum=0;for(let n=0;n<8;n++){const t=clone(s);lineIdx(lk,li).forEach(i=>{const d=t.grid[i];if(d&&d.c!=='D')d.v=roll()});settleSync(t,p);sum+=evalGrid(t,p)}
-      const v=sum/8-base;if(v>bv){bv=v;best=[lk,li]}
-    }
-    if(best){await show('O');if(gen!==GEN)return;powApply(s,p,'O',logTo,best);SFX.roll();powOff();render();await sleep(550);if(gen!==GEN)return;
-      await settle(p);if(gen!==GEN)return;if(endCheck()){BUSY=false;clearSave();render();showEnd();return}}
-  }
-  /* Tinta: per fare punti subito, per preparare un colpo o per togliere all'avversario una combinazione ricca */
-  if(powHas(s,p,'V')){const b=tintPick(s,p);
-    if(b){await show('V');if(gen!==GEN)return;s.oPick={p,k:'V',sel:tintGroup(s.grid,b[0]),to:b[1],line:b};render();await sleep(800);if(gen!==GEN)return;
-      s.oPick=null;powApply(s,p,'V',logTo,b);SFX.fuse();powOff();render();await sleep(550);if(gen!==GEN)return;
-      await settle(p);if(gen!==GEN)return;if(endCheck()){BUSY=false;clearSave();render();showEnd();return}}
-  }
+async function cpuSuper(p,k){
+  const gen=GEN,b=supPick(S,p,k);if(!b)return;
+  powFlash(k,k==='G'?2100:1500);render();await chBadge(`<b>${NAME(p)} usa ${POW[k].n}</b>`,1300);if(gen!==GEN)return;
+  if(k==='G'){S.swapPow=true;S.swap=p;S.swapSel={m:b[0],o:b[1]};render();await sleep(650);if(gen!==GEN)return;doSwap(S,p,b[0],b[1],logTo);SFX.swap()}
+  else{if(k==='V'){S.oPick={p,k:'V',sel:tintGroup(S.grid,b[0]),to:b[1],line:b};render();await sleep(800);if(gen!==GEN)return;S.oPick=null}
+    powApply(S,p,k,logTo,b);if(k==='O')SFX.roll();else SFX.fuse()}
+  powOff();render();await sleep(550);if(gen!==GEN)return;
+  await settle(p);
 }
 function cpuPickSwap(s,p){
   const val=d=>d?dpts(d)+(d.c==='K'?6:0):0;
@@ -5258,7 +5279,6 @@ async function cpuTurn(){
   if(gen!==GEN)return;
   const p=S.cur;
   if(S.swap===p){await cpuSwap(p);if(gen!==GEN)return}
-  await cpuPowers(p);if(gen!==GEN||S.over)return;
   /* la fusione è una mossa: la CPU la sceglie subito se crea un grigio o sblocca un colore nuovo, ma non se può fare punti adesso */
   {
     const fm=fuseMoves(S,p).map(m=>({m,c:FUSE[fk(S.lab[p][m[1]].c,S.lab[p][m[2]].c)]}));
@@ -5339,25 +5359,20 @@ function oPickStart(idx,ev){
   const up=e=>{if(e.pointerId!==id)return;window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);render()};
   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 }
-/* dopo uno Scambio: se il dado preso completa il laboratorio la combinazione si raccoglie subito, senza toccare nulla */
+/* dopo uno Scambio: un attimo per vederlo, poi la fine del turno raccoglie anche una combinazione nata nel laboratorio */
 async function afterSwap(p){
-  const gen=GEN;powOff();render();
-  if(findCombos(S,p).pts){BUSY=true;render();await sleep(400);if(gen!==GEN)return;await settle(p);if(gen!==GEN)return;BUSY=false;
-    if(endCheck()){clearSave();render();showEnd();return}
-    render()}
-  saveGame();if(S.tg)tgAfterPow();
+  const gen=GEN;BUSY=true;powOff();render();await sleep(450);if(gen!==GEN)return;
+  if(S.tg){S.sup=null;tgAfterPow();return}
+  await supEnd(p);
 }
 async function oPickGo(line){
   if(S.tg){const st=TG().steps[S.tg.i];if(!tgPick(line)){S.oPick={p:S.oPick.p,k:S.oPick.k,sel:[],line:null};render();tgNudge();return}S.tg.mix=(st.mix||[]).slice()}
-  const p=S.oPick.p,k=S.oPick.k;S.oPick=null;S.last=[];BUSY=true;
+  const gen=GEN,p=S.oPick.p,k=S.oPick.k;S.oPick=null;S.last=[];BUSY=true;
   powApply(S,p,k,logTo,line);if(k==='O')SFX.roll();else SFX.fuse();powOff();render();
-  await sleep(500);
-  /* se nascono combinazioni, i punti sono di chi ha usato la Super */
-  await settle(p);
-  BUSY=false;
-  if(endCheck()){clearSave();render();showEnd();return}
-  render();saveGame();
-  if(S.tg)tgAfterPow();
+  await sleep(500);if(gen!==GEN)return;
+  /* se nascono combinazioni, i punti sono di chi ha usato la Super: li raccoglie la fine del turno */
+  if(S.tg){await settle(p);S.sup=null;render();tgAfterPow();return}
+  await supEnd(p);
 }
 function bindSlide(e,idx){
   e.addEventListener('pointerdown',ev=>{
@@ -5433,10 +5448,10 @@ function targetAt(cx,cy,prev){
 function bindDrag(e,p,i){
   e.addEventListener('pointerdown',ev=>{
     if(!S.over&&S.swap!=null&&!BUSY&&human(S.swap)&&S.lab[p][i]){ac();onSwapPick(p===S.swap?'m':'o',i);return}
-    if(!human(p)){if(!S.over&&S.lab[p][i]){ac();onOppDie(p,i)}return}
+    if(!human(p))return;
     if(S.over||!S.lab[p][i])return;
     /* fuori dal proprio turno (o mentre la CPU muove) si può solo riordinare il laboratorio */
-    const ro=BUSY||p!==S.cur;
+    const ro=BUSY||p!==S.cur||!!S.sup;
     if(!ro&&S.swap!=null){ac();onSwapPick(p===S.cur?'m':'o',i);return}
     if(DR)dragAbort();
     ac();DR={p,i,el:e,die:S.lab[p][i],x0:ev.clientX,y0:ev.clientY,drag:false,id:ev.pointerId,t:null,ro,mvF,up};
@@ -5458,7 +5473,7 @@ function bindDrag(e,p,i){
       DR.gr=[...$('grid').children].map(c=>c.getBoundingClientRect());
     }
     /* il turno può cominciare mentre ho il dado in mano: da quel momento posso inserirlo o fonderlo senza rimetterlo giù */
-    DR.ro=BUSY||p!==S.cur||S.over||S.swap!=null;
+    DR.ro=BUSY||p!==S.cur||S.over||!!S.sup;
     if(DR.reslot){DR.reslot=false;const cs=[...LD(p).children];DR.slots=cs.map(c=>c.getBoundingClientRect());DR.fj=DR.rj=undefined;slotFramesOn(p);e.classList.add('hole')}
     const rot=(VFLIP&&p===1)?180:0, w=DR.w, x=ev.clientX-w/2, y=ev.clientY-w/2-w*.4*(rot?-1:1);
     DR.g.style.left=x+'px';DR.g.style.top=y+'px';DR.g.style.transform=`rotate(${rot}deg) scale(1.08)`;
@@ -5490,10 +5505,10 @@ function bindDrag(e,p,i){
       if(D.g)D.g.remove();setHover(null);document.body.classList.remove('aim');render();return;
     }
     if(!e.isConnected){e=LD(p).children[i]||e}
-    if(!D.drag){if(ev.type==='pointerup'){if(p===S.cur&&!D.ro)onLabDie(p,i);else if(p!==S.cur)onOppDie(p,i)}return}
+    if(!D.drag){if(ev.type==='pointerup'){if(p===S.cur&&!D.ro)onLabDie(p,i)}return}
     setHover(null);document.body.classList.remove('aim');
     [...LD(p).children].forEach(c=>c.classList.remove('lp'));
-    const roNow=BUSY||p!==S.cur||S.over||S.swap!=null;
+    const roNow=BUSY||p!==S.cur||S.over||!!S.sup;
     const ok=ev.type==='pointerup'&&!roNow;
     /* il turno è cominciato con il dito fermo sopra la griglia: cerco il bersaglio adesso */
     if(ok&&!D.t&&!(D.rj>=0)&&!(D.fj>=0)&&D.rect){const t=targetAt(D.rect.left+D.rect.width/2,D.rect.top+D.rect.height/2,null);if(t){D.t={k:t.k,i:t.i,d:t.d};Object.assign(VT,vtd(D.t))}}
@@ -5549,14 +5564,8 @@ function onLabDie(p,i){
   SFX.click();render();
 }
 /* toccando fuori dai dadi la selezione si toglie (così l'icona del lancio sparisce) */
-document.getElementById('app').addEventListener('click',ev=>{if(!S||BUSY||!S.sel||(!S.sel.length&&S.oSel==null))return;if(ev.target.closest('.die,button,.acts,.ov,#pn1'))return;S.sel=[];S.oSel=null;render()});
-/* tocco su un dado dell'avversario: lo scelgo per lo Scambio (con un mio dado scelto, la Super verde si prepara) */
-function onOppDie(q,i){
-  const p=S.cur;if(BUSY||S.over||q===p||!human(p)||S.swap!=null||!S.lab[q][i])return;
-  if(MODE==='chal'||!powHas(S,p,'G')){SFX.err();return}
-  S.oSel=S.oSel===i?null:i;SFX.click();render();
-}
-function canRoll(p,i){const d=S&&S.lab[p][i];return (!!d&&human(p)&&MODE!=='chal')&&S.swap==null}
+document.getElementById('app').addEventListener('click',ev=>{if(!S||BUSY||!S.sel||!S.sel.length)return;if(ev.target.closest('.die,button,.acts,.ov,#pn1'))return;S.sel=[];render()});
+function canRoll(p,i){const d=S&&S.lab[p][i];return (!!d&&human(p)&&MODE!=='chal')&&!S.sup}
 function onSwapPick(side,i){
   const p=S.swap;if(p==null||!human(p)||BUSY)return;
   const lab=side==='m'?S.lab[p]:S.lab[1-p];if(!lab[i])return;
@@ -5565,41 +5574,6 @@ function onSwapPick(side,i){
   S.swapSel[side]=S.swapSel[side]===i?null:i;SFX.click();render();
 }
 
-function usePow(p,k){
-  if(BUSY||S.over||p!==S.cur||!human(p)||S.swap!=null||MODE==='chal')return;
-  if(S.tg&&!tgPowOk(k))return;
-  if(!powHas(S,p,k))return;
-  
-  if(k==='G'&&S.sel.length===1&&S.oSel!=null){
-    /* due dadi già scelti (uno mio, uno suo): la Super verde li scambia subito */
-    const m=S.sel[0],o=S.oSel;
-    if(!powSwapOk(S,p,m,o)){SFX.err();toastQ(`<i class="gpw" style="--c:${COL.G.hex}">${POW.G.ic}</i><span><small>Scambio non possibile</small><b>Si scambiano solo dadi di colori che l'altro ha già sbloccato</b></span>`);return}
-    if(S.tg){const st=TG().steps[S.tg.i];if(m!==st.m[2]||o!==st.m[3]){S.sel=[];S.oSel=null;render();tgNudge();return}}
-    ARM=null;S.sel=[];S.oSel=null;S.last=[];S.swapPow=true;S.swap=p;S.swapSel={m,o};doSwap(S,p,m,o,logTo);SFX.swap();afterSwap(p);return}
-  if(k==='G'&&!powSwapAny(S,p)){
-    SFX.err();ARM=null;
-    /* spiega perché: lo scambio vale solo con dadi che l'altro ha già sbloccato */
-    const q=1-p, nm=c=>COL[c].name.toLowerCase(), uniq=a=>[...new Set(a)];
-    const mine=S.lab[p].filter(Boolean), his=S.lab[q].filter(Boolean);
-    const noGive=uniq(mine.filter(d=>!powCanGet(S,q,d.c)).map(d=>nm(d.c))), noTake=uniq(his.filter(d=>!powCanGet(S,p,d.c)).map(d=>nm(d.c)));
-    const who=NAME(q), j=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a[0];
-    let why=!his.length?`${who} non ha dadi nel laboratorio.`:!mine.length?'Non hai dadi nel laboratorio.'
-      :noGive.length===uniq(mine.map(d=>nm(d.c))).length?`${who} non ha sbloccato ${j(noGive)}: non può ricevere i tuoi dadi.`
-      :noTake.length===uniq(his.map(d=>nm(d.c))).length?`Non hai sbloccato ${j(noTake)}: non puoi prendere i suoi dadi.`
-      :'Nessuna coppia di dadi si può scambiare adesso.';
-    toastQ(`<i class="gpw" style="--c:${COL.G.hex}">${POW.G.ic}</i><span><small>Scambio non possibile ora</small><b>${why}</b></span>`);
-    S.last=['Scambio: '+why];render();return}
-  /* Scambio scelto per primo: si entra nella scelta dei due dadi (eventuali dadi già scelti restano) e si conferma col secondo tocco */
-  if(k==='G'){const m0=S.sel.length===1?S.sel[0]:null,o0=S.oSel;ARM=null;S.last=[];powApply(S,p,'G',logTo);S.swapSel={m:m0,o:o0};S.oSel=null;SFX.click();powFlash('G',900);render();return}
-  /* Mescola e Tinta: un tocco le attiva, poi si sceglie in griglia (tre dadi in fila, oppure una macchia di colore) e si conferma */
-  if(S.oPick&&S.oPick.k===k&&S.oPick.p===p){
-    if(S.oPick.line){oPickGo(S.oPick.line);return}
-    SFX.err();toastQ(`<span><b>${k==='O'?'Seleziona tre dadi in fila, in riga o in colonna':'Tocca una macchia di colore'}</b></span>`);return}
-  ARM=null;S.oPick={p,k,sel:[],line:null};S.last=[];SFX.click();PWF=++PWN;powBg(k);render();
-  toastQ(`<span><b>${k==='O'?'Passa il dito su tre dadi in fila da rilanciare':'Tocca una macchia di colore. Ritoccala per cambiare tinta'}</b></span>`);
-}
-let ARM=null;
-/* tocco su una Super nel box in alto: primo tocco la prepara, secondo la usa (come dal pulsante azione) */
 /* iconcine del menu di gioco (nel box del giocatore, o in fondo dove il box non c'è): Home, Ricomincia, Opzioni */
 ['pn1','gtl'].forEach(id=>{const pn=document.getElementById(id);if(!pn)return;
   /* icone piene e minimali, nello stile del gioco */
@@ -5610,73 +5584,17 @@ let ARM=null;
   [...pn.children].forEach(e=>{const a=e.dataset.a;e.className='tl';if(id==='gtl'){e.textContent=TX[a]||'';e.setAttribute('aria-label',TX[a]||'')}else{e.innerHTML=TI[a]||'';if(a==='set')e.setAttribute('aria-label','Menu')}});
   const go=ev=>{const e=ev.target.closest('[data-a]');if(!e)return;const a=e.dataset.a,b=$(a==='home'?'gdHome':a==='new'?'gdNew':'gdSet');if(b&&b.onclick)b.onclick()};
   pn.addEventListener('click',go);pn.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(ev)}})});
-/* laboratorio delle Super: scorrendo il laboratorio compare la seconda pagina; si sceglie una Super e si conferma col pulsante azione */
-var LPG=0,SUPSEL=null,SUPSW=0;
 function supOn(){return !!S&&((MODE==='cpu')||MODE==='two')}
-/* carosello del laboratorio: il box intero scorre via e dal lato opposto ne entra un altro (dadi ↔ Super), segue il dito e gira all'infinito */
-var LSW={on:false,g:null,dir:0,W:0,f:1,x:0,t:0,v:0};
-function lswStart(){const lb=$('lab0');if(!lb||LSW.on)return false;
-  const g=lb.cloneNode(true);g.classList.add('lghost');g.removeAttribute('aria-live');g.setAttribute('aria-hidden','true');
-  g.style.left=lb.offsetLeft+'px';g.style.top=lb.offsetTop+'px';g.style.width=lb.offsetWidth+'px';g.style.height=lb.offsetHeight+'px';
-  lb.after(g);LSW.g=g;LSW.on=true;LSW.dir=0;LSW.f=labFlip()?-1:1;LSW.W=lb.offsetWidth+Math.max(12,Math.ceil(innerWidth-lb.offsetWidth)+6);
-  LPG=1-LPG;SUPSEL=null;render();return true}
-function lswPos(x){const s=x<0?1:-1,lb=$('lab0'),g=LSW.g,lt=x+s*LSW.W;return {g:x,l:lt}}
-function lswMove(dx){if(!LSW.on)return;const x=dx*LSW.f,lb=$('lab0'),p=lswPos(x);LSW.x=x;
-  LSW.g.style.transform=`translate3d(${p.g}px,0,0)`;lb.style.transform=`translate3d(${p.l}px,0,0)`}
-function lswEnd(go){if(!LSW.on)return;const lb=$('lab0'),g=LSW.g,x=LSW.x,s=x<0?1:-1,W=LSW.W,p=lswPos(x);
-  const ez='cubic-bezier(.2,.8,.25,1)',D=320,gt=go?-s*W:0,lt=go?0:s*W,o={duration:D,easing:ez,fill:'forwards'};
-  const tr=v=>`translate3d(${v}px,0,0)`;
-  g.animate([{transform:tr(p.g)},{transform:tr(gt)}],o);
-  const a=lb.animate([{transform:tr(p.l)},{transform:tr(lt)}],o);
-  let fin=false;const done=()=>{if(fin)return;fin=true;g.remove();a.cancel();lb.style.transform='';LSW.on=false;LSW.g=null;
-    if(!go){LPG=1-LPG;SUPSEL=null}else{try{SFX.click()}catch(e){}try{HAP.fire('light')}catch(e){}}render();try{glowFor(300)}catch(e){}};
-  a.onfinish=done;setTimeout(done,D+120)}
-function labPage(n){n=n?1:0;if(!powOn()||n===LPG||LSW.on||!lswStart())return;
-  /* passaggio con un tocco sui puntini: come uno scorrimento verso sinistra */
-  LSW.f=1;lswMove(-1);requestAnimationFrame(()=>lswEnd(true))}
-function labFlip(){const a=$('a0'),l=$('lab0');if(!a||!l)return false;const r=a.getBoundingClientRect(),q=l.getBoundingClientRect();return r.left+r.width/2<q.left+q.width/2}
-(()=>{const lb=$('lab0');if(!lb)return;let x0=null,y0=0;
-  /* si scorre solo nella zona sotto la griglia (telecronaca, laboratorio, pulsante azione, sotto il laboratorio); la Super scelta si spegne solo ritoccandola */
-  document.addEventListener('pointerdown',e=>{if(!powOn()||DR||document.body.classList.contains('homeon'))return;const t=e.target;if(!t.closest||!t.closest('#app,#ldots'))return;
-    if(t.closest('#gw,#sbx,#z1,#pn1,.ov,.dlg'))return;
-    {const g=$('gw').getBoundingClientRect();if(labFlip()?e.clientY>g.top:e.clientY<g.bottom)return}
-    const d=t.closest('#d0 .die');if(d&&!d.classList.contains('empty')&&LPG===0)return;if(LSW.on)return;x0=e.clientX;y0=e.clientY;drag=false},true);
-  let drag=false,lx=0,lt=0,vx=0;
-  addEventListener('pointermove',e=>{if(x0==null)return;if(DR&&!drag){x0=null;return}const dx=e.clientX-x0,dy=e.clientY-y0;
-    if(!drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)){if(!lswStart()){x0=null;return}drag=true;x0=e.clientX-(dx>0?1:-1);lx=e.clientX;lt=performance.now();vx=0;lswMove(e.clientX-x0)}else if(Math.abs(dy)>14)x0=null;return}
-    SUPSW=performance.now();const n=performance.now();if(n>lt){vx=(e.clientX-lx)/Math.max(1,n-lt)}lx=e.clientX;lt=n;lswMove(e.clientX-x0)},{passive:true});
-  const up=()=>{if(x0==null)return;x0=null;if(!drag)return;drag=false;SUPSW=performance.now();const x=LSW.x,v=vx*LSW.f;
-    lswEnd(Math.abs(x)>LSW.W*.22||(Math.abs(v)>.45&&Math.abs(x)>20&&Math.sign(v)===Math.sign(x)))};
-  addEventListener('pointerup',up);addEventListener('pointercancel',up);
-  const dt=$('ldots');if(dt)dt.addEventListener('click',e=>{const i=[...dt.children].indexOf(e.target.closest('i'));if(i>=0)labPage(i)});
-  const sl=$('sl0');if(sl){const pick=ev=>{const e=ev.target.closest('#sl0>i');if(!e||!S||performance.now()-SUPSW<400)return;const i=[...sl.children].indexOf(e),k=SEC[i];ac();
-    if(e.classList.contains('lk')){SFX.err();toastQ(`<i class="gpw" style="--c:${COL[k].hex}">${POW[k].ic}</i><span><small>${POW[k].n}</small><b>Si attiva creando un ${COL[k].name.toLowerCase()}</b></span>`);return}
-    if(e.classList.contains('used')){SFX.err();toastQ(`<i class="gpw" style="--c:${COL[k].hex}">${POW[k].ic}</i><span><small>${POW[k].n}: scarica</small><b>Si ricarica creando di nuovo un ${COL[k].name.toLowerCase()}</b></span>`);return}
-    SUPSEL=SUPSEL===i?null:i;SFX.click();render()};
-    sl.addEventListener('click',pick);sl.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();SUPSW=0;pick(ev)}})}})();
-function supGo(p){
-  const k=SUPSEL==null?null:SEC[SUPSEL];
-  if(!k||!powHas(S,p,k)){SFX.err();return}
-  if(S.tg&&!tgPowOk(k))return;
-  if(k!=='G')S.sel=[];
-  usePow(p,k);
-  /* Scambio non possibile adesso: si resta sulla pagina delle Super */
-  if(k==='G'&&S.swap==null&&!(S.pow&&S.pow[p]&&S.pow[p][k]))return;
-  LPG=0;SUPSEL=null;render();
-}
+function supSkip(p){if(S.tg){tgNudge();return}BUSY=true;S.oPick=null;S.swap=null;render();supEnd(p)}
 function onAct(p){
   if(BUSY||S.over||p!==S.cur||!human(p))return;
-  if(performance.now()-SUPSW<450)return;
   ac();
-  if(LPG===1&&SE(p)===0&&supOn()&&!(S.oPick&&S.oPick.p===p)&&!(ARM&&ARM.p===p)&&S.swap==null){supGo(p);return}
-  if(S.oPick&&S.oPick.p===p){if(S.oPick.line){oPickGo(S.oPick.line);return}S.oPick=null;powOff();SFX.click();render();return}
-  if(ARM&&ARM.p===p){ARM=null;SFX.click();render();return}
+  /* Super in corso: conferma, toglie la scelta fatta, oppure salta la Super */
+  if(S.oPick&&S.oPick.p===p){if(S.oPick.line){oPickGo(S.oPick.line);return}SFX.click();if(S.oPick.sel.length){S.oPick.sel=[];S.oPick.to=null;render();return}supSkip(p);return}
   if(S.swap!=null){
-    const r=S.swapSel.m!=null&&S.swapSel.o!=null;
-    S.last=[];
-    if(r){doSwap(S,p,S.swapSel.m,S.swapSel.o,logTo);SFX.swap();afterSwap(p);return}
-    skipSwap(S,p,logTo);SFX.click();render();saveGame();return;
-  }
+    const q=S.swapSel;S.last=[];
+    if(q.m!=null&&q.o!=null){doSwap(S,p,q.m,q.o,logTo);SFX.swap();afterSwap(p);return}
+    SFX.click();if(q.m!=null||q.o!=null){S.swapSel={m:null,o:null};render();return}supSkip(p);return}
   const n=S.sel.length;
   if(MODE==='chal'&&n!==2){SFX.err();return}
   if(n===1){const i=S.sel[0];if(canRoll(p,i))doMove(p,['roll',i]);else SFX.err();return}
@@ -5799,17 +5717,17 @@ function readSave(m,d){
   }catch(e){return null}
 }
 function resumeGame(m){
-  musTheme('game');
   const o=readSave(m);if(!o){startFromHome(m||MODE);return}
   ac();GEN++;BUSY=false;SEEN={};MODE=o.mode;savePrefs();HOLD=false;
-  RUN0=null;S=o.s;S.oPick=null;spPurge(S);applyLen(S.len||'full');S.len=LEN;if(S.tgt)TARGET=S.tgt;S.flash=new Set();S.fresh=new Set();S.sel=[];S.hide=null;S.fused=false;S.swap=null;S.swapPow=false;if(!S.pow)S.pow=[{},{}];delete S.skip;delete S.vOn;if(!S.allU)S.allU=[0,1].map(q=>SEC.every(k=>S.unl[q][k])?1:0);S.swapSel={m:null,o:null};
+  RUN0=null;S=o.s;S.oPick=null;spPurge(S);applyLen(S.len||'full');S.len=LEN;if(S.tgt)TARGET=S.tgt;S.flash=new Set();S.fresh=new Set();S.sel=[];S.hide=null;S.fused=false;S.swap=null;S.swapPow=false;delete S.pow;S.sq=[];delete S.skip;delete S.vOn;if(!S.allU)S.allU=[0,1].map(q=>SEC.every(k=>S.unl[q][k])?1:0);S.swapSel={m:null,o:null};
   S.last=['Partita ripresa. Tocca '+(MODE==='cpu'?(S.cur===0?'a te':'al Re dei dadi'):'a '+NAME(S.cur))+'.'];
-  PREV.pts=S.pts.slice();PREV.kc=S.kc;
+  musGame();PREV.pts=S.pts.slice();PREV.kc=S.kc;
   const h=$('home');h.classList.add('out');setTimeout(()=>{h.classList.remove('show','out')},280);
   render();runStart();
   const g0=GEN;
   dealIn(false).then(()=>{
     if(g0!==GEN)return;
+    if(S.sup){const u=S.sup;S.sup=null;if(u.p===S.cur&&human(u.p)&&supCan(S,u.p,u.k)){supStart(u.p,u.k);return}finishTurn(S.cur);return}
     BUSY=false;render();
     if(!human(S.cur))setTimeout(()=>{if(g0===GEN&&!human(S.cur))cpuTurn()},400);
   });
@@ -6200,7 +6118,7 @@ function fillEx(){
   });
 }
 
-function newGame(){ARM=null;LPG=0;SUPSEL=null;document.body.classList.remove('tutg');
+function newGame(){document.body.classList.remove('tutg');
   GEN++;BUSY=false;SEEN={};RUN0=null;
   applyLen(PLEN);
   S=newState();S.diff=DIFF;
@@ -6218,7 +6136,7 @@ function newGame(){ARM=null;LPG=0;SUPSEL=null;document.body.classList.remove('tu
 /* la partita parte (animazione dei dadi e prima mossa della CPU) solo dopo la schermata iniziale */
 let HOLD=false;
 function startPlay(){
-  musTheme('game');
+  musGame();
   S.fresh=new Set();
   render();try{centerGame()}catch(e){}if(MODE==='two')try{pvLayout(false)}catch(e){}runStart();saveGame();
   const g0=GEN;
@@ -6378,7 +6296,7 @@ $('mLog').onclick=()=>{
     g.a.forEach(e=>{const v=e.ev;if(!v||e===main||v.k==='pts')return;
       if(v.k==='draw')sub+=`<div class="l2s"><span>Pesca</span>${crDie(v.d)}</div>`;
       else if(v.k==='nodraw')sub+=`<div class="l2s"><span>Laboratorio pieno</span></div>`;
-      else if(v.k==='unl')sub+=`<div class="l2s"><span>${powOn()?'Super sbloccata':'Colore sbloccato'}</span></div>`;
+      else if(v.k==='unl')sub+=`<div class="l2s"><span>Colore sbloccato</span></div>`;
       else if(v.k==='spb')sub+=`<div class="l2s"><span>La bomba esplode</span></div>`;
       else if(v.k==='spe')sub+=`<div class="l2s"><span>Il dado elettrico muove la griglia</span></div>`;
       else if(v.k==='spx')sub+=`<div class="l2s"><span>Il dado elettrico sparisce</span></div>`;
@@ -6461,13 +6379,10 @@ function toast(t){toastQ(`<span><b>${t}</b></span>`)}
 /* ---------- eventi della partita (dal registro mosse): statistiche ---------- */
 function progEv(ev){
   if(!ev||!S||LES())return;
-  if(ev.k==='chg'&&human(ev.p)){TQ.push({h:`<i class="gpw" style="--c:${COL[ev.c].hex}">${POW[ev.c].ic}</i><span><small>Dado energia</small><b>${POW[ev.c].n} ricaricata</b></span>`,rot:VFLIP&&ev.p===1});if(!TQON)toastNext()}
-  
   if(MODE==='two'||ev.p!==0)return;
   const T=stRead();
   if(ev.k==='pts'&&ev.dice){const n=presaName(ev.dice);T.cb[n]=(T.cb[n]||0)+1;if(ev.dice.some(d=>d.c==='K'))T.kc++}
-  if(ev.k==='fuse'){T.fu++;if(ev.r&&ev.r.c==='K')T.k++;
-    if(ev.unl===2&&POW[ev.r.c])toastQ(`<i class="gpw" style="--c:${COL[ev.r.c].hex}">${POW[ev.r.c].ic}</i><span><small>Super ricaricata</small><b>${POW[ev.r.c].n} di nuovo pronta</b></span>`)}
+  if(ev.k==='fuse'){T.fu++;if(ev.r&&ev.r.c==='K')T.k++;}
   if(ev.k==='pow')T.pow[ev.c]=(T.pow[ev.c]||0)+1;
   if(ev.k==='swap'&&ev.pw)T.pow.G++;
   stWrite(T);
@@ -6498,7 +6413,7 @@ function mtPlace(el){const sbx=$('sbx'),host=MODE==='two'&&(!sbx||!sbx.offsetPar
 function mtTick(){
   const el=$('mtm');if(!el)return;
   if(!mtActive()){el.hidden=true;MT.last=0;return}
-  const now=performance.now(),key=S.tn+'|'+S.cur;
+  const now=performance.now(),key=S.tn+'|'+S.cur+(S.sup?'|s':'');
   /* il minuto della mossa non si ricarica uscendo e rientrando: si riprende da dove era */
   if(MT.s!==S||key!==MT.key){MT.s=S;MT.key=key;MT.left=mtMax();MT.last=now;
     try{const o=JSON.parse(localStorage.getItem('nonet.mt')||'null');if(o&&S._sid&&o.sid===S._sid&&o.key===key&&o.m===MODE&&typeof o.left==='number')MT.left=Math.max(0,Math.min(mtMax(),o.left))}catch(e){}}
@@ -6514,7 +6429,7 @@ function mtTick(){
   if(MT.left<=0&&!paused)mtExpire();
 }
 async function mtExpire(){
-  const gen=GEN,p=S.cur;BUSY=true;ARM=null;S.sel=[];S.last=[];
+  const gen=GEN,p=S.cur;BUSY=true;S.sel=[];S.last=[];S.sup=null;S.oPick=null;S.swap=null;S.swapPow=false;powOff();
   logTo(`${NAME(p)} ${V(p,'finisce','finisci')} il tempo: il turno passa`,{k:'tout',p});
   SFX.err();render();
   await chBadge(`<b>Tempo scaduto: tocca ${PP('a',TO(1-p))}</b>`,1500);
@@ -6522,45 +6437,8 @@ async function mtExpire(){
 }
 setInterval(()=>{try{mtTick()}catch(e){}},250);
 
-/* ---------- area poteri sotto il laboratorio: i tre secondari, sempre in vista ----------
-   bloccato = ricetta per sbloccarlo · pronto = pieno di colore, si tocca per usarlo · usato = grigio, con la ricetta per ricaricarlo */
+/* tabellone e menu del giocatore */
 function pbarRender(){
-  for(const p of [0,1]){
-    const el=$('pb'+p);if(!el)continue;
-    const show=MODE==='cpu'?p===0:MODE==='two';
-    el.hidden=!show;if(!show)continue;
-    const s=S, pst=el._st||{};
-    /* si ridisegna solo se cambia qualcosa: così il rimbalzo ogni 5 secondi resta regolare */
-    if(ARM&&(ARM.p!==s.cur||BUSY||s.over))ARM=null;
-    const sig=SEC.map(k=>(!s.unl[p][k]?'l':(s.pow&&s.pow[p][k])?'u':'a')+(k&&p===s.cur&&human(p)&&!BUSY&&!s.over&&s.swap==null?1:0)+(ARM&&ARM.p===p&&ARM.k===k?'A':'')+(k==='G'&&s.swap===p&&s.swapPow?'S'+(s.swapSel.m!=null)+(s.swapSel.o!=null):'')+(k==='G'&&!powSwapAny(s,p)?'n':'')+(s.oPick&&s.oPick.k===k&&s.oPick.p===p?'P'+s.oPick.sel.length+(s.oPick.to||''):'')).join('')+false;
-    if(el._sig===sig)continue;el._sig=sig;
-    el.innerHTML='';
-    SEC.forEach(k=>{
-      const st=!s.unl[p][k]?'lk':(s.pow&&s.pow[p][k])?'used':'av';
-      const na=st==='av'&&((k==='G'&&!powSwapAny(s,p)));
-      const can=st==='av'&&p===s.cur&&human(p)&&!BUSY&&!s.over&&s.swap==null;
-      const b=document.createElement('button');b.type='button';b.className='pt2 '+st+(can&&!na?' go':'')+(na?' na':'');b.style.setProperty('--c',COL[k].hex);
-      if(pst[k]&&pst[k]!=='av'&&st==='av')b.classList.add('new');
-      const armed=ARM&&ARM.p===p&&ARM.k===k;if(armed)b.classList.add('arm');
-      /* Scambio in corso: il pulsante guida la scelta e, con i due dadi scelti, conferma */
-      const swp=k==='G'&&s.swap===p&&s.swapPow&&human(p)&&!BUSY, swr=swp&&s.swapSel.m!=null&&s.swapSel.o!=null;
-      if(swp)b.classList.add('arm','av');
-      const opk=s.oPick&&s.oPick.k===k&&s.oPick.p===p&&human(p);if(opk)b.classList.add('arm');
-      const ttl=swp?(swr?'Scambia':(s.swapSel.m==null&&s.swapSel.o==null?'Scegli 2 dadi':s.swapSel.m==null?'Scegli il tuo':'Scegli il suo')):opk?(s.oPick.line?(k==='O'?'Rilancia':'Colora'):k==='O'?'Scegli 3 dadi':'Scegli la macchia'):armed?'Usa':POW[k].n;
-      b.innerHTML=`<span class="pic">${POW[k].ic}</span><b>${ttl}</b>`;
-      const lb=`Super ${POW[k].n}: ${st==='lk'?'non ancora sbloccata':st==='used'?`usata, si ricarica creando di nuovo un ${COL[k].name.toLowerCase()}`:na?'non utilizzabile in questo momento':'pronta da usare'}`;
-      b.setAttribute('aria-label',armed?`Tocca di nuovo per usare ${POW[k].n}`:lb);b.title=lb;
-      if(!can&&!swp)b.setAttribute('aria-disabled','true');
-      if(swp)b.setAttribute('aria-label',swr?'Conferma lo scambio':'Scambio: scegli un tuo dado e uno dell’avversario');
-      b.onclick=()=>{if(swp){if(swr)onAct(p);else{SFX.err();b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope')}return}if(can)usePow(p,k);else{SFX.err();b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope');
-        /* una Super che non si può usare dice perché */
-        if(human(p)&&!BUSY&&!S.over){const cn={O:'l’arancione',G:'il verde',V:'il viola'}[k];
-          const why=st==='lk'?`${POW[k].n} si sblocca creando ${cn}`:st==='used'?`${POW[k].n} si ricarica creando di nuovo ${cn}`:p!==S.cur?`${POW[k].n} si usa nel tuo turno`:'';
-          if(why&&!TQ.length&&!TQON)toastQ(`<span><b>${why}</b></span>`)}}};
-      el.appendChild(b);pst[k]=st;
-    });
-    el._st=pst;
-  }
   /* tabellone unico contro il Re dei dadi: tu a sinistra, il Re a destra */
   {const x=$('sbx');if(x){const on=MODE==='cpu'||(MODE==='two'&&!MIRROR);x.hidden=!on;
     if(on){
@@ -6573,19 +6451,10 @@ function pbarRender(){
       x.querySelector('.me').classList.toggle('on',S.cur===0&&!S.over);x.querySelector('.op').classList.toggle('on',S.cur===1&&!S.over);
       x.querySelector('.me').classList.toggle('lead',S.pts[0]>S.pts[1]);x.querySelector('.op').classList.toggle('lead',S.pts[1]>S.pts[0]);
       x.querySelector('.sbp').setAttribute('aria-label',`${NAME(0)} ${S.pts[0]}, ${NAME(1)} ${S.pts[1]}, si vince a ${TARGET}`)}}}
-  /* box del giocatore: Home, Ricomincia, Opzioni (le Super stanno nella seconda pagina del laboratorio) */
+  /* box del giocatore: Home, Ricomincia, Opzioni */
   {const sup=supOn();document.body.classList.toggle('supl',sup);const m=$('pn1');if(m)m.hidden=!sup;
    const gt=$('gtl');if(gt)gt.hidden=sup;
-   if(!sup&&LPG){LPG=0;SUPSEL=null}
-   const lb=$('lab0'),sl=$('sl0'),dots=$('ldots');if(dots)dots.style.visibility=powOn()?'':'hidden';if(lb)lb.classList.toggle('pg1',LPG===1);
-   const pgD=LSW&&LSW.on?1-LPG:LPG;if(dots)[...dots.children].forEach((d,i)=>{d.classList.toggle('on',i===pgD);d.setAttribute('aria-selected',String(i===pgD))});
-   const z0=$('z0');if(sup&&z0&&lb&&lb.offsetParent===z0)z0.style.setProperty('--ldy',(lb.offsetTop+lb.offsetHeight)+'px');
-   if(sup&&sl){const q=SE(0),d=$('d0').firstElementChild;if(d&&d.offsetWidth)sl.style.setProperty('--sps',d.offsetWidth+'px');
-     const st=SEC.map(k=>!S.unl[q][k]?'lk':(S.pow&&S.pow[q][k])?'used':'av');
-     if(SUPSEL!=null&&st[SUPSEL]!=='av')SUPSEL=null;
-     [...sl.children].forEach((e,i)=>{const k=SEC[i],c=st[i]+(SUPSEL===i?' sel':'');if(e.className!==c)e.className=c;if(!e.innerHTML)e.innerHTML=POW[k].ic;e.style.setProperty('--c',COL[k].hex);
-       e.setAttribute('aria-pressed',String(SUPSEL===i));
-       e.setAttribute('aria-label',POW[k].n+': '+(st[i]==='lk'?'non ancora attivata, si attiva creando un '+COL[k].name.toLowerCase():st[i]==='used'?'scarica, si ricarica creando di nuovo un '+COL[k].name.toLowerCase():'carica'))})}}
+  }
 }
 
 /* ---------- trucchi e strategie ---------- */
@@ -6612,14 +6481,13 @@ const TIPC=[
   'Il grigio vale la sua cifra per tre e fa da jolly in qualsiasi tris o scala. Non sprecarlo nella prima fila che capita: tienilo per quella che vale di più.',
   'Nelle partite contro il Re, ogni grigio che crei vale una coppa in più se vinci.']},
  {k:'sup',n:'Super (Strategica e Versus)',t:[
-  'Una Super si aggiunge alla tua mossa, non la sostituisce: prima usa la Super, poi fai la mossa.',
+  'La Super arriva quando chiudi un dado energia e si usa subito, prima che il turno passi: guarda la griglia già pensando a cosa farne.',
   'Mescola cambia i numeri di una fila ma non i colori: usala su una fila che ha già i colori giusti e a cui mancano solo le cifre.',
   'Scambio ti prende proprio il dado che ti serve, oppure toglie all’avversario quello che gli serve. Guarda il suo laboratorio prima di scegliere.',
   'Tinta cambia sempre tutta la macchia, non uno o due dadi: più dadi uguali si toccano, più file cambiano insieme. Controlla sempre l’anteprima.',
   'Tinta serve anche a difendersi: se all’avversario manca un colore preciso, cambialo prima che chiuda la fila.',
-  'Una Super usata si ricarica quando ricrei quel secondario: fondere di nuovo il verde ricarica Scambio. Non tenerle da parte troppo a lungo.',
   'Il dado energia non esce dalla griglia, come l’oro: si sposta solo facendo scorrere la sua riga o la sua colonna, e si prende chiudendolo in una combinazione.',
-  'Compare un dado energia del colore di una Super del Re? Chiudilo tu, anche se non ti serve: gli togli la ricarica.']},
+  'Il colore del dado energia dice quale Super contiene: arancione Mescola, verde Scambio, viola Tinta. Se piace anche al Re, prendilo prima tu.']},
  {k:'oro',n:'Dado d’oro',t:[
   'Il dado d’oro vale dieci volte la sua cifra e fa da jolly come secondario: un oro 6 vale 60 punti da solo.',
   'L’oro non esce dalla griglia e non entra nel laboratorio: si sposta solo facendo scorrere la sua riga o la sua colonna.',
@@ -6650,10 +6518,9 @@ function endTip(w){
   /* fuori dalla partita contro il Re dei dadi: un consiglio generale o della modalità che si è giocata */
   if(MODE==='chal'&&CH)return tpick(TIPBY('day'));
   if(MODE!=='cpu')return tpick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus'),...TIPBY('sup')]);
-  const k=S.kby[0]||0, used=S.pow&&S.pow[0]?Object.keys(S.pow[0]).length:0, unl=Object.keys(S.unl[0]||{}).length;
+  const k=S.kby[0]||0, unl=Object.keys(S.unl[0]||{}).length;
   if(w!==0&&k===0)return 'Non hai creato grigi: fondere due complementari dà un dado che vale la sua cifra per tre e fa da jolly.';
-  if(w!==0&&unl===0)return 'Non hai sbloccato secondari: una fusione presto ti dà nuovi colori'+(powOn()?' e una Super.':'.');
-  if(powOn()&&unl>0&&used===0)return 'Avevi Super da usare: ognuna si aggiunge alla tua mossa, non la sostituisce.';
+  if(w!==0&&unl===0)return 'Non hai sbloccato secondari: una fusione presto ti dà nuovi colori'+'.';
   return tpick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus'),...(powOn()?[...TIPBY('sup'),...TIPBY('oro')]:[]),...TIPBY('cpu')]);
 }
 /* pagina del compendio, divisa per argomenti */
@@ -6695,6 +6562,10 @@ $('endCopy').onclick=()=>shareText(shareGame());
   home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round" d="M12 4.2 4.4 10.6V19a1.4 1.4 0 0 0 1.4 1.4h3.8V15h4.8v5.4h3.8a1.4 1.4 0 0 0 1.4-1.4v-8.4z"/></svg>'};
   const put=(sel,k)=>document.querySelectorAll(sel).forEach(b=>{b.innerHTML=NI[k]});
   put('#pBack,#lgBack,#imBack,.ov .sheet>header [data-back]','back');put('.ov .sheet>header [data-close]','close');put('#hSet','menu');
+  /* menu Pausa: le stesse icone piene di Impostazioni, Impara e box di gioco */
+  const sv=(sel,v)=>{const o=document.querySelector(sel+' svg');if(o){const t=document.createElement('i');t.innerHTML=v;o.replaceWith(t.firstChild)}};
+  sv('#mCombo',FI.grid);sv('#mLog','<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4.8" cy="6" r="1.7"/><rect x="8.6" y="4.7" width="12.4" height="2.6" rx="1.3"/><circle cx="4.8" cy="12" r="1.7"/><rect x="8.6" y="10.7" width="12.4" height="2.6" rx="1.3"/><circle cx="4.8" cy="18" r="1.7"/><rect x="8.6" y="16.7" width="12.4" height="2.6" rx="1.3"/></svg>');sv('#mRules',FI.book);sv('#mTips',FI.bulb);sv('#mSet','<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.3 2.2h3.4l.6 2.6a7.6 7.6 0 0 1 1.9 1.1l2.5-.9 1.7 2.9-2 1.8a7.7 7.7 0 0 1 0 2.2l2 1.8-1.7 2.9-2.5-.9a7.6 7.6 0 0 1-1.9 1.1l-.6 2.6h-3.4l-.6-2.6a7.6 7.6 0 0 1-1.9-1.1l-2.5.9-1.7-2.9 2-1.8a7.7 7.7 0 0 1 0-2.2l-2-1.8 1.7-2.9 2.5.9a7.6 7.6 0 0 1 1.9-1.1ZM12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>');
+  sv('#mNew','<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" d="M19.2 13a7.2 7.2 0 1 1-4-6.4"/><path fill="currentColor" stroke="currentColor" stroke-width=".8" stroke-linejoin="round" d="M13.6 3.1 19.6 6.2l-5.1 4z"/></svg>');
   const h=document.querySelector('#mHome svg');if(h){const t=document.createElement('i');t.innerHTML=NI.home;h.replaceWith(t.firstChild)}
 })();
 /* pannelli a scheda: alla chiusura (Chiudi, ✕ o tocco fuori) restano visibili il tempo di scendere e sfumare */
@@ -6707,7 +6578,7 @@ document.addEventListener('click',ev=>{const t=ev.target;if(!t||!t.closest)retur
   ov.addEventListener('animationend',end);ov._shT=setTimeout(end,1500)},true);
 /* ---------- nuova home: la griglia al centro, due CPU che giocano piano, navigazione sopra e sotto ---------- */
 const MINTRO={
-  hDuoS:{t:'Versus',l:['Due giocatori sullo stesso telefono, uno di fronte all’altro.','A ogni turno la schermata si gira verso chi muove: laboratorio e Super stanno dalla sua parte.','Vince chi arriva per primo a 200 punti. Ogni mossa ha un minuto.']}};
+  hDuoS:{t:'Versus',l:['Due giocatori sullo stesso telefono, uno di fronte all’altro.','A ogni turno la schermata si gira verso chi muove: il laboratorio sta dalla sua parte.','Vince chi arriva per primo a 200 punti. Ogni mossa ha un minuto.']}};
 function mIntro(id,go){
   const M=MINTRO[id];let seen=false;try{seen=localStorage.getItem('complementary.mi.'+id)==='1'}catch(e){}
   if(!M||seen){go();return}
