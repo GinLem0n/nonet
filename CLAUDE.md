@@ -77,13 +77,22 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - Resta in griglia: non esce dai bordi e non entra in laboratorio. È di chi lo chiude in una combinazione.
 - C'è in **Classica e Strategica** (`goldOn()`).
 
+**Jolly trasparente** (`W`, solo in Zen, `jolOn()`)
+- Prende il posto del grigio come via d'uscita quando la partita si blocca (Gioele: nella Zen si finiva a rilanciare sempre). Vale come qualsiasi colore, anche senza secondari sbloccati, e conta la sua cifra ×1.
+- Arriva ogni tanto con i dadi nuovi (`JOLP`) e sempre dopo `JOLD` mosse di fila senza punti: un dado della griglia perde il colore e tiene il numero (`zenJolly`). Dopo il doppio ne arriva un secondo. Non crea mai una combinazione già pronta.
+- Resta in griglia come l'oro. Aspetto: lo stesso vetro dei dadi energia e della home, senza barlume, pallini bianchi anche in chiaro (scelto da Gioele).
+
+**Secondari sbloccati**: tre dadini (`.ulk`: arancione, verde, viola) in orizzontale **accanto al nome** nei box dei punti, spenti finché il colore non è sbloccato (provati e scartati da Gioele: in colonna, sotto il nome). Nel box l'avversario si chiama **Re**; la modalità resta "Re dei dadi".
+
+**Tempo per la mossa** (`#mtm`): prima informazione della **Cronaca**, tutto a sinistra, non più nei box dei punti. Rosso quando sta per finire; nel turno del Re resta al suo posto, velato. Quando si fanno punti, il **+punti** prende il suo posto per circa due secondi (`CRPT`), poi il tempo torna (idea di Gioele); in Zen resta fino alla mossa dopo.
+
 ## Modalità
 
 **Home:** carosello in questo ordine: Re dei dadi, Enneade, Impara, Versus. Ogni modalità ha la sua griglia dimostrativa. Le prime due righe hanno la stessa griglia: box largo a sinistra, box da 96 px a destra (vittorie di fila sopra, coppe sotto).
 
 **Re dei dadi** (contro la CPU):
 Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta di Gioele dopo un playtest; regole in `DRULE`):
-- **Zen**, propedeutica: 100 punti, **solo primari e secondari** (`S.noK`: niente grigio), niente oro, niente Super, Re medio, **senza tempo**, nessuna coppa in gioco. È la scelta iniziale.
+- **Zen**, propedeutica: 100 punti, **solo primari e secondari** (`S.noK`: niente grigio) più il **jolly trasparente**, niente oro, niente Super, Re medio, **senza tempo**, nessuna coppa in gioco. È la scelta iniziale.
 - **Classica** (prima si chiamava Lampo; la chiave resta `normal`): 200 punti, più **grigio** e al massimo due dadi d'oro, Re medio, 30 secondi a mossa, +5/−5 coppe.
 - **Strategica:** come la Classica, più **dadi energia e Super**, Re più forte, 300 punti, 1 minuto a mossa, +10/−10 coppe.
 - Le vecchie partite salvate riprendono con il loro traguardo (`S.tgt`) e senza oro (`S.noD`).
@@ -101,7 +110,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 
 **Impara** (pagina `#impov`, `openImpara()`): sei tappe facoltative in tre pacchetti, uno per modalità: ogni pacchetto insegna solo quello che quella modalità contiene. Senza tempo e senza coppe, più Combinazioni, Consigli e Regolamento. È la prima esperienza di chi apre il gioco: deve divertire e vendere il gioco. **Si impara facendo, non leggendo.**
 - *Zen* · **Prime mosse** (`startTutGame('L')`): sette mosse, una piccola corsa a 100 punti. Al primo avvio parte subito sotto il logo, senza home e senza benvenuto. Alla fine "Gioca" apre direttamente una Zen.
-- *Zen* · **Tutti i colori** (`'Z'`): verde, tris cromatico, viola, tris di secondari.
+- *Zen* · **Tutti i colori** (`'Z'`): verde, tris cromatico, viola, tris di secondari, jolly trasparente.
 - *Zen* · **Partita guidata** (`startGuided()`, stato `S.im`): partita vera a 100 punti, con le regole della Zen, contro un Re gentile, con "Mostrami la mossa".
 - *Classica* · **Grigio e oro** (`'C'`): si apre anche da sola alla prima Classica.
 - *Classica* · **Sfide** (`'E'`): cinque situazioni, una con l'oro; si dà solo l'obiettivo, vale ogni mossa che lo raggiunge (`min` punti, oppure `def`: il Re non deve poter fare quei punti).
