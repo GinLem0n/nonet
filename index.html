@@ -2931,7 +2931,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
   <header><button class="ib bk" data-back aria-label="Indietro" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Regolamento</h2><button class="ib" data-close aria-label="Chiudi">✕</button></header>
   <div class="body rl2">
     <section class="rs"><div class="rh"><span class="rn">1</span><h3>Obiettivo</h3></div>
-      <p>Fai combinazioni di tre dadi in fila e arriva per primo al traguardo: <b>100 punti</b> in Zen, <b>200</b> in tutte le altre partite.</p>
+      <p>Fai combinazioni di tre dadi in fila e arriva per primo al traguardo: <b>100 punti</b> in Zen, <b>200</b> in Classica e in Versus, <b>300</b> in Strategica.</p>
       <p class="rm">Le combinazioni valgono in riga o in colonna della griglia, e anche con i tre dadi del tuo laboratorio.</p>
     </section>
     <section class="rs"><div class="rh"><span class="rn">2</span><h3>Combinazioni</h3></div>
@@ -2984,7 +2984,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
       <ul class="rli"><li>Si muove solo <b>scorrendo</b> righe e colonne: niente laboratorio, niente fusioni.</li><li>È risolto quando <b>ogni dado</b> fa parte di un tris o di una scala, in riga o in colonna. Il tris cromatico qui non vale. I dadi già composti hanno il bordo chiaro.</li><li>In alto vedi le mosse fatte su quelle del livello, per esempio <b>0/4</b>. Hai due mosse in più; se finiscono, ricominci senza costi.</li><li>Stelle: <b>3</b> con le mosse del livello, <b>2</b> con una in più, <b>1</b> con due in più.</li><li>Ogni giorno arriva uno schema nuovo: la serie conta i giorni di fila risolti.</li></ul>
     </section>
     <section class="rs"><div class="rh"><span class="rn">9</span><h3>Modalità, coppe e leghe</h3></div>
-      <ul class="rli"><li><b>Zen</b>: 100 punti, senza tempo, solo primari e secondari. Non si vincono e non si perdono coppe.</li><li><b>Classica</b>: 200 punti, 1 minuto a mossa, con il grigio e due dadi d’oro. Vittoria <b>+5 coppe</b>, sconfitta o ritiro <b>−5</b>.</li><li><b>Strategica</b>: come la Classica, con in più i dadi energia e le Super. Vittoria <b>+10 coppe</b>, sconfitta o ritiro <b>−10</b>.</li><li><b>Impara</b>: lezioni, situazioni da risolvere e una partita guidata. Senza tempo e senza coppe.</li><li><b>Versus</b>: due giocatori sullo stesso telefono, 200 punti, 1 minuto a mossa.</li><li>Se il tempo finisce, il turno passa all’avversario.</li><li>In Classica e Strategica, se vinci, ogni grigio che hai creato vale <b>1 coppa</b> in più.</li><li>Le coppe fanno salire di <b>lega</b>. Una lega raggiunta non si perde.</li></ul>
+      <ul class="rli"><li><b>Zen</b>: 100 punti, senza tempo, solo primari e secondari. Non si vincono e non si perdono coppe.</li><li><b>Classica</b>: 200 punti, 30 secondi a mossa, con il grigio e due dadi d’oro. Vittoria <b>+5 coppe</b>, sconfitta o ritiro <b>−5</b>.</li><li><b>Strategica</b>: 300 punti, 1 minuto a mossa, con il grigio, due dadi d’oro, i dadi energia e le Super. Vittoria <b>+10 coppe</b>, sconfitta o ritiro <b>−10</b>.</li><li><b>Impara</b>: lezioni, situazioni da risolvere e una partita guidata. Senza tempo e senza coppe.</li><li><b>Versus</b>: due giocatori sullo stesso telefono, 200 punti, 1 minuto a mossa.</li><li>Se il tempo finisce, il turno passa all’avversario.</li><li>In Classica e Strategica, se vinci, ogni grigio che hai creato vale <b>1 coppa</b> in più.</li><li>Le coppe fanno salire di <b>lega</b>. Una lega raggiunta non si perde.</li></ul>
     </section>
   </div>
   <footer><button class="big" data-close>Ho capito</button></footer>
@@ -3504,7 +3504,7 @@ function labRefill(s,p,log){
 const goldOn=()=>MODE==='cpu'&&(S.diff||DIFF)!=='easy';
 /* le Super ci sono in Strategica e in Versus */
 const powOn=()=>MODE==='two'||(MODE==='cpu'&&((S&&S.diff)||DIFF)==='hard');
-const ENMAX=8,ENP=.8,ENGAP=2;
+const ENMAX=8,ENP=.8,ENGAP=4;
 function refill(s,holes,nosp){
   const placed=[];
   /* nelle lezioni arrivano i dadi del passo dopo; se il passo cambia griglia, dadi che non formano combinazioni da soli */
@@ -3520,7 +3520,7 @@ function refill(s,holes,nosp){
 
   /* dado energia: un secondario normale, fatto di vetro con un barlume dentro. Chi lo chiude in una combinazione usa subito la Super di quel colore.
      Al massimo due insieme, di colore diverso; tra uno e l'altro passano almeno ENGAP turni, al massimo ENMAX a partita.
-     Così se ne prendono circa 4 a partita (simulazione Re contro Re, 200 punti) */
+     Così se ne prendono circa 5 per Strategica (simulazione Re contro Re), 3 o 4 in Versus */
   if(powOn()&&placed.length&&(s.enN|0)<ENMAX&&(s.tn|0)>=(s.enAt|0)&&Math.random()<ENP&&s.grid.filter(d=>d&&d.e).length<2){
     const ks=SEC.filter(k=>s.bagP.includes(k)&&!s.grid.some(d=>d&&d.e&&d.c===k)),fr=placed.filter(i=>s.grid[i].c!=='D');
     if(ks.length&&fr.length){const c=ks[rnd(ks.length)],i=fr[rnd(fr.length)];s.bagP.splice(s.bagP.indexOf(c),1);s.bagP.push(s.grid[i].c);
@@ -3794,9 +3794,9 @@ function cpuChoose(s,p){
    Difficile: sempre la mossa migliore che vede. */
 /* chi non ha ancora scelto parte da Zen (chiave storica: easy) */
 let DIFF='easy';try{const d=localStorage.getItem('complementary.diff');if(d==='normal'||d==='hard')DIFF=d}catch(e){}
-/* contro il Re, dalla più semplice: Zen 100 punti, solo primari e secondari, senza tempo e senza coppe; Classica 200 punti, più grigio e oro, un minuto a mossa;
-   Strategica come la Classica, più dadi energia e Super, e il Re più forte. k = grigio, d = oro */
-const DRULE={easy:{t:100,k:false,d:false},normal:{t:200,k:true,d:true},hard:{t:200,k:true,d:true}};
+/* contro il Re, dalla più semplice: Zen 100 punti, solo primari e secondari, senza tempo e senza coppe; Classica 200 punti, più grigio e oro, 30 secondi a mossa;
+   Strategica 300 punti, un minuto a mossa, più dadi energia e Super, e il Re più forte. k = grigio, d = oro */
+const DRULE={easy:{t:100,k:false,d:false},normal:{t:200,k:true,d:true},hard:{t:300,k:true,d:true}};
 const DNAME={easy:'Zen',normal:'Classica',hard:'Strategica'};
 /* valutazione "da griglia": senza il valore delle coppie da fondere e con meno peso a sblocchi e grigi */
 /* valore del laboratorio: dadi che avvicinano una combinazione lì dentro e coppie pronte da fondere
@@ -4256,9 +4256,9 @@ const TL={
   {cont:1,set:'G3 Y6 O3 Y2 R1 R5 R6 B6 B1|R3 B3 -',u:1,h:3000,m:['fuse',0,1,1],t:'Crea il viola',w:['Rosso e blu: tocca prima il rosso 3.','Tocca anche il blu 3.','Ora il pulsante a destra.'],v:'R+Y=O B+Y=G R+B=V',ok:{t:'Ecco il viola'}},
   {cont:1,set:'G3 Y6 O3 Y2 R1 R5 R6 B6 B1|V3 - -',u:1,h:3500,m:['ins',0,'c',1,'v'],t:'Tris di secondari',w:'Stesso numero, punti doppi.',v:'G3 V3 O3',ok:{t:'Tutto doppio!'}}],
  C:[
-  {set:'V5 R2 O5 B1 Y3 R6 Y1 B2 R4|G5 R5 Y1',u:1,h:900,m:['fuse',0,1,1],t:'Crea il grigio',w:['Verde e rosso: tocca prima il verde 5.','Tocca anche il rosso 5.','Ora il pulsante a destra.'],v:'G5 + R5 = K5',ok:{t:'È un jolly',w:'Un secondario più il primario che manca.',v:'O+B=K G+R=K V+Y=K'}},
+  {set:'V5 R2 O5 B1 Y3 R6 Y1 B2 R4|G5 R5 Y1',u:1,h:900,m:['fuse',0,1,1],t:'Crea il grigio',w:['Verde e rosso: tocca il verde 5.','Tocca anche il rosso 5.','Ora il pulsante a destra.'],v:'G5 + R5 = K5',ok:{t:'È un jolly',w:'Un secondario più il primario che manca.',v:'O+B=K G+R=K V+Y=K'}},
   {cont:1,set:'V5 R2 O5 B1 Y3 R6 Y1 B2 R4|K5 Y1 -',u:1,h:3000,m:['ins',0,'c',1,'v'],t:'Usa il jolly',w:'Prende ogni colore: qui fa da verde.',v:'V5 K5 O5',ok:{t:'Che colpo!',w:'Il grigio vale tre volte il suo numero.'}},
-  {set:'D5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 O5 Y3',u:3,h:3000,m:['ins',1,'r',0,'>'],t:'Il dado d’oro',w:'Un jolly che vale dieci volte il numero.',v:'O5 D5 V5',ok:{t:'70 punti!'}}],
+  {set:'D5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 O5 Y3',u:3,h:3000,m:['ins',1,'r',0,'>'],t:'Il dado d’oro',w:'Un jolly che vale dieci volte tanto.',v:'O5 D5 V5',ok:{t:'70 punti!'}}],
  E:[
   {set:'Y5 Y6 B5 R6 Y2 B6 B3 R5 R2|Y3 R2 Y5',min:33,m:['slide','c',1,'v'],t:'Fai 33 punti',w:'Una colonna che scorre cambia tre righe.',ok:{t:'Doppietta!'}},
   {set:'B4 V3 Y2 Y4 R2 G2 V6 V4 V5|Y1 R4 R1',u:1,min:30,m:['slide','r',2,'<'],t:'Fai 30 punti',w:'Ce n’è una da 12, ma puoi fare di meglio.',ok:{t:'30 invece di 12!'}},
@@ -4272,7 +4272,7 @@ const TL={
   {set:'G5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 B1 Y3|O5 B4 R1',u:3,h:900,king:1,sup:'G',m:['pow','G',1,0],t:'Scambio',w:['Prendi un dado al Re: dagli il tuo blu 1.','Ora tocca il suo arancione 5.','Conferma con il pulsante a destra.'],ok:{t:'Affare fatto'}},
   {cont:1,set:'G5 V5 R3 B1 R4 Y4 B6 Y1 R2|R6 O5 Y3',u:3,h:3000,m:['ins',1,'r',0,'>'],t:'E ora usalo',w:'Portalo accanto al verde e al viola.',ok:{t:'Tris di secondari!'}}]};
 /* come si chiude ogni lezione: titolo, frase, pulsante, dove porta (modalità da giocare, oppure Impara) */
-const TLE={L:['Sai giocare','Una mossa a testa: vince chi arriva a 100.','Gioca','easy'],Z:['Hai tutti i colori','I secondari valgono doppio: cercali sempre.','Continua'],C:['Pronti per la Classica','Un minuto a mossa: vince chi arriva a 200.','Gioca la Classica','normal'],E:['Hai occhio','Conta, prepara e tieni d’occhio il Re.','Continua'],S:['Tutto qui','Se il Re prende il vetro, la Super è sua.','Gioca la Strategica','hard']};
+const TLE={L:['Sai giocare','Una mossa a testa: vince chi arriva a 100.','Gioca','easy'],Z:['Hai tutti i colori','I secondari valgono doppio: cercali sempre.','Continua'],C:['Pronti per la Classica','30 secondi a mossa: vince chi arriva a 200.','Gioca la Classica','normal'],E:['Hai occhio','Conta, prepara e tieni d’occhio il Re.','Continua'],S:['Tutto qui','Se il Re prende il vetro, la Super è sua.','Gioca la Strategica','hard']};
 const TLN={L:'Prime mosse',Z:'Tutti i colori',C:'Grigio e oro',E:'Sfide',S:'Super'};
 const TG=()=>{const k=S&&S.tg?S.tg.k:'L';return {kind:k,steps:TL[k]}};
 const tgSt=()=>TL[S.tg.k][S.tg.i];
@@ -6484,8 +6484,8 @@ function progGame(w){
 }
 /* ---------- tempo per la mossa (contro il Re dei dadi e nel Dado è tratto): 1 minuto, poi il turno passa ---------- */
 const MT={s:null,key:'',left:MOVE_T,last:0};
-/* tempo per la mossa: un minuto in Classica, Strategica e Versus, nessuno in Zen */
-const mtMax=()=>MOVE_T;
+/* tempo per la mossa: 30 secondi in Classica, un minuto in Strategica e Versus, nessuno in Zen */
+const mtMax=()=>MODE==='cpu'&&S&&(S.diff||DIFF)==='normal'?30:MOVE_T;
 function mtActive(){return (MODE==='cpu'||MODE==='two')&&S&&!S.over&&!LES()&&!(MODE==='cpu'&&(S.diff||DIFF)==='easy')&&human(S.cur)&&!HOLD&&!$('home').classList.contains('show')}
 /* il cronometro sta nella pillola dei punti; a due giocatori, nella scheda di chi deve muovere */
 function mtPlace(el){const sbx=$('sbx'),host=MODE==='two'&&(!sbx||!sbx.offsetParent)?$('c'+S.cur):el.dataset.home?document.querySelector(el.dataset.home):null;
@@ -6576,7 +6576,7 @@ const TIPC=[
   'L’oro non esce dalla griglia e non entra nel laboratorio: si sposta solo facendo scorrere la sua riga o la sua colonna.',
   'È di chi lo chiude per primo. Se l’avversario è più vicino a prenderlo, sposta la sua fila o cambia i dadi vicini prima che ci arrivi.']},
  {k:'cpu',n:'Contro il Re dei dadi',t:[
-  'Hai un minuto per ogni mossa in Classica e in Strategica, tutto il tempo che vuoi in Zen: usa il turno del Re per arrivare con la mossa già pensata.',
+  'Hai 30 secondi per ogni mossa in Classica, un minuto in Strategica, tutto il tempo che vuoi in Zen: usa il turno del Re per arrivare con la mossa già pensata.',
   'Il Re punta alle file che segnano di più. A volte la tua mossa migliore è rompere quella che stava per chiudere.',
   'La Classica vale 5 coppe in più o in meno, la Strategica 10: in Zen non rischi niente.']},
  {k:'day',n:'Enneade',t:[

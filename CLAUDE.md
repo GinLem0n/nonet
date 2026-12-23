@@ -68,7 +68,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 
 **Dado energia**
 - Un secondario normale fatto di **vetro come i dadi in home**, con lo stesso bordo sottile e discreto e solo un velo di tinta negli angoli (niente contorno colorato pieno), e dentro un **barlume** un po' più piccolo del dado (negli angoli si deve vedere il vetro), vaga piano e pulsa appena, del colore della Super che contiene (`d.e`, colori in `ENC`, disegno in `enDraw`). Si ferma quando il gioco non si vede. Scartati da Gioele: gradiente pieno e sabbia. Niente simboli sopra: Gioele ha scartato i fulmini, infantili e didascalici. Chi lo chiude in una combinazione usa subito la Super di quel colore. **Non può uscire dalla griglia**, come l'oro: si prende solo con una combinazione. In home non si vede mai: lì è un secondario normale.
-- Appare dopo un rinnovo della griglia: al massimo **due insieme**, di colore diverso, anche con l'oro in griglia. Almeno `ENGAP` turni tra uno e l'altro, probabilità `ENP`, tetto `ENMAX` a partita. Taratura fatta con partite simulate Re contro Re: se ne prendono circa 4 a partita, a 200 punti.
+- Appare dopo un rinnovo della griglia: al massimo **due insieme**, di colore diverso, anche con l'oro in griglia. Almeno `ENGAP` turni tra uno e l'altro, probabilità `ENP`, tetto `ENMAX` a partita. Taratura fatta con partite simulate Re contro Re: se ne prendono circa 5 per Strategica, 3–4 in Versus.
 - C'è dove ci sono le Super: Strategica e Versus.
 
 **Dado d'oro**
@@ -84,8 +84,8 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 **Re dei dadi** (contro la CPU):
 Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta di Gioele dopo un playtest; regole in `DRULE`):
 - **Zen**, propedeutica: 100 punti, **solo primari e secondari** (`S.noK`: niente grigio), niente oro, niente Super, Re medio, **senza tempo**, nessuna coppa in gioco. È la scelta iniziale.
-- **Classica** (prima si chiamava Lampo; la chiave resta `normal`): 200 punti, più **grigio** e al massimo due dadi d'oro, Re medio, 1 minuto a mossa, +5/−5 coppe.
-- **Strategica:** come la Classica, più **dadi energia e Super**, Re più forte, 200 punti, 1 minuto a mossa, +10/−10 coppe.
+- **Classica** (prima si chiamava Lampo; la chiave resta `normal`): 200 punti, più **grigio** e al massimo due dadi d'oro, Re medio, 30 secondi a mossa, +5/−5 coppe.
+- **Strategica:** come la Classica, più **dadi energia e Super**, Re più forte, 300 punti, 1 minuto a mossa, +10/−10 coppe.
 - Le vecchie partite salvate riprendono con il loro traguardo (`S.tgt`) e senza oro (`S.noD`).
 - In vittoria, ogni grigio creato vale 1 coppa in più. Ritirarsi conta come una sconfitta.
 
@@ -164,7 +164,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - Partite: `complementary.save.cpu` e `complementary.save.two`. Tempo della mossa: `nonet.mt`.
 - Lezioni viste: `complementary.tutdone`, `complementary.tut.c`, `complementary.tut.d` (`TKS`). Tappe di Impara completate: `nonet.impara`. Like ai consigli: `nonet.tiplike`. Prima apertura delle regole dell'Enneade: `nonet.dyrules1`.
 - Contro il Re c'è una partita salvata **per ogni ritmo** (`complementary.save.cpu.easy/normal/hard`), più una per Versus. In home il pulsante dice sempre quale partita apre ("Riprendi Strategica", "Gioca Zen"), la scheda mostra il punteggio in corso e un puntino segna i ritmi con una partita a metà.
-- In partita il titolo ("Strategica · 200 punti", `#mtit`, `titSync`) sta sopra i box, scelto da Gioele tra tre prove. Non sposta il layout; in Enneade e nelle lezioni non c'è; in Versus si gira con i box.
+- In partita il titolo ("Strategica · 300 punti", `#mtit`, `titSync`) sta sopra i box, scelto da Gioele tra tre prove. Non sposta il layout; in Enneade e nelle lezioni non c'è; in Versus si gira con i box.
 - Non rompere mai i salvataggi esistenti: se cambia una regola, converti i dati vecchi al caricamento.
 
 ## Come verificare prima di consegnare
