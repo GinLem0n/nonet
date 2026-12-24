@@ -2147,7 +2147,13 @@ html:not(#z#z) body #ask .aul li b{color:var(--ink);font-weight:600}
 #tgl .tgtr{display:flex;align-items:baseline;gap:12px}
 #tgl .tgtr .tgt{flex:1;min-width:0;white-space:nowrap}
 #tgl .tgsc{flex:none;font-variant-numeric:tabular-nums}
-#tgl .tgsc[hidden]{display:none}
+#tgl .tgsc[hidden],#tgl .tgre[hidden]{display:none}
+/* i dadi del Re nel passo in cui bisogna fermarlo: accanto al titolo, come nel suo box in partita */
+#tgl .tgre{--d:30px;flex:none;align-self:center;display:flex;align-items:center;gap:5px;margin:-6px 0;font-size:14px;font-weight:600;color:color-mix(in srgb,var(--ink) 68%,transparent)}
+#tgl .tgre .die{flex:none;pointer-events:none;transition:opacity .25s}
+#tgl .tgre>small{margin-right:4px;font-size:inherit}
+#tgl .tgre .off{opacity:.36}
+@media (max-width:340px){#tgl .tgre{--d:26px}#tgl .tgre>small{display:none}}
 #tgl .tgsc b{display:inline-block;font-size:20px;line-height:24px;font-weight:700}
 #tgl .tgsc small{margin-left:1px;font-size:13px;font-weight:600;color:color-mix(in srgb,var(--ink) 55%,transparent)}
 #tgl .tgv{height:56px;display:flex;align-items:center;justify-content:center;gap:6px;--d:36px;padding:0 4px;font-variant-numeric:tabular-nums}
@@ -4311,7 +4317,7 @@ const TL={
   {set:'B4 V3 Y2 Y4 R2 G2 V6 V4 V5|Y1 R4 R1',u:1,min:30,m:['slide','r',2,'<'],t:'Fai 30 punti',w:'Ce n’è una da 12, ma puoi fare di meglio.',ok:{t:'30 invece di 12!'}},
   {set:'B1 D4 R2 O4 Y5 V4 Y6 R3 B2|R1 B5 Y2',u:3,min:56,m:['slide','c',1,'v'],t:'Fai 56 punti',w:'L’oro prende il colore che manca.',ok:{t:'Colpo d’oro!'}},
   {set:'R5 Y1 B2 Y4 B6 Y4 R3 Y2 B4|Y5 R4 Y3',min:24,m:['ins',1,'r',1,'>'],t:'Fai 24 punti',w:'Il dado che esce finisce nel laboratorio.',ok:{t:'Dentro e fuori!',w:'Tre dadi giusti valgono anche lì.'}},
-  {set:'B1 R5 R1 B5 R2 R5 Y5 R2 Y6|B4 R4 Y1|Y5 Y3 Y2',def:14,m:['slide','c',1,'^'],t:'Ferma il Re',w:'Con 14 punti vince: rovinagli la mossa.',ok:{t:'Salvo!'}}],
+  {set:'Y6 R3 B3 B5 B1 B6 R5 Y3 B2|Y2 R6 B3|Y5 B4 R4',def:14,th:{l:0,g:[3,6]},m:['slide','r',1,'>'],t:'Ferma il Re',w:'Guarda i suoi dadi: può fare 15 punti.',ok:{t:'Salvo!',w:'Quella fila non gli serve più.'}}],
  S:[
   {set:'O5e G5 B2 Y1 B4 R1 R3 Y6 V5|R6 B1 Y3',u:3,h:2500,m:['slide','c',2,'v'],t:'Il dado di vetro',w:'Ha dell’energia: chiudilo in un tris.',ok:{t:'Energia presa',w:'Arancione vuol dire Mescola.'}},
   {cont:1,set:'O3 G5 V1 Y1 B4 B2 R3 Y6 R1|R6 B1 Y3',u:3,h:900,sup:'O',m:['pow','O',['r',0]],mix:[4,4,4],t:'Mescola',w:['Rilancia una fila: passaci sopra il dito.','Conferma con il pulsante a destra.'],ok:{t:'Tutti e tre 4!',w:'In partita i numeri escono a caso.'}},
@@ -4354,7 +4360,7 @@ function tgNeed(m){const g=new Set(),l=new Set();let to=null;
   else if(m[0]==='pow'){if(m[1]==='O')lineIdx(m[2][0],m[2][1]).forEach(x=>g.add(x));else if(m[1]==='V')tintGroup(S.grid,m[2]).forEach(x=>g.add(x));else l.add(m[2])}
   return {g,l,to}}
 function tgLight(){const G=$('grid'),L=LD(0);if(!G||!L)return;let o=$('tgo');
-  const st=S&&S.tg&&!S.tg.end?tgSt():null,on=!!(st&&S.tg.lit&&!S.tg.won&&!BUSY&&!S.over&&(st.a||S.tg.shown||S.tg.hot)),N=on?tgNeed(st.m):null;
+  const st=S&&S.tg&&!S.tg.end?tgSt():null,on=!!(st&&S.tg.lit&&!S.tg.won&&!BUSY&&!S.over&&(st.a||S.tg.shown||S.tg.hot)),N=on?(st.th?{g:new Set(st.th.g),l:new Set(),to:null}:tgNeed(st.m)):null;/* con una minaccia si illumina la fila del Re, non la propria mossa */
   /* i dadi che non servono restano velati per tutto il passo, anche mentre si tocca; il velo se ne va piano a mossa fatta */
   const put=(e,d)=>{if(e.classList.contains('tgdim')===d)return;e.classList.toggle('tgdim',d);if(!d&&e.animate)e.animate([{opacity:.36},{opacity:1}],{duration:260,easing:'ease-out'})};
   [...G.children].forEach((e,i)=>put(e,on&&!N.g.has(i)));[...L.children].forEach((e,i)=>put(e,on&&!N.l.has(i)));
@@ -4378,7 +4384,7 @@ function tgCard(){
   c=document.createElement('div');c.id='tgl';c.setAttribute('role','region');c.setAttribute('aria-label','Impara');
   const ch=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg>`;
   c.innerHTML=`<div class="tgh"><button type="button" class="tgN" data-d="-1" aria-label="Passo precedente">${ch('M14.6 5.4 8 12l6.6 6.600')}</button><span class="tgd" role="img"></span><button type="button" class="tgN" data-d="1" aria-label="Passo successivo">${ch('M9.4 5.4 16 12l-6.600 6.600')}</button><button type="button" class="tgX">Esci</button></div>
-    <div class="tgb" aria-live="polite"><div class="tgtr"><b class="tgt"></b><span class="tgsc" hidden><b>0</b><small>/100</small></span></div><p class="tgw"></p></div>
+    <div class="tgb" aria-live="polite"><div class="tgtr"><b class="tgt"></b><span class="tgsc" hidden><b>0</b><small>/100</small></span><span class="tgre" role="group" aria-label="Dadi del Re" hidden></span></div><p class="tgw"></p></div>
     <div class="tgv"></div>`;
   document.body.appendChild(c);
   /* la barra sotto la griglia, al posto della telecronaca: il conto dei punti, un aiuto o il pulsante */
@@ -4443,7 +4449,7 @@ function tgSay(m){const L=S.lab[0];
 function tgNudge(m){const st=tgSt();tutHandStop();S.tg.err=(S.tg.err|0)+1;
   if(m&&(st.min||st.def)){const n=m[0]==='slide'||m[0]==='ins'?tgGain(S,0,m):0;tgText(st.t,st.def?TGNO[2](tgKingBest(m)):n?TGNO[0](n,st.min):TGNO[1](n,st.min),true)}
   if((st.min||st.def)&&!S.tg.shown)return tgHelp(400);
-  tgSync();if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&st.m){const N=tgNeed(st.m),b=e=>e&&e.animate([{scale:1},{scale:1.06},{scale:1}],{duration:320,easing:'ease-out'});
+  tgSync();if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&st.m){const N=st.th?{g:st.th.g,l:[]}:tgNeed(st.m),b=e=>e&&e.animate([{scale:1},{scale:1.06},{scale:1}],{duration:320,easing:'ease-out'});
     N.g.forEach(i=>b($('grid').children[i]));N.l.forEach(i=>b(LD(0).children[i]))}
   tgHandSoon(S.tg.err>1?500:1500)}
 /* nei passi da trovare da soli l'aiuto arriva dopo un po': prima il pulsante, poi si accendono i dadi giusti */
@@ -4475,9 +4481,13 @@ function tgShow(){
   if(st.a)tgHandSoon((S.tg.deal?1000:0)+st.h);else tgHelp(6000);S.tg.deal=false;
   tgSync();
 }
+/* fermare il Re: i suoi dadi stanno nella scheda; con l'aiuto si accende solo quello con cui segnerebbe */
+function tgRe(){const e=$('tgl').querySelector('.tgre'),st=S&&S.tg&&!S.tg.end?tgSt():null;if(!e)return;if(!st||!st.th){e.hidden=true;return}
+  if(e.hidden||e._s!==S.tg.i){e._s=S.tg.i;e.innerHTML='<small>Re</small>'+S.lab[1].map(tgDie).join('');e.hidden=false}
+  const on=S.tg.lit&&!S.tg.won&&(S.tg.shown||S.tg.hot);[...e.querySelectorAll('.die')].forEach((d,i)=>d.classList.toggle('off',!!on&&i!==st.th.l))}
 /* a ogni ridisegno: punti, dadi del Re quando servono, frase del gesto, luce */
 function tgSync(){
-  const c=$('tgl');if(!c||!S||!S.tg)return;if(S.tg.end)return tgLight();const st=tgSt();
+  const c=$('tgl');if(!c||!S||!S.tg)return;tgRe();if(S.tg.end)return tgLight();const st=tgSt();
   if(S.tg.k==='L')spSet(c.querySelector('.tgsc b'),0,S.pts[0]);
   /* Scambio: i dadi del Re stanno nella barra sotto la griglia, vicino ai propri */
   tgVis(tgDice(S.tg.won&&st.ok.v||st.v));
@@ -4549,7 +4559,7 @@ function imRead(){try{return JSON.parse(localStorage.getItem(IMK)||'{}')||{}}cat
 const IMS=[['Contro il Re dei dadi','Una mossa a testa. Vince chi arriva prima a 100 punti.'],['Questa fila non vale ancora','Contiene secondari non ancora sbloccati. Prima creane uno con una fusione.'],['Due combinazioni in una mossa','Valgono 36 punti. Si fa inserendo un dado del laboratorio.'],['Il Re è vicino a un tris','La prossima mossa può dargli 36 punti. Cambia una fila che gli serve.'],['Mossa del Re','Inserisce l’arancione 4 nella colonna a sinistra e chiude un tris di secondari.']];
 function startGuided(){imOpen(false);TARGET=100;S.tgt=100;S.noK=true;S.im={intro:true,plan:null,shown:false,n:0,good:0};
   imStage(()=>{const c=tgCard();c.hidden=false;c.querySelector('.tgX').textContent='Esci';imHead();tgText(IMS[0][0],IMS[0][1],true);tgSlot('','Inizia');imSync()})}
-function imHead(){const d=$('tgl').querySelector('.tgd');d.innerHTML='<b>Partita guidata</b>';$('tgl').querySelectorAll('.tgN').forEach(b=>b.hidden=true);d.setAttribute('aria-label','Partita guidata')}
+function imHead(){tgRe();const d=$('tgl').querySelector('.tgd');d.innerHTML='<b>Partita guidata</b>';$('tgl').querySelectorAll('.tgN').forEach(b=>b.hidden=true);d.setAttribute('aria-label','Partita guidata')}
 function imSync(){const c=$('tgl');if(!c||!S||!S.im)return;
   const side=(p,n)=>`<span class="tgp${S.cur===p&&!S.im.intro?' on':''}"><small>${n}</small><b>${S.pts[p]}</b></span>`;
   tgVis(side(0,'Tu')+side(1,'Re')+`<span class="tgr" role="group" aria-label="Dadi del Re">${S.lab[1].map((d,i)=>d?tgDie(d):'<i class="tge"></i>').join('')}</span>`)}

@@ -123,6 +123,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - **Mossa giusta:** la scheda chiama la combinazione per nome, sotto la griglia compare il conto con i dadi, poi si va avanti da soli. Un tocco anticipa.
 - I dadi che non servono restano **velati per tutto il passo**, anche mentre si tocca (`.tgdim`): prima il velo spariva a ogni tocco e dava fastidio.
 - **Niente zoom del browser** in tutto il gioco (`viewport`, `touch-action`, `zoomed()`): su iPhone un doppio tocco ingrandiva la pagina, il layout si rimpiccioliva e non si tornava più indietro.
+- **Ferma il Re** (`th`): i dadi del Re stanno accanto al titolo (`.tgre`) e la minaccia usa davvero uno di loro. L'aiuto accende il suo dado e la fila che gli serve, non la mossa del giocatore.
 - Frecce ‹ › per ripassare o saltare; "Salta" al primo avvio, "Esci" da Impara. Alla fine nessuna finestra: saluta la scheda.
 - La scheda (`#tgl`) sta al posto dei punteggi, la barra (`#tgf`) al posto della telecronaca: griglia e laboratorio stanno dove stanno in partita e non si spostano mai (`tgMeasure`). Testi della partita guidata più lunghi degli altri vanno aggiunti a `IMS`.
 - **Impaginazione della scheda:** margine 12, raggio 24, pulsanti raggio 12 (concentrici). Titolo 20/24, testo 14/20. Niente puntini come separatori.
