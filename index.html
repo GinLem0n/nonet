@@ -837,8 +837,6 @@ body.daily #chz .r2{min-height:32px}
 .dyst.big svg{width:46px;height:46px}
 .chn .dyst i:not(.on) svg{fill:var(--line)}
 .dyst.sm svg{width:15px;height:15px}
-.cf-die .dyst svg{width:24px;height:24px}
-.cf-die .dyst i:not(.on) svg{fill:rgba(255,255,255,.35)}
 #chz .r3{display:flex;align-items:center;gap:12px}
 #chz .r3 .tb{flex:1;min-width:0}
 #chz .mw{margin-left:0}
@@ -924,40 +922,34 @@ body:has(#home.show) #rot{display:none!important}
 .rwi.k-dice>i:nth-child(3){right:20%;bottom:20%}
 .rwi.k-frame{background:linear-gradient(135deg,#FBE08A,#C68A1E);box-shadow:inset 0 calc(var(--z)*-.08) 0 rgba(0,0,0,.18)}
 .rwi.k-frame>i{position:absolute;inset:22%;border-radius:calc(var(--z)*.14);background:var(--panel);box-shadow:inset 0 0 0 2px rgba(198,138,30,.5)}
-.cupfx{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:24px;background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .25s;overflow:hidden;cursor:pointer}
+.cupfx{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:24px;background:var(--scrim);opacity:0;transition:opacity .24s;overflow:hidden;cursor:pointer}
 .cupfx.in{opacity:1}
 .cupfx.out{opacity:0}
-.cf-card{position:relative;z-index:2;width:min(320px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:62px 22px 18px;background:var(--panel);box-shadow:0 30px 60px -24px rgba(0,0,0,.45);transform:translateY(30px) scale(.9);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+/* stessa lastra di vetro dei riquadri; dentro si diffonde la luce dei dadi che entrano */
+.cf-card{position:relative;z-index:2;isolation:isolate;overflow:hidden;box-sizing:border-box;width:min(328px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 24px 20px;border-radius:36px;color:var(--ink);
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0) 40%),var(--gnoise),color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);
+  transform:translateY(18px) scale(.965);transition:transform .5s cubic-bezier(.2,.8,.25,1)}
+.cf-card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.3px;pointer-events:none;background:linear-gradient(140deg,var(--rimA) 0%,var(--rimC) 32%,var(--rimC) 68%,var(--rimB) 100%);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .cupfx.in .cf-card{transform:none}
-.cf-die{position:absolute;top:-46px;left:50%;width:96px;height:96px;margin-left:-48px;border-radius:27px;background:#17171B;display:grid;place-items:center; box-shadow:inset 0 -6px 0 rgba(0,0,0,.4),0 0 0 6px var(--panel),0 18px 30px -12px rgba(0,0,0,.5);transform:scale(.2) rotate(-30deg);opacity:0}
-.cupfx.in .cf-die{animation:cfdie .7s cubic-bezier(.2,1.5,.4,1) .12s forwards}
-@keyframes cfdie{0%{transform:scale(.2) rotate(-30deg);opacity:0}60%{transform:scale(1.15) rotate(6deg);opacity:1}100%{transform:none;opacity:1}}
-.cf-die .tro-ic{width:54px;height:54px;color:#F7C948;filter:drop-shadow(0 0 10px rgba(247,201,72,.55))}
-.cf-h.long{font-size:23px;line-height:1.15}
-.cf-k{font-size:11.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#B7791F}
-.cf-h{margin:0;font-size:30px;font-weight:900;line-height:1.05}
-.cf-n{display:flex;align-items:center;gap:8px;margin:6px 0 0;padding:8px 20px 8px 14px;border-radius:999px;background:color-mix(in srgb,#F7C948 22%,var(--panel));transition:transform .25s}
-.cf-n .tro-ic{width:34px;height:34px}
-.cf-n b{font-size:40px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;color:#B7791F}
-.cf-n.pop{animation:cfpop .45s cubic-bezier(.2,1.6,.4,1)}
-@keyframes cfpop{40%{transform:scale(1.18)}}
-.cf-tot{font-size:13px;font-weight:700;color:var(--mute)}
-.cf-tot b{color:var(--ink)}
-.cf-next{display:flex;align-items:center;width:100%;margin:12px 0 2px;padding:0 6px}
-.cf-next u{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
-.cf-next span{display:flex;flex-direction:column;align-items:center;gap:4px;width:44px}
-.cf-next i{width:18px;height:18px;border-radius:6px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
-.cf-next .on i{background:#17171B;box-shadow:0 0 0 3px color-mix(in srgb,#F7C948 70%,transparent)}
-.cf-next em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--mute)}
-.cf-next .on em{color:var(--ink)}
-.cf-sub{margin:2px 0 0;font-size:13px;font-weight:600;color:var(--mute)}
-.cf-sub b{color:var(--ink)}
-.cf-tap{margin-top:10px;font-size:11.5px;font-weight:700;color:var(--mute);opacity:.7}
-.cf-pip{position:absolute;top:44%;z-index:3;border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
-.cupfx .cf-die{background:var(--cd)}
-.cupfx.cf-ld .cf-die{background:transparent;box-shadow:none}
-.cupfx.cf-lg .cf-die{box-shadow:0 0 0 6px var(--panel),0 0 0 7.5px color-mix(in srgb,var(--ink) 10%,transparent),0 18px 30px -12px rgba(0,0,0,.35)}
-.cupfx .cf-die>.die{pointer-events:none}
+.cupfx.out .cf-card{transform:scale(.985)}
+.cf-w{position:absolute;z-index:-1;top:-110px;width:300px;height:340px;margin-left:-150px;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,color-mix(in srgb,var(--w) 52%,transparent),color-mix(in srgb,var(--w) 20%,transparent) 55%,transparent)}
+.cf-die{display:flex;justify-content:center;gap:12px;min-height:76px;align-items:center;margin-bottom:20px}
+.cf-die>.die{--d:76px;pointer-events:none}
+.cf-die .dyst{display:flex;gap:8px}
+.cf-die .dyst svg{width:52px;height:52px}
+.cf-die .dyst i svg{fill:#F7C948}
+.cf-die .dyst i:not(.on) svg{fill:color-mix(in srgb,var(--ink) 16%,transparent)}
+.cf-k{font-size:15px;line-height:20px;font-weight:600;color:var(--mute);margin-bottom:4px}
+.cf-h{margin:0;font-size:24px;line-height:28px;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.cf-h.nm{font-size:36px;line-height:40px}
+.cf-n{font-size:96px;line-height:96px;font-weight:700;letter-spacing:-.045em;font-variant-numeric:tabular-nums;margin-top:8px}
+.cf-sub{margin:8px 0 0;font-size:15px;line-height:20px;font-weight:500;color:var(--mute)}
+.cf-sub b{font-weight:600;color:var(--ink)}
+.cf-tap{appearance:none;border:0;background:none;padding:0;margin:24px 0 0;font:500 13px/16px var(--sf,inherit);color:var(--mute);cursor:pointer;opacity:0;transition:opacity .4s}
+.cupfx.done .cf-tap{opacity:1}
+.cf-pip{position:absolute;z-index:3;border-radius:50%;pointer-events:none}
+@media (max-width:365px){.cf-n{font-size:88px;line-height:88px}.cf-h.nm{font-size:32px;line-height:36px}.cf-die{gap:10px}.cf-die>.die{--d:70px}}
+@media (max-width:340px){.cf-card{padding-inline:16px}.cf-n{font-size:80px;line-height:80px}.cf-h{font-size:22px}.cf-h.nm{font-size:28px;line-height:32px}.cf-die>.die{--d:64px}}
 body.chal #chz{transition:box-shadow .2s}
 :is(#statov,#legov,#impov) header{gap:8px}
 :is(#statov,#legov,#impov) header h2{flex:1;min-width:0}
@@ -1026,8 +1018,6 @@ body.chal #chz{transition:box-shadow .2s}
 .kgrab,.ov .sheet::before{background:color-mix(in srgb,var(--ink) 16%,transparent)}
 #menu #mHome.khome svg{color:var(--ink)!important;stroke:var(--ink)}
 .dseg{border-radius:var(--r1)!important}
-.cf-card{border-radius:var(--r3)!important}
-.cf-h{letter-spacing:-.02em}
 .die.brand{--c:var(--ink)!important;--p:var(--bg)!important}
 .big:not(.sec):not(.ghost),.kbtn.pri,#endOk{background:var(--ink)!important;color:var(--on-ink)!important;box-shadow:var(--die-sh)!important}
 .big.sec,.kbtn.col{background:var(--mc,#3B7AE8)!important;color:#fff!important;box-shadow:var(--die-sh)!important}
@@ -1931,7 +1921,36 @@ html:not(#z#z) body .ov:not(.page) .sheet .rows::after,html:not(#z#z) body .ov:n
 html:not(#z#z) body .ov:not(.page) .sheet .big:not(.sec):not(.ghost):not(.chsec),html:not(#z#z) body .ov:not(.page) .sheet .kbtn{background:linear-gradient(var(--turnw),var(--turnw)),var(--slotbg)!important}
 html:not(#z#z) body .ov:not(.page) .sheet .rl2 .rn{background:var(--segbg)!important}
 /* fine partita: niente cornice sul vincitore, ma una luce calda nello slot; consiglio senza righe oblique */
-html:not(#z#z) body .ov:not(.page) .sheet #endDuo>div.win{background:radial-gradient(120% 140% at 50% 0%,rgba(240,177,42,.28),transparent 70%),var(--slotbg)!important}
+/* riepilogo: i punteggi, poi le coppe una volta sola con la strada verso la prossima lega, poi il resto sottovoce */
+html:not(#z#z#z) body #end .sheet>.body{gap:8px}
+html:not(#z#z#z) body #end #endDuo{gap:8px!important}
+html:not(#z#z#z) body #end #endDuo>div{padding:18px 8px 14px;font-size:13px;line-height:16px;font-weight:600;color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:not(#z#z#z) body #end #endDuo b{margin-bottom:6px;font-size:48px;line-height:46px;font-weight:700!important;letter-spacing:-.03em;color:var(--mute)}
+html:not(#z#z#z) body #end #endDuo>div.win,html:not(#z#z#z) body #end #endDuo>div.win b{color:var(--ink)}
+/* il riquadro di chi vince conserva la luce dei tre dadi che hanno chiuso la partita */
+html:not(#z#z#z) body #end #endDuo>div.lit{background:radial-gradient(70% 95% at 12% 0%,color-mix(in srgb,var(--w1) 40%,transparent),transparent),radial-gradient(70% 95% at 50% 0%,color-mix(in srgb,var(--w2) 40%,transparent),transparent),radial-gradient(70% 95% at 88% 0%,color-mix(in srgb,var(--w3) 40%,transparent),transparent),var(--slotbg)!important}
+html:not(#z#z#z) body #end .ecup{padding:16px;color:var(--ink)}
+#end .ec-t{display:flex;align-items:center;gap:8px}
+#end .ec-t .tro-ic{display:inline-flex;width:24px;height:24px}#end .ec-t .tro-ic svg{width:24px;height:24px}
+#end .ec-t b{font-size:28px;line-height:32px;font-weight:700!important;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#end .ec-t span{margin-left:auto;font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums}
+#end .ec-s{margin:4px 0 0;font-size:13px;line-height:16px;font-weight:500;color:var(--mute)}
+#end .ec-b{display:flex;align-items:center;gap:10px;margin:14px 0 6px}
+#end .ec-b>.die{--d:28px;flex:none;pointer-events:none}
+#end .ec-b>.die.nx{opacity:.42}
+#end .ec-b u{flex:1;height:6px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--ink) 11%,transparent)}
+#end .ec-b u i{display:block;height:100%;border-radius:3px;background:var(--lc);width:var(--f)}
+#end .ec-l{display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:16px;font-weight:500;color:var(--mute)}
+#end .ec-l b{font-weight:600!important;color:var(--ink)}
+#end .einf{padding:8px 0 4px;text-align:center;font-size:13px;line-height:16px;font-weight:500;color:var(--mute)}
+html:not(#z#z#z) body #end .etip2{background:none!important;padding:4px 4px 6px 8px;gap:8px;align-items:flex-start}
+html:not(#z#z#z) body #end .etip2 p{font-size:13px!important;line-height:19px!important;font-weight:500!important;color:var(--mute);text-wrap:pretty}
+html:not(#z#z#z) body #end .etip2 p b.et{font-weight:600!important;color:var(--ink)}
+html:not(#z#z#z) body #end .etip2 .etl{align-self:flex-start;opacity:.4;position:relative}
+html:not(#z#z#z) body #end .etip2.liked .etl{opacity:1}
+#end .ec-t span,#end .ec-l>*,#end #endT{white-space:nowrap}
+@media (max-width:365px){html:not(#z#z#z) body #end #endDuo b{font-size:42px;line-height:42px}}
+@media (max-width:340px){html:not(#z#z#z) body #end #endDuo b{font-size:34px;line-height:36px}html:not(#z#z#z) body #end .ecup{padding:14px 12px}#end .ec-t b{font-size:22px;line-height:26px}#end .ec-t span{font-size:13px}#end .ec-l{font-size:11.5px;gap:6px}#end .ec-s{font-size:12px}html:not(#z#z#z) body #end #endTip{display:none}html:not(#z#z#z) body #end #endOk{font-size:15px!important;white-space:nowrap;padding-inline:8px!important}html:not(#z#z#z) body #end #endT{font-size:16px!important}}
 
 html:not(#z#z) body .ov:not(.page) .sheet #endOk#endOk{background:linear-gradient(var(--turnw),var(--turnw)),var(--slotbg)!important;box-shadow:none!important}
 
@@ -4775,43 +4794,55 @@ function chBadge(html,ms,cls){
 /* dopo ogni mossa (al posto del cambio turno) */
 async function chAfter(){return dyAfter()}
 /* ---------- celebrazioni: un'unica scena per ogni momento da festeggiare ----------
-   Un dado (grigio o nel colore della lega) esce dal basso e porta l'icona; sopra il titolo,
-   sotto il numero che conta, i passi del percorso e una riga di contesto. Piovono i puntini dei dadi.
-   o = {ic, die (colore del dado), glow, k (occhiello), h (titolo), n (numero), nIc, nPre, tot, steps:[{t,on}], sub, tap} */
-const CELEB_COLS=['#F25C5C','#F7C948','#4C8DF6','#F58B3D','#1FBFA2','#9F7AEA','#17171B'];
+   Lastra di vetro come i riquadri di gioco. Protagonisti i dadi veri (quelli che hanno chiuso la partita, o il dado della lega):
+   entrano uno alla volta, ognuno con il suo suono, e la loro luce si diffonde nel vetro. Poi il numero sale fino al finale.
+   Un tocco durante l'entrata porta subito alla fine; il successivo chiude.
+   o = {dice:[{c,v}] | icEl | ic, w (colori della luce), k (riga sopra il nome), h (titolo), n (numero), from, sub, quiet, ms} */
 function celebrate(o){return new Promise(res=>{
-  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const ov=document.createElement('div');ov.className='cupfx'+(o.cls?' '+o.cls:'');ov.setAttribute('role','dialog');ov.setAttribute('aria-label',`${o.k||''} ${o.h||''}`);
-  ov.style.setProperty('--cd',o.die||'#17171B');ov.style.setProperty('--cg',o.glow||'#F7C948');
-  const steps=o.steps?`<div class="cf-next">${o.steps.map(x=>`<span class="${x.on?'on':''}"><i></i><em>${x.t}</em></span>`).join('<u></u>')}</div>`:'';
-  ov.innerHTML=`<div class="cf-card"><div class="cf-die">${o.ic||''}</div>
-    ${o.k?`<small class="cf-k">${o.k}</small>`:''}<h2 class="cf-h${(o.h||'').length>18?' long':''}">${o.h||''}</h2>
-    ${o.n!=null?`<div class="cf-n">${o.nIc||''}<b>${o.nPre||''}0</b></div>`:''}
-    ${o.tot?`<div class="cf-tot">${o.tot}</div>`:''}${steps}${o.sub?`<p class="cf-sub">${o.sub}</p>`:''}
-    <span class="cf-tap">${o.tap||'Tocca per continuare'}</span></div>`;
+  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches,E='cubic-bezier(.2,.9,.25,1.12)';
+  const ov=document.createElement('div');ov.className='cupfx';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',`${o.k||''} ${o.h||''} ${o.n!=null?o.n+' punti':''}`.trim());
+  const D=o.dice||[],W=o.w||D.map(d=>COL[d.c].hex),X=W.length>1?W.map((_,i)=>12+76*i/(W.length-1)):[50];
+  ov.innerHTML=`<div class="cf-card">${W.map((c,i)=>`<i class="cf-w" style="--w:${c};left:${X[i]}%"></i>`).join('')}<div class="cf-die" aria-hidden="true">${o.ic||''}</div>
+    ${o.k?`<span class="cf-k">${o.k}</span>`:''}<h2 class="cf-h${o.k?' nm':''}">${o.h||''}</h2>
+    ${o.n!=null?`<div class="cf-n">${rm?o.n:o.from||0}</div>`:''}${o.sub?`<p class="cf-sub">${o.sub}</p>`:''}
+    <button type="button" class="cf-tap">Tocca per continuare</button></div>`;
+  const box=ov.querySelector('.cf-die');if(o.icEl)box.appendChild(o.icEl);D.forEach((d,i)=>box.appendChild(dieEl(d,'cf'+i)));
   document.body.appendChild(ov);
-  if(o.icEl)ov.querySelector('.cf-die').appendChild(o.icEl);
-  try{[784,988,1175,1568,1976,2349].slice(0,o.big?6:4).forEach((f,i)=>wood(f,.35+i*.08,.13));ping(2637,.85,.06,.5,3136)}catch(e){}
-  if(navigator.vibrate)try{navigator.vibrate(o.big?[20,60,30,60,40]:[16,50,24])}catch(e){}
-  requestAnimationFrame(()=>ov.classList.add('in'));
-  const num=ov.querySelector('.cf-n b');
-  if(num)setTimeout(()=>{const pre=o.nPre||'';if(rm){num.textContent=pre+o.n;return}const t0=performance.now(),T=Math.min(900,350+o.n*8);
-    const st=t=>{const q=Math.min(1,(t-t0)/T);num.textContent=pre+Math.round(o.n*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(st);else num.parentNode.classList.add('pop')};requestAnimationFrame(st)},520);
-  if(!rm){const cs=o.cols||CELEB_COLS,k=o.big?46:30;
-    for(let i=0;i<k;i++){const d=document.createElement('i');d.className='cf-pip';const z=7+Math.random()*9;
-      d.style.cssText=`left:${50+(Math.random()-.5)*14}%;width:${z}px;height:${z}px;background:${cs[i%cs.length]}`;ov.appendChild(d);
-      const a=-Math.PI/2+(Math.random()-.5)*2.4,v=180+Math.random()*260,dx=Math.cos(a)*v,dy=Math.sin(a)*v;
-      d.animate([{transform:'translate(-50%,0) scale(.3)',opacity:0},{transform:`translate(calc(-50% + ${dx*.6}px),${dy*.6}px) scale(1)`,opacity:1,offset:.3},{transform:`translate(calc(-50% + ${dx}px),${dy+520}px) scale(.8)`,opacity:0}],{duration:1500+Math.random()*900,delay:380+Math.random()*250,easing:'cubic-bezier(.2,.6,.4,1)',fill:'both'})}}
-  let done=false;const close=()=>{if(done)return;done=true;ov.classList.remove('in');ov.classList.add('out');setTimeout(()=>{ov.remove();res()},300)};
-  setTimeout(()=>{ov.onclick=close},700);setTimeout(close,o.ms||3400);
+  const N=[...box.children],Wd=[...ov.querySelectorAll('.cf-w')],num=ov.querySelector('.cf-n'),TT=[],AN=[],at=(t,f)=>TT.push(setTimeout(f,t));
+  const an=(e,k,t)=>{const a=e.animate(k,{fill:'both',...t});AN.push(a);return a};
+  let fin=false,done=false;
+  /* stato finale: ci si arriva da soli o con un tocco */
+  const end=()=>{if(fin)return;fin=true;TT.forEach(clearTimeout);AN.forEach(a=>{try{a.finish()}catch(e){}});if(num)num.textContent=o.n;ov.classList.add('done');
+    if(!rm&&num)num.animate([{transform:'scale(1)'},{transform:'scale(1.06)',offset:.35},{transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.25,1)'});
+    if(!o.quiet){try{wood(1568,0,.11);wood(2349,.07,.09)}catch(e){}HAP.fire('win');if(!rm)pips()}
+    setTimeout(close,o.ms||2500)};
+  /* pochi puntini, nei colori dei dadi, dai dadi verso l'alto: non passano sul testo */
+  const pips=()=>{const r=box.getBoundingClientRect(),cs=W.length?W:CELEB_COLS;for(let i=0;i<18;i++){const d=document.createElement('i');d.className='cf-pip';const z=5+Math.random()*6,a=-Math.PI*(.04+.92*i/17)+(Math.random()-.5)*.15,v=120+Math.random()*90;
+      d.style.cssText=`left:${r.left+r.width*(.15+.7*((i%3)/2))}px;top:${r.top+r.height/2}px;width:${z}px;height:${z}px;background:${cs[i%cs.length]}`;ov.appendChild(d);
+      const x=Math.cos(a)*v,y=Math.sin(a)*v*.8;d.animate([{transform:'translate(-50%,-50%) scale(.4)',opacity:0},{transform:`translate(calc(-50% + ${x*.6}px),calc(-50% + ${y*.6}px)) scale(1)`,opacity:.95,offset:.3},{transform:`translate(calc(-50% + ${x}px),calc(-50% + ${y+10}px)) scale(.4)`,opacity:0}],{duration:1000+Math.random()*350,easing:'cubic-bezier(.15,.7,.35,1)',fill:'both'})}};
+  const close=()=>{if(done)return;done=true;ov.classList.remove('in');ov.classList.add('out');setTimeout(()=>{ov.remove();res()},260)};
+  ov.onclick=()=>fin?close():ov.classList.contains('in')&&end();
+  requestAnimationFrame(()=>{ov.classList.add('in');if(rm){fin=true;ov.classList.add('done');HAP.fire('win');setTimeout(close,o.ms||3200)}});
+  if(rm)return;
+  const t0=160,step=150,last=t0+step*(N.length-1);
+  N.forEach((e,i)=>{an(e,[{opacity:0,transform:'translateY(26px) scale(.8)'},{opacity:1,transform:'none'}],{duration:420,delay:t0+i*step,easing:E});
+    at(t0+i*step+170,()=>{try{wood([784,988,1175][i%3],0,.12)}catch(x){}HAP.fire('light')})});
+  Wd.forEach((e,i)=>an(e,[{opacity:0},{opacity:1}],{duration:800,delay:t0+i*step+120,easing:'ease-out'}));
+  [...ov.querySelectorAll('.cf-k,.cf-h,.cf-n,.cf-sub')].forEach((e,i)=>an(e,[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:380,delay:last+140+i*70,easing:'cubic-bezier(.2,.8,.25,1)'}));
+  const c0=last+380,T=o.n!=null?700:260;
+  if(num)at(c0,()=>{const f=o.from||0,a=performance.now(),st=t=>{if(fin)return;const q=Math.min(1,Math.max(0,(t-a)/T));num.textContent=Math.round(f+(o.n-f)*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)});
+  at(c0+T,end);
 })}
+/* i tre dadi che hanno chiuso la partita, e i punti fatti in quel turno */
+function lastTake(s,p){const L=s.log.filter(l=>l.ev&&l.ev.k==='pts'&&l.ev.p===p&&l.ev.dice&&l.ev.dice.length);if(!L.length)return null;
+  const t=Math.max(...L.map(l=>l.t|0)),U=L.filter(l=>(l.t|0)===t);let b=U[0];U.forEach(l=>{if(l.ev.v>b.ev.v)b=l});
+  return {dice:b.ev.dice.slice(0,3),pts:U.reduce((a,l)=>a+l.ev.v,0)}}
 const CUP=(z)=>`<i class="tro-ic" style="width:${z}px;height:${z}px">${TROI}</i>`;
 /* dopo un guadagno di coppe: nuova lega e premi sbloccati, una scena per ciascuno */
 async function celebrateTro(r){
   if(!r)return;
-  if(r.promo!=null){const L=LEAGUES[r.promo],b=badge(r.promo,96);
-    await celebrate({icEl:b,die:'var(--panel)',k:'Nuova lega',h:L.name,sub:`Lega ${L.col.toLowerCase()} · da ${L.at} coppe`,cols:[lgHex(r.promo),'#17171B','#fff'],big:1,cls:'cf-lg cf-ld'})}
-  for(const x of r.got)await celebrate({ic:rIco(x.r,58),die:'var(--panel)',k:'Premio sbloccato',h:rName(x.r),sub:`${rKind(x.r)} · già in uso, lo cambi dal profilo`,cls:'cf-lg',ms:3000});
+  if(r.promo!=null){const h=lgHex(r.promo);return celebrate({icEl:badge(r.promo,96),w:[h],k:'Nuova lega',h:LEAGUES[r.promo].name,sub:`Hai <b>${r.tro}</b> coppe`})}
+  if(r.got.length){const x=r.got[0];await celebrate({ic:rIco(x.r,72),w:['#F7C948'],k:'Nuovo premio',h:rName(x.r),sub:'Già in uso, lo cambi dal profilo',ms:2800})}
 }
 function chRetry(){dyRetry()}
 /* l'app va in secondo piano o si chiude: la sfida si salva com'è, al secondo */
@@ -4988,8 +5019,8 @@ async function dyWin(){
   [...$('grid').children].forEach((c,i)=>c.animate([{transform:'scale(1)'},{transform:'scale(1.08)',offset:.4},{transform:'scale(1)'}],{duration:520,delay:i*45,easing:'cubic-bezier(.2,.9,.25,1.2)'}));
   await sleep(900);
   const sk=dyStreak(o);
-  if(first)await celebrate({ic:`<span class="dyst">${[0,1,2].map(i=>`<i class="${i<st?'on':''}">${STAR}</i>`).join('')}</span>`,k:'Enneade',h:st===3?'Da maestro!':'Tutto composto!',
-    sub:`Serie: <b>${sk}</b> ${sk===1?'giorno':'giorni'} di fila`,big:st===3});
+  if(first)await celebrate({ic:`<span class="dyst">${[0,1,2].map(i=>`<i class="${i<st?'on':''}">${STAR}</i>`).join('')}</span>`,w:['#F7C948'],h:st===3?'Da maestro!':'Tutto composto!',
+    sub:`Serie: <b>${sk}</b> ${sk===1?'giorno':'giorni'} di fila`});
   $('cheH').textContent='Enneade';
   $('cheN').innerHTML=`<span class="dywin">${dyMini(S.grid.map(d=>d.c),'qbig')}<span class="dyst dbig">${[0,1,2].map(i=>`<i class="${i<st?'on':''}">${STAR}</i>`).join('')}</span></span>`;
   $('cheT').textContent=`In ${CH.moves} ${CH.moves===1?'mossa':'mosse'} · il minimo era ${Z.min}`;
@@ -5842,41 +5873,40 @@ async function showEnd(){
   if(s.pts[0]===s.pts[1]){
     if(!s.tie){await sleep(500);if(gen!==GEN)return;s.tie=await tieBreak();if(gen!==GEN)return}
     w=s.tie.w;
-    $('endT').textContent=MODE==='cpu'?(w===0?'Parità: vinci tu lo spareggio!':'Parità: il Re dei dadi vince lo spareggio'):`Parità: vince ${NAME(w)}`;
+    $('endT').textContent=MODE==='cpu'?(w===0?'Spareggio vinto!':'Spareggio al Re'):`Spareggio a ${NAME(w)}`;
   }else{
     w=s.pts[0]>s.pts[1]?0:1;
-    $('endT').textContent=MODE==='cpu'?(w===0?'Hai vinto!':'Ha vinto il Re dei dadi'):`Vince ${NAME(w)}`;
+    $('endT').textContent=MODE==='cpu'?(w===0?'Hai vinto!':'Ha vinto il Re'):`Vince ${NAME(w)}`;
   }
+  const TK=lastTake(s,w),mio=MODE==='two'||w===0;
   $('endDuo').innerHTML='';
   for(let p=0;p<2;p++){
     const d=document.createElement('div');if(p===w)d.className='win';
-    d.textContent=NAME(p)+(p===w?' ★':'');
+    if(p===w&&mio&&TK){d.classList.add('lit');TK.dice.forEach((x,i)=>d.style.setProperty('--w'+(i+1),COL[x.c].hex))}
+    d.textContent=NAME(p);
     const b=document.createElement('b');b.textContent=s.pts[p];d.prepend(b);
     $('endDuo').appendChild(d);
   }
-  $('endP').innerHTML=`<div class="rc rc-info"><div class="rcr"><span>Durata</span><b>${fmtDur(s.ms||0)}</b></div><div class="rcr"><span>${MODE==='cpu'?'I tuoi turni':'Turni'}</span><b>${MODE==='cpu'?Math.ceil(s.tn/2):s.tn}</b></div></div>`;
+  {const n=MODE==='cpu'?Math.ceil(s.tn/2):s.tn;$('endP').innerHTML=`<div class="einf">${fmtDur(s.ms||0).replace(/ (min|s)\b/g,'\u00a0$1')} · ${n}\u00a0${n===1?'turno':'turni'}</div>`}
   $('endSt').innerHTML='';
   let rew=null;
   if(MODE==='cpu'&&(s.diff||DIFF)!=='easy'){if(!s.rew)s.rew=settleRewards(w===0);rew=s.rew}
   renderRewards(rew);
   addHist(w,rew);
   try{progGame(w)}catch(e){console.error(e)}
-  {const tip=endTip(w);$('endTip').innerHTML=`<div class="etip2"><span class="eti" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5a6.8 6.8 0 0 0-4.1 12.2c.6.5 1 1.2 1.1 2h6c.1-.8.5-1.5 1.1-2A6.8 6.8 0 0 0 12 2.5zM9.2 18.2h5.6v1.1a2.2 2.2 0 0 1-2.2 2.2h-1.2a2.2 2.2 0 0 1-2.2-2.2z"/></svg></span><span class="etx"><small>Consiglio</small><p>${tip}</p></span><span class="etl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></span></div>`;
+  /* il consiglio cede il posto quando c'è un premio da raccontare */
+  $('endTip').innerHTML='';if(!(rew&&rew.got.length)){const tip=endTip(w);$('endTip').innerHTML=`<div class="etip2"><span class="etx"><p><b class="et">Consiglio</b> ${tip}</p></span><span class="etl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></span></div>`;
   tipBind($('endTip').firstElementChild,tip)}
   /* la vittoria si festeggia prima del riepilogo; poi lega nuova e premi */
   if(!s.celebrated){s.celebrated=1;
-    if(MODE==='cpu'&&w===0){
-      await celebrate({ic:CUP(54),k:s.tie?'Vinto allo spareggio':'Vittoria',h:'Hai battuto il Re dei dadi!',
-        n:rew?rew.n:s.pts[0],nIc:rew?CUP(34):'',nPre:rew?'+':'',tot:rew?`Hai <b>${rew.tro}</b> coppe${rew.k?` · ${rew.k} ${rew.k===1?'grigio':'grigi'} creati: +${rew.k}`:''}`:`${s.pts[0]} a ${s.pts[1]}`,
-        sub:rew?`${s.pts[0]} a ${s.pts[1]} · ${fmtDur(s.ms||0)}`:'In Zen non ci sono coppe in palio',big:1});
+    if(mio){
+      await celebrate({...(TK?{dice:TK.dice}:{ic:CUP(72),w:['#F7C948']}),h:MODE==='two'?`Vince ${NAME(w)}!`:'Hai battuto il Re!',n:s.pts[w],from:TK&&!s.tie?Math.max(0,s.pts[w]-TK.pts):0,
+        sub:s.tie?(MODE==='two'?`Pari a ${s.pts[w]}, deciso allo spareggio`:`Pari a ${s.pts[w]}, tuo lo spareggio`):`${MODE==='two'?NAME(1-w):'Il Re'} si ferma a ${s.pts[1-w]}`});
       if(gen!==GEN)return;await celebrateTro(rew);if(gen!==GEN)return;
-    }else if(MODE==='two'){
-      await celebrate({ic:CUP(54),k:s.tie?'Vinto allo spareggio':'Vittoria',h:`Vince ${NAME(w)}!`,n:s.pts[w],tot:`${s.pts[w]} a ${s.pts[1-w]}`,sub:fmtDur(s.ms||0),big:1});
-      if(gen!==GEN)return;
-    }else SFX.win();
+    }else{/* chi perde: un attimo per vedere la mossa del Re e due note morbide, niente fanfara */
+      await sleep(600);if(gen!==GEN)return;try{wood(988,0,.07);wood(784,.16,.07)}catch(e){}HAP.fire('light')}
   }
-  openOv('end');
-  if(MODE!=='chal'&&(MODE==='two'||w===0))setTimeout(()=>{try{winBurst(19)}catch(e){}},250);
+  openOv('end');rewGo();
 }
 
 /* ---------- Avvio e menu ---------- */
@@ -6027,20 +6057,28 @@ function settleRewards(win){
 const retCounts=s=>!!(s&&!s.over&&s.tn>0&&(s.diff||DIFF)!=='easy');
 function retire(s){if(!retCounts(s))return;const r=troAdd(-lossT(s.diff||DIFF));
   if(r.n)toastQ(`<i class="tro-ic">${TROI}</i><span><small>Ritiro</small><b>Partita persa contro il Re dei dadi</b></span><em>${r.n}</em>`)}
+let REWB=null;
 function renderRewards(r){
-  /* scontrino: una riga per voce (descrizione a sinistra, coppe a destra), poi il totale */
-  const h=$('endRew');h.innerHTML='';if(!r)return;
-  const T=`<i class="tro-ic">${TROI}</i>`,D=DNAME[r.d]||'';
-  const sg=n=>n>0?'+'+n:n<0?'−'+(-n):'0';
-  const line=(l,n,cls)=>`<div class="rcr${cls?' '+cls:''}"><span>${l}</span><b class="${n>0?'pos':n<0?'neg':''}">${sg(n)}${T}</b></div>`;
-  let x='';
-  if(r.win){x+=line(`Vittoria · <b>${D}</b>`,winT(r.d));if(r.k)x+=line(`Grigi creati <em>×${r.k}</em>`,r.k)}
-  else x+=line(`Sconfitta · <b>${D}</b>`,r.n);
-  x+=`<div class="rcd" aria-hidden="true"></div>`+line(`<b>Totale coppe</b>`,r.n,'rct')+`<div class="rcr rcs"><span>Ora ne hai</span><b>${r.tro}${T}</b></div>`;
-  h.innerHTML=`<div class="rc rc-rew">${x}</div>`;
-  if(r.promo!=null){const d=document.createElement('div');d.className='rc rc-promo';d.innerHTML=`<span class="pb"></span><span><b>Nuova lega: ${LEAGUES[r.promo].name}</b><small>Lega ${LEAGUES[r.promo].col.toLowerCase()}</small></span>`;d.style.setProperty('--lc',lgHex(r.promo));d.querySelector('.pb').appendChild(badge(r.promo,36));h.appendChild(d)}
-  r.got.forEach(g=>{const d=document.createElement('div');d.className='rc rc-promo';d.innerHTML=`${rIco(g.r,30)}<span><b>${rName(g.r)}</b><small>Premio sbloccato · già in uso</small></span>`;h.appendChild(d)});
+  /* le coppe si dicono una volta sola: quante, da dove, e la strada dal dado della tua lega a quello della prossima */
+  const h=$('endRew');h.innerHTML='';REWB=null;if(!r)return;
+  const n=r.n>0?'+'+r.n:r.n<0?'−'+(-r.n):'0',safe=!r.win&&-r.n<lossT(r.d);
+  const c=document.createElement('div');c.className='rc ecup';
+  c.innerHTML=`<div class="ec-t"><i class="tro-ic">${TROI}</i><b>${n}</b><span>${r.tro} ${r.tro===1?'coppa':'coppe'}</span></div>
+    ${r.win&&r.k?`<p class="ec-s">${winT(r.d)} per la vittoria, ${r.k} per ${r.k===1?'il grigio creato':'i grigi creati'}</p>`:safe?'<p class="ec-s">La lega raggiunta non si perde</p>':''}<div class="ec-b"><u><i></i></u></div><div class="ec-l"></div>`;
+  h.appendChild(c);
+  const B=c.querySelector('.ec-b'),u=B.querySelector('u'),f=u.firstChild,L=c.querySelector('.ec-l');
+  const pc=(t,i)=>{const a=LEAGUES[i],b=LEAGUES[i+1];return b?Math.max(0,Math.min(100,(t-a.at)/(b.at-a.at)*100)):100};
+  const lg=i=>{B.querySelectorAll('.die').forEach(e=>e.remove());B.prepend(badge(i,28));const b=LEAGUES[i+1];if(b){const e=badge(i+1,28);e.classList.add('nx');B.append(e)}
+    c.style.setProperty('--lc',lgHex(i));L.innerHTML=`<b>${LEAGUES[i].name}</b><span>${b?`${b.name} a ${b.at}`:'Ultima lega raggiunta'}</span>`};
+  const a=pc(r.tro-r.n,r.lg0),z=pc(r.tro,r.lg1),up=r.lg1>r.lg0;lg(r.lg0);f.style.setProperty('--f',a+'%');
+  r.got.forEach(g=>{const d=document.createElement('div');d.className='rc rc-promo';d.innerHTML=`${rIco(g.r,30)}<span><b>${rName(g.r)}</b><small>Nuovo premio, già in uso</small></span>`;h.appendChild(d)});
+  REWB=()=>{const go=(x,y,ms,e)=>{f.style.setProperty('--f',y+'%');return f.animate([{width:x+'%'},{width:y+'%'}],{duration:ms,easing:e||'cubic-bezier(.3,.7,.2,1)'}).finished.catch(()=>{})};
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){lg(r.lg1);f.style.setProperty('--f',z+'%');return}
+    setTimeout(async()=>{if(!up)return go(a,z,r.n<0?500:800);
+      await go(a,100,500,'ease-in');lg(r.lg1);B.firstChild.animate([{transform:'scale(.7)'},{transform:'scale(1.18)',offset:.5},{transform:'none'}],{duration:460,easing:'cubic-bezier(.2,.9,.25,1.1)'});go(0,z,450)},320)};
 }
+/* la barra si muove quando il riepilogo è aperto */
+function rewGo(){const g=REWB;REWB=null;if(g)g()}
 /* in cima alla home: lega, coppe, prossimo premio */
 
 /* ===== pagine Profilo e Leghe: stesse regole della home (box di vetro larghi quanto la griglia, tessere colorate, numeri puliti) ===== */

@@ -128,6 +128,8 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - **Parole:** "tris primario / secondario / cromatico", "dado energia" (mai "dado di vetro": lo sono anche grigio e oro), "combinazione" anche in Enneade.
 - **Avvisi contro il Re:** niente balloon sulla griglia. `toastQ` e `chBadge` passano dalla Cronaca (`cronNote`, `#crn`): la frase sale e si mette a fuoco, resta 2 s, esce verso l'alto. Frasi corte. In Versus e fuori partita resta il balloon.
 - **Testi grigi** (`--mute`) nel tema chiaro: contrasto almeno 4,5.
+- **Festa di fine partita** (`celebrate`): lastra di vetro, protagonisti i tre dadi della combinazione che ha chiuso la partita (`lastTake`, dal registro) e il punteggio che sale; la loro luce si diffonde nel vetro. Niente icona di coppa, maiuscoletto, pillole o bagliori. Primo tocco = stato finale, secondo = chiude; da sola dopo circa 4 s. Chi perde: nessuna festa, due note morbide.
+- **Riepilogo** (`#end`): punteggi; coppe **una volta sola** con la barra dal dado della lega attuale a quello della prossima (`renderRewards`, `rewGo`); durata e turni in una riga; consiglio senza riquadro. Coppe perse in colore testo, mai rosse.
 - **Niente zoom del browser** in tutto il gioco (`viewport`, `touch-action`, `zoomed()`): su iPhone un doppio tocco ingrandiva la pagina, il layout si rimpiccioliva e non si tornava più indietro.
 - **Ferma il Re** (`th`): i dadi del Re stanno accanto al titolo (`.tgre`) e la minaccia usa davvero uno di loro. L'aiuto accende il suo dado e la fila che gli serve, non la mossa del giocatore.
 - Frecce ‹ › per ripassare o saltare; "Salta" al primo avvio, "Esci" da Impara. Alla fine nessuna finestra: saluta la scheda.
