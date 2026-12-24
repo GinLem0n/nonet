@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0F0F12" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#ECECEF" media="(prefers-color-scheme: light)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -22,6 +22,8 @@
 :root[data-theme="dark"]{--bg:#0F0F12; --bg2:#17171B; --ink:#F4F4F6; --mute:rgba(244,244,246,.5); --panel:#1E1E23; --panel2:#2A2A31; --slot:rgba(255,255,255,.06); --hi:#2C2C34; --on-ink:#131316; --line:rgba(255,255,255,.1); --scrim:rgba(0,0,0,.62); --acc:#7C9DFF; --acc-soft:rgba(124,157,255,.2); --good:#3DDC84; --shadow:0 10px 30px rgba(0,0,0,.45); color-scheme:dark;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;overflow:hidden}
+/* niente zoom del browser (doppio tocco o pizzico): si può solo scorrere */
+html{touch-action:pan-x pan-y}
 body{--dd:min(21.5vw,calc((100vh - 304px)/5.68),104px); --d:var(--dd); --gap:calc(var(--d)*.08); color:var(--ink); -webkit-user-select:none;}
 body.two{--dd:min(21.5vw,calc((100vh - 346px)/7.18),100px)}
 body.two.mir{--dd:min(21.5vw,calc((100vh - 380px)/7.28),100px)}
@@ -2203,7 +2205,7 @@ body:has(#home.show) #tgf,body:has(.ov.show) #tgf,body:has(#home.show) #tgo,body
 @keyframes tgo{0%,100%{opacity:.35}50%{opacity:.95}}
 @media (prefers-reduced-motion:reduce){#tgo{animation:none;opacity:.8}}
 html body.tutg.tgnp #a0 button{opacity:.36!important}
-html body.tutg:not(.tgt1) #app .die.tgdim{opacity:.36!important;transition:opacity .25s}
+html body.tutg #app .die.tgdim{opacity:.36!important;transition:opacity .25s}
 #tgf .tgGo[hidden]{display:none}
 #tgf .tgGo.quiet{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
 #tgf .tgGo:active{transform:scale(.98)}
@@ -4353,7 +4355,8 @@ function tgNeed(m){const g=new Set(),l=new Set();let to=null;
   return {g,l,to}}
 function tgLight(){const G=$('grid'),L=LD(0);if(!G||!L)return;let o=$('tgo');
   const st=S&&S.tg&&!S.tg.end?tgSt():null,on=!!(st&&S.tg.lit&&!S.tg.won&&!BUSY&&!S.over&&(st.a||S.tg.shown||S.tg.hot)),N=on?tgNeed(st.m):null;
-  const put=(e,d)=>{if(e.classList.contains('tgdim')!==d)e.classList.toggle('tgdim',d)};
+  /* i dadi che non servono restano velati per tutto il passo, anche mentre si tocca; il velo se ne va piano a mossa fatta */
+  const put=(e,d)=>{if(e.classList.contains('tgdim')===d)return;e.classList.toggle('tgdim',d);if(!d&&e.animate)e.animate([{opacity:.36},{opacity:1}],{duration:260,easing:'ease-out'})};
   [...G.children].forEach((e,i)=>put(e,on&&!N.g.has(i)));[...L.children].forEach((e,i)=>put(e,on&&!N.l.has(i)));
   document.body.classList.toggle('tgnp',on&&S.lab[0].includes(null)&&st.m[0]!=='draw'&&!S.sel.length&&!S.sup);
   const show=on&&N.to!=null&&(st.a||S.tg.shown);
@@ -4458,7 +4461,7 @@ function tgMark(k){try{const o=imRead();o[k]=1;localStorage.setItem(IMK,JSON.str
 function tgSkip(){const k=S.tg.k,play=S.tg.play,hub=S.tg.hub;
   try{if(TKS[k])localStorage.setItem(TKS[k],'1')}catch(e){}
   GEN++;BUSY=false;S.tg=null;S.over=true;tgClose();tutExit(play,hub)}
-function tgClose(){document.body.classList.remove('tutg','tgt1');const c=$('tgl');if(c)c.hidden=true;clearTimeout(TGN);TGA.forEach(clearTimeout);if($('tgo'))$('tgo').hidden=true;document.querySelectorAll('.tgdim').forEach(e=>e.classList.remove('tgdim'));tutHandStop();clearTimeout(TGH)}
+function tgClose(){document.body.classList.remove('tutg');const c=$('tgl');if(c)c.hidden=true;clearTimeout(TGN);TGA.forEach(clearTimeout);if($('tgo'))$('tgo').hidden=true;document.querySelectorAll('.tgdim').forEach(e=>e.classList.remove('tgdim'));tutHandStop();clearTimeout(TGH)}
 let TGH=0,TGN=0;
 function tgDots(n,i,won){const d=$('tgl').querySelector('.tgd');d.innerHTML=Array.from({length:n},(_,k)=>`<i class="${k<i||(k===i&&won)?'ok':k===i?'on':''}"></i>`).join('');d.setAttribute('aria-label',`Passo ${i+1} di ${n}`);
   $('tgl').querySelectorAll('.tgN').forEach(b=>{b.hidden=false;b.disabled=b.dataset.d<0?!i&&!won:i>=n-1})}
@@ -4491,9 +4494,8 @@ function tgCheer(fc){const st=tgSt();if(!S.tg.won){S.tg.won=true;S.tg.t0=perform
 /* mossa giusta: si va avanti da soli, un tocco anticipa */
 function tgWin(){const st=tgSt(),sc=S.tg.won;BUSY=true;tgCheer();render();if(!sc)try{SFX.ok()}catch(e){}
   clearTimeout(TGN);const s=S;TGN=setTimeout(()=>{if(S===s&&S.tg&&S.tg.won&&!S.tg.end)tgNext()},(sc?900:1300)+(st.ok.w?900:0))}
-document.addEventListener('pointerdown',e=>{if(!S||!S.tg)return;document.body.classList.add('tgt1');
+document.addEventListener('pointerdown',e=>{if(!S||!S.tg)return;
   if(S.tg.won&&!S.tg.end&&TGN&&BUSY&&performance.now()-S.tg.t0>1700&&!e.target.closest('button:not(.die)'))tgNext()},true);
-for(const n of ['pointerup','pointercancel'])document.addEventListener(n,()=>document.body.classList.remove('tgt1'),true);
 function tgSet(st){if(!st.set)return false;const [g,l,r]=st.set.split('|').map(x=>x.split(' ').map(tgCode)),u=st.u===3?{O:1,G:1,V:1}:st.u?{O:1}:{};
   S.grid=g;S.lab=[l,r||[null,null,null]];S.unl=[{...u},{...u}];S.merged=!!st.u;S.swap=null;S.swapPow=false;S.swapSel={m:null,o:null};S.oPick=null;S.sq=[];S.sup=st.sup?{p:0,k:st.sup}:null;S.over=false;S.sel=[];S.last=[];S.cur=0;S.pts=st.def?[84,86]:[st.p||0,0];
   if(st.sup==='G')powApply(S,0,'G',()=>{});else if(st.sup)S.oPick={p:0,k:st.sup,sel:[],line:null};return true}
@@ -6875,17 +6877,25 @@ function vpReady(min,max,cb){const t0=performance.now();let kicks=0;
     if(el>=min&&(!bad||el>=max)){try{dispatchEvent(new Event('resize'))}catch(e){}requestAnimationFrame(()=>requestAnimationFrame(cb));return}
     setTimeout(step,100)};
   step()}
-function vpFix(){try{const st=navigator.standalone||matchMedia('(display-mode: standalone)').matches,root=document.documentElement;
+function vpFix(){try{if(zoomed())return;const st=navigator.standalone||matchMedia('(display-mode: standalone)').matches,root=document.documentElement;
   const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;height:env(safe-area-inset-top);width:0;visibility:hidden';document.body.appendChild(pr);const sat=pr.offsetHeight;pr.remove();
   const portrait=innerHeight>innerWidth,gap=screen.height-innerHeight,bug=!!(st&&portrait&&sat>20&&Math.abs(gap-sat)<=4);
   if(bug)root.style.setProperty('--sab','0px');else root.style.removeProperty('--sab');
   /* app dalla schermata Home: lo sfondo arriva fino al fondo fisico dello schermo; l'interfaccia scende un po' sotto la barra di stato */
   root.classList.toggle('pwa',!!st);if(bug)root.style.setProperty('--fullh',screen.height+'px');else root.style.removeProperty('--fullh');
 }catch(e){}}
+/* zoom del browser: la pagina non deve ingrandirsi mai. Se succede lo stesso, si torna subito alla misura normale e intanto non si reimpagina
+   (su iPhone innerWidth e innerHeight si restringono con lo zoom: la plancia diventava piccola e spostata, senza modo di tornare indietro) */
+const zoomed=()=>{try{return visualViewport.scale>1.02}catch(e){return false}};
+(()=>{['gesturestart','gesturechange'].forEach(e=>document.addEventListener(e,x=>x.preventDefault(),{passive:false}));
+  document.addEventListener('dblclick',e=>e.preventDefault());
+  const m=document.querySelector('meta[name=viewport]'),c=m.content;let t=0;
+  const back=()=>{if(!zoomed()||t)return;m.content=c+',minimum-scale=1';t=setTimeout(()=>{m.content=c;t=0;if(zoomed())setTimeout(back,400)},80)};
+  try{visualViewport.addEventListener('resize',back)}catch(e){}})();
 vpFix();addEventListener('resize',vpFix);
 /* iPhone, prima apertura dell'app installata: a volte l'altezza giusta arriva dopo, senza avvisare.
    Per qualche secondo si controlla e, se cambia, si rifà l'impaginazione */
-(()=>{let w=innerWidth,h=innerHeight,n=0;const chk=()=>{if(innerWidth!==w||innerHeight!==h){w=innerWidth;h=innerHeight;dispatchEvent(new Event('resize'))}};
+(()=>{let w=innerWidth,h=innerHeight,n=0;const chk=()=>{if(zoomed())return;if(innerWidth!==w||innerHeight!==h){w=innerWidth;h=innerHeight;dispatchEvent(new Event('resize'))}};
   const iv=setInterval(()=>{chk();if(++n>24)clearInterval(iv)},250);
   try{visualViewport&&visualViewport.addEventListener('resize',chk)}catch(e){}
   addEventListener('pageshow',()=>setTimeout(chk,60));
@@ -6907,6 +6917,7 @@ function centerGame(){
      - la griglia sta al centro ottico (un dado sopra il centro) finché i box ci stanno, altrimenti si sposta quanto basta;
      - sugli schermi bassi prima si riduce il dock, poi G fino a 8. */
   const app=$('app'),gw=$('gw');if(!app||!gw)return;
+  if(zoomed())return;
   const root=document.documentElement,H=innerHeight;
   if(!gw.offsetHeight)return;
   app.style.setProperty('--gpad','0px');app.style.setProperty('--tdy','0px');app.style.setProperty('--gmt','0px');root.style.setProperty('--bdrop','0px');
