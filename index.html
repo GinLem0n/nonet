@@ -3307,10 +3307,11 @@ const MTH={
     if(k%4===3)musPl(a,MUS.pad,mf(C[2]+12),t+3*b,.5,.025,'triangle');
   }}
 };
-/* musica Zen: brano scelto da Gioele (audio/zen-0…7.mp3, 4 minuti). È diviso in otto parti che si sovrappongono per un attimo
-   sullo stesso suono, quindi le giunzioni non si sentono: si scarica e si tiene in memoria solo quella che serve.
-   Alla fine si dissolve nell'inizio. Senza rete suona MTH.zen, generata. v = volume alla pari con le altre musiche. */
-const ZEN={n:8,fr:1152/44100,seg:1149,pre:8,ov:16,tot:9189,xf:4,v:.45,k:0};
+/* brani scelti da Gioele, 4 minuti l'uno: Zen (audio/zen-0…7.mp3) ed Enneade (audio/enneade-0…7.mp3). Ognuno è diviso in otto parti che
+   si sovrappongono per un attimo sullo stesso suono, quindi le giunzioni non si sentono: si scarica e si tiene in memoria solo quella che serve.
+   Alla fine si dissolve nell'inizio. Senza rete suona la musica generata di MTH. v = volume alla pari con le altre musiche; k = parte a cui si era */
+const ZEN={n:8,fr:1152/44100,seg:1149,pre:8,ov:16,tot:9189,xf:4};
+const TRK={zen:{f:'zen',v:.45,k:0},chal:{f:'enneade',v:.435,k:0}};
 const zenLen=k=>k<ZEN.n-1?ZEN.seg*ZEN.fr:(ZEN.tot-ZEN.seg*(ZEN.n-1))*ZEN.fr-ZEN.xf;
 function zenPlay(a,out,buf,k,T,fin){
   const ov=ZEN.ov*ZEN.fr,skip=k?ZEN.pre*ZEN.fr:0,L=zenLen(k),fo=k<ZEN.n-1?ov:ZEN.xf,s=a.createBufferSource(),g=a.createGain(),q=(f,n=33)=>Float32Array.from({length:n},(_,i)=>f(i/(n-1)));
@@ -3318,15 +3319,15 @@ function zenPlay(a,out,buf,k,T,fin){
   g.gain.setValueAtTime(0,T);g.gain.setValueCurveAtTime(q(x=>k&&fin===ov?x:Math.sin(x*Math.PI/2)),T,fin);
   g.gain.setValueCurveAtTime(q(x=>k<ZEN.n-1?1-x:Math.cos(x*Math.PI/2)),T+L,fo);
   s.start(T,skip,L+fo);return s}
-const zenLoad=async(a,k)=>{const r=await fetch(`audio/zen-${k}.mp3`);if(!r.ok)throw Error(r.status);const b=await r.arrayBuffer();return new Promise((y,n)=>a.decodeAudioData(b,y,n))};
-function zenStart(a,g){
-  const out=a.createGain();out.gain.value=ZEN.v;out.connect(g);
-  const z=MUS.z={src:[],k:ZEN.k,T:0,busy:false,first:true,err:0};
+const zenLoad=async(a,f,k)=>{const r=await fetch(`audio/${f}-${k}.mp3`);if(!r.ok)throw Error(r.status);const b=await r.arrayBuffer();return new Promise((y,n)=>a.decodeAudioData(b,y,n))};
+function zenStart(a,g,B){
+  const out=a.createGain();out.gain.value=B.v;out.connect(g);
+  const z=MUS.z={src:[],k:B.k,T:0,busy:false,first:true,err:0};
   /* l'app torna in vista o si riprende una partita: si ricomincia dalla parte in cui si era */
   z.tick=()=>{if(z.busy||MUS.z!==z||(!z.first&&z.T-a.currentTime>15))return;z.busy=true;const k=z.k;
-    zenLoad(a,k).then(b=>{if(MUS.z!==z)return;const f=z.first,late=z.T<a.currentTime+.05,T=f||late?a.currentTime+.1:z.T;
+    zenLoad(a,B.f,k).then(b=>{if(MUS.z!==z)return;const f=z.first,late=z.T<a.currentTime+.05,T=f||late?a.currentTime+.1:z.T;
       z.src=z.src.filter(x=>!x.end);const s=zenPlay(a,out,b,k,T,f||late?2.5:k?ZEN.ov*ZEN.fr:ZEN.xf);s.onended=()=>{s.end=true};z.src.push(s);
-      z.first=false;z.err=0;z.T=T+zenLen(k);z.k=(k+1)%ZEN.n;setTimeout(()=>{if(MUS.z===z)ZEN.k=k},Math.max(0,T-a.currentTime)*1e3);z.busy=false})
+      z.first=false;z.err=0;z.T=T+zenLen(k);z.k=(k+1)%ZEN.n;setTimeout(()=>{if(MUS.z===z)B.k=k},Math.max(0,T-a.currentTime)*1e3);z.busy=false})
     .catch(()=>{if(MUS.z!==z)return;
       /* il brano non arriva: all'inizio parte subito la musica generata, a metà si riprova prima di arrendersi */
       if(z.first||++z.err>3){MUS.z=null;MUS.nt=Math.max(a.currentTime+.15,z.T)}else setTimeout(()=>{z.busy=false},2500)})};
@@ -3343,8 +3344,8 @@ function musStart(){
   const rv=musRev(a,th.rev), wet=a.createGain();wet.gain.value=th.wet;
   lp.connect(g);lp.connect(rv);rv.connect(wet);wet.connect(g);
   MUS.g=g;MUS.pad=lp;MUS.bell=lp;MUS.step=0;MUS.nt=a.currentTime+.15;
-  g.gain.linearRampToValueAtTime(.7*VOL.mus,a.currentTime+(MUS.cur==='zen'?4:MUS.cur==='game'?2:.8));
-  if(MUS.cur==='zen')zenStart(a,g);
+  g.gain.linearRampToValueAtTime(.7*VOL.mus,a.currentTime+(TRK[MUS.cur]?4:MUS.cur==='game'?2:.8));
+  if(TRK[MUS.cur])zenStart(a,g,TRK[MUS.cur]);
   musTick();MUS.t.push(setInterval(musTick,150));
 }
 function musStop(){

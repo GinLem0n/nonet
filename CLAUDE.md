@@ -176,7 +176,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - `TIPC`: elenco dei consigli. `endTip`/`tpick`: scelta del consiglio di fine partita.
 - Il regolamento è nell'HTML dentro `#rules`; le regole dell'Enneade sono in `#dyrov`.
 
-**Musica** (`MTH`, generata): `home`, `game` (Classica, Strategica, Versus, lezioni), `chal` (Enneade). La **Zen** usa il brano scelto da Gioele, in `audio/zen-0…7.mp3`: otto parti tagliate senza ricomprimere, unite da `zenPlay`/`zenStart` con una dissolvenza tra fine e inizio. Senza rete parte `MTH.zen`, generata. `musGame()` sceglie la musica della partita.
+**Musica** (`MTH`, generata): `home`, `game` (Classica, Strategica, Versus, lezioni), `chal` (riserva di Enneade). **Zen** ed **Enneade** usano i brani scelti da Gioele (`TRK`), in `audio/zen-0…7.mp3` e `audio/enneade-0…7.mp3`: otto parti tagliate senza ricomprimere, unite da `zenPlay`/`zenStart` con una dissolvenza tra fine e inizio. Senza rete parte quella generata (`MTH.zen`, `MTH.chal`). `musGame()` sceglie la musica della partita.
 
 **Icone:** piene e arrotondate ovunque (`FI`, `NI`); a tratto solo i segni che sono linee (frecce, ✕, +, rilancio).
 
