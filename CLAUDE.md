@@ -68,7 +68,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 
 **Dado energia**
 - Un secondario normale fatto di **vetro come i dadi in home**, con lo stesso bordo sottile e discreto e solo un velo di tinta negli angoli (niente contorno colorato pieno), e dentro un **barlume** un po' più piccolo del dado (negli angoli si deve vedere il vetro), vaga piano e pulsa appena, del colore della Super che contiene (`d.e`, colori in `ENC`, disegno in `enDraw`). Si ferma quando il gioco non si vede. Scartati da Gioele: gradiente pieno e sabbia. Niente simboli sopra: Gioele ha scartato i fulmini, infantili e didascalici. Chi lo chiude in una combinazione usa subito la Super di quel colore. **Non può uscire dalla griglia**, come l'oro: si prende solo con una combinazione. In home non si vede mai: lì è un secondario normale.
-- Appare dopo un rinnovo della griglia: al massimo **due insieme**, di colore diverso, anche con l'oro in griglia. Almeno `ENGAP` turni tra uno e l'altro, probabilità `ENP`, tetto `ENMAX` a partita. Taratura fatta con partite simulate Re contro Re: se ne prendono circa 5 per Strategica, 3–4 in Versus.
+- Appare dopo un rinnovo della griglia: al massimo **due insieme**, di colore diverso, anche con l'oro in griglia. Probabilità, turni minimi tra uno e l'altro e tetto a partita stanno in `ENRT`, separati per Strategica (`hard`) e Versus (`two`). Taratura fatta con partite simulate Re contro Re: si usano circa 5,6 Super per Strategica (Gioele le ha volute un po' più frequenti: prima 4,6), 3–4 in Versus.
 - C'è dove ci sono le Super: Strategica e Versus.
 
 **Dado d'oro**
@@ -126,6 +126,8 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - **Salvataggio a metà mossa** (`S.mv`): la mossa si salva appena fatta; se si esce durante l'animazione, alla ripresa il turno si chiude da lì. Con `BUSY` nessun altro salvataggio.
 - **Super attiva:** l'istruzione resta nella Cronaca (`SUPC`). Pulsante spento del laboratorio: toccandolo un avviso dice perché.
 - **Parole:** "tris primario / secondario / cromatico", "dado energia" (mai "dado di vetro": lo sono anche grigio e oro), "combinazione" anche in Enneade.
+- **Avvisi contro il Re:** niente balloon sulla griglia. `toastQ` e `chBadge` passano dalla Cronaca (`cronNote`, `#crn`): la frase sale e si mette a fuoco, resta 2 s, esce verso l'alto. Frasi corte. In Versus e fuori partita resta il balloon.
+- **Testi grigi** (`--mute`) nel tema chiaro: contrasto almeno 4,5.
 - **Niente zoom del browser** in tutto il gioco (`viewport`, `touch-action`, `zoomed()`): su iPhone un doppio tocco ingrandiva la pagina, il layout si rimpiccioliva e non si tornava più indietro.
 - **Ferma il Re** (`th`): i dadi del Re stanno accanto al titolo (`.tgre`) e la minaccia usa davvero uno di loro. L'aiuto accende il suo dado e la fila che gli serve, non la mossa del giocatore.
 - Frecce ‹ › per ripassare o saltare; "Salta" al primo avvio, "Esci" da Impara. Alla fine nessuna finestra: saluta la scheda.
