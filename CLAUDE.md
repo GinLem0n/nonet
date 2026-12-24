@@ -110,13 +110,14 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 
 **Leghe e coppe** (soglie 0/100/250/500/800/1200/1700): Novizio, Apprendista, Esperto, Alchimista, Maestro, Gran Maestro, Completista. Una lega raggiunta non si perde: le coppe non scendono sotto la sua soglia.
 
-**Impara** (pagina `#impov`, `openImpara()`): sei tappe facoltative in tre pacchetti, uno per modalità: ogni pacchetto insegna solo quello che quella modalità contiene. Senza tempo e senza coppe, più Combinazioni, Consigli e Regolamento. È la prima esperienza di chi apre il gioco: deve divertire e vendere il gioco. **Si impara facendo, non leggendo.**
+**Impara** (pagina `#impov`, `openImpara()`): sette tappe facoltative in quattro pacchetti, uno per modalità: ogni pacchetto insegna solo quello che quella modalità contiene. Senza tempo e senza coppe, più Combinazioni, Consigli e Regolamento. È la prima esperienza di chi apre il gioco: deve divertire e vendere il gioco. **Si impara facendo, non leggendo.**
 - *Zen* · **Prime mosse** (`startTutGame('L')`): sette mosse, una piccola corsa a 100 punti. Al primo avvio parte subito sotto il logo, senza home e senza benvenuto. Alla fine "Gioca" apre direttamente una Zen.
 - *Zen* · **Tutti i colori** (`'Z'`): verde, tris cromatico, viola, tris di secondari, grigio.
 - *Zen* · **Partita guidata** (`startGuided()`, stato `S.im`): partita vera a 100 punti, con le regole della Zen, contro un Re gentile, con "Mostrami la mossa".
 - *Classica* · **Grigio e oro** (`'C'`): si apre anche da sola alla prima Classica.
 - *Classica* · **Sfide** (`'E'`): cinque situazioni, una con l'oro; si dà solo l'obiettivo, vale ogni mossa che lo raggiunge (`min` punti, oppure `def`: il Re non deve poter fare quei punti).
 - *Strategica* · **Super** (`'S'`): si apre anche da sola alla prima Strategica.
+- *Enneade* · **Il metodo** (`'N'`, `ENL_()`, `enAfter`): tre passi senza laboratorio né punti. Si toccano i tre gruppi (c'è una scala trappola: vale, ma lascia solo un dado), si allineano gli intrusi e si spostano con una mossa sola, poi si risolve da soli uno schema intero da 4 mosse. L'aiuto dà prima i gruppi, poi una mossa per volta, da qualunque posizione. Alla fine apre l'Enneade di oggi. Il metodo vale sempre: la soluzione è fatta di tre righe o tre colonne complete, e quasi ogni schema ha un solo modo di dividere i dadi in gruppi.
 - **Regole dei passi** (`TL`): un titolo e **una frase sola**, su una riga anche a 360 px. Una cosa nuova per volta. Niente passi di solo testo: ogni passo è una mossa. Con `cont` i dadi che cadono sono già quelli del passo dopo, quindi la griglia non si azzera.
 - **Guida:** i dadi inutili si velano, un contorno segna dove arriva il dado (`tgLight`, `tgNeed`). La mano parte **dal dado che serve** (`tgUse`): subito se il gesto è nuovo, dopo qualche secondo se è già noto (`h`).
 - **Errore:** nessun suono e nessuna scossa. La griglia resta com'era, i dadi giusti fanno un battito, poi torna la mano. Nei passi da trovare da soli l'aiuto arriva dopo sei secondi (`tgHelp`).
