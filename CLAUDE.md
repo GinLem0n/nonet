@@ -122,6 +122,10 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - **Errore:** nessun suono e nessuna scossa. La griglia resta com'era, i dadi giusti fanno un battito, poi torna la mano. Nei passi da trovare da soli l'aiuto arriva dopo sei secondi (`tgHelp`).
 - **Mossa giusta:** la scheda chiama la combinazione per nome, sotto la griglia compare il conto con i dadi, poi si va avanti da soli. Un tocco anticipa.
 - I dadi che non servono restano **velati per tutto il passo**, anche mentre si tocca (`.tgdim`): prima il velo spariva a ogni tocco e dava fastidio.
+- Nelle lezioni **il laboratorio non si riordina** (mano, luce e mossa indicano un posto preciso); nella partita guidata sì, e il consiglio si aggiorna.
+- **Salvataggio a metà mossa** (`S.mv`): la mossa si salva appena fatta; se si esce durante l'animazione, alla ripresa il turno si chiude da lì. Con `BUSY` nessun altro salvataggio.
+- **Super attiva:** l'istruzione resta nella Cronaca (`SUPC`). Pulsante spento del laboratorio: toccandolo un avviso dice perché.
+- **Parole:** "tris primario / secondario / cromatico", "dado energia" (mai "dado di vetro": lo sono anche grigio e oro), "combinazione" anche in Enneade.
 - **Niente zoom del browser** in tutto il gioco (`viewport`, `touch-action`, `zoomed()`): su iPhone un doppio tocco ingrandiva la pagina, il layout si rimpiccioliva e non si tornava più indietro.
 - **Ferma il Re** (`th`): i dadi del Re stanno accanto al titolo (`.tgre`) e la minaccia usa davvero uno di loro. L'aiuto accende il suo dado e la fila che gli serve, non la mossa del giocatore.
 - Frecce ‹ › per ripassare o saltare; "Salta" al primo avvio, "Esci" da Impara. Alla fine nessuna finestra: saluta la scheda.
