@@ -3955,8 +3955,9 @@ function enDraw(cv){const c=cv.dataset.c,t=enState(c).t,E=ENC[c],x=cv.getContext
   const spot=(r,st)=>{const g=x.createRadialGradient(px,py,0,px,py,r);st.forEach(([o,h,a])=>g.addColorStop(o,enRGB(h,a*A)));x.fillStyle=g;x.fillRect(0,0,W,W)};
   spot(R,[[0,E[1],1],[.35,E[1],.9],[.65,E[1],.42],[1,E[1],0]]);
   spot(R*.6,[[0,E[0],.62],[.45,E[0],.3],[1,E[0],0]])}
-function enLoop(now){ENR=0;const L=document.querySelectorAll('canvas.ens');if(!L.length){ENL=0;return}
-  const hm=$('home');if(document.hidden||(hm&&hm.classList.contains('show')&&!document.body.classList.contains('gexit'))||matchMedia('(prefers-reduced-motion:reduce)').matches){ENL=0;setTimeout(enGo,500);return}
+function enLoop(now){ENR=0;const hm=$('home'),ho=hm&&hm.classList.contains('show')&&!document.body.classList.contains('gexit');let L=document.querySelectorAll('canvas.ens');if(!L.length){ENL=0;return}
+  /* in home si muove solo il dado energia della vetrina */
+  if(ho)L=document.querySelectorAll('#nh canvas.ens');if(document.hidden||!L.length||matchMedia('(prefers-reduced-motion:reduce)').matches){ENL=0;setTimeout(enGo,500);return}
   if(now-ENL>=30){const dt=ENL?Math.min(.06,(now-ENL)/1000):.016;ENL=now;new Set([...L].map(c=>c.dataset.c)).forEach(c=>enStep(c,dt));L.forEach(enDraw)}
   enGo()}
 function enGo(){if(!ENR)ENR=requestAnimationFrame(enLoop)}
@@ -4202,7 +4203,7 @@ addEventListener('pointerdown',e=>{if(!e.target.closest||!e.target.closest('#app
   function homeOn(){const h=$('home');return h&&h.classList.contains('show')&&!document.hidden&&!RM.matches&&!document.body.classList.contains('gpre')}
   function box(){if(!HB||performance.now()-RCT>500){const h=$('home').getBoundingClientRect();HB={w:h.width,h:h.height,x:h.left,y:h.top}}return HB}
   function edgePt(b,m){const e=RI(0,3);return e===0?{x:-m,y:R(0,b.h)}:e===1?{x:b.w+m,y:R(0,b.h)}:e===2?{x:R(0,b.w),y:-m}:{x:R(0,b.w),y:b.h+m}}
-  let DC=null,DCT=0;function dice(){const n=performance.now();if(!DC||n-DCT>500){DC=[...document.querySelectorAll('#dgrid > .die.nhg')];DCT=n}return DC}
+  let DC=null,DCT=0;function dice(){const n=performance.now();if(!DC||n-DCT>500){DC=[...document.querySelectorAll('#dgrid > .die.nhg:not(.kk,.au,.en)')];DCT=n}return DC}
   function plan(){
     const b=box(),sz=R(80,125),m=sz*.6,p0=edgePt(b,m),seq=[];
     const nw=RI(0,1),nv=Math.random()<.9?(Math.random()<.7?1:2):0;
@@ -6527,7 +6528,7 @@ $('bRules').setAttribute('aria-label','Combinazioni possibili');
 $('cbRules').onclick=()=>{SFX.click();closeOv('combo');openOv('rules')};
 function syncDiff(){document.querySelectorAll('#diffSeg button').forEach(b=>{const on=b.dataset.d===DIFF;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});syncCards()}
 function syncSaves(){for(const [m,st,nw] of [['cpu','stCpu','hCpuN'],['two','stDuo','hDuoN']]){const on=!!readSave(m);$(st).hidden=!on;$(nw).hidden=!on}}
-function setDiff(d){DIFF=d;try{localStorage.setItem('complementary.diff',d)}catch(e){}syncDiff();syncSaves();try{if(NH.ids[NH.i]==='hHero'){nhUse('hHero');nhDraw(null)}}catch(e){}}
+function setDiff(d){DIFF=d;try{localStorage.setItem('complementary.diff',d)}catch(e){}syncDiff();syncSaves();/* cambiano solo i dadi diversi */try{if(NH.ids[NH.i]==='hHero'){const w=NH.cid==='hHero'&&NH.ds?NH.ds.grid:null;nhUse('hHero');nhDraw(w)}}catch(e){}}
 document.querySelectorAll('#diffSeg button').forEach(b=>b.onclick=()=>{SFX.click();setDiff(b.dataset.d)});
 syncDiff();
 $('mRules').onclick=()=>{SFX.click();openFrom('rules','menu')};
@@ -6951,7 +6952,7 @@ function nhDraw(prev){
   const g=$('dgrid');if(!g||!NH.ds)return;
   const cells=[...g.children];
   NH.ds.grid.forEach((d,i)=>{
-    const was=prev?prev[i]:undefined,same=prev&&((!was&&!d)||(was&&d&&was===d&&was.v===d.v&&was.c===d.c));
+    const was=prev?prev[i]:undefined,same=prev&&((!was&&!d)||(was&&d&&was.v===d.v&&was.c===d.c&&!was.e===!d.e));
     if(prev&&same)return;
     const e=dieEl(d,'x');e.classList.remove('tick');
     if(cells[i])g.replaceChild(e,cells[i]);else g.appendChild(e);
@@ -6962,10 +6963,19 @@ function nhDraw(prev){
 /* ogni modalità ha la sua griglia in vetrina (dadi e colori diversi), che riprende da dove era rimasta */
 NH.st={};
 /* in home la griglia è un'anteprima vera: la partita da riprendere, lo schema di oggi dell'Enneade, oppure nove cavità vuote da riempire */
+/* Re dei dadi: la griglia racconta il ritmo scelto. Zen solo dadi di vetro; Classica sempre un grigio e un oro; Strategica grigio, oro e un dado energia.
+   Con una partita in sospeso i dadi sono i suoi: quelli speciali che ci sono già restano al loro posto, si aggiungono solo i mancanti */
+const NHSP={easy:[],normal:['K','D'],hard:['K','D','E']},NHAT={K:[6,3,7],D:[2,5,1],E:[4,0,8]};
+function nhShow(grid){
+  const want=NHSP[DIFF]||[],g=grid.map(d=>{const x={c:d?d.c:'R',v:d?d.v:roll()};if(d&&d.e&&want.includes('E'))x.e=1;if('KDW'.includes(x.c)&&!want.includes(x.c))x.c='R';return x});
+  const has=k=>g.some(d=>k==='E'?d.e:d.c===k),free=i=>!g[i].e&&g[i].c!=='K'&&g[i].c!=='D';
+  for(const k of want)if(!has(k)){const i=[...NHAT[k],...Array(9).keys()].find(free);if(i==null)continue;if(k==='E'){g[i].c=NH.enc=NH.enc||SEC[rnd(3)];g[i].e=1}else g[i].c=k}
+  return g}
 function nhPrev(id){
-  const E=()=>({grid:Array(9).fill(null),empty:true}),cp=g=>({grid:g.map(d=>{if(!d)return null;const x={...d};delete x.e;return x}),empty:false});/* in home il dado energia è un secondario normale: il barlume vive solo in partita */
+  const E=()=>({grid:Array(9).fill(null),empty:true}),cp=g=>({grid:g.map(d=>{if(!d)return null;const x={...d};delete x.e;return x}),empty:false});
   try{
-    if(id==='hHero'||id==='hDuoS'){const o=readSave(id==='hHero'?'cpu':'two');if(o&&o.s&&o.s.grid&&!o.s.over)return cp(o.s.grid)}
+    if(id==='hHero'){const o=readSave('cpu');return {grid:nhShow(o&&o.s&&o.s.grid&&!o.s.over?o.s.grid:nhRnd(id)),empty:false}}
+    if(id==='hDuoS'){const o=readSave('two');if(o&&o.s&&o.s.grid&&!o.s.over)return cp(o.s.grid)}
     if(id==='hDayS'&&MODE==='chal'&&CH&&S&&S.grid&&!S.over&&!CH.out)return cp(S.grid);
     /* Enneade: lo schema di oggi */
     if(id==='hDayS'){const z=dyCached(dyKey());if(z&&Array.isArray(z.g)&&z.g.length===9)return cp(z.g.map(x=>x?{c:x[0],v:+x[1]}:null))}
@@ -6975,10 +6985,12 @@ function nhPrev(id){
 function nhSt(id){return {ds:nhPrev(id),dp:0,dseen:{}}}
 /* griglia di attesa: dadi normali, trasparenti */
 /* ogni modalità ha la sua: dadi e numeri diversi da una scheda all'altra */
-function nhGh(g,id){
+function nhRnd(id){
   NH.ghm=NH.ghm||{};const k=id||'x';
   if(!NH.ghm[k]){const C=['R','Y','B','O','G','V'];let t;do{t=[...Array(9)].map(()=>({c:C[Math.floor(Math.random()*6)],v:1+Math.floor(Math.random()*6)}))}while(Object.values(NH.ghm).some(o=>o.every((d,i)=>d.c===t[i].c)));NH.ghm[k]=t}
-  const gh=NH.ghm[k];
+  return NH.ghm[k]}
+function nhGh(g,id){
+  const gh=nhRnd(id);
   [...g.children].forEach((cell,i)=>{if(!cell.classList.contains('empty'))return;const e=dieEl(gh[i],'x');e.classList.remove('tick');e.classList.add('nhg');g.replaceChild(e,cell)});
 }
 function nhUse(id){

@@ -90,7 +90,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 
 ## Modalità
 
-**Home:** carosello in questo ordine: Re dei dadi, Enneade, Impara, Versus. Ogni modalità ha la sua griglia dimostrativa. Le prime due righe hanno la stessa griglia: box largo a sinistra, box da 96 px a destra (vittorie di fila sopra, coppe sotto).
+**Home:** carosello in questo ordine: Re dei dadi, Enneade, Impara, Versus. Ogni modalità ha la sua griglia dimostrativa. Per il Re la griglia racconta il ritmo (`nhShow`): **Zen** solo dadi di vetro, **Classica** sempre un grigio e un oro, **Strategica** sempre grigio, oro e un dado energia, anche con una partita in sospeso. Le prime due righe hanno la stessa griglia: box largo a sinistra, box da 96 px a destra (vittorie di fila sopra, coppe sotto).
 
 **Re dei dadi** (contro la CPU):
 Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta di Gioele dopo un playtest; regole in `DRULE`):
