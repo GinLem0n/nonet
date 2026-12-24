@@ -61,7 +61,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
   - **Mescola (arancione):** rilancia i numeri di una riga o colonna della griglia; i colori restano.
   - **Scambio (verde):** scambi un tuo dado con uno del laboratorio avversario. Non puoi dare un secondario a chi non l'ha sbloccato.
   - **Tinta (viola):** scegli un dado della griglia, primario o secondario (non grigio né oro); lui e tutti i dadi dello stesso colore che si toccano (di lato o in verticale, non in diagonale) cambiano colore a giro nella stessa famiglia: primari tra primari, secondari tra secondari (`tintFam`). I numeri restano. Se si formano combinazioni, i punti sono di chi l'ha usata. Ha sostituito Blocca (salta turno), tolta perché bloccava l'avversario.
-- Durante la Super le altre mosse sono ferme. Il pulsante del laboratorio conferma; con una scelta a metà la toglie; senza scelta **salta** la Super. Scambio impossibile: si salta da solo con un avviso. In Versus e contro il tempo parte un minuto nuovo.
+- Durante la Super le altre mosse sono ferme. Il pulsante del laboratorio conferma; con una scelta a metà la toglie; senza scelta **salta** la Super. Scambio impossibile: si salta da solo con un avviso. In Strategica parte un minuto nuovo; in Versus continua il tempo di chi la usa.
 - La selezione dei dadi per Mescola si fa passandoci sopra col pollice; si conferma solo con tutti e tre i dadi della fila selezionati.
 - Un dado scelto si vede **sceso a filo del vetro**: un po' più piccolo, senza ombra né luce sul bordo, con attorno la conca della casella che spunta come una **cornicetta leggerissima** (voluta da Gioele, uguale a Enneade in tutte le modalità: `#gslot` in griglia, `.lslot` nei laboratori). Il gesto è quello di un tasto: va giù e torna un poco in fuori. Non ha aloni. Vale in laboratorio, in griglia e per il Re (`pressMark()` anima solo il dado appena scelto o lasciato).
 - Per Tinta si tocca un dado: la macchia si vede già nel colore nuovo; ogni altro tocco passa al colore successivo; poi si conferma con il pulsante del laboratorio.
@@ -100,7 +100,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - Le vecchie partite salvate riprendono con il loro traguardo (`S.tgt`) e senza oro (`S.noD`).
 - In vittoria, ogni grigio creato vale 1 coppa in più. Ritirarsi conta come una sconfitta.
 
-**Versus:** due giocatori sullo stesso telefono, 200 punti, 1 minuto a mossa. Lo schermo si gira verso chi muove. I giocatori si chiamano "Giocatore 1" e "Giocatore 2".
+**Versus:** due giocatori sullo stesso telefono, 200 punti, **8 minuti a testa** per tutta la partita, come negli scacchi (`CLK_T`, `S.clk`): il tempo scorre solo nel proprio turno, si ferma durante le animazioni e **chi lo finisce perde**, qualunque sia il punteggio (`S.out`). Il tempo di chi muove sta nella Cronaca, quello di chi aspetta sopra il suo box; rosso nell’ultimo minuto. Regola pensata anche per il futuro online. Lo schermo si gira verso chi muove. I giocatori si chiamano "Giocatore 1" e "Giocatore 2".
 
 **Enneade:**
 - Un rompicapo al giorno, uguale per tutti: griglia 3×3 senza laboratorio, si muove solo scorrendo.
