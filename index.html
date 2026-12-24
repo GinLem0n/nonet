@@ -5045,7 +5045,7 @@ function crBody(text,ev){
     case 'draw':return `<span>Pesca</span>${crDie(ev.d)}`;
     case 'nodraw':return `<span>Laboratorio pieno</span>`;
     case 'ins':return `<span>Inserimento</span>${crDie(ev.d)}<span>${ln(ev.l)}</span>`;
-    case 'swap':return `<span>Scambio</span>${crDie(ev.a)}<span class="cr-op">⇄</span>${crDie(ev.b)}`;
+    case 'swap':return /* a = dado dato, b = dado ricevuto, dal punto di vista di chi ha usato la Super */`${MODE==='cpu'&&!ME(ev.p)&&innerWidth>340?'<span class="cr-2">Re</span>':''}<span>Inserito</span>${crDie(ev.a)}<span style="color:var(--ink);font-weight:600">e ottenuto</span>${crDie(ev.b)}`;
     case 'noswap':return `<span>Nessuno scambio</span>`;
     case 'pow':return ev.b?`<span>Tinta</span>${crDot(ev.a)}<span class="cr-op">→</span>${crDot(ev.b)}`:`<span>${ev.c==='O'?'Mescola':POW[ev.c].n}</span>`;
     case 'chg':return `<span>Dado energia: ${POW[ev.c].n}</span>`;
@@ -5078,7 +5078,7 @@ function cronDraw(anim){
   const e=CRON.e;
   const tm=el.querySelector('.mtm');/* il tempo sta nella Cronaca: ridisegnando la frase resta dov'è */
   if(!e){el.innerHTML=`<div class="cr-r idle"><span class="cr-t"><span>Qui la telecronaca della partita</span></span></div>`;if(tm)el.prepend(tm);return}
-  el.innerHTML=`<div class="cr-r ${ME(e.p)?'me':'op'}" aria-label="${e.x.replace(/"/g,'&quot;')}"><span class="cr-t">${S.sup&&human(S.sup.p)&&!LES()?`<span>${POW[S.sup.k].n}</span><span class="cr-2">${SUPC[S.sup.k]}</span>`:e.h}</span></div>`;
+  el.innerHTML=`<div class="cr-r ${ME(e.p)?'me':'op'}" aria-label="${e.x.replace(/"/g,'&quot;')}"><span class="cr-t">${CSUP&&CSUP.g===GEN&&!LES()?`<span>${NAME(CSUP.p)} usa ${POW[CSUP.k].n}</span>`:S.sup&&human(S.sup.p)&&!LES()?`<span>${POW[S.sup.k].n}</span><span class="cr-2">${SUPC[S.sup.k]}</span>`:e.h}</span></div>`;
   if(tm)el.prepend(tm);
   /* punti appena fatti: prendono il posto del tempo per CRPT ms, poi il tempo torna; senza tempo (Zen) gli ultimi punti fatti restano e cambiano quando se ne fanno altri */
   const timed=!S.over&&(MODE==='two'||(S.diff||DIFF)!=='easy'),pv=e.v||(timed?0:CRON.lp|0),lf=pv?(timed?e.pu-performance.now():1):0;
@@ -5456,13 +5456,41 @@ function supPick(s,p,k){
   else{const seen=new Set();for(let i=0;i<9;i++){if(seen.has(i))continue;const G=tintGroup(s.grid,i);G.forEach(j=>seen.add(j));
     for(const to of tintFam(s.grid[i]&&s.grid[i].c)){if(!G.length||to===s.grid[i].c)continue;const c=clone(s);G.forEach(j=>c.grid[j].c=to);add(supVal(c,p),[i,to])}}}
   return best}
+/* due dadi di laboratori diversi si incrociano, ognuno verso il posto dell'altro */
+async function swapFly(a,b,ms){if(!a||!b)return;
+  const A=a.getBoundingClientRect(),B=b.getBoundingClientRect(),mk=(e,r,t,side)=>{const c=e.cloneNode(true);c.classList.remove('sel','lp');c.removeAttribute('id');c.setAttribute('aria-hidden','true');
+    Object.assign(c.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:0,zIndex:40,pointerEvents:'none'});c.style.setProperty('--d',r.width+'px');$('app').appendChild(c);e.style.visibility='hidden';
+    const x=t.left+t.width/2-r.left-r.width/2,y=t.top+t.height/2-r.top-r.height/2,k=t.width/r.width;
+    return {c,p:c.animate([{transform:'none'},{transform:`translate(${x*.5+side*56}px,${y*.5}px) scale(${(1+k)/2*1.12})`,offset:.5},{transform:`translate(${x}px,${y}px) scale(${k})`}],{duration:ms,easing:'cubic-bezier(.45,.05,.25,1)',fill:'both'}).finished}};
+  const F=[mk(a,A,B,1),mk(b,B,A,-1)];try{await Promise.all(F.map(f=>f.p))}catch(e){}
+  /* le copie si tolgono dopo che il gioco ha ridisegnato i dadi veri al loro posto */
+  requestAnimationFrame(()=>F.forEach(f=>f.c.remove()));a.style.visibility=b.style.visibility=''}
+/* Super del Re in corso: la Cronaca dice quale finché non c'è il risultato */
+let CSUP=null;
 async function cpuSuper(p,k){
   const gen=GEN,b=supPick(S,p,k);if(!b)return;
-  powFlash(k,k==='G'?2100:1500);render();await chBadge(`<b>${NAME(p)} usa ${POW[k].n}</b>`,1300);if(gen!==GEN)return;
-  if(k==='G'){S.swapPow=true;S.swap=p;S.swapSel={m:b[0],o:b[1]};render();await sleep(650);if(gen!==GEN)return;doSwap(S,p,b[0],b[1],logTo);SFX.swap()}
-  else{if(k==='V'){S.oPick={p,k:'V',sel:tintGroup(S.grid,b[0]),to:b[1],line:b};render();await sleep(800);if(gen!==GEN)return;S.oPick=null}
-    powApply(S,p,k,logTo,b);if(k==='O')SFX.roll();else SFX.fuse()}
-  powOff();render();await sleep(550);if(gen!==GEN)return;
+  /* raccontata in tre tempi, con calma: cosa sceglie, cosa succede, il risultato fermo. Il colore della Super resta per tutta la scena */
+  const ok=async ms=>{await sleep(ms);return gen===GEN},rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  CSUP={p,k,g:gen};powFlash(k,9000);render();cronDraw();if(cronFree())await sleep(1300);else await chBadge(`<b>${NAME(p)} usa ${POW[k].n}</b>`,1300);if(gen!==GEN)return;
+  if(k==='G'){
+    /* prima il suo dado, poi il tuo, poi si incrociano */
+    S.swapPow=true;S.swap=p;S.swapSel={m:b[0],o:null};render();SFX.click();if(!await ok(800))return;
+    S.swapSel={m:b[0],o:b[1]};render();SFX.click();if(!await ok(900))return;
+    if(!rm){await swapFly(LD(p).children[b[0]],LD(1-p).children[b[1]],1000);if(gen!==GEN)return}
+    CSUP=null;doSwap(S,p,b[0],b[1],logTo);SFX.swap();render();
+    for(const e of [LD(p).children[b[0]],LD(1-p).children[b[1]]])if(e&&!rm)e.animate([{scale:'1'},{scale:'1.1',offset:.35},{scale:'1'}],{duration:480,easing:'cubic-bezier(.2,.8,.25,1)'});
+  }else if(k==='O'){
+    /* la fila si accende, i numeri girano, poi si fermano */
+    const ix=lineIdx(b[0],b[1]);S.oPick={p,k:'O',sel:ix,line:b};render();SFX.click();if(!await ok(1100))return;
+    SFX.roll();if(!rm)for(let n=0;n<7;n++){ix.forEach(i=>{const d=S.grid[i],e=$('grid').children[GV(i)];if(d&&d.c!=='D'&&e)e.replaceChildren(...dieEl({...d,v:roll()},'mx').children)});if(!await ok(90+n*22))return}
+    S.oPick=null;CSUP=null;powApply(S,p,k,logTo,b);if(!rm)S.fresh=new Set();render();
+  }else{
+    /* si accende la macchia, poi cambia colore un dado alla volta */
+    const G=tintGroup(S.grid,b[0]);S.oPick={p,k:'V',sel:G,line:null};render();SFX.click();if(!await ok(1000))return;
+    SFX.fuse();if(!rm)for(const i of G){const e=$('grid').children[GV(i)];if(e){e.style.transition='background-color .4s ease';e.style.setProperty('--c',COL[b[1]].hex);e.style.setProperty('--p',COL[b[1]].pip)}if(!await ok(230))return}
+    if(!await ok(250))return;S.oPick=null;CSUP=null;powApply(S,p,k,logTo,b);S.fresh=new Set();render();
+  }
+  powOff();if(!await ok(1200))return;
   await settle(p);
 }
 function cpuPickSwap(s,p){
