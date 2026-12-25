@@ -42,7 +42,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - **Rilancia:** cambia il numero di un dado del laboratorio; il colore resta. Il dado salta e gira (`dieRoll`): Mescola usa la **stessa animazione** sui suoi dadi (`lineRoll`), anche quando la usa il Re.
 - **Fondi:** due dadi del laboratorio con lo stesso numero diventano un dado nuovo.
 - **Pesca:** con un posto libero, tocchi il +. Esce un dado a caso tra i colori che puoi tenere e va nell'ultimo posto, spingendo a sinistra solo quanto serve.
-- **Elimina** (`clr`, `clrOk`, `S.gx`): tre dadi **identici** (stesso colore e stesso numero) in riga o colonna si tolgono con il pulsante, che diventa una **X del loro colore**. Un tocco su uno, o il dito passato sopra, li sceglie tutti e tre. Costa la mossa, **non dà punti**: serve quando c'è un ingorgo (idea di Gioele). Vale contro il Re (che può usarla) e in Versus, in tutte le modalità; non in Enneade. La insegna l'ultimo passo di "Tutti i colori"; la partita guidata non la suggerisce.
+- **Elimina** (`clr`, `clrOk`, `S.gx`): tre dadi **identici** (stesso colore e stesso numero) in riga o colonna si tolgono con il pulsante, che diventa una **X del loro colore**. Un tocco su uno, o il dito passato sopra, li sceglie tutti e tre. Costa la mossa, **non dà punti**: serve quando c'è un ingorgo (idea di Gioele). Vale contro il Re (che può usarla) e in Versus, in tutte le modalità; non in Enneade. La insegna "Prime mosse" (in "Tutti i colori" era troppo nascosta); la partita guidata non la suggerisce.
 
 **Laboratorio**
 - Tiene tre dadi e si riordina quando vuoi, anche nel turno dell'avversario, senza che conti come mossa.
@@ -112,8 +112,8 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 **Leghe e coppe** (soglie 0/100/250/500/800/1200/1700): Novizio, Apprendista, Esperto, Alchimista, Maestro, Gran Maestro, Completista. Una lega raggiunta non si perde: le coppe non scendono sotto la sua soglia.
 
 **Impara** (pagina `#impov`, `openImpara()`): sette tappe facoltative in quattro pacchetti, uno per modalità: ogni pacchetto insegna solo quello che quella modalità contiene. Senza tempo e senza coppe, più Combinazioni, Consigli e Regolamento. È la prima esperienza di chi apre il gioco: deve divertire e vendere il gioco. **Si impara facendo, non leggendo.**
-- *Zen* · **Prime mosse** (`startTutGame('L')`): otto mosse, una piccola corsa a 100 punti: scorri, inserisci, rilancia, fondi, pesca. Al primo avvio parte subito sotto il logo, senza home e senza benvenuto. Alla fine "Gioca" apre direttamente una Zen.
-- *Zen* · **Tutti i colori** (`'Z'`): verde, tris cromatico, viola, tris di secondari, grigio, eliminare tre dadi identici.
+- *Zen* · **Prime mosse** (`startTutGame('L')`): nove mosse, una piccola corsa a 100 punti: insegna **tutte le mosse** (scorri, inserisci, rilancia, fondi, elimina, pesca). Al primo avvio parte subito sotto il logo, senza home e senza benvenuto. Alla fine "Gioca" apre direttamente una Zen.
+- *Zen* · **Tutti i colori** (`'Z'`): verde, tris cromatico, viola, tris di secondari, grigio.
 - *Zen* · **Partita guidata** (`startGuided()`, stato `S.im`): partita vera a 100 punti, con le regole della Zen, contro un Re gentile, con "Mostrami la mossa".
 - *Classica* · **Grigio e oro** (`'C'`): si apre anche da sola alla prima Classica.
 - *Classica* · **Sfide** (`'E'`): cinque situazioni, una con l'oro; si dà solo l'obiettivo, vale ogni mossa che lo raggiunge (`min` punti, oppure `def`: il Re non deve poter fare quei punti).
