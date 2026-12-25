@@ -7704,7 +7704,7 @@ function nTick(el){
   if(left>0||!x.ck)return;
   if(p===0){nSend({k:'out'});nOver(0,'out')}
   /* l'altro telefono è sparito a tempo finito: qualche secondo di margine, poi la partita è vinta */
-  else if(!x.cl&&!x.q.length&&Date.now()-x.ck.t>(x.ck.b+NGRACE)*1000){x.cl=1;nPost(x,{k:'claim'},ok=>{x.cl=0;if(ok&&NT===x&&!S.over)nOver(1,'out')})}}
+  else if(!x.cl&&!x.q.length&&Date.now()-x.ck.t>(x.ck.b+NGRACE)*1000){x.cl=1;nPost(x,{k:'claim',s:nSnap(S)},ok=>{x.cl=0;if(ok&&NT===x&&!S.over)nOver(1,'out')})}}
 /* fine prima del traguardo: p ha perso */
 async function nOver(p,why){
   if(S.over)return;const gen=++GEN;BUSY=true;S.over=true;S.out=p;S.quit=why==='quit';nDone();S.sup=S.oPick=S.gx=S.swap=null;S.sel=[];S.flash=new Set();S.hide=null;CSUP=null;powOff();if(NT)NT.wait=false;
@@ -7757,13 +7757,13 @@ function nStart(x){
     if(NT===x&&x.room)nRecv(x,x.room.m)})}
 /* una partita in sospeso si lascia prima di farne un'altra: chi la giocava lo viene a sapere */
 async function nLeave(){const c=nGet().code,a=c&&await nTok();if(!a)return;const r=await nReq('rooms/'+c),m=r.j;
-  if(r.ok&&m&&m.m&&m.u1&&!/^\{"k":"(quit|claim|out)"/.test(m.m.d)){const p=m.u0===a.uid?0:m.u1===a.uid?1:-1;if(p>=0)await nReq(`rooms/${c}/m`,'PUT',{n:m.m.n+1,p,d:'{"k":"quit"}'})}
+  if(r.ok&&m&&m.m&&m.u1&&!/^\{"k":"(quit|claim|out)"/.test(m.m.d)){const p=m.u0===a.uid?0:m.u1===a.uid?1:-1;let s;try{s=JSON.parse(m.m.d).s;if(s&&m.m.p!==p)s=nMirror(s)}catch(e){}if(p>=0)await nReq(`rooms/${c}/m`,'PUT',{n:m.m.n+1,p,d:JSON.stringify({k:'quit',s})})}
   nDone()}
 function nFresh(f,btn){const c=nGet().code;if(!c){nDo(f,btn);return}
   SFX.click();ask('Lasciare la partita in corso?',`La partita ${c} conta come persa.`,'Lascia',()=>nDo(async()=>{await nLeave();return f()},btn))}
 /* finita: la stanza si dimentica, ma la linea resta il tempo di mandare l'ultima mossa */
 function nDone(){nSet({code:null,ck:null})}
-function nQuit(){const x=NT;if(!x||!ONL()||S.over)return;nPost(x,{k:'quit'});nOver(0,'quit')}
+function nQuit(){const x=NT;if(!x||!ONL()||S.over)return;nPost(x,{k:'quit',s:nSnap(S)});nOver(0,'quit')}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NT)nOpen(NT)});
 addEventListener('online',()=>{if(NT)nOpen(NT)});
 
