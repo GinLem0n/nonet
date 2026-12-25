@@ -42,6 +42,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - **Rilancia:** cambia il numero di un dado del laboratorio; il colore resta.
 - **Fondi:** due dadi del laboratorio con lo stesso numero diventano un dado nuovo.
 - **Pesca:** con un posto libero, tocchi il +. Esce un dado a caso tra i colori che puoi tenere e va nell'ultimo posto, spingendo a sinistra solo quanto serve.
+- **Elimina** (`clr`, `clrOk`, `S.gx`): tre dadi **identici** (stesso colore e stesso numero) in riga o colonna si tolgono con il pulsante, che diventa una **X del loro colore**. Un tocco su uno, o il dito passato sopra, li sceglie tutti e tre. Costa la mossa, **non dà punti**: serve quando c'è un ingorgo (idea di Gioele). Vale contro il Re (che può usarla) e in Versus, in tutte le modalità; non in Enneade né nelle lezioni.
 
 **Laboratorio**
 - Tiene tre dadi e si riordina quando vuoi, anche nel turno dell'avversario, senza che conti come mossa.

@@ -3037,8 +3037,8 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
       <p class="rm">Ogni dado vale la sua cifra moltiplicata per il suo colore. Dopo una combinazione i dadi spariscono e la griglia si riempie con dadi nuovi.</p>
     </section>
     <section class="rs"><div class="rh"><span class="rn">3</span><h3>Il tuo turno: una mossa</h3></div>
-      <div class="rmv"><span class="ri2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M16 8l4 4-4 4M8 8l-4 4 4 4"/></svg></span><span><b>Scorri</b><small>Trascina un dado della griglia: la sua riga o colonna scorre di un posto, e il dado che esce da un lato rientra dall’altro.</small></span></div><div class="rmv"><span class="ri2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h11M10 8l4 4-4 4"/><rect x="15" y="5" width="6" height="14" rx="2"/></svg></span><span><b>Inserisci</b><small>Spingi un dado del laboratorio dentro la griglia da un bordo: il dado che esce dall’altro lato prende il suo posto nel tuo laboratorio.</small></span></div><div class="rmv"><span class="ri2" data-ic="roll"></span><span><b>Rilancia</b><small>Tocca un dado del laboratorio, poi il pulsante: il colore resta, cambia il numero.</small></span></div><div class="rmv"><span class="ri2" data-ic="fuse"></span><span><b>Fondi</b><small>Tocca due dadi del laboratorio con lo stesso numero, poi il pulsante: diventano un dado nuovo.</small></span></div><div class="rmv"><span class="ri2" data-ic="draw"></span><span><b>Pesca</b><small>Con un posto libero, tocca +: arriva un dado a caso tra i colori che puoi tenere.</small></span></div>
-      <p class="rm">Il pulsante del laboratorio cambia da solo secondo i dadi che tocchi: pesca, rilancia o fondi.</p>
+      <div class="rmv"><span class="ri2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M16 8l4 4-4 4M8 8l-4 4 4 4"/></svg></span><span><b>Scorri</b><small>Trascina un dado della griglia: la sua riga o colonna scorre di un posto, e il dado che esce da un lato rientra dall’altro.</small></span></div><div class="rmv"><span class="ri2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h11M10 8l4 4-4 4"/><rect x="15" y="5" width="6" height="14" rx="2"/></svg></span><span><b>Inserisci</b><small>Spingi un dado del laboratorio dentro la griglia da un bordo: il dado che esce dall’altro lato prende il suo posto nel tuo laboratorio.</small></span></div><div class="rmv"><span class="ri2" data-ic="roll"></span><span><b>Rilancia</b><small>Tocca un dado del laboratorio, poi il pulsante: il colore resta, cambia il numero.</small></span></div><div class="rmv"><span class="ri2" data-ic="fuse"></span><span><b>Fondi</b><small>Tocca due dadi del laboratorio con lo stesso numero, poi il pulsante: diventano un dado nuovo.</small></span></div><div class="rmv"><span class="ri2" data-ic="draw"></span><span><b>Pesca</b><small>Con un posto libero, tocca +: arriva un dado a caso tra i colori che puoi tenere.</small></span></div><div class="rmv"><span class="ri2" data-ic="no"></span><span><b>Elimina</b><small>Tre dadi identici in riga o in colonna, stesso colore e stesso numero, non valgono punti ma si possono togliere: toccali, poi il pulsante con la X. Al loro posto ne arrivano tre nuovi.</small></span></div>
+      <p class="rm">Il pulsante del laboratorio cambia da solo secondo i dadi che tocchi: pesca, rilancia, fondi o elimina.</p>
     </section>
     <section class="rs"><div class="rh"><span class="rn">4</span><h3>Il laboratorio</h3></div>
       <p>Tiene tre dadi: sono le tue scorte. Puoi riordinarli quando vuoi, anche nel turno dell’avversario, ed è gratis. Una combinazione si raccoglie da sola appena c’è, in qualunque ordine siano i dadi.</p>
@@ -3695,6 +3695,10 @@ const V=(p,a,b)=>ME(p)?b:a;
 const TO=p=>ME(p)?'te':NAME(p);
 const OF=(q,x)=>ME(q)?`il tuo ${x}`:`${x} ${PP('di',NAME(q))}`;
 
+/* Elimina: tre dadi identici (stesso colore e stesso numero) in riga o colonna si possono togliere. Costa la mossa e non dà punti: serve a liberare la griglia.
+   Solo colori pieni: tre grigi uguali sono già una combinazione. S.gx = fila scelta in questo momento, {sel,line} */
+const clrOk=(s,k,i)=>{const d=lineIdx(k,i).map(j=>s.grid[j]);return d.every(x=>x&&x.c===d[0].c&&x.v===d[0].v)&&(PRIM.includes(d[0].c)||SEC.includes(d[0].c))};
+const clrOn=()=>RE2()&&!!S&&!S.tg&&!S.sup;
 function legalMoves(s,p){
   const M=[];
   for(const k of ['r','c'])for(let i=0;i<3;i++)for(const d of (k==='r'?['>','<']:['v','^']))M.push(['slide',k,i,d]);
@@ -3703,6 +3707,7 @@ function legalMoves(s,p){
     for(const k of ['r','c'])for(let i=0;i<3;i++)for(const d of (k==='r'?['>','<']:['v','^'])){const m=['ins',sl,k,i,d];if(insOk(s,p,m))M.push(m)}
   }
   M.push(...fuseMoves(s,p));
+  if(clrOn()&&!S.im)for(const k of ['r','c'])for(let i=0;i<3;i++)if(clrOk(s,k,i))M.push(['clr',k,i]);
   if(canDraw(s,p))M.push(['draw']);
   return M;
 }
@@ -3772,6 +3777,10 @@ function applyMove(s,p,m,log){
   if(t==='slide'){
     slideGrid(s.grid,m[1],m[2],m[3]);
     log(`${who} ${V(p,'scorre','scorri')} ${lineName(m[1],m[2],m[3])}`,{k:'slide',p,l:[m[1],m[2],m[3]]});
+  }else if(t==='clr'){
+    const L=lineIdx(m[1],m[2]),d=L.map(j=>s.grid[j]);
+    L.forEach(j=>{s.bagP.push(s.grid[j].c);s.grid[j]=null});refill(s,L);L.forEach(j=>s.fresh.add('g'+j));
+    log(`${who} ${V(p,'elimina','elimini')} tre dadi identici: ${d.map(dl).join(', ')}`,{k:'clr',p,dice:d.map(x=>({c:x.c,v:x.v}))});
   }else if(t==='roll'){
     const d=s.lab[p][m[1]], old=dl(d), o0={c:d.c,v:d.v};d.v=roll();if(s.tg&&s.tg.roll){d.v=s.tg.roll;s.tg.roll=null}s.rolledN=(s.rolledN|0)+1;s.fresh.add('l'+p+m[1]);
     log(`${who} ${V(p,'lancia','lanci')} ${old}: ora ${dl(d)}`,{k:'roll',p,a:o0,b:{c:d.c,v:d.v}});
@@ -4036,10 +4045,11 @@ function render(){try{ringTrack()}catch(e){}try{glowSoon()}catch(e){}
   s.grid.forEach((_,j)=>{const i=GV(j),d=s.grid[i];
     const key='g'+i, ex=[];
     if(s.oPick&&s.oPick.p===s.cur&&d)ex.push(s.oPick.sel.includes(i)?'opa':'opk');
+    else if(s.gx&&s.gx.sel.includes(i))ex.push('opa');
     if(s.hide&&s.hide.has(key))ex.push('hid');
     else if(s.flash.has(key))ex.push('flash');else if(s.fresh.has(key))ex.push('intro');
     /* Tinta: la macchia scelta si vede già nel colore nuovo, prima di confermare */
-    const e=dieEl(ex[0]==='opa'&&s.oPick.to?{...d,c:s.oPick.to}:d,key,ex.join(' '));e.style.setProperty('--dl',(j%3)*60+'ms');
+    const e=dieEl(ex[0]==='opa'&&s.oPick&&s.oPick.to?{...d,c:s.oPick.to}:d,key,ex.join(' '));e.style.setProperty('--dl',(j%3)*60+'ms');
     bindSlide(e,i);g.appendChild(e);
   });
   /* trascinamento della griglia a metà: se la griglia è rimasta uguale lo tengo vivo, altrimenti lo annullo pulito */
@@ -4098,6 +4108,7 @@ function render(){try{ringTrack()}catch(e){}try{glowSoon()}catch(e){}
       on=true;const h=s.swapSel.m!=null||s.swapSel.o!=null;lab=r?'Scambia':h?'Togli la scelta':'Salta Scambio';ic=r?POW.G.ic.replace('<svg ','<svg class="bi" '):h?IC.no:IC.skip;
     }
     else if(act&&s.oPick&&s.oPick.p===p){on=true;const r=!!s.oPick.line;lab=!r?(s.oPick.sel.length?'Togli la scelta':'Salta '+POW[s.oPick.k].n):s.oPick.to?'Conferma: '+COL[s.oPick.to].name.toLowerCase():'Rilancia i tre dadi scelti';ic=r?POW[s.oPick.k].ic.replace('<svg ','<svg class="bi" '):s.oPick.sel.length?IC.no:IC.skip}
+    else if(act&&s.gx){on=true;ic=IC.no;lab='Elimina i tre dadi scelti'}
     else if(!act){lab=p===s.cur?'':('Turno di '+NAME(s.cur));ic=S.tg?'':'<span class="wt"><i></i><i></i><i></i></span>'}
     else if(n===2){
       const A=s.lab[p][s.sel[0]],B=s.lab[p][s.sel[1]];
@@ -4119,6 +4130,7 @@ function render(){try{ringTrack()}catch(e){}try{glowSoon()}catch(e){}
       let ico=ic, bg='';
       if(act&&s.oPick&&s.oPick.p===p&&s.oPick.line){bg=COL[s.oPick.to||'O'].hex}
       else if(act&&s.swap===p&&s.swapSel.m!=null&&s.swapSel.o!=null)bg=COL.G.hex;
+      else if(act&&s.gx)bg=COL[s.grid[s.gx.sel[0]].c].hex;
       else if(act&&n===2&&canFuse(s,p,s.sel[0],s.sel[1])){const fz=FUSE[fk(s.lab[p][s.sel[0]].c,s.lab[p][s.sel[1]].c)];bg=COL[fz].hex;ico=IC.fuse}
       else if(act&&n===2)ico=IC.no;
       else if(s.over)ico='';
@@ -5127,6 +5139,7 @@ function crBody(text,ev){
     case 'slide':return `<span>${LN(ev.l)}</span>`;
     case 'roll':return `<span>Rilancio</span>${crDie(ev.a)}<span class="cr-op">→</span>${crDie(ev.b)}`;
     case 'fuse':return `<span>Fusione</span>${crDie(ev.a)}${crDie(ev.b)}<span class="cr-op">→</span>${crDie(ev.r)}`;
+    case 'clr':return `<span>Eliminati</span>${ev.dice.map(crDie).join('')}`;
     case 'draw':return `<span>Pesca</span>${crDie(ev.d)}`;
     case 'nodraw':return `<span>Laboratorio pieno</span>`;
     case 'ins':return `<span>Inserimento</span>${crDie(ev.d)}<span>${ln(ev.l)}</span>`;
@@ -5410,7 +5423,12 @@ async function doMove(p,m,opts){
     m=ok;S.tg.draw=st.draw||null;S.tg.roll=st.roll||null;tutHandStop();clearTimeout(TGH)}
   if(S.im&&p===0)imMine(m);
   BUSY=true;S.last=[];S.fresh=new Set();S.sel=[];if(S.oPick){S.oPick=null;powOff()}
-  
+  if(m[0]==='clr'){
+    /* i tre dadi si stringono e spariscono, poi arrivano quelli nuovi */
+    const g0=GEN,L=lineIdx(m[1],m[2]),cs=$('grid').children,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;SFX.fuse();
+    L.forEach((j,a)=>{const e=cs[GV(j)];if(e&&!rm)e.animate([{transform:'none',opacity:1},{transform:'scale(1.05)',opacity:1,offset:.3},{transform:'scale(.4)',opacity:0}],{duration:300,delay:a*45,easing:'cubic-bezier(.5,0,.7,.3)',fill:'both'})});
+    if(!rm)await sleep(400);if(g0!==GEN)return}
+  S.gx=null;
   const an=(!(opts&&opts.skipAnim)&&(m[0]==='ins'||m[0]==='slide'))?captureAnim(p,m,opts):null;
   let fz=null;
   if(m[0]==='fuse'){
@@ -5428,7 +5446,7 @@ async function doMove(p,m,opts){
   applyMove(S,p,m,logTo);
   /* la mossa è fatta: si salva subito, così uscire durante l'animazione non la annulla. Alla ripresa il turno si chiude da qui */
   S.mv=1;saveGame(true);
-  ({slide:()=>SFX.slide(),ins:()=>SFX.insert(),roll:()=>SFX.roll(),fuse:()=>(S.kc>k0?SFX.black():SFX.fuse()),draw:()=>(S.lastDraw&&!S.lastDraw.got?SFX.err():SFX.draw())})[m[0]]();}
+  ({slide:()=>SFX.slide(),ins:()=>SFX.insert(),roll:()=>SFX.roll(),fuse:()=>(S.kc>k0?SFX.black():SFX.fuse()),draw:()=>(S.lastDraw&&!S.lastDraw.got?SFX.err():SFX.draw()),clr:()=>SFX.draw()})[m[0]]();}
   if(m[0]==='draw'&&S.lastDraw&&!S.lastDraw.got)drawLost(p,S.lastDraw.cols);
   if(rollOld){
     /* lancio: il dado salta, gira su sé stesso mostrando facce a caso e atterra sul numero nuovo */
@@ -5628,7 +5646,7 @@ async function cpuTurn(){
     const tg=m[3]!=null?m[3]:m[1],ot=tg===m[1]?m[2]:m[1];
     S.sel=[ot];render();await sleep(300);if(gen!==GEN)return;
     S.sel=[ot,tg];render();await sleep(400);if(gen!==GEN)return;
-  }
+  }else if(m[0]==='clr'){S.gx=lineOf(m[1],m[2]);render();await sleep(650);if(gen!==GEN)return}
   BUSY=false;
   await doMove(p,m);
 }
@@ -5704,6 +5722,13 @@ async function oPickGo(line){
   if(S.tg){await settle(p);S.sup=null;render();tgAfterPow();return}
   await supEnd(p);
 }
+/* Elimina: un tocco su uno dei tre dadi identici li sceglie tutti, come passarci sopra col dito; un altro tocco toglie la scelta
+   (se il dado sta in una riga e in una colonna di identici, prima passa dall'una all'altra) */
+const lineOf=(k,i)=>({sel:lineIdx(k,i),line:[k,i]});
+function clrSet(x){S.gx=x;S.sel=[];try{SFX.click()}catch(e){}render()}
+function clrTap(idx){if(!clrOn()||BUSY||S.over||S.swap!=null||S.oPick)return;
+  const C=[['r',oRow(idx)],['c',oCol(idx)]].filter(l=>clrOk(S,...l)),n=S.gx&&S.gx.sel.includes(idx)?C.findIndex(l=>l.join()===S.gx.line.join())+1:0;
+  if(C[n])clrSet(lineOf(...C[n]));else if(S.gx)clrSet(null)}
 function bindSlide(e,idx){
   e.addEventListener('pointerdown',ev=>{
     if(ENL_()&&!S.tg.end&&tgSt().grp){ev.preventDefault();enTap(idx);return}
@@ -5724,6 +5749,9 @@ function bindSlide(e,idx){
       const vi=GV(D.idx);D.k=D.axis;D.i=D.axis==='r'?Math.floor(vi/3):vi%3;
       D.ix=lineIdx(D.k,D.i).map(GV);
       if(D.ix.length<2){D.on=false;SD=null;return}
+      /* scorrere tre dadi identici non cambierebbe niente: il gesto li sceglie */
+      {const j=Math.min(...D.ix),l=D.axis==='r'?['r',oRow(j)]:['c',oCol(j)];if(clrOn()&&clrOk(S,...l)){
+        window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);SD=null;clrSet(lineOf(...l));return}}
       const cells=GC();
       D.pos=D.ix.map(j=>rc(cells[j].getBoundingClientRect()));
       D.step=D.axis==='r'?D.pos[1].left-D.pos[0].left:D.pos[1].top-D.pos[0].top;
@@ -5738,7 +5766,7 @@ function bindSlide(e,idx){
     const D=SD;if(!D||D.el!==e||(ev.pointerId!=null&&ev.pointerId!==D.id))return;
     window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
     SD=null;try{e.releasePointerCapture(D.id)}catch(_){}
-    if(!D.on){return}
+    if(!D.on){if(ev.type==='pointerup')clrTap(D.idx);return}
     slideEnd(D,ev.type==='pointerup'&&Math.abs(D.t)>=D.step*.4&&!BUSY&&!S.over);
   };
 }
@@ -5892,13 +5920,13 @@ async function arrangeLab(p,i,j,ro){
 function onLabDie(p,i){
   if(BUSY||S.over||p!==S.cur||!human(p)||!S.lab[p][i])return;
   ac();
-  const k=S.sel.indexOf(i);
+  S.gx=null;const k=S.sel.indexOf(i);
   if(k>=0)S.sel.splice(k,1);
   else{S.sel.push(i);if(S.sel.length>2)S.sel.shift()}
   SFX.click();render();
 }
 /* toccando fuori dai dadi la selezione si toglie (così l'icona del lancio sparisce) */
-document.getElementById('app').addEventListener('click',ev=>{if(!S||BUSY||!S.sel||!S.sel.length)return;if(ev.target.closest('.die,button,.acts,.ov,#pn1'))return;S.sel=[];render()});
+document.getElementById('app').addEventListener('click',ev=>{if(!S||BUSY||!S.sel||!(S.sel.length||S.gx))return;if(ev.target.closest('.die,button,.acts,.ov,#pn1'))return;S.sel=[];S.gx=null;render()});
 function canRoll(p,i){const d=S&&S.lab[p][i];return (!!d&&human(p)&&MODE!=='chal')&&!S.sup}
 function onSwapPick(side,i){
   const p=S.swap;if(p==null||!human(p)||BUSY)return;
@@ -5929,6 +5957,7 @@ function onAct(p){
     const q=S.swapSel;S.last=[];
     if(q.m!=null&&q.o!=null){doSwap(S,p,q.m,q.o,logTo);SFX.swap();afterSwap(p);return}
     SFX.click();if(q.m!=null||q.o!=null){S.swapSel={m:null,o:null};render();return}supSkip(p);return}
+  if(S.gx){doMove(p,['clr',...S.gx.line]);return}
   const n=S.sel.length;
   if(MODE==='chal'&&n!==2){SFX.err();return}
   if(n===1){const i=S.sel[0];if(canRoll(p,i))doMove(p,['roll',i]);else SFX.err();return}
@@ -6058,7 +6087,7 @@ function readSave(m,d){
 function resumeGame(m){
   const o=readSave(m);if(!o){startFromHome(m||MODE);return}
   ac();GEN++;BUSY=false;SEEN={};MODE=o.mode;savePrefs();HOLD=false;
-  RUN0=null;S=o.s;if(S.diff==='easy')S.noK=true;S.oPick=null;spPurge(S);applyLen(S.len||'full');S.len=LEN;if(S.tgt)TARGET=S.tgt;S.flash=new Set();S.fresh=new Set();S.sel=[];S.hide=null;S.fused=false;S.swap=null;S.swapPow=false;delete S.pow;if(!Array.isArray(S.sq))S.sq=[];S.jolNew=S.enNew=S.goldNew=null;delete S.skip;delete S.vOn;if(!S.allU)S.allU=[0,1].map(q=>SEC.every(k=>S.unl[q][k])?1:0);S.swapSel={m:null,o:null};
+  RUN0=null;S=o.s;S.gx=null;if(S.diff==='easy')S.noK=true;S.oPick=null;spPurge(S);applyLen(S.len||'full');S.len=LEN;if(S.tgt)TARGET=S.tgt;S.flash=new Set();S.fresh=new Set();S.sel=[];S.hide=null;S.fused=false;S.swap=null;S.swapPow=false;delete S.pow;if(!Array.isArray(S.sq))S.sq=[];S.jolNew=S.enNew=S.goldNew=null;delete S.skip;delete S.vOn;if(!S.allU)S.allU=[0,1].map(q=>SEC.every(k=>S.unl[q][k])?1:0);S.swapSel={m:null,o:null};
   S.last=['Partita ripresa. Tocca '+(MODE==='cpu'?(S.cur===0?'a te':'al Re dei dadi'):'a '+NAME(S.cur))+'.'];
   musGame();PREV.pts=S.pts.slice();PREV.kc=S.kc;
   const h=$('home');h.classList.add('out');setTimeout(()=>{h.classList.remove('show','out')},280);
@@ -6643,7 +6672,7 @@ $('mLog').onclick=()=>{
   for(const e of S.log){const p=e.ev?e.ev.p:-1,l=G[G.length-1];if(l&&l.t===e.t&&l.p===p&&!(e.ev&&e.ev.k==='start'))l.a.push(e);else G.push({t:e.t,p,a:[e]})}
   const pill=v=>`<b class="cr-pt">+${v}</b>`;
   G.forEach(g=>{
-    const main=g.a.find(e=>e.ev&&['slide','roll','fuse','ins','swap','start','arr'].includes(e.ev.k))||g.a.find(e=>e.ev&&!['pts','draw','nodraw','unl','chg'].includes(e.ev.k)&&!/^sp/.test(e.ev.k))||g.a.find(e=>e.ev&&e.ev.k!=='pts')||g.a[0];
+    const main=g.a.find(e=>e.ev&&['slide','roll','fuse','ins','clr','swap','start','arr'].includes(e.ev.k))||g.a.find(e=>e.ev&&!['pts','draw','nodraw','unl','chg'].includes(e.ev.k)&&!/^sp/.test(e.ev.k))||g.a.find(e=>e.ev&&e.ev.k!=='pts')||g.a[0];
     const pts=g.a.filter(e=>e.ev&&e.ev.k==='pts'),tot=pts.reduce((n,e)=>n+e.ev.v,0);
     const r=document.createElement('div');const start=main.ev&&main.ev.k==='start';
     r.className='l2r'+(start?' st':'')+(g.p===0?' me':g.p===1?' op':'');
@@ -6825,7 +6854,7 @@ function mtTick(){
   if(MT.left<=0&&!paused)mtExpire();
 }
 async function mtExpire(){
-  const gen=GEN,p=S.cur;BUSY=true;S.sel=[];S.last=[];S.sup=null;S.oPick=null;S.swap=null;S.swapPow=false;powOff();
+  const gen=GEN,p=S.cur;BUSY=true;S.sel=[];S.gx=null;S.last=[];S.sup=null;S.oPick=null;S.swap=null;S.swapPow=false;powOff();
   /* Versus: chi ha finito il tempo perde (solo nelle partite con `S.tp` 1 si contano i punti) */
   if(MODE==='two'){S.over=true;S.out=p;clearSave();logTo(`${NAME(p)} finisce il tempo: vince ${S.tp===1?'chi ha più punti':NAME(1-p)}`,{k:'tout',p});SFX.err();render();BUSY=false;
     await sleep(900);if(gen!==GEN)return;showEnd();return}
@@ -6874,6 +6903,7 @@ const TIPC=[
   'Una combinazione già pronta nel laboratorio all’inizio del tuo turno si raccoglie da sola ma ti costa la mossa. Meglio completarla durante il tuo turno, insieme a una fila in griglia.',
   'Per pescare serve un posto libero. Se ti serve un dado nuovo e il laboratorio è pieno, una fusione fa spazio e ti dà anche un colore in più.',
   'Rilancia quando ti manca un numero: per fondere servono due dadi con la stessa cifra, e spesso basta cambiarne uno.',
+  'Tre dadi identici in fila bloccano la griglia. Toccali e premi la X: non danno punti, ma arrivano tre dadi nuovi.',
   'Il laboratorio dell’avversario è sempre visibile: guardalo per capire quale fila gli serve e quale dado non devi lasciargli.']},
  {k:'fus',n:'Fusioni e grigio',t:[
   'Sblocca presto: finché non hai creato un secondario, le file con secondari valgono per te solo se c’è un jolly e in pesca escono solo primari.',
