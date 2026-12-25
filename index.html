@@ -1532,11 +1532,14 @@ html body.sb:not(.chal) #app#app #sbx .sd::after,html body.sb:not(.chal) #app#ap
 .p2-nmb{appearance:none;border:0;background:none;padding:2px 6px;margin:0;font:inherit;color:inherit;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
 .p2-nmb svg{width:18px;height:18px;opacity:.5}
 .p2-nmb:active{transform:scale(.96);background:color-mix(in srgb,var(--ink) 9%,transparent)}
-#nmov .nmb{display:flex;flex-direction:column;gap:10px;padding-top:6px}
-#nmIn{font:inherit;font-size:20px;font-weight:600;padding:14px 16px;border-radius:16px;border:0;outline:0;color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent)}
-#nmIn:focus{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 45%,transparent)}
-#nmov .nmh{margin:0 4px;font-size:13px;opacity:.6}
-#nmov .nmh.err{opacity:1;color:#E5484D}
+#nmov .nmb,#netov .nmb{display:flex;flex-direction:column;gap:10px;padding-top:6px}
+#netov [hidden]{display:none!important}
+.ntj{display:flex;gap:10px}.ntj input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.12em}.ntj input::placeholder{text-transform:none;letter-spacing:0;color:inherit;opacity:.45}.ntj .big{width:auto;flex:none;padding-inline:24px}
+.ntc{display:block;text-align:center;font-size:44px;font-weight:700;letter-spacing:.16em;padding:10px 0 10px .16em;user-select:all;-webkit-user-select:all}
+#nmIn,#netI{font:inherit;font-size:20px;font-weight:600;padding:14px 16px;border-radius:16px;border:0;outline:0;color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent)}
+#nmIn:focus,#netI:focus{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 45%,transparent)}
+#nmov .nmh,#netov .nmh{margin:0 4px;font-size:13px;opacity:.6}
+#nmov .nmh.err,#netov .nmh.err{opacity:1;color:#E5484D}
 /* Enneade: pulsantino «Regole» nella descrizione */
 .dyrl{appearance:none;border:0;margin:0 0 0 4px;position:relative;padding:3px 10px;border-radius:999px;font:inherit;font-size:.86em;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--ink) 11%,transparent);cursor:pointer;vertical-align:baseline;-webkit-tap-highlight-color:transparent}
 .dyrl::before{content:"";position:absolute;inset:-12px -8px}
@@ -2984,6 +2987,22 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
   <ol class="mi-l" id="miL"></ol>
   <div class="mi-b"><button type="button" class="big sec" id="miRules">Regole</button><button type="button" class="big" id="miGo">Gioca</button></div>
 </div></div>
+<div class="ov" id="netov"><div class="sheet" role="dialog" aria-label="Versus">
+  <header><h2>Versus</h2><button class="ib" data-close aria-label="Chiudi">✕</button></header>
+  <div class="body nmb" id="netA">
+    <p class="nmh" id="netS"></p>
+    <button class="big" id="netL">Su questo telefono</button>
+    <button class="big" id="netN">Crea una partita online</button>
+    <button class="big" id="netR" hidden></button>
+    <div class="ntj"><input id="netI" type="text" maxlength="5" placeholder="Codice" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-label="Codice della partita"><button class="big" id="netJ">Entra</button></div>
+    <p class="nmh err" id="netE" role="alert" hidden></p>
+  </div>
+  <div class="body nmb" id="netB" hidden>
+    <p class="nmh">Manda questo codice: la partita comincia appena entra l’altra persona.</p>
+    <output class="ntc" id="netC"></output>
+    <button class="big" id="netH">Manda il codice</button>
+  </div>
+</div></div>
 <div class="ov" id="nmov"><div class="sheet" role="dialog" aria-label="Cambia nome">
   <header><button class="ib bk" data-back aria-label="Indietro" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Il tuo nome</h2><button class="ib" data-close aria-label="Chiudi">✕</button></header>
   <div class="body nmb">
@@ -3177,7 +3196,13 @@ const PAT={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 const LINES=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8]];
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const rnd=n=>Math.floor(Math.random()*n);
+/* il caso delle regole passa da GR: di solito è Math.random; online è una sequenza che parte da `S.rs`, uguale sui due telefoni */
+let GR=Math.random;
+const ONL=()=>!!(S&&S.net);
+const FB={key:'',db:''};/* vuoto = online spento, il Versus resta quello sullo stesso telefono */
+const nOnl=()=>!!(FB.key&&FB.db);
+function luck(f){if(!ONL())return f();const s=S;GR=()=>{s.rs=(s.rs+0x6D2B79F5)>>>0;let t=s.rs;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296};try{return f()}finally{GR=Math.random}}
+const rnd=n=>Math.floor(GR()*n);
 const roll=()=>1+rnd(6);
 const dl=d=>d?(COL[d.c].name+' '+d.v):'vuoto';
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -3628,20 +3653,20 @@ function refill(s,holes,nosp){
   /* dado d'oro: al massimo due a partita, entra al posto di un dado nuovo quando la griglia si riempie.
      Fa da jolly, vale dieci volte la cifra, resta in griglia finché qualcuno non lo chiude in una combinazione. */
   if(goldOn()&&!s.noD&&placed.length&&!s.grid.some(d=>d&&d.c==='D')){
-    if(!s.goldAt){/* due dadi d'oro a partita: il primo presto, il secondo a metà partita */let a=6+Math.floor(Math.random()*8);s.goldAt=[a];for(let k=1;k<2;k++){a+=24+Math.floor(Math.random()*12);s.goldAt.push(a)}}
+    if(!s.goldAt){/* due dadi d'oro a partita: il primo presto, il secondo a metà partita */let a=6+Math.floor(GR()*8);s.goldAt=[a];for(let k=1;k<2;k++){a+=24+Math.floor(GR()*12);s.goldAt.push(a)}}
     if(s.goldAt.length&&(s.tn|0)>=s.goldAt[0]){s.goldAt=s.goldAt.slice(1);const i=placed[rnd(placed.length)],old=s.grid[i];if(old&&old.c!=='K')s.bagP.push(old.c);s.grid[i]={c:'D',v:roll()};s.goldNew=i}
   }
 
   /* dado energia: un secondario normale, fatto di vetro con un barlume dentro. Chi lo chiude in una combinazione usa subito la Super di quel colore.
      Al massimo due insieme, di colore diverso; turni minimi tra uno e l'altro, probabilità e tetto a partita stanno in ENRT.
      Così se ne prendono circa 5 per Strategica (simulazione Re contro Re), 3 o 4 in Versus */
-  if(powOn()&&placed.length&&(s.enN|0)<enK()[2]&&(s.tn|0)>=(s.enAt|0)&&Math.random()<enK()[0]&&s.grid.filter(d=>d&&d.e).length<2){
+  if(powOn()&&placed.length&&(s.enN|0)<enK()[2]&&(s.tn|0)>=(s.enAt|0)&&GR()<enK()[0]&&s.grid.filter(d=>d&&d.e).length<2){
     const ks=SEC.filter(k=>s.bagP.includes(k)&&!s.grid.some(d=>d&&d.e&&d.c===k)),fr=placed.filter(i=>s.grid[i].c!=='D');
     if(ks.length&&fr.length){const c=ks[rnd(ks.length)],i=fr[rnd(fr.length)];s.bagP.splice(s.bagP.indexOf(c),1);s.bagP.push(s.grid[i].c);
       s.grid[i]={c,v:roll(),e:1};s.enN=(s.enN|0)+1;s.enAt=(s.tn|0)+enK()[1];s.enNew=i}
   }
   /* Zen: ogni dado nuovo può essere grigio */
-  if(jolOn(s)){let n=s.grid.filter(d=>d&&d.c==='W').length;for(const i of placed)if(n<JOLM&&Math.random()<JOLP){n++;s.bagP.push(s.grid[i].c);s.grid[i]={c:'W',v:roll()};s.jolNew=i}}
+  if(jolOn(s)){let n=s.grid.filter(d=>d&&d.c==='W').length;for(const i of placed)if(n<JOLM&&GR()<JOLP){n++;s.bagP.push(s.grid[i].c);s.grid[i]={c:'W',v:roll()};s.jolNew=i}}
   let t=0;
   while(placed.length&&anyLineCombo(s)&&t++<200)for(const i of placed)s.grid[i].v=roll();
   return placed;
@@ -3696,7 +3721,7 @@ const lineName=(k,i,d)=>`${k==='r'?'riga':'colonna'} ${i+1} ${ARROW[d]}`;
 const NAMES=['Giocatore 1','Giocatore 2'];
 /* preposizione articolata davanti ai nomi che vogliono l'articolo: al Giocatore 2, del Re */
 const PP=(pr,n)=>/^(Giocatore|Re$)/.test(n)?({a:'al',di:'del',da:'dal'}[pr]||pr)+' '+n:pr+' '+n;
-const NAME=p=>MODE==='cpu'?(p===0?'Tu':'Re'):NAMES[p];
+const NAME=p=>MODE==='cpu'?(p===0?'Tu':S&&S.net?S.net.n:'Re'):NAMES[p];
 /* contro il Re dei dadi il giocatore è "Tu": i verbi vanno alla seconda persona */
 const ME=p=>MODE==='cpu'&&p===0;
 const V=(p,a,b)=>ME(p)?b:a;
@@ -4159,7 +4184,7 @@ function render(){try{ringTrack()}catch(e){}try{glowSoon()}catch(e){}
   /* messaggio */
   let m,now=false;
   if(s.over)m='Partita finita';
-  else if(BUSY&&!human(s.cur))m=s.last.length?s.last.join(' · '):'Tocca al Re dei dadi…';
+  else if(BUSY&&!human(s.cur))m=s.last.length?s.last.join(' · '):ONL()?`Tocca a ${NAME(1)}`:'Tocca al Re dei dadi…';
   else if(myTurn&&s.swap!=null){m='Scambio: tocca un tuo dado e uno dell\'avversario, poi conferma';now=true}
   else if(s.last.length)m=s.last.join(' · ');
   else if(myTurn){m=`Tocca ${PP('a',TO(s.cur))}`;now=true}
@@ -4784,7 +4809,7 @@ function lslotSync(){for(const p of [0,1]){const d=$('d'+p),lab=$('lab'+p);if(!d
   [...d.children].slice(0,3).forEach((e,i)=>{const v=`left:${e.offsetLeft}px;top:${e.offsetTop}px;width:${e.offsetWidth}px;height:${e.offsetHeight}px;border-radius:${getComputedStyle(e).borderRadius}`,x=w.children[i];if(x._v!==v){x._v=v;x.style.cssText=v}})}}
 const clkT=x=>{const s=Math.ceil(x);return `${s/60|0}:${String(s%60).padStart(2,'0')}`};
 function clkSync(e){
-  let o=e.querySelector('.oc');if(MODE!=='two'||S.over||S.diff==='easy'){if(o)o.remove();return}
+  let o=e.querySelector('.oc');if(!(MODE==='two'||ONL())||S.over||S.diff==='easy'){if(o)o.remove();return}
   if(!o){o=document.createElement('span');o.className='oc';e.appendChild(o)}
   const q=1-S.cur,x=clkOf()[q],t=clkT(x),r=(innerWidth-$('grid').getBoundingClientRect().right+10).toFixed(0)+'px';
   if(o.textContent!==t){o.textContent=t;o.setAttribute('aria-label',`Tempo di ${NAME(q)}: ${t}`)}o.classList.toggle('low',x<=CLKLOW);if(o.style.right!==r)o.style.right=r}
@@ -5157,15 +5182,16 @@ function crBody(text,ev){
     case 'draw':return `<span>Pesca</span>${crDie(ev.d)}`;
     case 'nodraw':return `<span>Laboratorio pieno</span>`;
     case 'ins':return `<span>Inserimento</span>${crDie(ev.d)}<span>${ln(ev.l)}</span>`;
-    case 'swap':return /* a = dado dato, b = dado ricevuto, dal punto di vista di chi ha usato la Super */`${MODE==='cpu'&&!ME(ev.p)&&innerWidth>340?'<span class="cr-2">Re</span>':''}<span>Inserito</span>${crDie(ev.a)}<span style="color:var(--ink);font-weight:600">e ottenuto</span>${crDie(ev.b)}`;
+    case 'swap':return /* a = dado dato, b = dado ricevuto, dal punto di vista di chi ha usato la Super */`${MODE==='cpu'&&!ME(ev.p)&&innerWidth>340?`<span class="cr-2">${NAME(1)}</span>`:''}<span>Inserito</span>${crDie(ev.a)}<span style="color:var(--ink);font-weight:600">e ottenuto</span>${crDie(ev.b)}`;
     case 'noswap':return `<span>Nessuno scambio</span>`;
     case 'pow':return ev.b?`<span>Tinta</span>${crDot(ev.a)}<span class="cr-op">→</span>${crDot(ev.b)}`:`<span>${ev.c==='O'?'Mescola':POW[ev.c].n}</span>`;
     case 'chg':return `<span>Dado energia: ${POW[ev.c].n}</span>`;
     case 'arr':return `<span>Combinazione nel laboratorio</span>`;
     case 'skip':return `<span>Turno saltato</span>`;
     case 'tout':return `<span>Tempo scaduto</span>`;
+    case 'quit':return `<span>Partita abbandonata</span>`;
     case 'nounl':return `<span>Sblocca un secondario</span>${innerWidth>340?(ev.dice||[]).map(crDie).join(''):''}`;
-    case 'start':return `<span>${MODE==='two'?'Inizia '+(innerWidth<=365?NAME(ev.p).replace(/^Giocatore (\d)$/,'G$1'):NAME(ev.p)):ME(ev.p)?'Inizi tu':'Inizia il Re'}</span><span class="cr-2">lancio ${ev.a} a ${ev.b}</span>`;
+    case 'start':return `<span>${MODE==='two'?'Inizia '+(innerWidth<=365?NAME(ev.p).replace(/^Giocatore (\d)$/,'G$1'):NAME(ev.p)):ME(ev.p)?'Inizi tu':ONL()?'Inizia '+NAME(1):'Inizia il Re'}</span><span class="cr-2">lancio ${ev.a} a ${ev.b}</span>`;
   }
   return `<span>${text}</span>`}
 function cronPush(text,ev){
@@ -5217,10 +5243,9 @@ async function settle(p){
     for(const c of fc.picks){if(c.t==='g')c.l.forEach(i=>S.flash.add('g'+i));else for(let i=0;i<3;i++)S.flash.add('l'+p+i)}
     {const au=fc.picks.some(c=>c.t==='g'&&c.l.some(i=>S.grid[i]&&S.grid[i].c==='D'));const ae=au&&document.querySelector('#grid > .die.au');const ar=ae&&ae.getBoundingClientRect();
      SFX.score(fc.pts);if(S.tg&&!k)tgCheer(fc);render();popPts(fc,p);if(ar)try{goldBurst(ar)}catch(e){}}
-    await sleep(950);if(S!==s0)return;
+    await sleep(950);if(S!==s0||S.over)return;
     S.flash=new Set();S.fresh=new Set();
-    const holes=collect(S,p,fc,logTo);
-    const placed=refill(S,holes);
+    const placed=luck(()=>refill(S,collect(S,p,fc,logTo)));
     placed.forEach(i=>S.fresh.add('g'+i));
     render();await sleep(600);if(S!==s0)return;
   }
@@ -5307,7 +5332,7 @@ async function finishTurn(p){
   /* combinazione già pronta nel laboratorio a inizio turno: si raccoglie e vale come mossa */
   {const q=S.cur, L=S.lab[q];
    if(labComb(L,hasU(S,q))){
-     BUSY=true;S.last=[];logTo(`${NAME(q)} ${V(q,'ha','hai')} una combinazione pronta nel laboratorio: ${V(q,'fa','fai')} punto (vale come mossa)`,{k:'arr',p:q});
+     if(ONL())nSend({k:'arr'});BUSY=true;S.last=[];logTo(`${NAME(q)} ${V(q,'ha','hai')} una combinazione pronta nel laboratorio: ${V(q,'fa','fai')} punto (vale come mossa)`,{k:'arr',p:q});
      if(S.im){tgText('Il laboratorio era pronto','Tre dadi giusti si raccolgono da soli. Valgono come mossa.',true);tgSlot('')}
      render();await sleep(S.im?2400:450);if(gen!==GEN)return;await finishTurn(q);return}}
   /* partita guidata: il tempo di leggere cosa ha fatto il Re, poi il consiglio per il nuovo turno */
@@ -5449,6 +5474,7 @@ async function doMove(p,m,opts){
   if(S.tg){const st=tgSt(),ok=tgCheck(m);if(!ok){S.sel=[];render();tgNudge(m);return}
     m=ok;S.tg.draw=st.draw||null;S.tg.roll=st.roll||null;tutHandStop();clearTimeout(TGH)}
   if(S.im&&p===0)imMine(m);
+  if(p===0&&ONL())nSend({k:'m',m});
   BUSY=true;S.last=[];S.fresh=new Set();S.sel=[];if(S.oPick){S.oPick=null;powOff()}
   if(m[0]==='clr'){
     /* i tre dadi si stringono e spariscono, poi arrivano quelli nuovi */
@@ -5470,7 +5496,7 @@ async function doMove(p,m,opts){
   /* se durante l'animazione si esce e si riprende, S è un'altra partita: la mossa rimasta in sospeso non deve toccarla */
   const s0=S;
   {const k0=S.kc;
-  applyMove(S,p,m,logTo);
+  luck(()=>applyMove(S,p,m,logTo));
   /* la mossa è fatta: si salva subito, così uscire durante l'animazione non la annulla. Alla ripresa il turno si chiude da qui */
   S.mv=1;saveGame(true);
   ({slide:()=>SFX.slide(),ins:()=>SFX.insert(),roll:()=>SFX.roll(),fuse:()=>(S.kc>k0?SFX.black():SFX.fuse()),draw:()=>(S.lastDraw&&!S.lastDraw.got?SFX.err():SFX.draw()),clr:()=>SFX.draw()})[m[0]]();}
@@ -5507,7 +5533,7 @@ async function doMove(p,m,opts){
       c.animate([{translate:`${dx}px ${dy}px`},{translate:'0px 0px'}],{duration:340,easing:'cubic-bezier(.25,.8,.25,1)'})})}
     await sleep(m[0]==='fuse'?450:250);
   }
-  if(S!==s0)return;
+  if(S!==s0||S.over)return;/* online l'altra persona può aver chiuso la partita nel frattempo */
   await finishTurn(p);
 }
 function setHover(t){
@@ -5550,6 +5576,7 @@ async function supNext(p){
     const k=S.sq[0];S.sq=S.sq.slice(1);
     if(!supCan(S,p,k)){if(human(p)){supToast(k,POW[k].n,'Nessun dado da scambiare',p);render();await sleep(900);if(gen!==GEN)return true}continue}
     if(human(p)){supStart(p,k);return true}
+    if(ONL()){S.sup={p,k};nWait();return true}
     await cpuSuper(p,k);if(gen!==GEN)return true;
   }
   return false;
@@ -5591,8 +5618,8 @@ async function swapFly(a,b,ms){if(!a||!b)return;
   requestAnimationFrame(()=>F.forEach(f=>f.c.remove()));a.style.visibility=b.style.visibility=''}
 /* Super del Re in corso: la Cronaca dice quale finché non c'è il risultato */
 let CSUP=null;
-async function cpuSuper(p,k){
-  const gen=GEN,b=supPick(S,p,k);if(!b)return;
+async function cpuSuper(p,k,b){
+  const gen=GEN;if(!b)b=supPick(S,p,k);if(!b)return;
   /* raccontata in tre tempi, con calma: cosa sceglie, cosa succede, il risultato fermo. Il colore della Super resta per tutta la scena */
   const ok=async ms=>{await sleep(ms);return gen===GEN},rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   CSUP={p,k,g:gen};powFlash(k,9000);render();cronDraw();if(cronFree())await sleep(1300);else await chBadge(`<b>${NAME(p)} usa ${POW[k].n}</b>`,1300);if(gen!==GEN)return;
@@ -5606,7 +5633,7 @@ async function cpuSuper(p,k){
   }else if(k==='O'){
     /* la fila si accende, i numeri girano, poi si fermano */
     const ix=lineIdx(b[0],b[1]);S.oPick={p,k:'O',sel:ix,line:b};render();SFX.click();if(!await ok(1100))return;
-    const o=lineVals(b);S.oPick=null;CSUP=null;powApply(S,p,k,logTo,b);S.fresh=new Set();SFX.roll();render();await lineRoll(b,o);if(gen!==GEN)return;
+    const o=lineVals(b);S.oPick=null;CSUP=null;luck(()=>powApply(S,p,k,logTo,b));S.fresh=new Set();SFX.roll();render();await lineRoll(b,o);if(gen!==GEN)return;
   }else{
     /* si accende la macchia, poi cambia colore un dado alla volta */
     const G=tintGroup(S.grid,b[0]);S.oPick={p,k:'V',sel:G,line:null};render();SFX.click();if(!await ok(1000))return;
@@ -5638,7 +5665,22 @@ function cpuArrange(s,p){
 }
 /* il turno del Re parte una volta sola per ogni turno della partita */
 const CPT={s:null,k:''};
+/* la mossa dell'avversario si vede prima di farla: la fila che si accende, i dadi scelti */
+async function cpuShow(m){const gen=GEN;
+  if(m[0]==='slide'||m[0]==='ins'){
+    const k=m[0]==='ins'?m[2]:m[1], i=m[0]==='ins'?m[3]:m[2], d=m[0]==='ins'?m[4]:m[3];
+    S.sel=m[0]==='ins'?[m[1]]:[];render();
+    setHover({k,i,d});await sleep(S.im?1100:650);setHover(null);
+    if(gen!==GEN)return;
+  }else if(m[0]==='fuse'){
+    /* come un giocatore: prima sceglie il dado che si muove, poi quello che diventa il nuovo colore */
+    const tg=m[3]!=null?m[3]:m[1],ot=tg===m[1]?m[2]:m[1];
+    S.sel=[ot];render();await sleep(300);if(gen!==GEN)return;
+    S.sel=[ot,tg];render();await sleep(400);if(gen!==GEN)return;
+  }else if(m[0]==='clr'){S.gx=lineOf(m[1],m[2]);render();await sleep(650);if(gen!==GEN)return}
+}
 async function cpuTurn(){
+  if(ONL()){nWait();return}
   {const k=GEN+'|'+S.tn;if(CPT.s===S&&CPT.k===k)return;CPT.s=S;CPT.k=k}
   const gen=GEN;
   BUSY=true;S.last=[];render();
@@ -5655,17 +5697,7 @@ async function cpuTurn(){
   if(cpuArrange(S,p)){S.last=[];logTo(`${NAME(p)} ha una combinazione pronta nel laboratorio (vale come mossa)`,{k:'arr',p});if(S.im){tgText(`Il Re fa ${findCombos(S,p).pts} punti`,'Aveva una combinazione pronta nel suo laboratorio.',true);tgSlot('')}render();await sleep(S.im?1200:500);if(gen!==GEN)return;await finishTurn(p);return}
   const m=cpuPick(S,p)||['slide','r',0,'>'];
   if(S.im){imKing(m);await sleep(700);if(gen!==GEN)return}
-  if(m[0]==='slide'||m[0]==='ins'){
-    const k=m[0]==='ins'?m[2]:m[1], i=m[0]==='ins'?m[3]:m[2], d=m[0]==='ins'?m[4]:m[3];
-    S.sel=m[0]==='ins'?[m[1]]:[];render();
-    setHover({k,i,d});await sleep(S.im?1100:650);setHover(null);
-    if(gen!==GEN)return;
-  }else if(m[0]==='fuse'){
-    /* come un giocatore: prima sceglie il dado che si muove, poi quello che diventa il nuovo colore */
-    const tg=m[3]!=null?m[3]:m[1],ot=tg===m[1]?m[2]:m[1];
-    S.sel=[ot];render();await sleep(300);if(gen!==GEN)return;
-    S.sel=[ot,tg];render();await sleep(400);if(gen!==GEN)return;
-  }else if(m[0]==='clr'){S.gx=lineOf(m[1],m[2]);render();await sleep(650);if(gen!==GEN)return}
+  await cpuShow(m);if(gen!==GEN)return;
   BUSY=false;
   await doMove(p,m);
 }
@@ -5735,8 +5767,8 @@ async function afterSwap(p){
 async function oPickGo(line){
   if(S.tg){const st=TG().steps[S.tg.i];if(!tgPick(line)){S.oPick={p:S.oPick.p,k:S.oPick.k,sel:[],line:null};render();tgNudge();return}S.tg.mix=(st.mix||[]).slice()}
   const gen=GEN,p=S.oPick.p,k=S.oPick.k;S.oPick=null;S.last=[];BUSY=true;
-  const o=k==='O'?lineVals(line):null;
-  powApply(S,p,k,logTo,line);if(o){SFX.roll();S.fresh=new Set()}else SFX.fuse();powOff();render();
+  if(ONL())nSend({k:'sup',b:line});const o=k==='O'?lineVals(line):null;
+  luck(()=>powApply(S,p,k,logTo,line));if(o){SFX.roll();S.fresh=new Set()}else SFX.fuse();powOff();render();
   if(o){await lineRoll(line,o);await sleep(120)}else await sleep(500);if(gen!==GEN)return;
   /* se nascono combinazioni, i punti sono di chi ha usato la Super: li raccoglie la fine del turno */
   if(S.tg){await settle(p);S.sup=null;render();tgAfterPow();return}
@@ -5931,7 +5963,7 @@ async function arrangeLab(p,i,j,ro){
   /* fuori turno si riordina e basta: la combinazione si raccoglie all'inizio del proprio turno */
   if(ro){render();saveGame();return}
   if(labComb(L,hasU(S,p))){
-    BUSY=true;S.last=[];logTo(`${NAME(p)} ${V(p,'riordina','riordini')} il laboratorio e ${V(p,'forma','formi')} una combinazione (vale come mossa)`,{k:'arr',p});
+    if(ONL())nSend({k:'arr'});BUSY=true;S.last=[];logTo(`${NAME(p)} ${V(p,'riordina','riordini')} il laboratorio e ${V(p,'forma','formi')} una combinazione (vale come mossa)`,{k:'arr',p});
     S.mv=1;saveGame(true);render();await sleep(300);await finishTurn(p);return;
   }
   render();saveGame();
@@ -5967,7 +5999,7 @@ function onSwapPick(side,i){
   const go=ev=>{const e=ev.target.closest('[data-a]');if(!e)return;const a=e.dataset.a,b=$(a==='home'?'gdHome':a==='new'?'gdNew':'gdSet');if(b&&b.onclick)b.onclick()};
   pn.addEventListener('click',go);pn.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(ev)}})});
 function supOn(){return !!S&&((MODE==='cpu')||MODE==='two')}
-function supSkip(p){if(S.tg){tgNudge();return}BUSY=true;S.oPick=null;S.swap=null;render();supEnd(p)}
+function supSkip(p){if(S.tg){tgNudge();return}if(ONL())nSend({k:'skip'});BUSY=true;S.oPick=null;S.swap=null;render();supEnd(p)}
 function onAct(p){
   if(BUSY||S.over||p!==S.cur||!human(p))return;
   ac();
@@ -5975,7 +6007,7 @@ function onAct(p){
   if(S.oPick&&S.oPick.p===p){if(S.oPick.line){oPickGo(S.oPick.line);return}SFX.click();if(S.oPick.sel.length){S.oPick.sel=[];S.oPick.to=null;render();return}supSkip(p);return}
   if(S.swap!=null){
     const q=S.swapSel;S.last=[];
-    if(q.m!=null&&q.o!=null){doSwap(S,p,q.m,q.o,logTo);SFX.swap();afterSwap(p);return}
+    if(q.m!=null&&q.o!=null){if(ONL()){const a=S.lab[p][q.m],b=S.lab[1-p][q.o];nSend({k:'sup',b:[[a.c,a.v],[b.c,b.v]]})}doSwap(S,p,q.m,q.o,logTo);SFX.swap();afterSwap(p);return}
     SFX.click();if(q.m!=null||q.o!=null){S.swapSel={m:null,o:null};render();return}supSkip(p);return}
   if(S.gx){doMove(p,['clr',...S.gx.line]);return}
   const n=S.sel.length;
@@ -6033,15 +6065,16 @@ async function showEnd(){
   try{document.body.style.setProperty('--mc',modeCol())}catch(e){}
   
   runStop();
-  const s=S, gen=GEN;let w;
-  if(s.out!=null&&s.tp!==1){w=1-s.out;$('endT').textContent=`Vince ${NAME(w)}`}
+  const s=S, gen=GEN,on=ONL();let w;if(on)nDone();$('endOk').textContent=on?'Nuova sfida':'Nuova partita';
+  if(s.out!=null&&s.tp!==1){w=1-s.out;$('endT').textContent=on&&w===0?'Hai vinto!':`Vince ${NAME(w)}`}
   else if(s.pts[0]===s.pts[1]){
+    if(!s.tie&&on)s.tie={w:(s.rs&1)===s.net.me?0:1};/* online decide il caso, uguale per i due telefoni */
     if(!s.tie){await sleep(500);if(gen!==GEN)return;s.tie=await tieBreak();if(gen!==GEN)return}
     w=s.tie.w;
-    $('endT').textContent=MODE==='cpu'?(w===0?'Spareggio vinto!':'Spareggio al Re'):`Spareggio a ${NAME(w)}`;
+    $('endT').textContent=MODE==='cpu'?(w===0?'Spareggio vinto!':on?`Spareggio a ${NAME(1)}`:'Spareggio al Re'):`Spareggio a ${NAME(w)}`;
   }else{
     w=s.pts[0]>s.pts[1]?0:1;
-    $('endT').textContent=MODE==='cpu'?(w===0?'Hai vinto!':'Ha vinto il Re'):`Vince ${NAME(w)}`;
+    $('endT').textContent=MODE==='cpu'?(w===0?'Hai vinto!':on?`Vince ${NAME(1)}`:'Ha vinto il Re'):`Vince ${NAME(w)}`;
   }
   const TK=s.out!=null?null:lastTake(s,w),mio=MODE==='two'||w===0;
   $('endDuo').innerHTML='';
@@ -6052,21 +6085,21 @@ async function showEnd(){
     const b=document.createElement('b');b.textContent=s.pts[p];d.prepend(b);
     $('endDuo').appendChild(d);
   }
-  {const n=MODE==='cpu'?Math.ceil(s.tn/2):s.tn;$('endP').innerHTML=`<div class="einf">${fmtDur(s.ms||0).replace(/ (min|s)\b/g,'\u00a0$1')} · ${n}\u00a0${n===1?'turno':'turni'}${s.out!=null?` · tempo\u00a0finito`:''}</div>`}
+  {const n=MODE==='cpu'?Math.ceil(s.tn/2):s.tn;$('endP').innerHTML=`<div class="einf">${fmtDur(s.ms||0).replace(/ (min|s)\b/g,'\u00a0$1')} · ${n}\u00a0${n===1?'turno':'turni'}${s.out!=null?(s.quit?' · abbandono':` · tempo\u00a0finito`):''}</div>`}
   $('endSt').innerHTML='';
   let rew=null;
-  if(MODE==='cpu'&&(s.diff||DIFF)!=='easy'){if(!s.rew)s.rew=settleRewards(w===0);rew=s.rew}
+  if(MODE==='cpu'&&!on&&(s.diff||DIFF)!=='easy'){if(!s.rew)s.rew=settleRewards(w===0);rew=s.rew}
   renderRewards(rew);
-  addHist(w,rew);
-  try{progGame(w)}catch(e){console.error(e)}
+  if(!on){addHist(w,rew);
+  try{progGame(w)}catch(e){console.error(e)}}
   /* il consiglio cede il posto quando c'è un premio da raccontare */
   $('endTip').innerHTML='';if(!(rew&&rew.got.length)){const tip=endTip(w);$('endTip').innerHTML=`<div class="etip2"><span class="etx"><p><b class="et">Consiglio</b> ${tip}</p></span><span class="etl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></span></div>`;
   tipBind($('endTip').firstElementChild,tip)}
   /* la vittoria si festeggia prima del riepilogo; poi lega nuova e premi */
   if(!s.celebrated){s.celebrated=1;
     if(mio){
-      await celebrate({...(TK?{dice:TK.dice}:{ic:CUP(72),w:['#F7C948']}),h:MODE==='two'?`Vince ${NAME(w)}!`:'Hai battuto il Re!',n:s.pts[w],from:TK&&!s.tie?Math.max(0,s.pts[w]-TK.pts):0,
-        sub:s.out!=null&&s.tp!==1?`${NAME(1-w)} ha finito il tempo`:s.tie?(MODE==='two'?`Pari a ${s.pts[w]}, deciso allo spareggio`:`Pari a ${s.pts[w]}, tuo lo spareggio`):`${MODE==='two'?NAME(1-w):'Il Re'} si ferma a ${s.pts[1-w]}`});
+      await celebrate({...(TK?{dice:TK.dice}:{ic:CUP(72),w:['#F7C948']}),h:MODE==='two'?`Vince ${NAME(w)}!`:on?'Hai vinto!':'Hai battuto il Re!',n:s.pts[w],from:TK&&!s.tie?Math.max(0,s.pts[w]-TK.pts):0,
+        sub:s.quit?`${NAME(1-w)} ha abbandonato`:s.out!=null&&s.tp!==1?`${NAME(1-w)} ha finito il tempo`:s.tie?(MODE==='two'?`Pari a ${s.pts[w]}, deciso allo spareggio`:`Pari a ${s.pts[w]}, tuo lo spareggio`):`${MODE==='two'||on?NAME(1-w):'Il Re'} si ferma a ${s.pts[1-w]}`});
       if(gen!==GEN)return;await celebrateTro(rew);if(gen!==GEN)return;
     }else{/* chi perde: un attimo per vedere la mossa del Re e due note morbide, niente fanfara */
       await sleep(600);if(gen!==GEN)return;try{wood(988,0,.07);wood(784,.16,.07)}catch(e){}HAP.fire('light')}
@@ -6087,12 +6120,12 @@ try{const k=SAVE+'.two',o=JSON.parse(localStorage.getItem(k)||'null');if(o&&o.s)
 function saveGame(now){
   try{
     if(BUSY&&!now)return;/* a metà mossa vale il salvataggio fatto quando è partita */
-    if((!S||S.over||HOLD||MODE==='chal')||LES()){return}
+    if((!S||S.over||HOLD||MODE==='chal')||LES()||ONL()){return}
     const o={...S,ms:elapsed(),sel:[],last:[],flash:[],fresh:[],hide:null};
     localStorage.setItem(SK(MODE,S.diff||DF()),JSON.stringify({v:1,mode:MODE,s:o,t:Date.now()}));
   }catch(e){}
 }
-function clearSave(m){try{localStorage.removeItem(SK(m||MODE,S&&S.diff||dfOf(m||MODE)))}catch(e){}}
+function clearSave(m){if(ONL())return;try{localStorage.removeItem(SK(m||MODE,S&&S.diff||dfOf(m||MODE)))}catch(e){}}
 /* contro il Re si legge la partita del ritmo selezionato, o di quello chiesto */
 function readSave(m,d){
   m=m||MODE;if(m!=='cpu'&&m!=='two')return null;
@@ -6484,7 +6517,7 @@ const NAVP={};
 /* nei pannelli a scheda la schermata di sotto resta visibile: basta "Chiudi" in fondo (o un tocco fuori), niente freccia indietro */
 function setBack(id){const b=$(id).querySelector('[data-back]');if(b)b.hidden=!NAVP[id]||!$(id).classList.contains('page')}
 /* tocco fuori dal pannello (sullo sfondo scurito): si chiude */
-document.addEventListener('click',ev=>{const o=ev.target;if(!o.classList||!o.classList.contains('ov')||!o.classList.contains('show'))return;if(!['setov','rules','combo','logov','menu','tipsov','dyrov','nmov'].includes(o.id))return;try{SFX.click()}catch(e){}o.classList.remove('show')});
+document.addEventListener('click',ev=>{const o=ev.target;if(!o.classList||!o.classList.contains('ov')||!o.classList.contains('show'))return;if(!['setov','rules','combo','logov','menu','tipsov','dyrov','nmov','netov'].includes(o.id))return;try{SFX.click()}catch(e){}o.classList.remove('show')});
 /* un pannello a scheda si apre sopra la schermata da cui lo apri, che resta visibile sotto; chiudendolo (Chiudi o Indietro) si torna lì senza salti */
 function openFrom(id,parent){const sheet=!$(id).classList.contains('page');if(!sheet)closeOv(parent);openOv(id);NAVP[id]=parent;setBack(id)}
 function closeAll(){document.querySelectorAll('.ov.show').forEach(o=>o.classList.remove('show'))}
@@ -6732,8 +6765,9 @@ $('mMir').hidden=true;
 function syncHap(){const b=$('mHap');if(b)b.setAttribute('aria-checked',HAP.on?'true':'false')}
 {const b=$('mHap');if(b)b.onclick=()=>{HAP.on=!HAP.on;syncHap();if(HAP.on)HAP.fire('medium')}}
 try{syncHap()}catch(e){console.error(e)}
-$('mHome').onclick=()=>{powBg(null);musTheme('home');runStop();if(S&&!S.over&&!BUSY){HOLD=false;saveGame()}GEN++;BUSY=false;HOLD=true;closeAll();$('home').classList.add('show');syncHome()};
+$('mHome').onclick=()=>{nClose();powBg(null);musTheme('home');runStop();if(S&&!S.over&&!BUSY){HOLD=false;saveGame()}GEN++;BUSY=false;HOLD=true;closeAll();$('home').classList.add('show');syncHome()};
 $('mNew').onclick=()=>{
+  if(ONL()){if(S.over){$('mHome').onclick();nSheet()}else ask('Abbandonare la partita?',`Vince ${NAME(1)}.`,'Abbandona',()=>{closeAll();nQuit()});return}
   if(MODE==='chal'){closeAll();dyRetry();return}
   const go=()=>{closeAll();newGame()};
   const rc=MODE==='cpu'&&retCounts(S);
@@ -6744,7 +6778,7 @@ document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',(
   const go=()=>{MODE=m;savePrefs();closeAll();newGame()};
   if(inPlay())ask('Cambiare modalità?','La partita in corso andrà persa e ne inizierà una nuova.','Cambia',go);else go();
 }));
-$('endOk').onclick=newGame;
+$('endOk').onclick=()=>{if(ONL()){$('mHome').onclick();nSheet()}else newGame()};
 $('endHome').onclick=()=>$('mHome').onclick();
 document.querySelectorAll('.ov>.sheet').forEach(sh=>{if(!sh.querySelector(':scope>.cbg'))sh.insertAdjacentHTML('afterbegin','<div class="cbg" aria-hidden="true"><i class="R"></i><i class="Y"></i><i class="B"></i><i class="O"></i><i class="G"></i><i class="V"></i></div>')});
 $('gHome').onclick=()=>{SFX.click();$('mHome').onclick()};
@@ -6804,7 +6838,7 @@ function toast(t){toastQ(`<span><b>${t}</b></span>`)}
 /* ---------- eventi della partita (dal registro mosse): statistiche ---------- */
 function progEv(ev){
   if(!ev||!S||LES())return;
-  if(MODE==='two'||ev.p!==0)return;
+  if(MODE==='two'||ONL()||ev.p!==0)return;
   const T=stRead();
   if(ev.k==='pts'&&ev.dice){const n=presaName(ev.dice);T.cb[n]=(T.cb[n]||0)+1;if(ev.dice.some(d=>d.c==='K'))T.kc++}
   if(ev.k==='fuse'){T.fu++;if(ev.r&&ev.r.c==='K')T.k++;}
@@ -6831,6 +6865,7 @@ const MT={s:null,key:'',left:MOVE_T,last:0};
    Partite iniziate con le regole di prima: `S.tp` 1 = nessun traguardo, allo scadere vince chi ha più punti; senza `S.tp` = 8 o 12 minuti */
 const CLKK='nonet.clk',clkMax=()=>S&&S.tp?(S.diff==='hard'?420:300):TARGET>=300?720:480;
 function clkOf(){
+  if(ONL())return S.clk||[clkMax(),clkMax()];
   if(!Array.isArray(S.clk)||S.clk.length!==2||!S.clk.every(x=>typeof x==='number'&&x>=0))S.clk=[clkMax(),clkMax()];
   if(!S.ckid)S.ckid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   /* si riprende dal tempo vero, anche se si è usciti a metà turno: il tempo può solo scendere */
@@ -6849,6 +6884,7 @@ function mtPlace(el){
 const MTE=$('mtm');
 function mtTick(){
   const el=MTE;if(!el)return;
+  if(ONL()){nTick(el);return}
   if(!mtActive()){MT.last=0;
     /* nel turno del Re il tempo resta al suo posto, velato e pieno: la frase accanto non salta */
     const w=MODE==='cpu'&&S&&!S.over&&!LES()&&(S.diff||DIFF)!=='easy'&&S.cur===1&&$('cron').classList.contains('ok');
@@ -6972,7 +7008,7 @@ function endTip(w){
   if(MODE==='chal'&&CH)return tpick(TIPBY('day'));
   const k=S.kby[0]||0, unl=Object.keys(S.unl[0]||{}).length;
   const zen=(S.diff||DF())==='easy',nk=t=>!zen||!/grigi/i.test(t);
-  if(MODE!=='cpu')return tpick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus').filter(nk),...(powOn()?TIPBY('sup'):[]),...(zen?[]:TIPBY('oro'))]);
+  if(MODE!=='cpu'||ONL())return tpick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus').filter(nk),...(powOn()?TIPBY('sup'):[]),...(zen?[]:TIPBY('oro'))]);
   if(w!==0&&k===0&&!zen)return 'Non hai creato grigi: fondere due complementari dà un dado che vale la sua cifra per tre e fa da jolly.';
   if(w!==0&&unl===0)return 'Non hai sbloccato secondari: una fusione presto ti dà nuovi colori'+'.';
   return tpick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus').filter(nk),...(powOn()?TIPBY('sup'):[]),...(zen?[]:TIPBY('oro')),...TIPBY('cpu')]);
@@ -7025,7 +7061,7 @@ $('endCopy').onclick=()=>shareText(shareGame());
 /* pannelli a scheda: alla chiusura (Chiudi, ✕ o tocco fuori) restano visibili il tempo di scendere e sfumare */
 document.addEventListener('click',ev=>{const t=ev.target;if(!t||!t.closest)return;
   let ov=null;const c=t.closest('[data-close]');if(c)ov=c.closest('.ov');
-  else if(t.classList&&t.classList.contains('ov')&&['setov','rules','combo','logov','menu','tipsov','dyrov','nmov'].includes(t.id))ov=t;
+  else if(t.classList&&t.classList.contains('ov')&&['setov','rules','combo','logov','menu','tipsov','dyrov','nmov','netov'].includes(t.id))ov=t;
   if(!ov||ov.classList.contains('page')||!ov.classList.contains('show'))return;
   clearTimeout(ov._shT);ov.classList.add('shout');
   const end=e=>{if(e&&e.target!==ov)return;ov.removeEventListener('animationend',end);clearTimeout(ov._shT);ov.classList.remove('shout')};
@@ -7033,6 +7069,8 @@ document.addEventListener('click',ev=>{const t=ev.target;if(!t||!t.closest)retur
 /* ---------- nuova home: la griglia al centro, due CPU che giocano piano, navigazione sopra e sotto ---------- */
 const MINTRO={
   hDuoS:{t:'Versus',l:['Due giocatori sullo stesso telefono, uno di fronte all’altro.','A ogni turno la schermata si gira verso chi muove: il laboratorio sta dalla sua parte.','Le modalità sono le stesse del Re dei dadi. Vince chi arriva per primo al traguardo. In Classica avete 5 minuti a testa, in Strategica 7: chi finisce il tempo perde.']}};
+/* con l'online acceso, anche la presentazione di Versus lo dice */
+if(nOnl())MINTRO.hDuoS.l[0]='Due giocatori sullo stesso telefono, uno di fronte all’altro, oppure online con un codice.';
 function mIntro(id,go){
   const M=MINTRO[id];let seen=false;try{seen=localStorage.getItem('complementary.mi.'+id)==='1'}catch(e){}
   if(!M||seen){go();return}
@@ -7492,6 +7530,7 @@ function nhInit(){
       if(!kd){SFX.click();startTutGame(k,true);return}
     }
     const id=NH.ids[NH.i];if(id==='hImp'){SFX.click();openImpara();return}
+    if(id==='hDuoS'&&nOnl()){SFX.click();nSheet();return}
     if(MINTRO[id]&&!$('nhGo').classList.contains('res')){mIntro(id,()=>nhPlay($(KM[id].go)));return}
     nhPlay($(KM[id].go))};
   $('nhNew').onclick=()=>nhPlay($(KM[NH.ids[NH.i]].nw));
@@ -7540,6 +7579,216 @@ fillEx();
 document.querySelectorAll('.cbr').forEach(r=>{const ex=r.querySelector('[data-ex]'),b=r.querySelector('b');if(!ex||!b)return;
   const d=ex.dataset.ex.split(' ').filter(t=>/^[RYBOGVKWD][1-6]$/.test(t)).map(t=>({c:t[0],v:+t[1]}));
   try{const v=combo(d,true);if(v)b.textContent=v}catch(e){}});
+/* ================= Versus online =================
+   Due telefoni, una stanza con un codice su Firebase (Realtime Database, solo richieste web: nessuna libreria).
+   Su ogni telefono chi gioca è il giocatore 0 e l'altra persona è il giocatore 1, al posto del Re: `S.net` = {n: nome, me: 0 chi ha creato, 1 chi è entrato}.
+   La stanza tiene un messaggio solo, `m` = {n: numero, p: di chi, d: testo}: l'azione e la partita com'era un attimo prima (`s`).
+   I dadi casuali escono da `S.rs`, uguale sui due telefoni: la stessa azione dà lo stesso risultato. Così la partita riprende sempre dall'ultimo messaggio. */
+const NVER=1,NETK='nonet.net',NAB='ABCDEFGHJKLMNPQRSTUVWXYZ',NGRACE=15;
+let NT=null;
+const nGet=()=>{try{return JSON.parse(localStorage.getItem(NETK)||'{}')||{}}catch(e){return {}}};
+const nSet=o=>{const x={...nGet(),...o};for(const k in x)if(x[k]==null)delete x[k];try{localStorage.setItem(NETK,JSON.stringify(x))}catch(e){}};
+/* il nome dell'altra persona finisce nella pagina: niente caratteri che possano diventare codice */
+const nName=v=>String(v||'').replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,14)||'Avversario';
+const nFetch=async(u,o)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);
+  try{const r=await fetch(u,{...o,signal:c.signal});let j=null;try{j=await r.json()}catch(e){}return {ok:r.ok,st:r.status,j}}catch(e){return {ok:false,st:0,j:null}}finally{clearTimeout(t)}};
+/* accesso anonimo: niente email né password, solo un numero che riconosce questo telefono */
+let NTOK=null;
+function nTok(force){return NTOK||(NTOK=(async()=>{
+  const o=nGet();if(!force&&o.tok&&o.exp>Date.now()+6e4)return o;
+  if(o.rt){const r=await nFetch('https://securetoken.googleapis.com/v1/token?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(o.rt)});
+    if(r.ok){nSet({tok:r.j.id_token,rt:r.j.refresh_token,uid:r.j.user_id,exp:Date.now()+r.j.expires_in*1000});return nGet()}
+    if(r.st<400||r.st>=500)return null}
+  const r=await nFetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
+  if(!r.ok)return null;nSet({tok:r.j.idToken,rt:r.j.refreshToken,uid:r.j.localId,exp:Date.now()+r.j.expiresIn*1000});return nGet()})().finally(()=>{NTOK=null}))}
+async function nReq(path,method,body){
+  for(let k=0;;k++){const a=await nTok(k>0);if(!a)return {ok:false,st:0,j:null};
+    const r=await nFetch(`${FB.db}/${path}.json?auth=${a.tok}`,{method:method||'GET',...(body!==undefined?{body:JSON.stringify(body)}:{})});
+    if(r.st===401&&k<1&&!/permission/i.test(r.j&&r.j.error||''))continue;return r}}
+
+/* ---------- la partita in un messaggio ---------- */
+const NF=['grid','lab','bagP','bagS','merged','unl','allU','kby','kc','pts','turns','cur','tn','kept','dry','_pt','goldAt','enN','enAt','enW','sq','sup','rs','clk','diff','rolledN'];
+const NPAIR=['lab','unl','allU','kby','pts','turns','kept','enW','clk'];
+function nSnap(s){const o={};for(const k of NF)if(s[k]!=null)o[k]=s[k];if(s.clk)o.clk=s.clk.map(x=>+x.toFixed(1));if(s===S)o.ms=elapsed();return JSON.parse(JSON.stringify(o))}
+/* vista dall'altro telefono: i due giocatori si scambiano */
+function nMirror(o){for(const k of NPAIR)if(o[k])o[k]=[o[k][1],o[k][0]];o.cur=1-o.cur;if(o.sup)o.sup={...o.sup,p:1-o.sup.p};return o}
+/* quello che arriva dalla rete si ricontrolla pezzo per pezzo */
+function nClean(o){
+  const I=(v,a,b)=>Math.max(a,Math.min(b,Math.floor(+v)||0)),D=d=>{if(!d)return null;if(!/^[RYBOGVKWD]$/.test(d.c))throw Error('dado');return {c:d.c,v:I(d.v,1,6),...(d.e?{e:1}:{})}},two=(a,f)=>[0,1].map(i=>f((a||[])[i])),bag=a=>(a||[]).filter(c=>/^[RYBOGVKW]$/.test(c)).slice(0,200);
+  if(!o||!Array.isArray(o.grid)||o.grid.length!==9||!Array.isArray(o.lab)||!DRULE[o.diff])throw Error('partita');
+  const r={diff:o.diff,grid:o.grid.map(D),lab:two(o.lab,l=>[0,1,2].map(i=>D((l||[])[i]))),bagP:bag(o.bagP),bagS:bag(o.bagS),merged:!!o.merged,unl:two(o.unl,u=>{const x={};for(const c of SEC)if(u&&u[c])x[c]=1;return x}),
+    cur:o.cur?1:0,rs:I(o.rs,0,4294967295),sq:(o.sq||[]).filter(c=>SEC.includes(c)).slice(0,9),sup:o.sup&&SEC.includes(o.sup.k)?{p:o.sup.p?1:0,k:o.sup.k}:null};
+  for(const k of ['allU','kby','pts','turns','kept','enW'])if(o[k])r[k]=two(o[k],v=>I(v,0,99999));
+  for(const k of ['kc','tn','dry','_pt','enN','enAt','rolledN'])if(o[k]!=null)r[k]=I(o[k],0,99999);
+  if(o.goldAt)r.goldAt=o.goldAt.map(v=>I(v,0,9999)).slice(0,4);
+  if(o.ms)r.ms=I(o.ms,0,864e6);
+  if(o.clk)r.clk=two(o.clk,v=>Math.max(0,Math.min(3600,+v||0)));
+  return r}
+/* i miei dadi restano nell'ordine in cui li tengo io; se niente è diverso la partita non si tocca */
+const nDk=d=>d?d.c+d.v+(d.e||''):'',nSame=o=>{const x=JSON.parse(JSON.stringify(o));delete x.clk;delete x.ms;x.lab=x.lab.map(l=>l.map(nDk).sort());return JSON.stringify(NF.map(k=>x[k]??null))};
+function nLoad(o){
+  const mio=S.lab[0].map(nDk).sort().join(),l0=S.lab[0],same=nSame(nClean(nSnap(S)))===nSame(o);
+  if(same){S.lab[1]=o.lab[1];if(o.clk)S.clk=o.clk;return}
+  const keep=o.lab[0].map(nDk).sort().join()===mio;
+  for(const k of NF)if(o[k]!=null)S[k]=o[k];else delete S[k];
+  if(keep)S.lab[0]=l0;S.sq=S.sq||[];S.jolNew=S.enNew=S.goldNew=null;S.swap=null;S.swapPow=false;S.oPick=null;S.gx=null;S.sel=[];S.flash=new Set();S.fresh=new Set()}
+
+/* ---------- mandare ---------- */
+function nSend(g){const x=NT;if(!x||!ONL())return;if(x.rep){x.rep=0;return}
+  nClk();x.ck=null;nPost(x,{...g,s:nSnap(S)})}
+function nPost(x,g,cb){x.n++;x.out.push({m:{n:x.n,p:x.me,d:JSON.stringify(g)},k:g.k,cb});if(!x.fl)nFlush(x)}
+async function nFlush(x){x.fl=1;let k=0;
+  while(x.out.length){const o=x.out[0],r=await nReq(`rooms/${x.code}/m`,'PUT',o.m);
+    if(r.ok){k=0;nNet(x,true);x.out.shift();if(o.cb)o.cb(true);continue}
+    if(r.st>=400&&r.st<500){const c=await nReq(`rooms/${x.code}/m`);
+      if(c.ok&&c.j&&c.j.n===o.m.n&&c.j.p===o.m.p&&c.j.d===o.m.d){x.out.shift();if(o.cb)o.cb(true);continue}
+      if(c.ok&&(!c.j||c.j.n>=o.m.n)){/* l'altro telefono è arrivato prima */x.out.shift();const rest=x.out;x.out=[];
+        if(!c.j)break;x.n=c.j.n;if(o.k==='quit'){nPost(x,JSON.parse(o.m.d));continue}
+        if(o.cb)o.cb(false);rest.forEach(q=>q.cb&&q.cb(false));nRecv(x,c.j);continue}}
+    nNet(x,false);if(NT!==x&&++k>12)break;await sleep(Math.min(8000,1200*(1+(x.bad|0))))}
+  x.fl=0}
+/* avviso solo se la linea manca davvero, e quando torna */
+function nNet(x,ok){if(NT!==x)return;if(ok){if(x.off){x.off=0;toastQ('<span><b>Di nuovo in linea</b></span>')}x.bad=0;return}
+  x.bad=(x.bad|0)+1;if(x.bad>=2&&!x.off&&ONL()&&!S.over){x.off=1;toastQ('<span><b>Connessione persa, riprovo</b></span>')}}
+
+/* ---------- ricevere ---------- */
+async function nOpen(x,force){
+  if(NT!==x)return;const id=x.sid=(x.sid|0)+1;clearTimeout(x.rt);if(x.es)x.es.close();x.es=null;
+  const a=await nTok(force);if(NT!==x||x.sid!==id)return;
+  const again=(ms,f)=>{if(NT!==x||x.sid!==id)return;if(x.es)x.es.close();x.es=null;x.rt=setTimeout(()=>nOpen(x,f),ms)};
+  if(!a){nNet(x,false);again(3000);return}
+  const es=x.es=new EventSource(`${FB.db}/rooms/${x.code}.json?auth=${a.tok}`);
+  const h=patch=>e=>{if(NT!==x||x.sid!==id)return;let o;try{o=JSON.parse(e.data)}catch(_){return}if(!o)return;
+    const P=o.path.split('/').filter(Boolean);
+    if(!P.length)x.room=patch?{...x.room,...o.data}:o.data;else{x.room=x.room||{};let r=x.room;P.slice(0,-1).forEach(k=>r=r[k]=r[k]||{});const k=P[P.length-1];r[k]=patch?{...r[k],...o.data}:o.data}
+    nNet(x,true);nRoom(x)};
+  es.addEventListener('put',h(false));es.addEventListener('patch',h(true));es.addEventListener('auth_revoked',()=>again(0,true));es.addEventListener('cancel',()=>again(3000,true));
+  es.onerror=()=>{nNet(x,false);again(2500,(x.bad|0)>2)}}
+function nRoom(x){const r=x.room;if(!r||!r.m)return;
+  if(!x.on){if(r.u0&&r.u1){x.on=1;nBegin(x)}return}
+  nRecv(x,r.m)}
+function nRecv(x,m){if(NT!==x||!m||m.p===x.me||m.n<=x.rn)return;
+  x.rn=m.n;x.n=Math.max(x.n,m.n);let g;try{g=JSON.parse(m.d);if(g.s)g.s=nClean(nMirror(g.s))}catch(e){return}
+  x.q.push(g);nPump()}
+/* le azioni aspettano che il telefono abbia finito di mostrare quella prima; abbandono e tempo valgono subito */
+async function nPump(){const x=NT;if(!x||!ONL()||S.over)return;
+  const e=x.q.find(g=>g.k==='quit'||g.k==='claim'||g.k==='out');
+  if(e&&(e.k!=='out'||x.wait)){x.q=[];nOver(e.k==='claim'?0:1,e.k);return}
+  if(x.pl||!x.wait||!x.q.length)return;
+  x.pl=1;x.wait=false;const g=x.q.shift();try{await nPlay(g,1)}catch(err){console.error(err)}x.pl=0;if(NT===x&&x.q.length)nPump()}
+const nMove=m=>{const t=m&&m[0],K=k=>k==='r'||k==='c',i=v=>v===0||v===1||v===2,d=(k,v)=>(k==='r'?['>','<']:['v','^']).includes(v);
+  return Array.isArray(m)&&(t==='slide'?K(m[1])&&i(m[2])&&d(m[1],m[3]):t==='ins'?i(m[1])&&K(m[2])&&i(m[3])&&d(m[2],m[4]):t==='fuse'?i(m[1])&&i(m[2])&&m[1]!==m[2]&&(m[3]==null||i(m[3])):t==='roll'?i(m[1]):t==='clr'?K(m[1])&&i(m[2]):t==='draw')};
+/* rifà sullo schermo un'azione arrivata; p = di chi è (0 solo quando si rientra e l'ultima era la mia) */
+async function nPlay(g,p){
+  const x=NT,gen=GEN;x.ck=null;if(g.s)nLoad(g.s);S.last=[];render();
+  if(g.k==='m'){const m=g.m;if(!nMove(m)||((m[0]==='ins'||m[0]==='roll')&&!S.lab[p][m[1]])||(m[0]==='fuse'&&!canFuse(S,p,Math.min(m[1],m[2]),Math.max(m[1],m[2]))))throw Error('mossa');
+    S.sup=null;if(p===1)await cpuShow(m);if(gen!==GEN)return;BUSY=false;if(p===0)x.rep=1;await doMove(p,m)}
+  else if(g.k==='arr'){S.lab[p]=labComb(S.lab[p],hasU(S,p))||S.lab[p];logTo(`${NAME(p)} ${V(p,'ha','hai')} una combinazione nel laboratorio (vale come mossa)`,{k:'arr',p});BUSY=true;render();await sleep(500);if(gen!==GEN)return;await finishTurn(p)}
+  else if(g.k==='sup'&&S.sup){const k=S.sup.k;let b=g.b;BUSY=true;
+    if(k==='G'){const at=(q,d)=>S.lab[q].findIndex(y=>y&&d&&y.c===d[0]&&y.v===d[1]);b=[at(p,b[0]),at(1-p,b[1])];if(b[0]<0||b[1]<0)b=null}
+    else if(k==='O')b=/^[rc]$/.test(b[0])&&[0,1,2].includes(b[1])?b:null;
+    else b=S.grid[b[0]]&&PRIM.concat(SEC).includes(b[1])?b:null;
+    if(b)await cpuSuper(p,k,b);if(gen!==GEN)return;await supEnd(p)}
+  else if(g.k==='skip'){BUSY=true;await supEnd(p)}}
+/* tocca all'altra persona: si aspetta la sua azione */
+function nWait(){BUSY=true;S.last=[];render();if(!NT)return;NT.wait=true;nPump()}
+
+/* ---------- tempo: un orologio a testa, che va avanti anche se si chiude l'app ---------- */
+function nClk(){const x=NT,c=x&&x.ck;if(c)S.clk[c.p]=Math.max(0,c.b-(Date.now()-c.t)/1000)}
+function nTick(el){
+  const x=NT,on=x&&!S.over&&S.diff!=='easy'&&!HOLD&&!$('home').classList.contains('show');if(!on){el.hidden=true;return}
+  if(!Array.isArray(S.clk))S.clk=[clkMax(),clkMax()];const p=S.cur;
+  if(!x.ck&&(p===0?!BUSY:x.wait)){const o=nGet().ck,t=o&&o.c===x.code&&o.n===x.n&&o.p===p&&o.t<=Date.now()?o.t:Date.now();x.ck={p,t,b:S.clk[p]};nSet({ck:{c:x.code,n:x.n,p,t}})}
+  nClk();const left=S.clk[p],sec=Math.ceil(left);try{mtPlace(el)}catch(e){}
+  el.hidden=false;el.style.setProperty('--p',(left/clkMax()).toFixed(4));el.classList.toggle('wait',p===1);el.classList.toggle('low',sec<=CLKLOW);el.querySelector('b').textContent=clkT(left);
+  if(left>0||!x.ck)return;
+  if(p===0){nSend({k:'out'});nOver(0,'out')}
+  /* l'altro telefono è sparito a tempo finito: qualche secondo di margine, poi la partita è vinta */
+  else if(!x.cl&&!x.q.length&&Date.now()-x.ck.t>(x.ck.b+NGRACE)*1000){x.cl=1;nPost(x,{k:'claim'},ok=>{x.cl=0;if(ok&&NT===x&&!S.over)nOver(1,'out')})}}
+/* fine prima del traguardo: p ha perso */
+async function nOver(p,why){
+  if(S.over)return;const gen=++GEN;BUSY=true;S.over=true;S.out=p;S.quit=why==='quit';nDone();S.sup=S.oPick=S.gx=S.swap=null;S.sel=[];S.flash=new Set();S.hide=null;CSUP=null;powOff();if(NT)NT.wait=false;
+  document.querySelectorAll('.gh.gmv').forEach(g=>g.remove());
+  logTo(S.quit?`${NAME(p)} ${V(p,'abbandona','abbandoni')} la partita`:`${NAME(p)} ${V(p,'finisce','finisci')} il tempo`,{k:S.quit?'quit':'tout',p});SFX.err();render();BUSY=false;
+  await sleep(900);if(gen===GEN)showEnd()}
+
+/* ---------- stanza ---------- */
+function nClose(){const x=NT;NT=null;if(x){clearTimeout(x.rt);x.sid=-1;if(x.es)x.es.close();x.es=null}}
+const nNew=(code,me,room)=>({code,me,room,n:0,rn:-1,q:[],out:[]});
+const nMe=()=>{try{return nName(readProf().name)}catch(e){return 'Avversario'}};
+async function nCreate(diff){
+  const a=await nTok();if(!a)return 'Non riesco a collegarmi. Riprova.';
+  const s=newState();let d0,d1;do{d0=roll();d1=roll()}while(d0===d1);s.cur=d0>d1?0:1;s.diff=diff;s.rs=Math.floor(Math.random()*4294967296);
+  if(diff!=='easy'){const c=diff==='hard'?420:300;s.clk=[c,c]}
+  for(let k=0;k<4;k++){const code=Array.from({length:5},()=>NAB[Math.floor(Math.random()*NAB.length)]).join('');
+    const room={v:NVER,u0:a.uid,n0:nMe(),diff,t:{'.sv':'timestamp'},m:{n:0,p:0,d:JSON.stringify({k:'start',a:d0,b:d1,s:nSnap(s)})}};
+    const r=await nReq('rooms/'+code,'PUT',room);
+    if(r.ok){nClose();NT=nNew(code,0,null);nSet({code});nOpen(NT);return ''}
+    if(r.st!==401&&r.st!==403)break}
+  return 'Non riesco a creare la partita. Riprova.'}
+async function nEnter(code){
+  code=String(code||'').toUpperCase().replace(/[^A-Z]/g,'');if(code.length!==5)return 'Il codice ha cinque lettere.';
+  const a=await nTok();if(!a)return 'Non riesco a collegarmi. Riprova.';
+  const r=await nReq('rooms/'+code);if(!r.ok)return 'Non riesco a collegarmi. Riprova.';
+  const m=r.j;if(!m||!m.m){if(nGet().code===code)nSet({code:null});return 'Nessuna partita con questo codice.'}
+  if(m.v!==NVER)return 'Chiudi e riapri Nonet per aggiornarlo, poi riprova.';
+  let me=m.u0===a.uid?0:m.u1===a.uid?1:-1;
+  if(me<0){if(m.u1)return 'Questa partita ha già due giocatori.';
+    const j=await nReq('rooms/'+code,'PATCH',{u1:a.uid,n1:nMe()});if(!j.ok)return 'Questa partita ha già due giocatori.';me=1}
+  nClose();NT=nNew(code,me,null);nSet({code});nOpen(NT);return ''}
+/* i due telefoni ci sono: la scheda si chiude e la partita comincia, o riprende da dov'era */
+function nBegin(x){
+  if($('home').classList.contains('show')){closeOv('netov');NH.leaving=false;nhPlay({click:()=>nStart(x)})}else nStart(x)}
+function nStart(x){
+  if(NT!==x)return;const m=x.room.m,mine=m.p===x.me;let g;
+  try{g=JSON.parse(m.d);if(g.s)g.s=nClean(mine?g.s:nMirror(g.s))}catch(e){console.error(e);nClose();nSet({code:null});return}
+  ac();GEN++;SEEN={};MODE='cpu';RUN0=null;CSUP=null;applyLen('full');const s=newState();S=s;
+  const df=DRULE[x.room.diff]?x.room.diff:'easy',R=DRULE[df];
+  Object.assign(S,{diff:df,tgt:R.t,noK:!R.k,noD:!R.d,tp:2,net:{n:nName(x.me?x.room.n0:x.room.n1),me:x.me}});TARGET=R.t;
+  if(g.s){S.lab[0]=[null,null,null];nLoad(g.s);S.ms=g.s.ms||0}x.n=m.n;x.rn=m.p===x.me?-1:m.n;x.q=[];x.wait=false;x.pl=0;x.ck=null;
+  PREV.pts=S.pts.slice();PREV.kc=S.kc;HOLD=false;BUSY=true;musGame();
+  const h=$('home');if(h.classList.contains('show')){h.classList.add('out');setTimeout(()=>{h.classList.remove('show','out')},280)}
+  const st=g.k==='start',mi=x.me?1:0;if(st){logTo(`Inizia ${NAME(S.cur)}`,{k:'start',p:S.cur,a:mi?g.b:g.a,b:mi?g.a:g.b});S.log[0].t=0}
+  render();try{centerGame()}catch(e){}runStart();const g0=GEN;
+  dealIn(st).then(async()=>{if(g0!==GEN||NT!==x)return;
+    if(g.k==='quit'||g.k==='claim'||g.k==='out'){nOver(g.k==='claim'?(mine?1:0):mine?0:1,g.k);return}
+    if(st){if(S.cur===1){nWait()}else{BUSY=false;render()}}
+    else{x.pl=1;try{await nPlay(g,mine?0:1)}catch(e){console.error(e)}x.pl=0;if(NT===x)nPump()}
+    if(NT===x&&x.room)nRecv(x,x.room.m)})}
+/* una partita in sospeso si lascia prima di farne un'altra: chi la giocava lo viene a sapere */
+async function nLeave(){const c=nGet().code,a=c&&await nTok();if(!a)return;const r=await nReq('rooms/'+c),m=r.j;
+  if(r.ok&&m&&m.m&&m.u1&&!/^\{"k":"(quit|claim|out)"/.test(m.m.d)){const p=m.u0===a.uid?0:m.u1===a.uid?1:-1;if(p>=0)await nReq(`rooms/${c}/m`,'PUT',{n:m.m.n+1,p,d:'{"k":"quit"}'})}
+  nDone()}
+function nFresh(f,btn){const c=nGet().code;if(!c){nDo(f,btn);return}
+  SFX.click();ask('Lasciare la partita in corso?',`La partita ${c} conta come persa.`,'Lascia',()=>nDo(async()=>{await nLeave();return f()},btn))}
+/* finita: la stanza si dimentica, ma la linea resta il tempo di mandare l'ultima mossa */
+function nDone(){nSet({code:null,ck:null})}
+function nQuit(){const x=NT;if(!x||!ONL()||S.over)return;nPost(x,{k:'quit'});nOver(0,'quit')}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&NT)nOpen(NT)});
+addEventListener('online',()=>{if(NT)nOpen(NT)});
+
+/* ---------- scheda ---------- */
+let NBUSY=false;
+function nView(v,err){
+  const c=nGet().code;$('netA').hidden=v!=='a';$('netB').hidden=v!=='b';$('netE').textContent=err||'';$('netE').hidden=!err;
+  if(v==='b')$('netC').textContent=NT?NT.code:'';
+  const l=readSave('two');$('netL').textContent=l?'Riprendi su questo telefono':'Su questo telefono';$('netR').hidden=!c;if(c)$('netR').textContent=`Riprendi ${c}`;
+  $('netS').textContent=`${DNAME[VDIFF]}: ${$('nhRail')?{easy:'100 punti, senza tempo',normal:'200 punti, 5 minuti a testa',hard:'300 punti, 7 minuti a testa'}[VDIFF]:''}`}
+function nSheet(){$('netI').value='';nView('a');openOv('netov')}
+async function nDo(f,btn){if(NBUSY)return;NBUSY=true;SFX.click();btn.disabled=true;let e='';try{e=await f()}catch(x){console.error(x);e='Qualcosa non ha funzionato. Riprova.'}
+  NBUSY=false;btn.disabled=false;if(!$('netov').classList.contains('show')){if(NT&&!NT.on)nClose();return}
+  if(e){try{SFX.err()}catch(x){}nView('a',e)}else if(NT&&!NT.on)nView('b')}
+$('netL').onclick=()=>{closeOv('netov');const id='hDuoS';if(MINTRO[id]&&!readSave('two')){SFX.click();mIntro(id,()=>nhPlay($(KM[id].go)));return}nhPlay($(KM[id].go))};
+$('netN').onclick=()=>nFresh(()=>nCreate(VDIFF),$('netN'));
+$('netR').onclick=()=>nDo(()=>nEnter(nGet().code),$('netR'));
+$('netJ').onclick=()=>{const v=$('netI').value;if(v.length===5&&v!==nGet().code)nFresh(()=>nEnter(v),$('netJ'));else nDo(()=>nEnter(v),$('netJ'))};
+$('netI').addEventListener('input',e=>{const i=e.target,v=i.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,5);if(i.value!==v)i.value=v});
+$('netI').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('netJ').click()}});
+$('netH').onclick=async()=>{SFX.click();const t=`Ti sfido a Nonet! Apri il gioco, vai su Versus e scrivi il codice ${NT?NT.code:''}\nhttps://ginlem0n.github.io/nonet`;
+  try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);$('netH').textContent='Copiato';setTimeout(()=>$('netH').textContent='Manda il codice',1600)}}catch(e){}};
+/* chiudere la scheda smette di aspettare; la partita creata si ritrova riaprendola */
+new MutationObserver(()=>{if(!$('netov').classList.contains('show')&&NT&&!NT.on&&!NBUSY)nClose()}).observe($('netov'),{attributes:true,attributeFilter:['class']});
+
 syncHome();
 HOLD=true;
 newGame();
