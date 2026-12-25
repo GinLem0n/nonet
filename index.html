@@ -2994,7 +2994,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
   <div class="body nmb" id="netA">
     <p class="nmh" id="netS"></p>
     <button class="big" id="netL">Su questo telefono</button>
-    <button class="big" id="netW" hidden>Nuova su questo telefono</button>
+    <button class="big" id="netW" hidden>Riprendi su questo telefono</button>
     <button class="big" id="netN">Crea una partita online</button>
     <button class="big" id="netR" hidden></button>
     <div class="ntj"><input id="netI" type="text" maxlength="5" placeholder="Codice" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-label="Codice della partita"><button class="big" id="netJ">Entra</button></div>
@@ -3205,6 +3205,8 @@ let GR=Math.random;
 const ONL=()=>!!(S&&S.net);
 const FB={key:'AIzaSyDpuIuzsxZpyeTbUooIagsvwOGXJUvIAWE',db:'https://nonet-e0a5e-default-rtdb.europe-west1.firebasedatabase.app'};/* vuoto = online spento, il Versus resta quello sullo stesso telefono */
 const nOnl=()=>!!(FB.key&&FB.db);
+/* codice della partita online in sospeso */
+function nPend(){try{return nOnl()&&nGet().code||''}catch(e){return ''}}
 function luck(f){if(!ONL())return f();const s=S;GR=()=>{s.rs=(s.rs+0x6D2B79F5)>>>0;let t=s.rs;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296};try{return f()}finally{GR=Math.random}}
 const rnd=n=>Math.floor(GR()*n);
 const roll=()=>1+rnd(6);
@@ -7144,9 +7146,10 @@ function nhMode(dir){
   const cards=[...$('nhRail').children];
   nhFill(cards[1],NH.i,true);nhFill(cards[0],(NH.i-1+L)%L,false);nhFill(cards[2],(NH.i+1)%L,false);
   const k=KM[NH.ids[NH.i]],inPlay=k.st&&!$(k.st).hidden;
-  const nSh=NH.ids[NH.i]==='hDuoS'&&nOnl();/* Versus: un pulsante solo, la scheda chiede se riprendere, ricominciare o giocare online */
-  $('nhGo').querySelector('b').textContent=NH.ids[NH.i]==='hImp'?'Impara':(inPlay&&!nSh?'Riprendi ':'Gioca ')+({hHero:DNAME[DIFF],hDuoS:DNAME[VDIFF],hDayS:'Enneade'}[NH.ids[NH.i]]||'');$('nhGo').classList.toggle('res',!!inPlay);
-  $('nhNew').hidden=nSh||!(k.nw&&inPlay&&!$(k.nw).hidden);
+  /* Versus: Riprendi continua la partita che c'è (quella online, se è in sospeso, altrimenti quella su questo telefono); Nuova chiede come si vuole giocare */
+  const nP=NH.ids[NH.i]==='hDuoS'&&!!nPend();
+  $('nhGo').querySelector('b').textContent=nP?'Riprendi online':NH.ids[NH.i]==='hImp'?'Impara':(inPlay?'Riprendi ':'Gioca ')+({hHero:DNAME[DIFF],hDuoS:DNAME[VDIFF],hDayS:'Enneade'}[NH.ids[NH.i]]||'');$('nhGo').classList.toggle('res',!!inPlay||nP);
+  $('nhNew').hidden=!nP&&!(k.nw&&inPlay&&!$(k.nw).hidden);
 }
 /* griglia dimostrativa: due CPU giocano una mossa ogni tanto */
 function nhDraw(prev){
@@ -7538,10 +7541,11 @@ function nhInit(){
       if(!kd){SFX.click();startTutGame(k,true);return}
     }
     const id=NH.ids[NH.i];if(id==='hImp'){SFX.click();openImpara();return}
-    if(id==='hDuoS'&&nOnl()){SFX.click();nSheet();return}
+    if(id==='hDuoS'&&nPend()){nSheet();$('netR').click();return}
+    if(id==='hDuoS'&&nOnl()&&!$('nhGo').classList.contains('res')){SFX.click();nSheet();return}
     if(MINTRO[id]&&!$('nhGo').classList.contains('res')){mIntro(id,()=>nhPlay($(KM[id].go)));return}
     nhPlay($(KM[id].go))};
-  $('nhNew').onclick=()=>nhPlay($(KM[NH.ids[NH.i]].nw));
+  $('nhNew').onclick=()=>{if(NH.ids[NH.i]==='hDuoS'&&nOnl()){SFX.click();nSheet();return}nhPlay($(KM[NH.ids[NH.i]].nw))};
   addEventListener('resize',()=>{try{nhFit()}catch(e){}});
   $('nhIdB').onclick=()=>{SFX.click();openStats()};
   $('nhTl').onclick=()=>{SFX.click();openLeagues(false)};
@@ -7805,14 +7809,15 @@ let NBUSY=false;
 function nView(v,err){
   const c=nGet().code;$('netA').hidden=v!=='a';$('netB').hidden=v!=='b';$('netE').textContent=err||'';$('netE').hidden=!err;
   if(v==='b')$('netC').textContent=NT?NT.code:'';
-  const l=readSave('two');$('netL').textContent=l?'Riprendi su questo telefono':'Su questo telefono';$('netW').hidden=!l;$('netR').hidden=!c;if(c)$('netR').textContent=`Riprendi ${c}`;
+  const l=readSave('two');$('netW').hidden=!(l&&c);$('netL').textContent=l&&c?'Nuova su questo telefono':'Su questo telefono';/* con una partita online in sospeso, Riprendi in home porta lì: quella su questo telefono si ritrova qui */$('netR').hidden=!c;if(c)$('netR').textContent=`Riprendi ${c}`;
   $('netS').textContent=`${DNAME[VDIFF]}: ${$('nhRail')?{easy:'100 punti, senza tempo',normal:'200 punti, 5 minuti a testa',hard:'300 punti, 7 minuti a testa'}[VDIFF]:''}`}
 function nSheet(){$('netI').value='';nView('a');openOv('netov')}
 async function nDo(f,btn){if(NBUSY)return;NBUSY=true;SFX.click();btn.disabled=true;let e='';try{e=await f()}catch(x){console.error(x);e='Qualcosa non ha funzionato. Riprova.'}
   NBUSY=false;btn.disabled=false;if(!$('netov').classList.contains('show')){if(NT&&!NT.on)nClose();return}
   if(e){try{SFX.err()}catch(x){}nView('a',e)}else if(NT&&!NT.on)nView('b')}
-$('netL').onclick=()=>{closeOv('netov');const id='hDuoS';if(MINTRO[id]&&!readSave('two')){SFX.click();mIntro(id,()=>nhPlay($(KM[id].go)));return}nhPlay($(KM[id].go))};
-$('netW').onclick=()=>{SFX.click();ask('Iniziare una nuova partita?','La partita salvata andrà persa.','Inizia',()=>{closeOv('netov');nhPlay({click:()=>startFromHome('two')})})};
+$('netL').onclick=()=>{SFX.click();const id='hDuoS',go=()=>{closeOv('netov');nhPlay({click:()=>startFromHome('two')})};
+  if(readSave('two'))ask('Iniziare una nuova partita?','La partita salvata andrà persa.','Inizia',go);else if(MINTRO[id]){closeOv('netov');mIntro(id,go)}else go()};
+$('netW').onclick=()=>{closeOv('netov');nhPlay($('hDuo'))};
 $('netN').onclick=()=>nFresh(()=>nCreate(VDIFF),$('netN'));
 $('netR').onclick=()=>nDo(()=>nEnter(nGet().code),$('netR'));
 $('netJ').onclick=()=>{const v=$('netI').value;if(v.length===5&&v!==nGet().code)nFresh(()=>nEnter(v),$('netJ'));else nDo(()=>nEnter(v),$('netJ'))};
@@ -7821,7 +7826,7 @@ $('netI').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();
 $('netH').onclick=async()=>{SFX.click();const t=`Ti sfido a Nonet! Apri il gioco, vai su Versus e scrivi il codice ${NT?NT.code:''}\nhttps://ginlem0n.github.io/nonet`;
   try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);$('netH').textContent='Copiato';setTimeout(()=>$('netH').textContent='Manda il codice',1600)}}catch(e){}};
 /* chiudere la scheda smette di aspettare; la partita creata si ritrova riaprendola */
-new MutationObserver(()=>{if(!$('netov').classList.contains('show')&&NT&&!NT.on&&!NBUSY)nClose()}).observe($('netov'),{attributes:true,attributeFilter:['class']});
+new MutationObserver(()=>{if($('netov').classList.contains('show'))return;if(NT&&!NT.on&&!NBUSY)nClose();if($('home').classList.contains('show')&&!NH.leaving&&NH.cid==='hDuoS')nhMode(0)}).observe($('netov'),{attributes:true,attributeFilter:['class']});
 
 syncHome();
 HOLD=true;
