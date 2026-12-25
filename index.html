@@ -5672,18 +5672,18 @@ function cpuArrange(s,p){
 /* il turno del Re parte una volta sola per ogni turno della partita */
 const CPT={s:null,k:''};
 /* la mossa dell'avversario si vede prima di farla: la fila che si accende, i dadi scelti */
-async function cpuShow(m){const gen=GEN;
+async function cpuShow(m){const gen=GEN,on=ONL();/* online l'altra persona ha già mosso: solo un cenno, senza far aspettare */
   if(m[0]==='slide'||m[0]==='ins'){
     const k=m[0]==='ins'?m[2]:m[1], i=m[0]==='ins'?m[3]:m[2], d=m[0]==='ins'?m[4]:m[3];
     S.sel=m[0]==='ins'?[m[1]]:[];render();
-    setHover({k,i,d});await sleep(S.im?1100:650);setHover(null);
+    setHover({k,i,d});await sleep(on?160:S.im?1100:650);setHover(null);
     if(gen!==GEN)return;
   }else if(m[0]==='fuse'){
     /* come un giocatore: prima sceglie il dado che si muove, poi quello che diventa il nuovo colore */
     const tg=m[3]!=null?m[3]:m[1],ot=tg===m[1]?m[2]:m[1];
-    S.sel=[ot];render();await sleep(300);if(gen!==GEN)return;
-    S.sel=[ot,tg];render();await sleep(400);if(gen!==GEN)return;
-  }else if(m[0]==='clr'){S.gx=lineOf(m[1],m[2]);render();await sleep(650);if(gen!==GEN)return}
+    S.sel=[ot];render();await sleep(on?80:300);if(gen!==GEN)return;
+    S.sel=[ot,tg];render();await sleep(on?120:400);if(gen!==GEN)return;
+  }else if(m[0]==='clr'){S.gx=lineOf(m[1],m[2]);render();await sleep(on?200:650);if(gen!==GEN)return}
 }
 async function cpuTurn(){
   if(ONL()){nWait();return}
@@ -7615,7 +7615,8 @@ function nTok(force){return NTOK||(NTOK=(async()=>{
   if(!r.ok)return null;nSet({tok:r.j.idToken,rt:r.j.refreshToken,uid:r.j.localId,exp:Date.now()+r.j.expiresIn*1000});return nGet()})().finally(()=>{NTOK=null}))}
 async function nReq(path,method,body){
   for(let k=0;;k++){const a=await nTok(k>0);if(!a)return {ok:false,st:0,j:null};
-    const r=await nFetch(`${FB.db}/${path}.json?auth=${a.tok}`,{method:method||'GET',...(body!==undefined?{body:JSON.stringify(body)}:{})});
+    /* PUT come POST semplice: il browser non manda prima la richiesta di permesso, e la mossa arriva prima */
+    const pu=method==='PUT',r=await nFetch(`${FB.db}/${path}.json?auth=${a.tok}${pu?'&x-http-method-override=PUT':''}`,{method:pu?'POST':method||'GET',...(body!==undefined?{body:JSON.stringify(body)}:{})});
     if(r.st===401&&k<1&&!/permission/i.test(r.j&&r.j.error||''))continue;return r}}
 
 /* ---------- la partita in un messaggio ---------- */
