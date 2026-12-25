@@ -2381,9 +2381,10 @@ html:not(#z#z#z) body #cron .mtm.low b{background:#E5484D;color:#fff}
 /* gerarchia: a sinistra la mossa, poi i dettagli (dove, da quanto) più leggeri; a destra tempo o punti. I dadi di una combinazione stanno vicini tra loro */
 #cron .cr-t{gap:7px;padding-right:0}
 #cron .cr-t>.cd+.cd{margin-left:-4px}
-#cron .cr-t>.cr-s{white-space:normal;font-size:13px;line-height:1.22;font-weight:500;color:var(--mute);text-wrap:balance;min-width:0}
+#cron .cr-t>.cr-s{font-weight:500;color:var(--mute)}
 #cron .cr-s b{font-weight:700;color:var(--ink)}
-@media (max-width:340px){#cron .cr-t>.cr-s{font-size:10px;line-height:1.2}}
+@media (max-width:379px){#cron .cr-t>.cr-s{font-size:12px}}
+@media (max-width:340px){#cron .cr-t>.cr-s{font-size:11px;line-height:1.2;white-space:normal;text-wrap:balance}}
 #cron .cr-t>.cr-2,#cron .cr-t>.cd~span:not(.cr-op){color:var(--mute);font-weight:500}
 html:not(#z#z#z) body #cron .cr-pt~.mtm{display:none}
 @media (min-width:394px){#sbx .ulk{margin:0!important}}
@@ -5545,8 +5546,8 @@ async function supNext(p){
 }
 /* cosa toccare, detto in una riga */
 /* la stessa istruzione, più corta, resta nella Cronaca finché la Super è attiva */
-/* Cronaca mentre si sceglie una Super: nome in grassetto e cosa fa */
-const SUPC={O:['Rilancia','Rilancia i dadi di una fila o colonna.'],G:['Rubata','Scambia un dado tuo con uno dell’avversario.'],V:['Tinta','Cambia colore di una macchia di dadi.']};
+/* Cronaca mentre si sceglie una Super: una frase sola, con il verbo in grassetto */
+const SUPC={O:['Rilancia','una fila o colonna'],G:['Scambia','un dado con l’avversario'],V:['Ruota','i colori dei dadi']};
 const SUPT={O:'Passa il dito su tre dadi in fila',G:'Tocca un tuo dado e uno avversario',V:'Tocca una macchia di colore'};
 function supStart(p,k){
   S.sup={p,k};S.sel=[];S.last=[];S.oPick=null;S.fresh=new Set();
