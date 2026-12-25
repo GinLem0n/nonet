@@ -2381,6 +2381,9 @@ html:not(#z#z#z) body #cron .mtm.low b{background:#E5484D;color:#fff}
 /* gerarchia: a sinistra la mossa, poi i dettagli (dove, da quanto) più leggeri; a destra tempo o punti. I dadi di una combinazione stanno vicini tra loro */
 #cron .cr-t{gap:7px;padding-right:0}
 #cron .cr-t>.cd+.cd{margin-left:-4px}
+#cron .cr-t>.cr-s{white-space:normal;font-size:13px;line-height:1.22;font-weight:500;color:var(--mute);text-wrap:balance;min-width:0}
+#cron .cr-s b{font-weight:700;color:var(--ink)}
+@media (max-width:340px){#cron .cr-t>.cr-s{font-size:10px;line-height:1.2}}
 #cron .cr-t>.cr-2,#cron .cr-t>.cd~span:not(.cr-op){color:var(--mute);font-weight:500}
 html:not(#z#z#z) body #cron .cr-pt~.mtm{display:none}
 @media (min-width:394px){#sbx .ulk{margin:0!important}}
@@ -5181,7 +5184,7 @@ function cronDraw(anim){
   const e=CRON.e;
   const tm=el.querySelector('.mtm');/* il tempo sta nella Cronaca: ridisegnando la frase resta dov'è */
   if(!e){el.innerHTML=`<div class="cr-r idle"><span class="cr-t"><span>Qui la telecronaca della partita</span></span></div>`;if(tm)el.prepend(tm);return}
-  el.innerHTML=`<div class="cr-r ${ME(e.p)?'me':'op'}" aria-label="${e.x.replace(/"/g,'&quot;')}"><span class="cr-t">${CSUP&&CSUP.g===GEN&&!LES()?`<span>${NAME(CSUP.p)} usa ${POW[CSUP.k].n}</span>`:S.sup&&human(S.sup.p)&&!LES()?`<span>${POW[S.sup.k].n}</span><span class="cr-2">${SUPC[S.sup.k]}</span>`:e.h}</span></div>`;
+  el.innerHTML=`<div class="cr-r ${ME(e.p)?'me':'op'}" aria-label="${e.x.replace(/"/g,'&quot;')}"><span class="cr-t">${CSUP&&CSUP.g===GEN&&!LES()?`<span>${NAME(CSUP.p)} usa ${POW[CSUP.k].n}</span>`:S.sup&&human(S.sup.p)&&!LES()?`<span class="cr-s"><b>${SUPC[S.sup.k][0]}</b> ${SUPC[S.sup.k][1]}</span>`:e.h}</span></div>`;
   if(tm)el.prepend(tm);
   /* punti appena fatti: prendono il posto del tempo per CRPT ms, poi il tempo torna; senza tempo (Zen) gli ultimi punti fatti restano e cambiano quando se ne fanno altri */
   const timed=!S.over&&(S.diff||DF())!=='easy',pv=e.v||(timed?0:CRON.lp|0),lf=pv?(timed?e.pu-performance.now():1):0;
@@ -5542,7 +5545,8 @@ async function supNext(p){
 }
 /* cosa toccare, detto in una riga */
 /* la stessa istruzione, più corta, resta nella Cronaca finché la Super è attiva */
-const SUPC={O:'passa su tre dadi in fila',G:'un tuo dado e uno suo',V:'tocca una macchia'};
+/* Cronaca mentre si sceglie una Super: nome in grassetto e cosa fa */
+const SUPC={O:['Rilancia','Rilancia i dadi di una fila o colonna.'],G:['Rubata','Scambia un dado tuo con uno dell’avversario.'],V:['Tinta','Cambia colore di una macchia di dadi.']};
 const SUPT={O:'Passa il dito su tre dadi in fila',G:'Tocca un tuo dado e uno avversario',V:'Tocca una macchia di colore'};
 function supStart(p,k){
   S.sup={p,k};S.sel=[];S.last=[];S.oPick=null;S.fresh=new Set();
