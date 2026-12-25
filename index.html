@@ -3050,7 +3050,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
     <section class="rs"><div class="rh"><span class="rn">6</span><h3>Secondari e Super</h3></div>
       <ul>
         <li>Quando crei un secondario con una fusione, quel colore è <b>sbloccato</b>: da allora puoi anche pescarlo.</li>
-        <li>In griglia ne basta uno sbloccato per usare tutti i secondari nelle combinazioni.</li>
+        <li>In griglia ne basta uno sbloccato per usare tutti i secondari nelle combinazioni. Con un <b>jolly</b> (grigio o oro) la fila vale anche se non ne hai sbloccati.</li>
         <li>In <b>Strategica</b> compare ogni tanto un <b>dado energia</b>: è di vetro, con dentro una luce. Vale come un dado normale.</li>
         <li>Chi lo chiude in una combinazione usa <b>subito la Super</b> del suo colore, in più rispetto alla mossa. Poi il turno passa: una Super non si può tenere da parte.</li>
         <li>Se la Super non ti serve, il pulsante a destra la <b>salta</b>. Se non si può usare, si salta da sola.</li>
@@ -3527,17 +3527,17 @@ function trisOk(nw){
 }
 function combo(d3,ok){
   for(const d of d3)if(!d)return 0;
+  /* con un jolly (grigio o oro) la fila vale per tutti, anche senza secondari sbloccati: scelta di Gioele. Non sblocca niente, vale solo per quella fila */
+  if(d3.some(d=>d.c==='W'||d.c==='K'||d.c==='D'))ok=true;
   /* dado d'oro: fa da jolly solo come secondario (arancione, verde o viola); vale comunque dieci volte la sua cifra */
   const gi=d3.map((d,i)=>d.c==='D'?i:-1).filter(i=>i>=0);
   if(gi.length){
-    if(!ok)return 0;
     const tot=d3.reduce((a,d)=>a+dpts(d),0);
     const tryC=(k,arr)=>{if(k===gi.length)return combo(arr,true)>0;for(const c of SEC){const a=arr.slice();a[gi[k]]={c,v:d3[gi[k]].v};if(tryC(k+1,a))return true}return false};
     return tryC(0,d3)?tot:0;
   }
   const cols=d3.map(d=>d.c), nums=d3.map(d=>d.v);
-  /* il grigio della Zen (W) vale anche per chi non ha ancora sbloccato un secondario */
-  if(!ok&&cols.some(c=>c!=='W'&&!PRIM.includes(c)))return 0;
+  if(!ok&&cols.some(c=>!PRIM.includes(c)))return 0;
   const tot=d3.reduce((a,d)=>a+dpts(d),0);
   /* grigio e dado dorato fanno da jolly: valgono come il colore che serve, tengono il loro numero */
   const nw=cols.filter(c=>c!=='W'&&c!=='K');
@@ -3601,7 +3601,6 @@ const powOn=()=>RE2()&&((S&&S.diff)||DF())==='hard';
 /* [probabilità, turni minimi tra uno e l'altro, tetto a partita]; `two` resta solo per le vecchie partite Versus a 200 punti */
 const ENRT={hard:[1,2,12],two:[.8,4,8]},enK=()=>ENRT[MODE==='two'&&TARGET<300?'two':'hard'];
 /* grigio della Zen (W): lì non si crea fondendo ma si trova. Stesso vetro, stessi punti (×3) e stesse mosse del grigio K, così in Classica si impara solo come crearlo;
-   in più vale anche per chi non ha ancora sbloccato secondari.
    Esce a caso quando la griglia si riempie: ogni dado nuovo ha probabilità JOLP di essere grigio, al massimo JOLM insieme */
 const JOLP=.35,JOLM=2;
 const jolOn=s=>RE2()&&(s.diff||DF())==='easy'&&!s.tg;
@@ -5131,7 +5130,7 @@ function crBody(text,ev){
     case 'arr':return `<span>Combinazione nel laboratorio</span>`;
     case 'skip':return `<span>Turno saltato</span>`;
     case 'tout':return `<span>Tempo scaduto</span>`;
-    case 'nounl':return `<span>Serve un secondario</span>${innerWidth>340?(ev.dice||[]).map(crDie).join(''):''}`;
+    case 'nounl':return `<span>Sblocca un secondario</span>${innerWidth>340?(ev.dice||[]).map(crDie).join(''):''}`;
     case 'start':return `<span>${MODE==='two'?'Inizia '+(innerWidth<=365?NAME(ev.p).replace(/^Giocatore (\d)$/,'G$1'):NAME(ev.p)):ME(ev.p)?'Inizi tu':'Inizia il Re'}</span><span class="cr-2">lancio ${ev.a} a ${ev.b}</span>`;
   }
   return `<span>${text}</span>`}
@@ -5245,11 +5244,11 @@ async function finishTurn(p){
   await settle(p);
   if(gen!==GEN||S!==s0)return;
   if(await supNext(p)||gen!==GEN)return;
-  /* fila completa che per chi ha mosso non vale ancora (secondari o oro senza aver sbloccato): lo dice la telecronaca */
+  /* fila completa che per chi ha mosso non vale ancora (secondari senza jolly e senza averne sbloccato uno): lo dice la telecronaca */
   try{if(!S.tg&&human(p)&&!hasU(S,p)){const l=LINES.find(l=>{const d=l.map(i=>S.grid[i]);return combo(d,true)>0&&combo(d,false)===0});
     if(l){const d=l.map(i=>S.grid[i]),k=d.map(x=>x.c+x.v).join()+'|'+p;if(CRON.nu!==k){CRON.nu=k;
       cronPush(`Questa fila non vale ancora per ${p===0&&MODE==='cpu'?'te':NAME(p)}: serve almeno un secondario sbloccato`,{k:'nounl',p,dice:d.map(x=>({c:x.c,v:x.v}))});
-      if(S.im)tgText(IMS[1][0],IMS[1][1],true);try{SFX.err()}catch(e){}await sleep(S.im?3000:1100);if(gen!==GEN)return}}}}catch(e){}
+      if(S.im)tgText(IMS[1][0],IMS[1][1],true);try{SFX.err()}catch(e){}await sleep(S.im?3000:1900);if(gen!==GEN)return}}}}catch(e){}
   S.fused=false;S.turns[p]++;S.tn++;SEEN[sKey(S)]=(SEEN[sKey(S)]||0)+1;
   {const tot=S.pts[0]+S.pts[1];S.dry=tot===(S._pt|0)?(S.dry|0)+1:0;S._pt=tot}
   S.sel=[];S.flash=new Set();
@@ -6867,9 +6866,9 @@ const TIPC=[
   'Rilancia quando ti manca un numero: per fondere servono due dadi con la stessa cifra, e spesso basta cambiarne uno.',
   'Il laboratorio dell’avversario è sempre visibile: guardalo per capire quale fila gli serve e quale dado non devi lasciargli.']},
  {k:'fus',n:'Fusioni e grigio',t:[
-  'Sblocca presto: finché non hai creato un secondario, le file con secondari non valgono per te e in pesca escono solo primari.',
+  'Sblocca presto: finché non hai creato un secondario, le file con secondari valgono per te solo se c’è un jolly e in pesca escono solo primari.',
   'Ogni secondario che sblocchi porta nuovi colori in pesca: più colori hai, più combinazioni puoi costruire.',
-  'Una fila con secondari che chiudi senza averli sbloccati resta in griglia, pronta per l’avversario. Prima sblocca, poi chiudi.',
+  'Una fila con secondari e senza jolly, chiusa prima di averne sbloccato uno, resta in griglia, pronta per l’avversario. Prima sblocca, poi chiudi.',
   'Il grigio nasce da un secondario e dal primario che gli manca, con la stessa cifra: arancione e blu, verde e rosso, viola e giallo.',
   'Il grigio vale la sua cifra per tre e fa da jolly in qualsiasi tris o scala. Non sprecarlo nella prima fila che capita: tienilo per quella che vale di più.',
   'Nelle partite contro il Re, ogni grigio che crei vale una coppa in più se vinci.']},

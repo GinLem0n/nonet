@@ -56,7 +56,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 
 **Secondari e Super**
 - Fondendo un secondario sblocchi quel colore: da quel momento puoi anche pescarlo.
-- Finché non ne sblocchi uno, le file con secondari **non valgono per te**: restano in griglia e la cronaca lo segnala ("serve almeno un secondario sbloccato").
+- Finché non ne sblocchi uno, le file con secondari **non valgono per te**, a meno che contengano un **jolly** (grigio o oro): con un jolly la fila vale sempre, per tutti e in tutte le modalità, ma non sblocca niente (scelta di Gioele). Le altre restano in griglia e la cronaca lo segnala ("serve almeno un secondario sbloccato").
 - Solo in Strategica, contro il Re e in Versus (`powOn()`), chi chiude un **dado energia** usa **subito la Super** del suo colore, in aggiunta alla mossa e prima che il turno passi. Non si tiene da parte e non si carica con le fusioni (scelta di Gioele: prima le Super stavano in una seconda pagina del laboratorio, tolta):
   - **Mescola (arancione):** rilancia i numeri di una riga o colonna della griglia; i colori restano.
   - **Scambio (verde):** scambi un tuo dado con uno del laboratorio avversario. Non puoi dare un secondario a chi non l'ha sbloccato.
@@ -81,7 +81,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - In Zen il grigio **si trova, non si crea**: esce **a caso quando la griglia si riempie**, ogni dado nuovo ha probabilità `JOLP`, al massimo `JOLM` insieme. Non crea mai una combinazione già pronta. Serve a non restare bloccati a rilanciare.
 - **Il grigio è di vetro trasparente in tutte le modalità** (`.die.kk`, senza barlume; restano pieni logo e Leghe): scelta di Gioele, coerente col ruolo di jolly.
 - **Anche il dado d'oro è di vetro, in versione dorata** (`.die.au`, `--aub`): stesso ruolo di jolly, vale di più. **Senza alone attorno**: a Gioele confondeva.
-- **Stesso aspetto e stesse regole del grigio classico** (×3, qualsiasi colore, può entrare nel laboratorio, non si fonde): scelta di Gioele, così in Classica si impara solo come crearlo. Unica differenza: vale anche senza secondari sbloccati.
+- **Stesso aspetto e stesse regole del grigio classico** (×3, qualsiasi colore, può entrare nel laboratorio, non si fonde): scelta di Gioele, così in Classica si impara solo come crearlo.
 - Provati e tolti: grigio pieno; un dado che perdeva il colore dopo alcune mosse senza punti.
 
 **Secondari sbloccati**: tre dadini (`.ulk`: arancione, verde, viola) in orizzontale **accanto al nome** nei box dei punti, grigi appena visibili finché il colore non è sbloccato (provati e scartati da Gioele: in colonna, sotto il nome). Nel box l'avversario si chiama **Re**; la modalità resta "Re dei dadi".
