@@ -3051,7 +3051,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
       <ul>
         <li>Quando crei un secondario con una fusione, quel colore è <b>sbloccato</b>: da allora puoi anche pescarlo.</li>
         <li>In griglia ne basta uno sbloccato per usare tutti i secondari nelle combinazioni.</li>
-        <li>In <b>Strategica</b> e in <b>Versus</b> compare ogni tanto un <b>dado energia</b>: è di vetro, con dentro una luce. Vale come un dado normale.</li>
+        <li>In <b>Strategica</b> compare ogni tanto un <b>dado energia</b>: è di vetro, con dentro una luce. Vale come un dado normale.</li>
         <li>Chi lo chiude in una combinazione usa <b>subito la Super</b> del suo colore, in più rispetto alla mossa. Poi il turno passa: una Super non si può tenere da parte.</li>
         <li>Se la Super non ti serve, il pulsante a destra la <b>salta</b>. Se non si può usare, si salta da sola.</li>
         <li>Il dado energia non può uscire dalla griglia, come il dado d’oro. Ce ne sono al massimo due insieme.</li>
@@ -3072,7 +3072,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
       <ul class="rli"><li>Si muove solo <b>scorrendo</b> righe e colonne: niente laboratorio, niente fusioni.</li><li>È risolto quando <b>ogni dado</b> fa parte di un tris o di una scala, in riga o in colonna. Il tris cromatico qui non vale. I dadi già composti hanno il bordo chiaro.</li><li>In alto vedi le mosse fatte su quelle del livello, per esempio <b>0/4</b>. Hai due mosse in più; se finiscono, ricominci senza costi.</li><li>Stelle: <b>3</b> con le mosse del livello, <b>2</b> con una in più, <b>1</b> con due in più.</li><li>Ogni giorno arriva uno schema nuovo: la serie conta i giorni di fila risolti.</li></ul>
     </section>
     <section class="rs"><div class="rh"><span class="rn">9</span><h3>Modalità, coppe e leghe</h3></div>
-      <ul class="rli"><li><b>Zen</b>: 100 punti, senza tempo, con primari, secondari e qualche grigio che esce a caso. Non si vincono e non si perdono coppe.</li><li><b>Classica</b>: 200 punti, 30 secondi a mossa, con il grigio da creare e due dadi d’oro. Vittoria <b>+5 coppe</b>, sconfitta o ritiro <b>−5</b>.</li><li><b>Strategica</b>: 300 punti, 1 minuto a mossa, con il grigio, due dadi d’oro, i dadi energia e le Super. Vittoria <b>+10 coppe</b>, sconfitta o ritiro <b>−10</b>.</li><li><b>Impara</b>: lezioni, situazioni da risolvere e una partita guidata. Senza tempo e senza coppe.</li><li><b>Versus</b>: due giocatori sullo stesso telefono, 200 punti, <b>8 minuti a testa</b> per tutta la partita, come negli scacchi. Il tempo scorre solo nel proprio turno e chi lo finisce perde.</li><li>In Classica e Strategica, se il tempo della mossa finisce, il turno passa all’avversario.</li><li>In Classica e Strategica, se vinci, ogni grigio che hai creato vale <b>1 coppa</b> in più.</li><li>Le coppe fanno salire di <b>lega</b>. Una lega raggiunta non si perde.</li></ul>
+      <ul class="rli"><li><b>Zen</b>: 100 punti, senza tempo, con primari, secondari e qualche grigio che esce a caso. Non si vincono e non si perdono coppe.</li><li><b>Classica</b>: 200 punti, 30 secondi a mossa, con il grigio da creare e due dadi d’oro. Vittoria <b>+5 coppe</b>, sconfitta o ritiro <b>−5</b>.</li><li><b>Strategica</b>: 300 punti, 1 minuto a mossa, con il grigio, due dadi d’oro, i dadi energia e le Super. Vittoria <b>+10 coppe</b>, sconfitta o ritiro <b>−10</b>.</li><li><b>Impara</b>: lezioni, situazioni da risolvere e una partita guidata. Senza tempo e senza coppe.</li><li><b>Versus</b>: due giocatori sullo stesso telefono, con le stesse tre modalità e gli stessi punti. Il tempo è come negli scacchi: niente in Zen, <b>8 minuti a testa</b> in Classica, <b>12</b> in Strategica. Scorre solo nel proprio turno e chi lo finisce perde. Non ci sono coppe in gioco.</li><li>Contro il Re, in Classica e Strategica, se il tempo della mossa finisce, il turno passa all’avversario.</li><li>In Classica e Strategica, se vinci, ogni grigio che hai creato vale <b>1 coppa</b> in più.</li><li>Le coppe fanno salire di <b>lega</b>. Una lega raggiunta non si perde.</li></ul>
     </section>
   </div>
   <footer><button class="big" data-close>Ho capito</button></footer>
@@ -3364,7 +3364,7 @@ function musStop(){
   setTimeout(()=>{try{g.disconnect()}catch(e){}if(z)z.src.forEach(x=>{try{x.stop()}catch(e){}})},1500);
 }
 /* musica della partita: in Zen la sua, altrimenti quella di sempre */
-const musGame=()=>musTheme(MODE==='cpu'&&((S&&!S.over&&S.diff)||DIFF)==='easy'?'zen':'game');
+const musGame=()=>musTheme(RE2()&&((S&&!S.over&&S.diff)||DF())==='easy'?'zen':'game');
 /* cambio di tema con dissolvenza */
 function musTheme(th){
   if(MUS.th===th&&(!MUS.g||MUS.cur===th))return;
@@ -3595,16 +3595,16 @@ function labRefill(s,p,log){
 /* dado dorato: una o due volte a partita un dado della griglia diventa d'oro per due turni (solo contro il Re dei dadi e in Versus).
    Fa da jolly e, se entra in una combinazione, vale dieci volte la sua cifra; poi torna normale. */
 /* dado d'oro in Classica e in Strategica */
-const goldOn=()=>MODE==='cpu'&&(S.diff||DIFF)!=='easy';
-/* le Super ci sono in Strategica e in Versus */
-const powOn=()=>MODE==='two'||(MODE==='cpu'&&((S&&S.diff)||DIFF)==='hard');
-/* [probabilità, turni minimi tra uno e l'altro, tetto a partita]: in Strategica ne escono di più che in Versus */
-const ENRT={hard:[1,2,12],two:[.8,4,8]},enK=()=>ENRT[MODE==='two'?'two':'hard'];
+const goldOn=()=>RE2()&&(S.diff||DF())!=='easy';
+/* le Super ci sono in Strategica, contro il Re e in Versus */
+const powOn=()=>RE2()&&((S&&S.diff)||DF())==='hard';
+/* [probabilità, turni minimi tra uno e l'altro, tetto a partita]; `two` resta solo per le vecchie partite Versus a 200 punti */
+const ENRT={hard:[1,2,12],two:[.8,4,8]},enK=()=>ENRT[MODE==='two'&&TARGET<300?'two':'hard'];
 /* grigio della Zen (W): lì non si crea fondendo ma si trova. Stesso vetro, stessi punti (×3) e stesse mosse del grigio K, così in Classica si impara solo come crearlo;
    in più vale anche per chi non ha ancora sbloccato secondari.
    Esce a caso quando la griglia si riempie: ogni dado nuovo ha probabilità JOLP di essere grigio, al massimo JOLM insieme */
 const JOLP=.35,JOLM=2;
-const jolOn=s=>MODE==='cpu'&&(s.diff||DIFF)==='easy'&&!s.tg;
+const jolOn=s=>RE2()&&(s.diff||DF())==='easy'&&!s.tg;
 function refill(s,holes,nosp){
   const placed=[];
   /* nelle lezioni arrivano i dadi del passo dopo; se il passo cambia griglia, dadi che non formano combinazioni da soli */
@@ -3639,7 +3639,7 @@ function refill(s,holes,nosp){
 /* dadi speciali (bomba, elettrico): sospesi, da ripensare più avanti. Non ne compaiono di nuovi; quelli di una partita salvata finiscono il loro corso */
 /* con i dadi speciali sospesi, quelli rimasti in una partita salvata spariscono: in griglia al loro posto arriva un dado normale */
 function spPurge(s){
-  if(!s)return;const gi=[],gold=MODE==='cpu'&&(s.diff||'normal')!=='easy';
+  if(!s)return;const gi=[],gold=RE2()&&(s.diff||'normal')!=='easy';
   s.grid.forEach((d,i)=>{if(!d)return;if(d['sp']){s.grid[i]=null;gi.push(i)}else if(d.c==='D'&&!gold)d.c='Y'});
   if(gi.length)try{refill(s,gi,1)}catch(e){}
   [0,1].forEach(p=>s.lab[p].forEach((d,i)=>{if(d&&d['sp'])s.lab[p][i]=null}))}
@@ -3896,6 +3896,9 @@ function cpuChoose(s,p){
    Difficile: sempre la mossa migliore che vede. */
 /* chi non ha ancora scelto parte da Zen (chiave storica: easy) */
 let DIFF='easy';try{const d=localStorage.getItem('complementary.diff');if(d==='normal'||d==='hard')DIFF=d}catch(e){}
+/* Versus ha le stesse tre modalità, scelte a parte: cambiarle non tocca quella contro il Re */
+let VDIFF='easy';try{const d=localStorage.getItem('complementary.vdiff');if(d==='normal'||d==='hard')VDIFF=d}catch(e){}
+const dfOf=m=>m==='two'?VDIFF:DIFF,DF=()=>dfOf(MODE),RE2=()=>MODE==='cpu'||MODE==='two';
 /* contro il Re, dalla più semplice: Zen 100 punti, solo primari e secondari, senza tempo e senza coppe; Classica 200 punti, più grigio e oro, 30 secondi a mossa;
    Strategica 300 punti, un minuto a mossa, più dadi energia e Super, e il Re più forte. k = grigio, d = oro */
 const DRULE={easy:{t:100,k:false,d:false},normal:{t:200,k:true,d:true},hard:{t:300,k:true,d:true}};
@@ -4749,11 +4752,11 @@ function lslotSync(){for(const p of [0,1]){const d=$('d'+p),lab=$('lab'+p);if(!d
   [...d.children].slice(0,3).forEach((e,i)=>{const v=`left:${e.offsetLeft}px;top:${e.offsetTop}px;width:${e.offsetWidth}px;height:${e.offsetHeight}px;border-radius:${getComputedStyle(e).borderRadius}`,x=w.children[i];if(x._v!==v){x._v=v;x.style.cssText=v}})}}
 const clkT=x=>{const s=Math.ceil(x);return `${s/60|0}:${String(s%60).padStart(2,'0')}`};
 function clkSync(e){
-  let o=e.querySelector('.oc');if(MODE!=='two'||S.over){if(o)o.remove();return}
+  let o=e.querySelector('.oc');if(MODE!=='two'||S.over||S.diff==='easy'){if(o)o.remove();return}
   if(!o){o=document.createElement('span');o.className='oc';e.appendChild(o)}
   const q=1-S.cur,x=clkOf()[q],t=clkT(x),r=(innerWidth-$('grid').getBoundingClientRect().right+10).toFixed(0)+'px';
   if(o.textContent!==t){o.textContent=t;o.setAttribute('aria-label',`Tempo di ${NAME(q)}: ${t}`)}o.classList.toggle('low',x<=CLKLOW);if(o.style.right!==r)o.style.right=r}
-function titSync(){const e=$('mtit');if(!e)return;const on=S&&S.grid&&MODE!=='chal'&&!LES(),h=on?`<b>${MODE==='two'?'Versus':DNAME[S.diff||DIFF]}</b> · ${TARGET} punti`:'';
+function titSync(){const e=$('mtit');if(!e)return;const on=S&&S.grid&&MODE!=='chal'&&!LES(),h=on?`<b>${DNAME[S.diff||DF()]}</b> · ${TARGET}${MODE==='two'&&innerWidth<=340?'':' punti'}`:'';
   if(e._h!==h){e._h=h;e.innerHTML=h}if(!on)return;clkSync(e);
   const c=[...document.querySelectorAll('.cardG')].find(x=>x.offsetWidth);if(!c)return;const r=c.getBoundingClientRect();
   /* Versus, turno del secondo giocatore: i box sono in basso, girati verso di lui, e il titolo li segue */
@@ -5157,7 +5160,7 @@ function cronDraw(anim){
   el.innerHTML=`<div class="cr-r ${ME(e.p)?'me':'op'}" aria-label="${e.x.replace(/"/g,'&quot;')}"><span class="cr-t">${CSUP&&CSUP.g===GEN&&!LES()?`<span>${NAME(CSUP.p)} usa ${POW[CSUP.k].n}</span>`:S.sup&&human(S.sup.p)&&!LES()?`<span>${POW[S.sup.k].n}</span><span class="cr-2">${SUPC[S.sup.k]}</span>`:e.h}</span></div>`;
   if(tm)el.prepend(tm);
   /* punti appena fatti: prendono il posto del tempo per CRPT ms, poi il tempo torna; senza tempo (Zen) gli ultimi punti fatti restano e cambiano quando se ne fanno altri */
-  const timed=!S.over&&(MODE==='two'||(S.diff||DIFF)!=='easy'),pv=e.v||(timed?0:CRON.lp|0),lf=pv?(timed?e.pu-performance.now():1):0;
+  const timed=!S.over&&(S.diff||DF())!=='easy',pv=e.v||(timed?0:CRON.lp|0),lf=pv?(timed?e.pu-performance.now():1):0;
   if(lf>0){el.insertAdjacentHTML('afterbegin',`<b class="cr-pt">+${pv}</b>`);
     clearTimeout(CRON.to);if(timed)CRON.to=setTimeout(()=>{const p=el.querySelector('.cr-pt'),m=el.querySelector('.mtm');if(CRON.e!==e||!p||S.over)return;p.remove();if(m&&!m.hidden)m.animate([{opacity:0},{}],{duration:260,easing:'ease-out'})},lf+20)}
   if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
@@ -5262,8 +5265,8 @@ async function finishTurn(p){
     TQ.push({h:`<i class="gpw" style="--c:${COL[d.c].hex}">${POW[d.c].ic}</i><span><small>Nuovo in griglia</small><b>Chiudi l’energia e usi ${POW[d.c].n}</b></span>`,rot:VFLIP&&nx===1});if(!TQON)toastNext()}}
   if(S.jolNew!=null){const el=$('grid').children[GV(S.jolNew)];S.jolNew=null;try{SFX.ok()}catch(e){}if(el)el.animate([{transform:'scale(1)',opacity:.35},{transform:'scale(1.12)',offset:.4},{transform:'scale(1)',opacity:1}],{duration:460,easing:'cubic-bezier(.2,.9,.25,1.2)'});
     let sn=0;try{sn=localStorage.getItem('nonet.jol')|0;if(!LES())localStorage.setItem('nonet.jol',sn+1)}catch(e){}
-    if(sn<2&&!LES()){TQ.push({h:'<span><small>Nuovo in griglia</small><b>Il grigio vale ogni colore</b></span>'});if(!TQON)toastNext()}}
-  if(S.goldNew!=null){const el=$('grid').children[S.goldNew];S.goldNew=null;try{SFX.ok()}catch(e){}if(el)el.animate([{transform:'scale(1)'},{transform:'scale(1.12)',offset:.4},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,.9,.25,1.2)'})}
+    if(sn<2&&!LES()){TQ.push({h:'<span><small>Nuovo in griglia</small><b>Il grigio vale ogni colore</b></span>',rot:VFLIP&&nx===1});if(!TQON)toastNext()}}
+  if(S.goldNew!=null){const el=$('grid').children[GV(S.goldNew)];S.goldNew=null;try{SFX.ok()}catch(e){}if(el)el.animate([{transform:'scale(1)'},{transform:'scale(1.12)',offset:.4},{transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.2,.9,.25,1.2)'})}
   if(gen!==GEN)return;
   if(HOLD)return;/* si è usciti alla home a metà mossa: la partita è salvata, il Re gioca alla ripresa */
   if(!human(S.cur)){cpuTurn();return}
@@ -6017,25 +6020,29 @@ async function showEnd(){
 }
 
 /* ---------- Avvio e menu ---------- */
-/* un salvataggio per ogni partita possibile: Versus, e contro il Re uno per modalità (Zen, Classica, Strategica) */
-const SAVE='complementary.save', SK=(m,d)=>SAVE+'.'+m+(m==='cpu'?'.'+(DNAME[d]?d:'normal'):'');
-try{const old=JSON.parse(localStorage.getItem(SAVE)||'null');if(old&&(old.mode==='cpu'||old.mode==='two')&&!localStorage.getItem(SK(old.mode)))localStorage.setItem(SK(old.mode),JSON.stringify(old));localStorage.removeItem(SAVE)}catch(e){}
+/* un salvataggio per ogni partita possibile: contro il Re e in Versus, uno per modalità (Zen, Classica, Strategica) */
+const SAVE='complementary.save', SK=(m,d)=>SAVE+'.'+m+'.'+(DNAME[d]?d:'normal');
+try{const old=JSON.parse(localStorage.getItem(SAVE)||'null');if(old&&(old.mode==='cpu'||old.mode==='two')&&!localStorage.getItem(SAVE+'.'+old.mode))localStorage.setItem(SAVE+'.'+old.mode,JSON.stringify(old));localStorage.removeItem(SAVE)}catch(e){}
 /* prima c'era una sola partita contro il Re: passa al posto del suo ritmo */
 try{const k=SAVE+'.cpu',t=localStorage.getItem(k),o=JSON.parse(t||'null');if(o&&o.s){const n=SK('cpu',o.s.diff||DIFF);if(!localStorage.getItem(n))localStorage.setItem(n,t);if(localStorage.getItem(n))localStorage.removeItem(k)}}catch(e){}
+/* prima Versus era una sola, a 200 punti con le Super e senza oro: la partita in sospeso passa a Strategica con le sue regole di allora */
+try{const k=SAVE+'.two',o=JSON.parse(localStorage.getItem(k)||'null');if(o&&o.s){const n=SK('two','hard');
+  if(!localStorage.getItem(n)){Object.assign(o.s,{diff:'hard',tgt:o.s.tgt||200,noD:true});localStorage.setItem(n,JSON.stringify(o));VDIFF='hard';localStorage.setItem('complementary.vdiff','hard')}
+  if(localStorage.getItem(n))localStorage.removeItem(k)}}catch(e){}
 function saveGame(now){
   try{
     if(BUSY&&!now)return;/* a metà mossa vale il salvataggio fatto quando è partita */
     if((!S||S.over||HOLD||MODE==='chal')||LES()){return}
     const o={...S,ms:elapsed(),sel:[],last:[],flash:[],fresh:[],hide:null};
-    localStorage.setItem(SK(MODE,S.diff||DIFF),JSON.stringify({v:1,mode:MODE,s:o,t:Date.now()}));
+    localStorage.setItem(SK(MODE,S.diff||DF()),JSON.stringify({v:1,mode:MODE,s:o,t:Date.now()}));
   }catch(e){}
 }
-function clearSave(m){try{localStorage.removeItem(SK(m||MODE,S&&S.diff||DIFF))}catch(e){}}
+function clearSave(m){try{localStorage.removeItem(SK(m||MODE,S&&S.diff||dfOf(m||MODE)))}catch(e){}}
 /* contro il Re si legge la partita del ritmo selezionato, o di quello chiesto */
 function readSave(m,d){
   m=m||MODE;if(m!=='cpu'&&m!=='two')return null;
   try{
-    const o=JSON.parse(localStorage.getItem(SK(m,d||DIFF))||'null');
+    const o=JSON.parse(localStorage.getItem(SK(m,d||dfOf(m)))||'null');
     if(!o||o.v!==1||!o.s||!Array.isArray(o.s.grid)||o.s.grid.length!==9||o.s.over)return null;
     if(o.mode!=='cpu'&&o.mode!=='two')return null;
     if(o.s.len&&o.s.len!=='full')return null;
@@ -6045,7 +6052,7 @@ function readSave(m,d){
 function resumeGame(m){
   const o=readSave(m);if(!o){startFromHome(m||MODE);return}
   ac();GEN++;BUSY=false;SEEN={};MODE=o.mode;savePrefs();HOLD=false;
-  RUN0=null;S=o.s;if(MODE==='cpu'&&S.diff==='easy')S.noK=true;S.oPick=null;spPurge(S);applyLen(S.len||'full');S.len=LEN;if(S.tgt)TARGET=S.tgt;S.flash=new Set();S.fresh=new Set();S.sel=[];S.hide=null;S.fused=false;S.swap=null;S.swapPow=false;delete S.pow;if(!Array.isArray(S.sq))S.sq=[];S.jolNew=S.enNew=S.goldNew=null;delete S.skip;delete S.vOn;if(!S.allU)S.allU=[0,1].map(q=>SEC.every(k=>S.unl[q][k])?1:0);S.swapSel={m:null,o:null};
+  RUN0=null;S=o.s;if(S.diff==='easy')S.noK=true;S.oPick=null;spPurge(S);applyLen(S.len||'full');S.len=LEN;if(S.tgt)TARGET=S.tgt;S.flash=new Set();S.fresh=new Set();S.sel=[];S.hide=null;S.fused=false;S.swap=null;S.swapPow=false;delete S.pow;if(!Array.isArray(S.sq))S.sq=[];S.jolNew=S.enNew=S.goldNew=null;delete S.skip;delete S.vOn;if(!S.allU)S.allU=[0,1].map(q=>SEC.every(k=>S.unl[q][k])?1:0);S.swapSel={m:null,o:null};
   S.last=['Partita ripresa. Tocca '+(MODE==='cpu'?(S.cur===0?'a te':'al Re dei dadi'):'a '+NAME(S.cur))+'.'];
   musGame();PREV.pts=S.pts.slice();PREV.kc=S.kc;
   const h=$('home');h.classList.add('out');setTimeout(()=>{h.classList.remove('show','out')},280);
@@ -6069,7 +6076,7 @@ function addHist(w,rew){
   actAdd();
   try{
     const a=readHist();
-    a.unshift({t:Date.now(),mode:MODE,diff:S.diff||DIFF,pts:S.pts.slice(),w,tn:S.tn,kc:S.kc,kb:S.kby[0]||0,ms:S.ms||0,len:LEN,tro:rew?rew.n:null});
+    a.unshift({t:Date.now(),mode:MODE,diff:S.diff||DF(),...(MODE==='two'?{vm:1}:{}),pts:S.pts.slice(),w,tn:S.tn,kc:S.kc,kb:S.kby[0]||0,ms:S.ms||0,len:LEN,tro:rew?rew.n:null});
     localStorage.setItem(HIST,JSON.stringify(a.slice(0,50)));
   }catch(e){}
 }
@@ -6087,7 +6094,7 @@ function renderHist(){
   h.innerHTML=a.slice(0,N).map(x=>{
     const cpuM=x.mode==='cpu', win=cpuM&&x.w===0, k=cpuM?(win?'win':'loss'):'duo';
     const tt=cpuM?(win?'Vittoria':'Sconfitta'):`Vince il Giocatore ${(x.w|0)+1}`;
-    const sb=`${cpuM?(DNAME[x.diff]||'Re dei dadi'):'Versus'} · ${fmt.format(new Date(x.t))}`;
+    const sb=`${cpuM?(DNAME[x.diff]||'Re dei dadi'):x.vm?'Versus '+DNAME[x.diff]:'Versus'} · ${fmt.format(new Date(x.t))}`;
     const t=x.tro!=null&&x.tro!==0?`<small class="${x.tro>0?'pos':'neg'}">${x.tro>0?'+':'−'}${Math.abs(x.tro)}${TROI}</small>`
       :`<small>${x.ms?Math.max(1,Math.round(x.ms/60000))+' min':(x.tn|0)+' turni'}</small>`;
     return `<div class="hr ${k}"><span class="bd">${IC[k]}</span><span class="hm"><b class="tt">${tt}</b><small class="sb">${sb}</small></span><span class="sc"><b>${x.pts[0]}–${x.pts[1]}</b>${t}</span></div>`}).join('');
@@ -6456,8 +6463,8 @@ function fillEx(){
 function newGame(){document.body.classList.remove('tutg');
   GEN++;BUSY=false;SEEN={};RUN0=null;
   applyLen(PLEN);
-  S=newState();S.diff=DIFF;
-  if(MODE==='cpu'){const R=DRULE[DIFF]||DRULE.normal;TARGET=R.t;S.tgt=R.t;S.noK=!R.k;S.noD=!R.d}
+  S=newState();S.diff=DF();
+  if(RE2()){const R=DRULE[S.diff]||DRULE.normal;TARGET=R.t;S.tgt=R.t;S.noK=!R.k;S.noD=!R.d}
   PREV.pts=[0,0];PREV.kc=0;
   
   let a,b;do{a=roll();b=roll()}while(a===b);
@@ -6605,6 +6612,7 @@ $('bRules').setAttribute('aria-label','Combinazioni possibili');
 $('cbRules').onclick=()=>{SFX.click();closeOv('combo');openOv('rules')};
 function syncDiff(){document.querySelectorAll('#diffSeg button').forEach(b=>{const on=b.dataset.d===DIFF;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});syncCards()}
 function syncSaves(){for(const [m,st,nw] of [['cpu','stCpu','hCpuN'],['two','stDuo','hDuoN']]){const on=!!readSave(m);$(st).hidden=!on;$(nw).hidden=!on}}
+function setVDiff(d){VDIFF=d;try{localStorage.setItem('complementary.vdiff',d)}catch(e){}syncSaves();try{const w=NH.cid==='hDuoS'&&NH.ds?NH.ds.grid:null;nhUse('hDuoS');nhDraw(w)}catch(e){}nhMode(0)}
 function setDiff(d){DIFF=d;try{localStorage.setItem('complementary.diff',d)}catch(e){}syncDiff();syncSaves();/* cambiano solo i dadi diversi */try{if(NH.ids[NH.i]==='hHero'){const w=NH.cid==='hHero'&&NH.ds?NH.ds.grid:null;nhUse('hHero');nhDraw(w)}}catch(e){}}
 document.querySelectorAll('#diffSeg button').forEach(b=>b.onclick=()=>{SFX.click();setDiff(b.dataset.d)});
 syncDiff();
@@ -6762,16 +6770,16 @@ function progGame(w){
 /* ---------- tempo per la mossa (contro il Re dei dadi e nel Dado è tratto): 1 minuto, poi il turno passa ---------- */
 const MT={s:null,key:'',left:MOVE_T,last:0};
 /* tempo per la mossa: 30 secondi in Classica, un minuto in Strategica, nessuno in Zen.
-   Versus: orologio come negli scacchi, 8 minuti a testa per tutta la partita (`S.clk`, secondi rimasti); chi li finisce perde */
-const CLKK='nonet.clk';
+   Versus: orologio come negli scacchi per tutta la partita, 8 minuti a testa in Classica (200 punti), 12 in Strategica (300), niente in Zen (`S.clk`, secondi rimasti); chi li finisce perde */
+const CLKK='nonet.clk',clkMax=()=>TARGET>=300?720:CLK_T;
 function clkOf(){
-  if(!Array.isArray(S.clk)||S.clk.length!==2||!S.clk.every(x=>typeof x==='number'&&x>=0))S.clk=[CLK_T,CLK_T];
+  if(!Array.isArray(S.clk)||S.clk.length!==2||!S.clk.every(x=>typeof x==='number'&&x>=0))S.clk=[clkMax(),clkMax()];
   if(!S.ckid)S.ckid=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   /* si riprende dal tempo vero, anche se si è usciti a metà turno: il tempo può solo scendere */
   if(MT.ck!==S){MT.ck=S;try{const o=JSON.parse(localStorage.getItem(CLKK)||'null');if(o&&o.id===S.ckid)S.clk=S.clk.map((x,i)=>typeof o.c[i]==='number'?Math.max(0,Math.min(x,o.c[i])):x)}catch(e){}}
   return S.clk}
-const mtMax=()=>MODE==='two'?CLK_T:MODE==='cpu'&&S&&(S.diff||DIFF)==='normal'?30:MOVE_T;
-function mtActive(){return (MODE==='cpu'||MODE==='two')&&S&&!S.over&&!LES()&&!(MODE==='cpu'&&(S.diff||DIFF)==='easy')&&human(S.cur)&&!HOLD&&!$('home').classList.contains('show')}
+const mtMax=()=>MODE==='two'?clkMax():MODE==='cpu'&&S&&(S.diff||DIFF)==='normal'?30:MOVE_T;
+function mtActive(){return (MODE==='cpu'||MODE==='two')&&S&&!S.over&&!LES()&&(S.diff||DF())!=='easy'&&human(S.cur)&&!HOLD&&!$('home').classList.contains('show')}
 /* il cronometro sta nella pillola dei punti; a due giocatori, nella scheda di chi deve muovere */
 function mtPlace(el){
   {const c=$('cron');if(c&&c.classList.contains('ok')){if(el.parentNode!==c)c.prepend(el);return}}
@@ -6865,7 +6873,7 @@ const TIPC=[
   'Il grigio nasce da un secondario e dal primario che gli manca, con la stessa cifra: arancione e blu, verde e rosso, viola e giallo.',
   'Il grigio vale la sua cifra per tre e fa da jolly in qualsiasi tris o scala. Non sprecarlo nella prima fila che capita: tienilo per quella che vale di più.',
   'Nelle partite contro il Re, ogni grigio che crei vale una coppa in più se vinci.']},
- {k:'sup',n:'Super (Strategica e Versus)',t:[
+ {k:'sup',n:'Super (Strategica)',t:[
   'La Super arriva quando chiudi un dado energia e si usa subito, prima che il turno passi: guarda la griglia già pensando a cosa farne.',
   'Mescola cambia i numeri di una fila ma non i colori: usala su una fila che ha già i colori giusti e a cui mancano solo le cifre.',
   'Scambio ti prende proprio il dado che ti serve, oppure toglie all’avversario quello che gli serve. Guarda il suo laboratorio prima di scegliere.',
@@ -6903,9 +6911,9 @@ function tipBind(el,tip){if(!el)return;el.dataset.tip=tip;el.classList.toggle('l
 function endTip(w){
   /* fuori dalla partita contro il Re dei dadi: un consiglio generale o della modalità che si è giocata */
   if(MODE==='chal'&&CH)return tpick(TIPBY('day'));
-  if(MODE!=='cpu')return tpick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus'),...TIPBY('sup')]);
   const k=S.kby[0]||0, unl=Object.keys(S.unl[0]||{}).length;
-  const zen=(S.diff||DIFF)==='easy',nk=t=>!zen||!/grigi/i.test(t);
+  const zen=(S.diff||DF())==='easy',nk=t=>!zen||!/grigi/i.test(t);
+  if(MODE!=='cpu')return tpick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus').filter(nk),...(powOn()?TIPBY('sup'):[]),...(zen?[]:TIPBY('oro'))]);
   if(w!==0&&k===0&&!zen)return 'Non hai creato grigi: fondere due complementari dà un dado che vale la sua cifra per tre e fa da jolly.';
   if(w!==0&&unl===0)return 'Non hai sbloccato secondari: una fusione presto ti dà nuovi colori'+'.';
   return tpick([...TIPBY('pts'),...TIPBY('lab'),...TIPBY('fus').filter(nk),...(powOn()?TIPBY('sup'):[]),...(zen?[]:TIPBY('oro')),...TIPBY('cpu')]);
@@ -6924,7 +6932,7 @@ async function shareText(t){
 function shareGame(){
   const s=S;if(!s)return '';
   const who=MODE==='cpu'?`Tu ${s.pts[0]} – ${s.pts[1]} Re dei dadi (${(DNAME)[s.diff||DIFF]})`:`${NAME(0)} ${s.pts[0]} – ${s.pts[1]} ${NAME(1)}`;
-  const won=MODE==='cpu'?(s.pts[0]>=s.pts[1]?'Ho battuto il Re dei dadi!':'Il Re dei dadi mi ha battuto. Per ora.'):'Partita a due';
+  const won=MODE==='cpu'?(s.pts[0]>=s.pts[1]?'Ho battuto il Re dei dadi!':'Il Re dei dadi mi ha battuto. Per ora.'):`Versus ${DNAME[s.diff]||''}`;
   const sq=(s.kev||[]).map(()=>'⬛').join('');
   return `Nonet · ${won}\n${who}\n${s.tn} turni${sq?` · grigi ${sq}`:''}`;
 }
@@ -6965,7 +6973,7 @@ document.addEventListener('click',ev=>{const t=ev.target;if(!t||!t.closest)retur
   ov.addEventListener('animationend',end);ov._shT=setTimeout(end,1500)},true);
 /* ---------- nuova home: la griglia al centro, due CPU che giocano piano, navigazione sopra e sotto ---------- */
 const MINTRO={
-  hDuoS:{t:'Versus',l:['Due giocatori sullo stesso telefono, uno di fronte all’altro.','A ogni turno la schermata si gira verso chi muove: il laboratorio sta dalla sua parte.','Vince chi arriva per primo a 200 punti. Avete 8 minuti a testa: chi li finisce perde.']}};
+  hDuoS:{t:'Versus',l:['Due giocatori sullo stesso telefono, uno di fronte all’altro.','A ogni turno la schermata si gira verso chi muove: il laboratorio sta dalla sua parte.','Le modalità sono le stesse del Re dei dadi. Zen è senza tempo; in Classica avete 8 minuti a testa, in Strategica 12: chi li finisce perde.']}};
 function mIntro(id,go){
   const M=MINTRO[id];let seen=false;try{seen=localStorage.getItem('complementary.mi.'+id)==='1'}catch(e){}
   if(!M||seen){go();return}
@@ -7015,15 +7023,15 @@ function nhFill(el,idx,live){
   const icw=el.querySelector('.nh-ic');icw.innerHTML='';icw.appendChild(ic);
   el.querySelector('.nh-t').textContent=src.querySelector('b').textContent;el.querySelector('.nh-d').textContent=src.querySelector('small').textContent;
   const opt=el.querySelector('.nh-opt');opt.hidden=false;
-  if(id==='hHero'){opt.className='nh-opt diff';opt.innerHTML=['easy','normal','hard'].map(d=>`<button type="button" data-d="${d}" aria-pressed="${DIFF===d}"${live?'':' tabindex="-1"'}>${DNAME[d]}${readSave('cpu',d)?'<i class="rsd" aria-label="partita in corso"></i>':''}</button>`).join('');
-    if(live)opt.querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=document.querySelector(`#diffSeg button[data-d="${b.dataset.d}"]`);if(t)t.click();nhMode(0)})}
-  else if(id==='hDuoS'){opt.className='nh-opt rec info';opt.innerHTML='<span>200 punti</span><span>8 minuti a testa</span>'}
+  if(id==='hHero'||id==='hDuoS'){const m=id==='hDuoS'?'two':'cpu';opt.className='nh-opt diff';opt.innerHTML=['easy','normal','hard'].map(d=>`<button type="button" data-d="${d}" aria-pressed="${dfOf(m)===d}"${live?'':' tabindex="-1"'}>${DNAME[d]}${readSave(m,d)?'<i class="rsd" aria-label="partita in corso"></i>':''}</button>`).join('');
+    if(live)opt.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(m==='two'){SFX.click();setVDiff(b.dataset.d);return}const t=document.querySelector(`#diffSeg button[data-d="${b.dataset.d}"]`);if(t)t.click();nhMode(0)})}
   else if(id==='hImp'){const o=imRead();opt.className='nh-opt rec info';opt.innerHTML=`<span>Lezioni e strategie</span><span>${IMP.filter(k=>o[k]).length} di ${IMP.length}</span>`}
   else if(id==='hDayS'){opt.className='nh-opt rec day';
     const o=dyRead(),t=o.days[dyKey()],sk=dyStreak(o);
     opt.innerHTML=`<span class="dypill ${t?'ok':'no'}">${t?'Completata':'Incompleta'}</span><span class="dfc${sk>0?' on':''}" aria-label="Serie: ${sk} ${sk===1?'giorno':'giorni'}"><b>${sk}</b>${FLAME}</span>`}
   /* partita a metà: la scheda dice quale e com'è il punteggio; contro il Re il puntino sta sul ritmo che ha la partita */
-  const inPlay=k.st&&!$(k.st).hidden;el.querySelector('.nh-res').hidden=!inPlay||id==='hHero';
+  const inPlay=k.st&&!$(k.st).hidden;el.querySelector('.nh-res').hidden=!inPlay||id==='hHero'||id==='hDuoS';
+  if(id==='hDuoS')el.querySelector('.nh-d').textContent={easy:'100 punti, senza tempo',normal:'200 punti, 8 minuti a testa',hard:'300 punti, 12 minuti a testa'}[VDIFF];
   if(inPlay){const o=readSave(id==='hHero'?'cpu':'two');if(o)el.querySelector('.nh-d').textContent=`In corso: ${o.s.pts[0]} a ${o.s.pts[1]}`}
 }
 function nhMode(dir){
@@ -7034,7 +7042,7 @@ function nhMode(dir){
   const cards=[...$('nhRail').children];
   nhFill(cards[1],NH.i,true);nhFill(cards[0],(NH.i-1+L)%L,false);nhFill(cards[2],(NH.i+1)%L,false);
   const k=KM[NH.ids[NH.i]],inPlay=k.st&&!$(k.st).hidden;
-  $('nhGo').querySelector('b').textContent=NH.ids[NH.i]==='hImp'?'Impara':(inPlay?'Riprendi ':'Gioca ')+({hHero:DNAME[DIFF],hDuoS:'Versus',hDayS:'Enneade'}[NH.ids[NH.i]]||'');$('nhGo').classList.toggle('res',!!inPlay);
+  $('nhGo').querySelector('b').textContent=NH.ids[NH.i]==='hImp'?'Impara':(inPlay?'Riprendi ':'Gioca ')+({hHero:DNAME[DIFF],hDuoS:DNAME[VDIFF],hDayS:'Enneade'}[NH.ids[NH.i]]||'');$('nhGo').classList.toggle('res',!!inPlay);
   $('nhNew').hidden=!(k.nw&&inPlay&&!$(k.nw).hidden);
 }
 /* griglia dimostrativa: due CPU giocano una mossa ogni tanto */
@@ -7053,19 +7061,18 @@ function nhDraw(prev){
 /* ogni modalità ha la sua griglia in vetrina (dadi e colori diversi), che riprende da dove era rimasta */
 NH.st={};
 /* in home la griglia è un'anteprima vera: la partita da riprendere, lo schema di oggi dell'Enneade, oppure nove cavità vuote da riempire */
-/* Re dei dadi: la griglia racconta il ritmo scelto. Zen solo dadi di vetro; Classica sempre un grigio e un oro; Strategica grigio, oro e un dado energia.
+/* Re dei dadi e Versus: la griglia racconta la modalità scelta. Zen solo dadi di vetro; Classica sempre un grigio e un oro; Strategica grigio, oro e un dado energia.
    Con una partita in sospeso i dadi sono i suoi: quelli speciali che ci sono già restano al loro posto, si aggiungono solo i mancanti */
 const NHSP={easy:[],normal:['K','D'],hard:['K','D','E']},NHAT={K:[6,3,7],D:[2,5,1],E:[4,0,8]};
-function nhShow(grid){
-  const want=NHSP[DIFF]||[],g=grid.map(d=>{const x={c:d?d.c:'R',v:d?d.v:roll()};if(d&&d.e&&want.includes('E'))x.e=1;if('KDW'.includes(x.c)&&!want.includes(x.c))x.c='R';return x});
+function nhShow(grid,df){
+  const want=NHSP[df]||[],g=grid.map(d=>{const x={c:d?d.c:'R',v:d?d.v:roll()};if(d&&d.e&&want.includes('E'))x.e=1;if('KDW'.includes(x.c)&&!want.includes(x.c))x.c='R';return x});
   const has=k=>g.some(d=>k==='E'?d.e:d.c===k),free=i=>!g[i].e&&g[i].c!=='K'&&g[i].c!=='D';
   for(const k of want)if(!has(k)){const i=[...NHAT[k],...Array(9).keys()].find(free);if(i==null)continue;if(k==='E'){g[i].c=NH.enc=NH.enc||SEC[rnd(3)];g[i].e=1}else g[i].c=k}
   return g}
 function nhPrev(id){
   const E=()=>({grid:Array(9).fill(null),empty:true}),cp=g=>({grid:g.map(d=>{if(!d)return null;const x={...d};delete x.e;return x}),empty:false});
   try{
-    if(id==='hHero'){const o=readSave('cpu');return {grid:nhShow(o&&o.s&&o.s.grid&&!o.s.over?o.s.grid:nhRnd(id)),empty:false}}
-    if(id==='hDuoS'){const o=readSave('two');if(o&&o.s&&o.s.grid&&!o.s.over)return cp(o.s.grid)}
+    if(id==='hHero'||id==='hDuoS'){const m=id==='hDuoS'?'two':'cpu',o=readSave(m);return {grid:nhShow(o&&o.s&&o.s.grid&&!o.s.over?o.s.grid:nhRnd(id),dfOf(m)),empty:false}}
     if(id==='hDayS'&&MODE==='chal'&&CH&&S&&S.grid&&!S.over&&!CH.out)return cp(S.grid);
     /* Enneade: lo schema di oggi */
     if(id==='hDayS'){const z=dyCached(dyKey());if(z&&Array.isArray(z.g)&&z.g.length===9)return cp(z.g.map(x=>x?{c:x[0],v:+x[1]}:null))}

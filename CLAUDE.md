@@ -57,7 +57,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 **Secondari e Super**
 - Fondendo un secondario sblocchi quel colore: da quel momento puoi anche pescarlo.
 - Finché non ne sblocchi uno, le file con secondari **non valgono per te**: restano in griglia e la cronaca lo segnala ("serve almeno un secondario sbloccato").
-- Solo in Strategica e in Versus (`powOn()`), chi chiude un **dado energia** usa **subito la Super** del suo colore, in aggiunta alla mossa e prima che il turno passi. Non si tiene da parte e non si carica con le fusioni (scelta di Gioele: prima le Super stavano in una seconda pagina del laboratorio, tolta):
+- Solo in Strategica, contro il Re e in Versus (`powOn()`), chi chiude un **dado energia** usa **subito la Super** del suo colore, in aggiunta alla mossa e prima che il turno passi. Non si tiene da parte e non si carica con le fusioni (scelta di Gioele: prima le Super stavano in una seconda pagina del laboratorio, tolta):
   - **Mescola (arancione):** rilancia i numeri di una riga o colonna della griglia; i colori restano.
   - **Scambio (verde):** scambi un tuo dado con uno del laboratorio avversario. Non puoi dare un secondario a chi non l'ha sbloccato.
   - **Tinta (viola):** scegli un dado della griglia, primario o secondario (non grigio né oro); lui e tutti i dadi dello stesso colore che si toccano (di lato o in verticale, non in diagonale) cambiano colore a giro nella stessa famiglia: primari tra primari, secondari tra secondari (`tintFam`). I numeri restano. Se si formano combinazioni, i punti sono di chi l'ha usata. Ha sostituito Blocca (salta turno), tolta perché bloccava l'avversario.
@@ -68,8 +68,8 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 
 **Dado energia**
 - Un secondario normale fatto di **vetro come i dadi in home**, con lo stesso bordo sottile e discreto e solo un velo di tinta negli angoli (niente contorno colorato pieno), e dentro un **barlume** un po' più piccolo del dado (negli angoli si deve vedere il vetro), vaga piano e pulsa appena, del colore della Super che contiene (`d.e`, colori in `ENC`, disegno in `enDraw`). Si ferma quando il gioco non si vede. Scartati da Gioele: gradiente pieno e sabbia. Niente simboli sopra: Gioele ha scartato i fulmini, infantili e didascalici. Chi lo chiude in una combinazione usa subito la Super di quel colore. **Non può uscire dalla griglia**, come l'oro: si prende solo con una combinazione. In home non si vede mai: lì è un secondario normale.
-- Appare dopo un rinnovo della griglia: al massimo **due insieme**, di colore diverso, anche con l'oro in griglia. Probabilità, turni minimi tra uno e l'altro e tetto a partita stanno in `ENRT`, separati per Strategica (`hard`) e Versus (`two`). Taratura fatta con partite simulate Re contro Re: si usano circa 5,6 Super per Strategica (Gioele le ha volute un po' più frequenti: prima 4,6), 3–4 in Versus.
-- C'è dove ci sono le Super: Strategica e Versus.
+- Appare dopo un rinnovo della griglia: al massimo **due insieme**, di colore diverso, anche con l'oro in griglia. Probabilità, turni minimi tra uno e l'altro e tetto a partita stanno in `ENRT`, in `hard` (`two` vale solo per le vecchie partite Versus a 200 punti). Taratura fatta con partite simulate Re contro Re: si usano circa 5,6 Super per Strategica (Gioele le ha volute un po' più frequenti: prima 4,6).
+- C'è dove ci sono le Super: Strategica, contro il Re e in Versus.
 
 **Dado d'oro**
 - Appare da solo in griglia dopo un rinnovo, al massimo **due per partita**: il primo tra il 6° e il 13° turno, il secondo 24–35 turni dopo.
@@ -90,7 +90,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 
 ## Modalità
 
-**Home:** carosello in questo ordine: Re dei dadi, Enneade, Impara, Versus. Ogni modalità ha la sua griglia dimostrativa. Per il Re la griglia racconta il ritmo (`nhShow`): **Zen** solo dadi di vetro, **Classica** sempre un grigio e un oro, **Strategica** sempre grigio, oro e un dado energia, anche con una partita in sospeso. Le prime due righe hanno la stessa griglia: box largo a sinistra, box da 96 px a destra (vittorie di fila sopra, coppe sotto).
+**Home:** carosello in questo ordine: Re dei dadi, Enneade, Impara, Versus. Ogni modalità ha la sua griglia dimostrativa. Per il Re e per Versus la griglia racconta il ritmo (`nhShow`): **Zen** solo dadi di vetro, **Classica** sempre un grigio e un oro, **Strategica** sempre grigio, oro e un dado energia, anche con una partita in sospeso. Le prime due righe hanno la stessa griglia: box largo a sinistra, box da 96 px a destra (vittorie di fila sopra, coppe sotto).
 
 **Re dei dadi** (contro la CPU):
 Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta di Gioele dopo un playtest; regole in `DRULE`):
@@ -100,7 +100,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - Le vecchie partite salvate riprendono con il loro traguardo (`S.tgt`) e senza oro (`S.noD`).
 - In vittoria, ogni grigio creato vale 1 coppa in più. Ritirarsi conta come una sconfitta.
 
-**Versus:** due giocatori sullo stesso telefono, 200 punti, **8 minuti a testa** per tutta la partita, come negli scacchi (`CLK_T`, `S.clk`): il tempo scorre solo nel proprio turno, si ferma durante le animazioni e **chi lo finisce perde**, qualunque sia il punteggio (`S.out`). Il tempo di chi muove sta nella Cronaca, quello di chi aspetta sopra il suo box; rosso nell’ultimo minuto. Regola pensata anche per il futuro online. Lo schermo si gira verso chi muove. I giocatori si chiamano "Giocatore 1" e "Giocatore 2".
+**Versus:** due giocatori sullo stesso telefono, con le **stesse tre modalità del Re** (Zen, Classica, Strategica: stessi punti e stessi dadi, `DRULE`), scelte a parte in home (`VDIFF`, `setVDiff`; `DF()` dà la modalità giusta per `MODE`). Tempo totale come negli scacchi (`clkMax`, `S.clk`): niente in Zen, **8 minuti a testa** in Classica, **12** in Strategica: il tempo scorre solo nel proprio turno, si ferma durante le animazioni e **chi lo finisce perde**, qualunque sia il punteggio (`S.out`). Il tempo di chi muove sta nella Cronaca, quello di chi aspetta sopra il suo box; rosso nell’ultimo minuto. Regola pensata anche per il futuro online. Lo schermo si gira verso chi muove. I giocatori si chiamano "Giocatore 1" e "Giocatore 2".
 
 **Enneade:**
 - Un rompicapo al giorno, uguale per tutti: griglia 3×3 senza laboratorio, si muove solo scorrendo.
@@ -187,7 +187,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - Prefissi `complementary.*` e `nonet.*`.
 - Partite: `complementary.save.cpu` e `complementary.save.two`. Tempo della mossa: `nonet.mt`.
 - Lezioni viste: `complementary.tutdone`, `complementary.tut.c`, `complementary.tut.d` (`TKS`). Tappe di Impara completate: `nonet.impara`. Like ai consigli: `nonet.tiplike`. Prima apertura delle regole dell'Enneade: `nonet.dyrules1`.
-- Contro il Re c'è una partita salvata **per ogni ritmo** (`complementary.save.cpu.easy/normal/hard`), più una per Versus. In home il pulsante dice sempre quale partita apre ("Riprendi Strategica", "Gioca Zen"), la scheda mostra il punteggio in corso e un puntino segna i ritmi con una partita a metà.
+- Contro il Re c'è una partita salvata **per ogni ritmo** (`complementary.save.cpu.easy/normal/hard`), e lo stesso per Versus (`complementary.save.two.*`; la vecchia partita unica passa a Strategica con i suoi 200 punti). In home il pulsante dice sempre quale partita apre ("Riprendi Strategica", "Gioca Zen"), la scheda mostra il punteggio in corso e un puntino segna i ritmi con una partita a metà.
 - In partita il titolo ("Strategica · 300 punti", `#mtit`, `titSync`) sta sopra i box, scelto da Gioele tra tre prove. Non sposta il layout; in Enneade e nelle lezioni non c'è; in Versus si gira con i box.
 - Non rompere mai i salvataggi esistenti: se cambia una regola, converti i dati vecchi al caricamento.
 
