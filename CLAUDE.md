@@ -84,7 +84,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - **Stesso aspetto e stesse regole del grigio classico** (×3, qualsiasi colore, può entrare nel laboratorio, non si fonde): scelta di Gioele, così in Classica si impara solo come crearlo.
 - Provati e tolti: grigio pieno; un dado che perdeva il colore dopo alcune mosse senza punti.
 
-**Secondari sbloccati**: tre dadini (`.ulk`: arancione, verde, viola) in orizzontale **accanto al nome** nei box dei punti, grigi appena visibili finché il colore non è sbloccato (provati e scartati da Gioele: in colonna, sotto il nome). Nel box l'avversario si chiama **Re**; la modalità resta "Re dei dadi".
+**Secondari sbloccati**: tre dadini (`.ulk`: arancione, verde, viola) in orizzontale **accanto al nome** nei box dei punti, da 16 px e **appoggiati sulla linea di base del nome** (Gioele: devono vedersi bene, è un'informazione importante; più piccoli sugli schermi stretti, e se lo spazio manca si stringono loro, mai il nome), grigi appena visibili finché il colore non è sbloccato (provati e scartati da Gioele: in colonna, sotto il nome). Nel box l'avversario si chiama **Re**; la modalità resta "Re dei dadi".
 
 **Tempo per la mossa** (`#mtm`): nella **Cronaca**, tutto a **destra** (provato a sinistra, scartato da Gioele), non più nei box dei punti. Niente pallino. Gerarchia: a sinistra la mossa e poi i dettagli più leggeri, a destra tempo o punti. Rosso quando sta per finire; nel turno del Re resta al suo posto, velato. Quando si fanno punti, il **+punti** prende il suo posto per circa due secondi (`CRPT`), poi il tempo torna (idea di Gioele); in Zen, senza tempo, gli ultimi punti fatti restano lì e cambiano quando qualcuno segna di nuovo.
 

@@ -2358,10 +2358,15 @@ html:not(#z#z#z) body #sbx .sbp .sd > em,html:not(#z#z#z) body #sbx .sbp .sd > .
   html:not(#z#z#z) body #sbx .sbp .sd{gap:4px!important;padding-left:8px!important;padding-right:8px!important}
   html:not(#z#z#z) body #sbx .sbp .sd b,html:not(#z#z#z) body #sbx .sbp .sd .mtm,html:not(#z#z#z) body #sbx .sbp .sd .mtm b{font-size:12px!important}
   html:not(#z#z#z) body #sbx .sbp .sd em{font-size:20px!important}}
-/* secondari sbloccati: tre dadini in fila accanto al nome; spenti finché il colore non è sbloccato */
-#sbx .ulk{flex:none;display:flex;gap:4px;margin:0 0 0 6px}
+/* secondari sbloccati: tre dadini in fila accanto al nome; spenti finché il colore non è sbloccato.
+   Il contenitore ha lo stesso carattere del nome: così i dadini poggiano sulla sua linea di base, con qualsiasi font. Se lo spazio manca (due punteggi a tre cifre) si stringono loro, mai il nome */
+#sbx .ulk{flex:0 1 auto;min-width:0;display:flex;align-items:baseline;font-size:18px;font-weight:700;line-height:normal;margin:0 0 0 6px}
 #sbx .sd.op .ulk{margin:0 6px 0 0}
-#sbx .ulk i{display:block;width:12px;height:12px;border-radius:3.3px;background:color-mix(in srgb,var(--ink) 16%,transparent);transition:background .3s}
+#sbx .ulk::before{content:"\200b";width:0}
+html:not(#z#z#z) body #sbx#sbx .sbp .sd>b.brv{flex-shrink:0!important}
+#sbx .sd:has(>b.nsm) .ulk{font-size:16px}
+#sbx .ulk i{display:block;flex:0 1 auto;min-width:8px;width:16px;aspect-ratio:1;border-radius:4.4px;background:color-mix(in srgb,var(--ink) 16%,transparent);transition:background .3s}
+#sbx .ulk i+i{margin-left:4px}
 #sbx .ulk i.y{background:var(--c)}
 /* tempo per la mossa: nella Cronaca, tutto a destra, a filo come i punti; velato quando non tocca a chi gioca */
 html:not(#z#z#z) body #cron .mtm{position:static;flex:none;width:auto;height:auto;order:2;margin:0 0 0 9px;background:none;border-radius:0;display:block;transition:opacity .25s}
@@ -2378,8 +2383,10 @@ html:not(#z#z#z) body #cron .mtm.low b{background:#E5484D;color:#fff}
 #cron .cr-t>.cd+.cd{margin-left:-4px}
 #cron .cr-t>.cr-2,#cron .cr-t>.cd~span:not(.cr-op){color:var(--mute);font-weight:500}
 html:not(#z#z#z) body #cron .cr-pt~.mtm{display:none}
-@media (max-width:365px){#sbx .ulk{gap:3px;margin:0 0 0 5px}#sbx .sd.op .ulk{margin:0 5px 0 0}#sbx .ulk i{width:10.5px;height:10.5px;border-radius:2.9px}}
-@media (max-width:340px){html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp.sbp{padding:0!important}#sbx .ulk{gap:2px;margin:0!important}#sbx .ulk i{width:8px;height:8px;border-radius:2.2px}html:not(#z#z#z) body.sb:not(.chal) #sbx#sbx .sbp .sd>b{font-size:13px!important}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd em{font-size:19px!important}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd{justify-content:flex-start;gap:4px!important}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd>:is(em:last-child,.ulk+b){margin-left:auto}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd.op>.ulk{margin-left:auto!important}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd.op>b{margin-left:0}#cron .cr-r{font-size:12px}#cron .mtm:not([hidden])~.cr-r .cd~.cd{display:none}}
+@media (min-width:394px){#sbx .ulk{margin:0!important}}
+@media (max-width:380px){#sbx .ulk i{width:15px;border-radius:4.1px}#sbx .ulk i+i{margin-left:3px}}
+@media (max-width:365px){#sbx .ulk{margin:0 0 0 3px}#sbx .sd.op .ulk{margin:0 3px 0 0}#sbx .ulk i{width:13px;border-radius:3.6px}#sbx .ulk i+i{margin-left:2.5px}}
+@media (max-width:340px){html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp.sbp{padding:0!important}#sbx#sbx .ulk{font-size:13px;margin:0!important}#sbx .ulk i{width:9px;border-radius:2.5px}#sbx .ulk i+i{margin-left:1px}html:not(#z#z#z) body.sb:not(.chal) #sbx#sbx .sbp .sd>b{font-size:13px!important}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd em{font-size:19px!important}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd{justify-content:flex-start;gap:4px!important}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd>:is(em:last-child,.ulk+b){margin-left:auto}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd.op>.ulk{margin-left:auto!important}html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd.op>b{margin-left:0}#cron .cr-r{font-size:12px}#cron .mtm:not([hidden])~.cr-r .cd~.cd{display:none}}
 html:not(#z#z#z) body #sbx .sbp .sd b.nsm{font-size:12.5px!important;letter-spacing:-.01em}
 /* nomi dei giocatori più grandi ed evidenti */
 html:not(#z#z#z) body.sb:not(.chal) #sbx .sbp .sd>b{font-size:18px!important;font-weight:700!important;letter-spacing:-.01em}
@@ -7147,11 +7154,14 @@ vpFix();addEventListener('resize',vpFix);
 
 /* i nomi nei box dei punteggi che non ci stanno interi passano alla forma breve (Giocatore 1 → G1) */
 function nameFit(){const bs=[...document.querySelectorAll('#sbx .sd > b')],over=b=>b.scrollWidth>b.clientWidth+1;
+  /* i nomi brevi (Tu, Re, G1) non si stringono mai: al loro posto cedono i quadratini dei secondari */
+  const brv=()=>bs.forEach(b=>b.classList.toggle('brv',b.textContent.length<4));brv();
   /* prima un corpo un po' più piccolo per entrambi i nomi, poi la forma breve */
   if(bs.some(over))bs.forEach(b=>b.classList.add('nsm'));
   bs.forEach(b=>{if(!over(b))return;const m=/^Giocatore (\d)$/.exec(b.textContent);if(m)VSHORT=innerWidth});
   /* i due giocatori hanno sempre la stessa forma del nome */
-  if(VSHORT===innerWidth)bs.forEach(b=>{const m=/^Giocatore (\d)$/.exec(b.textContent);if(m)b.textContent='G'+m[1]})}
+  if(VSHORT===innerWidth)bs.forEach(b=>{const m=/^Giocatore (\d)$/.exec(b.textContent);if(m)b.textContent='G'+m[1]});
+  brv()}
 try{new ResizeObserver(()=>requestAnimationFrame(nameFit)).observe(document.getElementById('sbx'))}catch(e){}
 function centerGame(){
   /* distanze responsive, uguali in tutte le schermate:
