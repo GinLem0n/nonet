@@ -103,6 +103,13 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 
 **Versus:** due giocatori sullo stesso telefono, con le **stesse tre modalità del Re** (stessi dadi, `DRULE`), scelte a parte in home (`VDIFF`, `setVDiff`; `DF()` dà la modalità giusta per `MODE`). Vittoria decisa da Gioele: **Zen** senza tempo, vince chi arriva per primo a 100; negli altri il traguardo è lo stesso del Re (200 e 300); **Classica 5 minuti a testa, Strategica 7** (`clkMax`, `S.clk`), come negli scacchi **chi finisce il tempo perde**, qualunque sia il punteggio (`S.tp` 2, `S.out`). Il tempo scorre solo nel proprio turno e si ferma durante le animazioni. Le partite iniziate con le regole di prima (`S.tp` 1: nessun traguardo, vinceva chi aveva più punti; senza `S.tp`: 8 o 12 minuti) finiscono con quelle. Il tempo di chi muove sta nella Cronaca, quello di chi aspetta sopra il suo box; rosso nell’ultimo minuto. Regola pensata anche per il futuro online. Lo schermo si gira verso chi muove. I giocatori si chiamano "Giocatore 1" e "Giocatore 2".
 
+**Versus online** (`FB`, `NT`, funzioni `n…` in fondo allo script): due telefoni, un **codice di cinque lettere** (scelta di Gioele: su iPhone un link si apre in Safari, non nell'app sulla home). Servizio: Firebase Realtime Database, piano gratuito, accesso anonimo, solo richieste web. Con `FB` vuoto l'online è spento e Versus è quello di sempre.
+- Su ogni telefono chi gioca è il giocatore 0 e l'altra persona sta al posto del Re (`MODE` 'cpu' con `S.net`, `ONL()`). Traguardi e tempi sono quelli di Versus. **Niente coppe, statistiche o cronologia**: tra amici sarebbe facile regalarsele.
+- La stanza tiene **un messaggio solo**, l'ultimo: l'azione e la partita com'era un attimo prima (`nSnap`, `nMirror` la gira, `nClean` la ricontrolla). Chi rientra riparte da lì.
+- Il caso delle regole passa da `GR` dentro `luck()`: online è una sequenza da `S.rs`, uguale sui due telefoni. **Una regola nuova che usa il caso deve usare `rnd`, `roll` o `GR`, mai `Math.random`, e il suo stato va aggiunto a `NF`**, altrimenti i due telefoni si separano.
+- L'orologio va avanti anche ad app chiusa. Se l'altro telefono sparisce, a tempo finito si aspettano 15 secondi (`NGRACE`), poi vince chi è rimasto.
+- Le regole del database stanno in `firebase-regole.json`: vanno incollate nella console di Firebase. Se cambia il formato dei messaggi, aumentare `NVER`.
+
 **Enneade:**
 - Un rompicapo al giorno, uguale per tutti: griglia 3×3 senza laboratorio, si muove solo scorrendo.
 - È risolto quando ogni dado fa parte di un tris di primari, un tris di secondari o una scala ordinata. Il **tris cromatico qui non vale**, e le regole lo spiegano prima di giocare.
