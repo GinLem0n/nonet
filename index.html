@@ -2994,6 +2994,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
   <div class="body nmb" id="netA">
     <p class="nmh" id="netS"></p>
     <button class="big" id="netL">Su questo telefono</button>
+    <button class="big" id="netW" hidden>Nuova su questo telefono</button>
     <button class="big" id="netN">Crea una partita online</button>
     <button class="big" id="netR" hidden></button>
     <div class="ntj"><input id="netI" type="text" maxlength="5" placeholder="Codice" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go" aria-label="Codice della partita"><button class="big" id="netJ">Entra</button></div>
@@ -6769,7 +6770,7 @@ $('mMir').hidden=true;
 function syncHap(){const b=$('mHap');if(b)b.setAttribute('aria-checked',HAP.on?'true':'false')}
 {const b=$('mHap');if(b)b.onclick=()=>{HAP.on=!HAP.on;syncHap();if(HAP.on)HAP.fire('medium')}}
 try{syncHap()}catch(e){console.error(e)}
-$('mHome').onclick=()=>{nBye();nClose();powBg(null);musTheme('home');runStop();if(S&&!S.over&&!BUSY){HOLD=false;saveGame()}GEN++;BUSY=false;HOLD=true;closeAll();$('home').classList.add('show');syncHome()};
+$('mHome').onclick=()=>{nBye();nClose();TQ.length=0;$('toast').classList.remove('on');/* un avviso della partita non resta sulla home */powBg(null);musTheme('home');runStop();if(S&&!S.over&&!BUSY){HOLD=false;saveGame()}GEN++;BUSY=false;HOLD=true;closeAll();$('home').classList.add('show');syncHome()};
 $('mNew').onclick=()=>{
   if(ONL()){if(S.over){$('mHome').onclick();nSheet()}else ask('Abbandonare la partita?',`Vince ${NAME(1)}.`,'Abbandona',()=>{closeAll();nQuit()});return}
   if(MODE==='chal'){closeAll();dyRetry();return}
@@ -7143,8 +7144,9 @@ function nhMode(dir){
   const cards=[...$('nhRail').children];
   nhFill(cards[1],NH.i,true);nhFill(cards[0],(NH.i-1+L)%L,false);nhFill(cards[2],(NH.i+1)%L,false);
   const k=KM[NH.ids[NH.i]],inPlay=k.st&&!$(k.st).hidden;
-  $('nhGo').querySelector('b').textContent=NH.ids[NH.i]==='hImp'?'Impara':(inPlay?'Riprendi ':'Gioca ')+({hHero:DNAME[DIFF],hDuoS:DNAME[VDIFF],hDayS:'Enneade'}[NH.ids[NH.i]]||'');$('nhGo').classList.toggle('res',!!inPlay);
-  $('nhNew').hidden=!(k.nw&&inPlay&&!$(k.nw).hidden);
+  const nSh=NH.ids[NH.i]==='hDuoS'&&nOnl();/* Versus: un pulsante solo, la scheda chiede se riprendere, ricominciare o giocare online */
+  $('nhGo').querySelector('b').textContent=NH.ids[NH.i]==='hImp'?'Impara':(inPlay&&!nSh?'Riprendi ':'Gioca ')+({hHero:DNAME[DIFF],hDuoS:DNAME[VDIFF],hDayS:'Enneade'}[NH.ids[NH.i]]||'');$('nhGo').classList.toggle('res',!!inPlay);
+  $('nhNew').hidden=nSh||!(k.nw&&inPlay&&!$(k.nw).hidden);
 }
 /* griglia dimostrativa: due CPU giocano una mossa ogni tanto */
 function nhDraw(prev){
@@ -7803,13 +7805,14 @@ let NBUSY=false;
 function nView(v,err){
   const c=nGet().code;$('netA').hidden=v!=='a';$('netB').hidden=v!=='b';$('netE').textContent=err||'';$('netE').hidden=!err;
   if(v==='b')$('netC').textContent=NT?NT.code:'';
-  const l=readSave('two');$('netL').textContent=l?'Riprendi su questo telefono':'Su questo telefono';$('netR').hidden=!c;if(c)$('netR').textContent=`Riprendi ${c}`;
+  const l=readSave('two');$('netL').textContent=l?'Riprendi su questo telefono':'Su questo telefono';$('netW').hidden=!l;$('netR').hidden=!c;if(c)$('netR').textContent=`Riprendi ${c}`;
   $('netS').textContent=`${DNAME[VDIFF]}: ${$('nhRail')?{easy:'100 punti, senza tempo',normal:'200 punti, 5 minuti a testa',hard:'300 punti, 7 minuti a testa'}[VDIFF]:''}`}
 function nSheet(){$('netI').value='';nView('a');openOv('netov')}
 async function nDo(f,btn){if(NBUSY)return;NBUSY=true;SFX.click();btn.disabled=true;let e='';try{e=await f()}catch(x){console.error(x);e='Qualcosa non ha funzionato. Riprova.'}
   NBUSY=false;btn.disabled=false;if(!$('netov').classList.contains('show')){if(NT&&!NT.on)nClose();return}
   if(e){try{SFX.err()}catch(x){}nView('a',e)}else if(NT&&!NT.on)nView('b')}
 $('netL').onclick=()=>{closeOv('netov');const id='hDuoS';if(MINTRO[id]&&!readSave('two')){SFX.click();mIntro(id,()=>nhPlay($(KM[id].go)));return}nhPlay($(KM[id].go))};
+$('netW').onclick=()=>{SFX.click();ask('Iniziare una nuova partita?','La partita salvata andrà persa.','Inizia',()=>{closeOv('netov');nhPlay({click:()=>startFromHome('two')})})};
 $('netN').onclick=()=>nFresh(()=>nCreate(VDIFF),$('netN'));
 $('netR').onclick=()=>nDo(()=>nEnter(nGet().code),$('netR'));
 $('netJ').onclick=()=>{const v=$('netI').value;if(v.length===5&&v!==nGet().code)nFresh(()=>nEnter(v),$('netJ'));else nDo(()=>nEnter(v),$('netJ'))};
