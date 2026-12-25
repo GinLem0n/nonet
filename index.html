@@ -3079,7 +3079,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
       <ul class="rli"><li>Si muove solo <b>scorrendo</b> righe e colonne: niente laboratorio, niente fusioni.</li><li>È risolto quando <b>ogni dado</b> fa parte di un tris o di una scala, in riga o in colonna. Il tris cromatico qui non vale. I dadi già composti hanno il bordo chiaro.</li><li>In alto vedi le mosse fatte su quelle del livello, per esempio <b>0/4</b>. Hai due mosse in più; se finiscono, ricominci senza costi.</li><li>Stelle: <b>3</b> con le mosse del livello, <b>2</b> con una in più, <b>1</b> con due in più.</li><li>Ogni giorno arriva uno schema nuovo: la serie conta i giorni di fila risolti.</li></ul>
     </section>
     <section class="rs"><div class="rh"><span class="rn">9</span><h3>Modalità, coppe e leghe</h3></div>
-      <ul class="rli"><li><b>Zen</b>: 100 punti, senza tempo, con primari, secondari e qualche grigio che esce a caso. Non si vincono e non si perdono coppe.</li><li><b>Classica</b>: 200 punti, 30 secondi a mossa, con il grigio da creare e due dadi d’oro. Vittoria <b>+5 coppe</b>, sconfitta o ritiro <b>−5</b>.</li><li><b>Strategica</b>: 300 punti, 1 minuto a mossa, con il grigio, due dadi d’oro, i dadi energia e le Super. Vittoria <b>+10 coppe</b>, sconfitta o ritiro <b>−10</b>.</li><li><b>Impara</b>: lezioni, situazioni da risolvere e una partita guidata. Senza tempo e senza coppe.</li><li><b>Versus</b>: due giocatori sullo stesso telefono, con le stesse tre modalità. In Zen non c’è tempo e vince chi arriva per primo a 100 punti. In Classica avete <b>5 minuti a testa</b>, in Strategica <b>7</b>: il tempo scorre solo nel proprio turno e, come negli scacchi, chi lo finisce perde, qualunque sia il punteggio. Non ci sono coppe in gioco.</li><li>Contro il Re, in Classica e Strategica, se il tempo della mossa finisce, il turno passa all’avversario.</li><li>In Classica e Strategica, se vinci, ogni grigio che hai creato vale <b>1 coppa</b> in più.</li><li>Le coppe fanno salire di <b>lega</b>. Una lega raggiunta non si perde.</li></ul>
+      <ul class="rli"><li><b>Zen</b>: 100 punti, senza tempo, con primari, secondari e qualche grigio che esce a caso. Non si vincono e non si perdono coppe.</li><li><b>Classica</b>: 200 punti, 30 secondi a mossa, con il grigio da creare e due dadi d’oro. Vittoria <b>+5 coppe</b>, sconfitta o ritiro <b>−5</b>.</li><li><b>Strategica</b>: 300 punti, 1 minuto a mossa, con il grigio, due dadi d’oro, i dadi energia e le Super. Vittoria <b>+10 coppe</b>, sconfitta o ritiro <b>−10</b>.</li><li><b>Impara</b>: lezioni, situazioni da risolvere e una partita guidata. Senza tempo e senza coppe.</li><li><b>Versus</b>: due giocatori sullo stesso telefono, con le stesse tre modalità e gli stessi traguardi: 100, 200 e 300 punti. In Zen non c’è tempo. In Classica avete <b>5 minuti a testa</b>, in Strategica <b>7</b>: il tempo scorre solo nel proprio turno e, come negli scacchi, chi lo finisce perde, qualunque sia il punteggio. Non ci sono coppe in gioco.</li><li>Contro il Re, in Classica e Strategica, se il tempo della mossa finisce, il turno passa all’avversario.</li><li>In Classica e Strategica, se vinci, ogni grigio che hai creato vale <b>1 coppa</b> in più.</li><li>Le coppe fanno salire di <b>lega</b>. Una lega raggiunta non si perde.</li></ul>
     </section>
   </div>
   <footer><button class="big" data-close>Ho capito</button></footer>
@@ -4762,7 +4762,7 @@ function clkSync(e){
   if(!o){o=document.createElement('span');o.className='oc';e.appendChild(o)}
   const q=1-S.cur,x=clkOf()[q],t=clkT(x),r=(innerWidth-$('grid').getBoundingClientRect().right+10).toFixed(0)+'px';
   if(o.textContent!==t){o.textContent=t;o.setAttribute('aria-label',`Tempo di ${NAME(q)}: ${t}`)}o.classList.toggle('low',x<=CLKLOW);if(o.style.right!==r)o.style.right=r}
-function titSync(){const e=$('mtit');if(!e)return;const on=S&&S.grid&&MODE!=='chal'&&!LES(),h=on?`<b>${DNAME[S.diff||DF()]}</b> · ${S.tp?clkMax()/60+(innerWidth<=340?' min':' minuti'):TARGET+(MODE==='two'&&innerWidth<=340?'':' punti')}`:'';
+function titSync(){const e=$('mtit');if(!e)return;const on=S&&S.grid&&MODE!=='chal'&&!LES(),h=on?`<b>${DNAME[S.diff||DF()]}</b> · ${S.tp===1?clkMax()/60+(innerWidth<=340?' min':' minuti'):TARGET+(MODE==='two'&&innerWidth<=340?'':' punti')}`:'';
   if(e._h!==h){e._h=h;e.innerHTML=h}if(!on)return;clkSync(e);
   const c=[...document.querySelectorAll('.cardG')].find(x=>x.offsetWidth);if(!c)return;const r=c.getBoundingClientRect();
   /* Versus, turno del secondo giocatore: i box sono in basso, girati verso di lui, e il titolo li segue */
@@ -6471,8 +6471,8 @@ function newGame(){document.body.classList.remove('tutg');
   applyLen(PLEN);
   S=newState();S.diff=DF();
   if(RE2()){const R=DRULE[S.diff]||DRULE.normal;TARGET=R.t;S.tgt=R.t;S.noK=!R.k;S.noD=!R.d;
-    /* Versus a tempo (Classica e Strategica): nessun traguardo, chi finisce il tempo perde, come negli scacchi */
-    if(MODE==='two'&&S.diff!=='easy'){S.tp=2;TARGET=S.tgt=99999}}
+    /* Versus a tempo (Classica e Strategica): si vince arrivando al traguardo; chi finisce il tempo perde, come negli scacchi */
+    if(MODE==='two'&&S.diff!=='easy'){S.tp=2}}
   PREV.pts=[0,0];PREV.kc=0;
   
   let a,b;do{a=roll();b=roll()}while(a===b);
@@ -6778,8 +6778,8 @@ function progGame(w){
 /* ---------- tempo per la mossa (contro il Re dei dadi e nel Dado è tratto): 1 minuto, poi il turno passa ---------- */
 const MT={s:null,key:'',left:MOVE_T,last:0};
 /* tempo per la mossa: 30 secondi in Classica, un minuto in Strategica, nessuno in Zen.
-   Versus: un orologio a testa per tutta la partita (`S.clk`, secondi rimasti), 5 minuti in Classica, 7 in Strategica, niente in Zen. Come negli scacchi, chi finisce il tempo perde, qualunque sia il punteggio, e non c'è traguardo (`S.tp` 2).
-   Partite iniziate con le regole di prima: `S.tp` 1 = allo scadere vince chi ha più punti; senza `S.tp` = 8 o 12 minuti e traguardo a punti */
+   Versus: un orologio a testa per tutta la partita (`S.clk`, secondi rimasti), 5 minuti in Classica, 7 in Strategica, niente in Zen. Come negli scacchi, chi finisce il tempo perde, qualunque sia il punteggio; altrimenti vince chi arriva per primo al traguardo (`S.tp` 2).
+   Partite iniziate con le regole di prima: `S.tp` 1 = nessun traguardo, allo scadere vince chi ha più punti; senza `S.tp` = 8 o 12 minuti */
 const CLKK='nonet.clk',clkMax=()=>S&&S.tp?(S.diff==='hard'?420:300):TARGET>=300?720:480;
 function clkOf(){
   if(!Array.isArray(S.clk)||S.clk.length!==2||!S.clk.every(x=>typeof x==='number'&&x>=0))S.clk=[clkMax(),clkMax()];
@@ -6852,7 +6852,7 @@ function pbarRender(){
       ([0,1]).forEach(q=>spSet($('sp'+q),q,S.pts[q]));setTimeout(nameFit,350);
       x.querySelector('.me').classList.toggle('on',S.cur===0&&!S.over);x.querySelector('.op').classList.toggle('on',S.cur===1&&!S.over);
       x.querySelector('.me').classList.toggle('lead',S.pts[0]>S.pts[1]);x.querySelector('.op').classList.toggle('lead',S.pts[1]>S.pts[0]);
-      x.querySelector('.sbp').setAttribute('aria-label',`${NAME(0)} ${S.pts[0]}, ${NAME(1)} ${S.pts[1]}, ${S.tp===1?'vince chi ha più punti quando scade il tempo':S.tp?'chi finisce il tempo perde':'si vince a '+TARGET}`)}}}
+      x.querySelector('.sbp').setAttribute('aria-label',`${NAME(0)} ${S.pts[0]}, ${NAME(1)} ${S.pts[1]}, ${S.tp===1?'vince chi ha più punti quando scade il tempo':'si vince a '+TARGET}`)}}}
   /* box del giocatore: Home, Ricomincia, Opzioni */
   {const sup=supOn();document.body.classList.toggle('supl',sup);const m=$('pn1');if(m)m.hidden=!sup;
    const gt=$('gtl');if(gt)gt.hidden=sup;
@@ -6982,7 +6982,7 @@ document.addEventListener('click',ev=>{const t=ev.target;if(!t||!t.closest)retur
   ov.addEventListener('animationend',end);ov._shT=setTimeout(end,1500)},true);
 /* ---------- nuova home: la griglia al centro, due CPU che giocano piano, navigazione sopra e sotto ---------- */
 const MINTRO={
-  hDuoS:{t:'Versus',l:['Due giocatori sullo stesso telefono, uno di fronte all’altro.','A ogni turno la schermata si gira verso chi muove: il laboratorio sta dalla sua parte.','Le modalità sono le stesse del Re dei dadi. Zen è senza tempo; in Classica avete 5 minuti a testa, in Strategica 7: chi finisce il tempo perde.']}};
+  hDuoS:{t:'Versus',l:['Due giocatori sullo stesso telefono, uno di fronte all’altro.','A ogni turno la schermata si gira verso chi muove: il laboratorio sta dalla sua parte.','Le modalità sono le stesse del Re dei dadi. Vince chi arriva per primo al traguardo. In Classica avete 5 minuti a testa, in Strategica 7: chi finisce il tempo perde.']}};
 function mIntro(id,go){
   const M=MINTRO[id];let seen=false;try{seen=localStorage.getItem('complementary.mi.'+id)==='1'}catch(e){}
   if(!M||seen){go();return}
@@ -7040,7 +7040,7 @@ function nhFill(el,idx,live){
     opt.innerHTML=`<span class="dypill ${t?'ok':'no'}">${t?'Completata':'Incompleta'}</span><span class="dfc${sk>0?' on':''}" aria-label="Serie: ${sk} ${sk===1?'giorno':'giorni'}"><b>${sk}</b>${FLAME}</span>`}
   /* partita a metà: la scheda dice quale e com'è il punteggio; contro il Re il puntino sta sul ritmo che ha la partita */
   const inPlay=k.st&&!$(k.st).hidden;el.querySelector('.nh-res').hidden=!inPlay||id==='hHero'||id==='hDuoS';
-  if(id==='hDuoS')el.querySelector('.nh-d').textContent={easy:'100 punti, senza tempo',normal:'5 minuti a testa, chi li finisce perde',hard:'7 minuti a testa, chi li finisce perde'}[VDIFF];
+  if(id==='hDuoS')el.querySelector('.nh-d').textContent={easy:'100 punti, senza tempo',normal:'200 punti, 5 minuti a testa',hard:'300 punti, 7 minuti a testa'}[VDIFF];
   if(inPlay){const o=readSave(id==='hHero'?'cpu':'two');if(o)el.querySelector('.nh-d').textContent=`In corso: ${o.s.pts[0]} a ${o.s.pts[1]}`}
 }
 function nhMode(dir){
