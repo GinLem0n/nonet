@@ -25,7 +25,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - Fai commit e push solo quando Gioele lo chiede. Prima di ogni push, fai i controlli descritti in "Come verificare".
 - Gioele usa soprattutto l'**iPhone**, con l'app installata dalla schermata Home. L'app non è pensata per iPad. Una tester usa un telefono Huawei nel browser, quindi va controllato anche il browser Android.
 
-## Regole del gioco (stato al 22/12/2026)
+## Regole del gioco (stato al 25/12/2026)
 
 **Obiettivo.** Si fanno combinazioni di tre dadi in fila (in una riga o colonna della griglia, oppure con i tre dadi del proprio laboratorio). Vince chi arriva per primo al traguardo.
 
@@ -39,7 +39,7 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 **Il turno: una mossa a scelta tra queste.**
 - **Scorri:** una riga o colonna della griglia scorre di un posto, in cerchio.
 - **Inserisci:** spingi un dado del laboratorio dentro la griglia da un bordo. Il dado che esce dall'altro lato prende il suo posto nel laboratorio.
-- **Rilancia:** cambia il numero di un dado del laboratorio; il colore resta.
+- **Rilancia:** cambia il numero di un dado del laboratorio; il colore resta. Il dado salta e gira (`dieRoll`): Mescola usa la **stessa animazione** sui suoi dadi (`lineRoll`), anche quando la usa il Re.
 - **Fondi:** due dadi del laboratorio con lo stesso numero diventano un dado nuovo.
 - **Pesca:** con un posto libero, tocchi il +. Esce un dado a caso tra i colori che puoi tenere e va nell'ultimo posto, spingendo a sinistra solo quanto serve.
 - **Elimina** (`clr`, `clrOk`, `S.gx`): tre dadi **identici** (stesso colore e stesso numero) in riga o colonna si tolgono con il pulsante, che diventa una **X del loro colore**. Un tocco su uno, o il dito passato sopra, li sceglie tutti e tre. Costa la mossa, **non dà punti**: serve quando c'è un ingorgo (idea di Gioele). Vale contro il Re (che può usarla) e in Versus, in tutte le modalità; non in Enneade. La insegna l'ultimo passo di "Tutti i colori"; la partita guidata non la suggerisce.
@@ -126,7 +126,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - I dadi che non servono restano **velati per tutto il passo**, anche mentre si tocca (`.tgdim`): prima il velo spariva a ogni tocco e dava fastidio.
 - Nelle lezioni **il laboratorio non si riordina** (mano, luce e mossa indicano un posto preciso); nella partita guidata sì, e il consiglio si aggiorna.
 - **Salvataggio a metà mossa** (`S.mv`): la mossa si salva appena fatta; se si esce durante l'animazione, alla ripresa il turno si chiude da lì. Con `BUSY` nessun altro salvataggio.
-- **Super attiva:** l'istruzione resta nella Cronaca (`SUPC`). Pulsante spento del laboratorio: toccandolo un avviso dice perché.
+- **Super attiva:** la Cronaca dice cosa fa, in una frase sola con il verbo in grassetto (`SUPC`, testi di Gioele): "**Scambia** un dado con l'avversario", "**Ruota** i colori dei dadi", "**Rilancia** una fila o colonna". I nomi restano Scambio, Tinta e Mescola; regolamento, lezioni e consigli usano gli stessi verbi. Pulsante spento del laboratorio: toccandolo un avviso dice perché.
 - **Parole:** "tris primario / secondario / cromatico", "dado energia" (mai "dado di vetro": lo sono anche grigio e oro), "combinazione" anche in Enneade.
 - **Avvisi contro il Re:** niente balloon sulla griglia. `toastQ` e `chBadge` passano dalla Cronaca (`cronNote`, `#crn`): la frase sale e si mette a fuoco, resta 2 s, esce verso l'alto. Frasi corte. In Versus e fuori partita resta il balloon.
 - **Testi grigi** (`--mute`) nel tema chiaro: contrasto almeno 4,5.
