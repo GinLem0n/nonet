@@ -112,7 +112,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 **Leghe e coppe** (soglie 0/100/250/500/800/1200/1700): Novizio, Apprendista, Esperto, Alchimista, Maestro, Gran Maestro, Completista. Una lega raggiunta non si perde: le coppe non scendono sotto la sua soglia.
 
 **Impara** (pagina `#impov`, `openImpara()`): sette tappe facoltative in quattro pacchetti, uno per modalità: ogni pacchetto insegna solo quello che quella modalità contiene. Senza tempo e senza coppe, più Combinazioni, Consigli e Regolamento. È la prima esperienza di chi apre il gioco: deve divertire e vendere il gioco. **Si impara facendo, non leggendo.**
-- *Zen* · **Prime mosse** (`startTutGame('L')`): sette mosse, una piccola corsa a 100 punti. Al primo avvio parte subito sotto il logo, senza home e senza benvenuto. Alla fine "Gioca" apre direttamente una Zen.
+- *Zen* · **Prime mosse** (`startTutGame('L')`): otto mosse, una piccola corsa a 100 punti: scorri, inserisci, rilancia, fondi, pesca. Al primo avvio parte subito sotto il logo, senza home e senza benvenuto. Alla fine "Gioca" apre direttamente una Zen.
 - *Zen* · **Tutti i colori** (`'Z'`): verde, tris cromatico, viola, tris di secondari, grigio, eliminare tre dadi identici.
 - *Zen* · **Partita guidata** (`startGuided()`, stato `S.im`): partita vera a 100 punti, con le regole della Zen, contro un Re gentile, con "Mostrami la mossa".
 - *Classica* · **Grigio e oro** (`'C'`): si apre anche da sola alla prima Classica.

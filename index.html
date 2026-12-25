@@ -4375,9 +4375,10 @@ function winBurst(z){
    sup = Super da usare; min / def = qualunque mossa che raggiunge lo scopo, senza mano finché non si chiede aiuto. */
 const TL={
  L:[
-  {set:'Y4 R4 Y5 R5 R5 B4 B2 Y6 Y6|R6 B5 R1',h:900,m:['slide','c',2,'^'],t:'Tre colori, un numero',w:'Porta su il blu 4 e chiudi il tris.',ok:{t:'Tris!'}},
-  {cont:1,p:12,set:'Y5 Y4 Y6 R5 R5 Y6 B2 Y6 Y5|R6 B5 R1',h:4500,m:['slide','r',0,'>'],t:'Ora una scala',w:'Scorri a destra: il 6 rientra a sinistra.',ok:{t:'Scala!',w:'Stesso colore, numeri in ordine.'}},
-  {cont:1,p:27,set:'B6 R1 B4 R5 R5 Y6 B2 Y6 Y5|R6 B5 R1',h:900,m:['ins',1,'c',1,'v'],t:'Usa i tuoi dadi',w:'Porta il blu 5 dal laboratorio alla griglia.',ok:{t:'Un’altra scala!',w:'Il dado uscito adesso è tuo.'}},
+  {set:'Y4 R4 Y5 R5 R5 B4 B2 Y3 Y6|R6 B5 R1',h:900,m:['slide','c',2,'^'],t:'Tre colori, un numero',w:'Porta su il blu 4 e chiudi il tris.',ok:{t:'Tris!'}},
+  {cont:1,p:12,set:'Y5 Y4 Y6 R5 R5 Y6 B2 Y3 Y5|R6 B5 R1',h:4500,m:['slide','r',0,'>'],t:'Ora una scala',w:'Scorri a destra: il 6 rientra a sinistra.',ok:{t:'Scala!',w:'Stesso colore, numeri in ordine.'}},
+  {cont:1,p:27,set:'B6 R1 B4 R5 R5 Y6 B2 Y3 Y5|R6 B5 R1',h:900,m:['ins',1,'c',1,'v'],t:'Usa i tuoi dadi',w:'Porta il blu 5 dal laboratorio alla griglia.',ok:{t:'Un’altra scala!',w:'Il dado uscito adesso è tuo.'}},
+  {cont:1,p:42,set:'G6 B1 V6 R5 R1 Y6 B2 R5 Y5|R6 Y3 R1',h:900,m:['roll',1],roll:6,t:'Rilancia un dado',w:['Ti serve un altro 6: tocca il giallo 3.','Ora il pulsante a destra.'],ok:{t:'Un altro 6!',w:'In partita il numero esce a caso.'}},
   {cont:1,p:42,set:'G6 B1 V6 R5 R1 Y6 B2 R5 Y5|R6 Y6 R1',h:900,m:['fuse',0,1,1],t:'Fondi due primari',w:['Rosso e giallo: tocca prima il rosso 6.','Tocca anche il giallo 6.','Ora il pulsante a destra.'],ok:{t:'Arancione!',w:'È un secondario: vale doppio.'}},
   {cont:1,p:42,set:'G6 B1 V6 R5 R1 Y6 B2 R5 Y5|O6 R1 -',u:1,h:5000,m:['ins',0,'c',1,'v'],t:'Usalo subito',w:'Portalo tra il verde e il viola.',ok:{t:'Tris secondario!'}},
   {cont:1,p:78,set:'O6 O2 R6 R5 B1 Y6 B2 R1 Y5|R5 R1 -',u:1,h:900,m:['draw'],draw:'Y6',t:'Un posto libero',w:'Tocca il + e pesca un dado.',ok:{t:'Un giallo 6',w:'Guarda la riga in alto: ti serviva.'}},
