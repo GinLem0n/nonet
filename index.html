@@ -1534,6 +1534,8 @@ html body.sb:not(.chal) #app#app #sbx .sd::after,html body.sb:not(.chal) #app#ap
 .p2-nmb:active{transform:scale(.96);background:color-mix(in srgb,var(--ink) 9%,transparent)}
 #nmov .nmb,#netov .nmb{display:flex;flex-direction:column;gap:10px;padding-top:6px}
 #netov [hidden]{display:none!important}
+/* un pulsante premuto si ingrandisce un poco: chi scorre gli lascia spazio attorno, così gli angoli non vengono tagliati */
+html:not(#z#z#z#z) body :is(#netov,#nmov,#chend,#dyrov,#combo) .sheet>.body{margin-inline:-12px!important;padding-inline:12px!important;margin-bottom:-6px!important;padding-bottom:6px!important}
 .ntj{display:flex;gap:10px}.ntj input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.12em}.ntj input::placeholder{text-transform:none;letter-spacing:0;color:inherit;opacity:.45}.ntj .big{width:auto;flex:none;padding-inline:24px}
 .ntc{display:block;text-align:center;font-size:44px;font-weight:700;letter-spacing:.16em;padding:10px 0 10px .16em;user-select:all;-webkit-user-select:all}
 #nmIn,#netI{font:inherit;font-size:20px;font-weight:600;padding:14px 16px;border-radius:16px;border:0;outline:0;color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent)}
@@ -3164,6 +3166,16 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
 </div></div>
 
 <script>
+/* tastiera aperta: lo schermo sembra più basso, ma l'impaginazione resta ferma finché si scrive e si rifà quando la tastiera si chiude.
+   Va registrato prima di ogni altro ascolto di resize */
+let KBH=()=>0;/* altezza vera dello schermo mentre la tastiera è aperta o sta scendendo, altrimenti 0 */
+(()=>{let w=innerWidth,h=innerHeight,till=0;
+  const typ=()=>{const a=document.activeElement;return !!(a&&a.tagName==='INPUT'&&a.type==='text'&&a.closest('.ov.show'))},
+    hold=()=>innerWidth===w&&(typ()||(Date.now()<till&&innerHeight<h-60));
+  KBH=()=>hold()?h:0;
+  addEventListener('resize',e=>{if(hold())e.stopImmediatePropagation();else{w=innerWidth;h=innerHeight}},true);
+  document.addEventListener('focusout',e=>{if(e.target.tagName!=='INPUT'||e.target.type!=='text')return;till=Date.now()+800;[300,850].forEach(t=>setTimeout(()=>{if(!typ())dispatchEvent(new Event('resize'))},t))})})();
+
 (()=>{
 'use strict';
 /* durata della partita: un'unica modalità, fino a 200 punti */
@@ -7273,7 +7285,7 @@ function centerGame(){
      - sugli schermi bassi prima si riduce il dock, poi G fino a 8. */
   const app=$('app'),gw=$('gw');if(!app||!gw)return;
   if(zoomed())return;
-  const root=document.documentElement,H=innerHeight;
+  const root=document.documentElement,H=KBH()||innerHeight;
   if(!gw.offsetHeight)return;
   app.style.setProperty('--gpad','0px');app.style.setProperty('--tdy','0px');app.style.setProperty('--gmt','0px');root.style.setProperty('--bdrop','0px');
     /* profilo di impaginazione per questo schermo: un solo passo G per margini laterali e spazi tra i blocchi,
@@ -7299,7 +7311,7 @@ function centerGame(){
   {const n=$('nh'),t=n&&n.querySelector('.nh-top'),b=n&&n.querySelector('.nh-sel'),d=n&&n.querySelector('.nh-dock'),dots=$('nhDots');
    /* si misura solo a riposo: durante le animazioni di entrata e uscita i box sono spostati e le misure sarebbero false */
    const moving=[t,b&&b.closest('.nh-bot'),dots,d].some(x=>x&&x.getAnimations&&x.getAnimations().length);
-   if(!moving&&t&&t.offsetHeight&&b&&b.offsetHeight){const br=b.getBoundingClientRect(),dr=dots&&dots.offsetHeight?dots.getBoundingClientRect():null;const nb=Math.round(dr?dr.bottom-br.top:br.height);if(nb>40&&nb<320){NHM={t:t.offsetHeight,b:nb,d:d&&d.offsetHeight?d.offsetHeight:58};NHM_OK=true}}}
+   if(!moving&&!KBH()&&t&&t.offsetHeight&&b&&b.offsetHeight){const br=b.getBoundingClientRect(),dr=dots&&dots.offsetHeight?dots.getBoundingClientRect():null;const nb=Math.round(dr?dr.bottom-br.top:br.height);if(nb>40&&nb<320){NHM={t:t.offsetHeight,b:nb,d:d&&d.offsetHeight?d.offsetHeight:58};NHM_OK=true}}}
   const hm=NHM;
   const meas=()=>{setDD(dd);gw0=oT(gw);gh=gw.offsetHeight;t0=oT(topEl);tb0=oT(botEl)+botEl.offsetHeight;TB=tb0-t0;LH=z0.offsetHeight;LG=oT(z0)-(gw0+gh)};
   meas();
@@ -7821,7 +7833,7 @@ $('netL').onclick=()=>{SFX.click();const id='hDuoS',go=()=>{closeOv('netov');nhP
 $('netW').onclick=()=>{closeOv('netov');nhPlay($('hDuo'))};
 $('netN').onclick=()=>nFresh(()=>nCreate(VDIFF),$('netN'));
 $('netR').onclick=()=>nDo(()=>nEnter(nGet().code),$('netR'));
-$('netJ').onclick=()=>{const v=$('netI').value;if(v.length===5&&v!==nGet().code)nFresh(()=>nEnter(v),$('netJ'));else nDo(()=>nEnter(v),$('netJ'))};
+$('netJ').onclick=()=>{const v=$('netI').value;$('netI').blur();if(v.length===5&&v!==nGet().code)nFresh(()=>nEnter(v),$('netJ'));else nDo(()=>nEnter(v),$('netJ'))};
 $('netI').addEventListener('input',e=>{const i=e.target,v=i.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,5);if(i.value!==v)i.value=v});
 $('netI').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('netJ').click()}});
 $('netH').onclick=async()=>{SFX.click();const t=`Ti sfido a Nonet! Apri il gioco, vai su Versus e scrivi il codice ${NT?NT.code:''}\nhttps://ginlem0n.github.io/nonet`;

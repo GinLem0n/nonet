@@ -110,6 +110,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - L'orologio va avanti anche ad app chiusa. Se l'altro telefono sparisce, a tempo finito si aspettano 15 secondi (`NGRACE`), poi vince chi è rimasto.
 - **Home (scelta di Gioele):** **Nuova** (o Gioca, se non c'è niente in sospeso) apre la scheda `netov` e chiede se giocare su questo telefono o con un codice. **Riprendi** continua subito la partita che c'è: quella online in sospeso (`nPend()`, "Riprendi online"), altrimenti quella salvata su questo telefono.
 - **Velocità:** la mossa parte subito, prima dell'animazione; chi la riceve vede solo un cenno (`cpuShow`, 160-200 ms invece dei 650-700 del Re). Le scritture sono POST con `x-http-method-override=PUT`, senza content-type JSON, per evitare la richiesta di permesso del browser.
+- **Tastiera:** mentre si scrive in un riquadro (`netov`, `nmov`) i `resize` vengono fermati (primo blocco dello script), altrimenti plancia e riquadri si stringono. L'impaginazione si rifà quando la tastiera è chiusa.
 - **Rivincita:** dal riepilogo, nella stessa stanza e nella stessa modalità. Uno la chiede (`re`), l'altro accetta e manda la partita nuova (`start`); chi esce lo dice (`bye`). Le **vittorie** della serie stanno in `NT.w` e viaggiano in ogni messaggio (`w`); con un codice nuovo si riparte da 0 a 0.
 - Le regole del database stanno in `firebase-regole.json`: vanno incollate nella console di Firebase. Se cambia il formato dei messaggi, aumentare `NVER`.
 
