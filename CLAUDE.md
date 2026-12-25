@@ -108,6 +108,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - La stanza tiene **un messaggio solo**, l'ultimo: l'azione e la partita com'era un attimo prima (`nSnap`, `nMirror` la gira, `nClean` la ricontrolla). Chi rientra riparte da lì.
 - Il caso delle regole passa da `GR` dentro `luck()`: online è una sequenza da `S.rs`, uguale sui due telefoni. **Una regola nuova che usa il caso deve usare `rnd`, `roll` o `GR`, mai `Math.random`, e il suo stato va aggiunto a `NF`**, altrimenti i due telefoni si separano.
 - L'orologio va avanti anche ad app chiusa. Se l'altro telefono sparisce, a tempo finito si aspettano 15 secondi (`NGRACE`), poi vince chi è rimasto.
+- **Rivincita:** dal riepilogo, nella stessa stanza e nella stessa modalità. Uno la chiede (`re`), l'altro accetta e manda la partita nuova (`start`); chi esce lo dice (`bye`). Le **vittorie** della serie stanno in `NT.w` e viaggiano in ogni messaggio (`w`); con un codice nuovo si riparte da 0 a 0.
 - Le regole del database stanno in `firebase-regole.json`: vanno incollate nella console di Firebase. Se cambia il formato dei messaggi, aumentare `NVER`.
 
 **Enneade:**

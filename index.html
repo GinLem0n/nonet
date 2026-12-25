@@ -1950,6 +1950,7 @@ html:not(#z#z#z) body #end .ecup{padding:16px;color:var(--ink)}
 #end .ec-b u i{display:block;height:100%;border-radius:3px;background:var(--lc);width:var(--f)}
 #end .ec-l{display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:16px;font-weight:500;color:var(--mute)}
 #end .ec-l b{font-weight:600!important;color:var(--ink)}
+#end #endW{padding-top:0;color:var(--ink)}#end #endW[hidden]{display:none}
 #end .einf{padding:8px 0 4px;text-align:center;font-size:13px;line-height:16px;font-weight:500;color:var(--mute)}
 html:not(#z#z#z) body #end .etip2{background:none!important;padding:4px 4px 6px 8px;gap:8px;align-items:flex-start}
 html:not(#z#z#z) body #end .etip2 p{font-size:13px!important;line-height:19px!important;font-weight:500!important;color:var(--mute);text-wrap:pretty}
@@ -2370,6 +2371,7 @@ html:not(#z#z#z) body #sbx .sbp .sd > em,html:not(#z#z#z) body #sbx .sbp .sd > .
 #sbx .ulk::before{content:"\200b";width:0}
 html:not(#z#z#z) body #sbx#sbx .sbp .sd>b.brv{flex-shrink:0!important}
 #sbx .sd:has(>b.nsm) .ulk{font-size:16px}
+html:not(#z#z#z) body #sbx#sbx .sd.ust .ulk i{width:9px;border-radius:2.5px}html:not(#z#z#z) body #sbx#sbx .sd.ust .ulk i+i{margin-left:1.5px}
 #sbx .ulk i{display:block;flex:0 1 auto;min-width:8px;width:16px;aspect-ratio:1;border-radius:4.4px;background:color-mix(in srgb,var(--ink) 16%,transparent);transition:background .3s}
 #sbx .ulk i+i{margin-left:4px}
 #sbx .ulk i.y{background:var(--c)}
@@ -3137,6 +3139,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
     <div class="duo" id="endDuo"></div>
     <div id="endRew"></div>
     <div id="endP"></div>
+    <div id="endW" class="einf" hidden></div>
     <div id="endTip"></div>
     <div id="endSt"></div>
   </div>
@@ -6065,7 +6068,7 @@ async function showEnd(){
   try{document.body.style.setProperty('--mc',modeCol())}catch(e){}
   
   runStop();
-  const s=S, gen=GEN,on=ONL();let w;if(on)nDone();$('endOk').textContent=on?'Nuova sfida':'Nuova partita';
+  const s=S, gen=GEN,on=ONL();let w;if(on)nDone();$('endOk').textContent='Nuova partita';$('endOk').disabled=false;$('endW').hidden=true;
   if(s.out!=null&&s.tp!==1){w=1-s.out;$('endT').textContent=on&&w===0?'Hai vinto!':`Vince ${NAME(w)}`}
   else if(s.pts[0]===s.pts[1]){
     if(!s.tie&&on)s.tie={w:(s.rs&1)===s.net.me?0:1};/* online decide il caso, uguale per i due telefoni */
@@ -6095,6 +6098,7 @@ async function showEnd(){
   /* il consiglio cede il posto quando c'è un premio da raccontare */
   $('endTip').innerHTML='';if(!(rew&&rew.got.length)){const tip=endTip(w);$('endTip').innerHTML=`<div class="etip2"><span class="etx"><p><b class="et">Consiglio</b> ${tip}</p></span><span class="etl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg></span></div>`;
   tipBind($('endTip').firstElementChild,tip)}
+  if(on)nWin(w);
   /* la vittoria si festeggia prima del riepilogo; poi lega nuova e premi */
   if(!s.celebrated){s.celebrated=1;
     if(mio){
@@ -6765,7 +6769,7 @@ $('mMir').hidden=true;
 function syncHap(){const b=$('mHap');if(b)b.setAttribute('aria-checked',HAP.on?'true':'false')}
 {const b=$('mHap');if(b)b.onclick=()=>{HAP.on=!HAP.on;syncHap();if(HAP.on)HAP.fire('medium')}}
 try{syncHap()}catch(e){console.error(e)}
-$('mHome').onclick=()=>{nClose();powBg(null);musTheme('home');runStop();if(S&&!S.over&&!BUSY){HOLD=false;saveGame()}GEN++;BUSY=false;HOLD=true;closeAll();$('home').classList.add('show');syncHome()};
+$('mHome').onclick=()=>{nBye();nClose();powBg(null);musTheme('home');runStop();if(S&&!S.over&&!BUSY){HOLD=false;saveGame()}GEN++;BUSY=false;HOLD=true;closeAll();$('home').classList.add('show');syncHome()};
 $('mNew').onclick=()=>{
   if(ONL()){if(S.over){$('mHome').onclick();nSheet()}else ask('Abbandonare la partita?',`Vince ${NAME(1)}.`,'Abbandona',()=>{closeAll();nQuit()});return}
   if(MODE==='chal'){closeAll();dyRetry();return}
@@ -6778,7 +6782,7 @@ document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',(
   const go=()=>{MODE=m;savePrefs();closeAll();newGame()};
   if(inPlay())ask('Cambiare modalità?','La partita in corso andrà persa e ne inizierà una nuova.','Cambia',go);else go();
 }));
-$('endOk').onclick=()=>{if(ONL()){$('mHome').onclick();nSheet()}else newGame()};
+$('endOk').onclick=()=>{if(ONL())nRe();else newGame()};
 $('endHome').onclick=()=>$('mHome').onclick();
 document.querySelectorAll('.ov>.sheet').forEach(sh=>{if(!sh.querySelector(':scope>.cbg'))sh.insertAdjacentHTML('afterbegin','<div class="cbg" aria-hidden="true"><i class="R"></i><i class="Y"></i><i class="B"></i><i class="O"></i><i class="G"></i><i class="V"></i></div>')});
 $('gHome').onclick=()=>{SFX.click();$('mHome').onclick()};
@@ -6934,7 +6938,7 @@ function pbarRender(){
       /* secondari sbloccati: tre dadini accanto al nome, si accendono con il loro colore */
       x.querySelectorAll('.ulk').forEach((u,q)=>[...u.children].forEach(i=>{const c=i.dataset.c,y=!!(S.unl[q]&&S.unl[q][c]),was=i.classList.contains('y');i.style.setProperty('--c',COL[c].hex);i.classList.toggle('y',y);
         if(y&&!was&&S._ulk===S._sid)i.animate([{transform:'scale(.4)'},{transform:'scale(1.5)',offset:.5},{transform:'scale(1)'}],{duration:480,easing:'cubic-bezier(.2,.9,.25,1.2)'})}));S._ulk=S._sid;
-      ([0,1]).forEach(q=>spSet($('sp'+q),q,S.pts[q]));setTimeout(nameFit,350);
+      ([0,1]).forEach(q=>spSet($('sp'+q),q,S.pts[q]));setTimeout(nameFit,350);if(ONL())setTimeout(nameFit,900);
       x.querySelector('.me').classList.toggle('on',S.cur===0&&!S.over);x.querySelector('.op').classList.toggle('on',S.cur===1&&!S.over);
       x.querySelector('.me').classList.toggle('lead',S.pts[0]>S.pts[1]);x.querySelector('.op').classList.toggle('lead',S.pts[1]>S.pts[0]);
       x.querySelector('.sbp').setAttribute('aria-label',`${NAME(0)} ${S.pts[0]}, ${NAME(1)} ${S.pts[1]}, ${S.tp===1?'vince chi ha più punti quando scade il tempo':'si vince a '+TARGET}`)}}}
@@ -7252,6 +7256,8 @@ function nameFit(){const bs=[...document.querySelectorAll('#sbx .sd > b')],over=
   bs.forEach(b=>{if(!over(b))return;const m=/^Giocatore (\d)$/.exec(b.textContent);if(m)VSHORT=innerWidth});
   /* i due giocatori hanno sempre la stessa forma del nome */
   if(VSHORT===innerWidth)bs.forEach(b=>{const m=/^Giocatore (\d)$/.exec(b.textContent);if(m)b.textContent='G'+m[1]});
+  /* online il nome dell'altra persona può essere lungo: prima si stringono i suoi quadratini, poi il nome */
+  {const b=bs[1],u=b&&b.parentNode;if(u){b.style.removeProperty('font-size');u.classList.remove('ust');const ov=()=>{const g=document.createRange();g.selectNodeContents(b);return b.scrollWidth>b.clientWidth||g.getBoundingClientRect().width>b.getBoundingClientRect().width+.05};if(ONL()&&ov()){u.classList.add('ust');let f=16;while(f>11&&ov())b.style.setProperty('font-size',--f+'px','important');/* un filo di margine: basta mezzo pixel per i puntini */b.style.setProperty('font-size',Math.max(11,f-1)+'px','important')}}}
   brv()}
 try{new ResizeObserver(()=>requestAnimationFrame(nameFit)).observe(document.getElementById('sbx'))}catch(e){}
 function centerGame(){
@@ -7636,14 +7642,14 @@ function nLoad(o){
 /* ---------- mandare ---------- */
 function nSend(g){const x=NT;if(!x||!ONL())return;if(x.rep){x.rep=0;return}
   nClk();x.ck=null;nPost(x,{...g,s:nSnap(S)})}
-function nPost(x,g,cb){x.n++;x.out.push({m:{n:x.n,p:x.me,d:JSON.stringify(g)},k:g.k,cb});if(!x.fl)nFlush(x)}
+function nPost(x,g,cb){x.n++;g={...g,w:x.w};x.out.push({m:{n:x.n,p:x.me,d:JSON.stringify(g)},k:g.k,cb});if(!x.fl)nFlush(x)}
 async function nFlush(x){x.fl=1;let k=0;
   while(x.out.length){const o=x.out[0],r=await nReq(`rooms/${x.code}/m`,'PUT',o.m);
     if(r.ok){k=0;nNet(x,true);x.out.shift();if(o.cb)o.cb(true);continue}
     if(r.st>=400&&r.st<500){const c=await nReq(`rooms/${x.code}/m`);
       if(c.ok&&c.j&&c.j.n===o.m.n&&c.j.p===o.m.p&&c.j.d===o.m.d){x.out.shift();if(o.cb)o.cb(true);continue}
-      if(c.ok&&(!c.j||c.j.n>=o.m.n)){/* l'altro telefono è arrivato prima */x.out.shift();const rest=x.out;x.out=[];
-        if(!c.j)break;x.n=c.j.n;if(o.k==='quit'){nPost(x,JSON.parse(o.m.d));continue}
+      if(c.ok&&(!c.j||c.j.n>=o.m.n)){/* l'altro telefono è arrivato prima */x.out.shift();/* rivincita chiesta insieme: la partita nuova, già in coda, resta buona */const ok=q=>c.j&&q.k==='start'&&q.m.n===c.j.n+1,rest=x.out.filter(q=>!ok(q));x.out=x.out.filter(ok);
+        if(!c.j)break;x.n=c.j.n+x.out.length;if(o.k==='quit'){nPost(x,JSON.parse(o.m.d));continue}
         if(o.cb)o.cb(false);rest.forEach(q=>q.cb&&q.cb(false));nRecv(x,c.j);continue}}
     nNet(x,false);if(NT!==x&&++k>12)break;await sleep(Math.min(8000,1200*(1+(x.bad|0))))}
   x.fl=0}
@@ -7667,13 +7673,19 @@ async function nOpen(x,force){
 function nRoom(x){const r=x.room;if(!r||!r.m)return;
   if(!x.on){if(r.u0&&r.u1){x.on=1;nBegin(x)}return}
   nRecv(x,r.m)}
+/* un messaggio letto dal mio lato: `s` la partita, `w` le vittorie [mie, sue], `out` chi ha perso prima del traguardo */
+function nRead(m,mine){const g=JSON.parse(m.d);if(g.s)g.s=nClean(mine?g.s:nMirror(g.s));
+  const w=(Array.isArray(g.w)?g.w:[0,0]).slice(0,2).map(v=>Math.max(0,Math.min(999,Math.floor(+v)||0)));g.w=mine?w:[w[1]|0,w[0]|0];
+  if(g.out===0||g.out===1)g.out=mine?g.out:1-g.out;else delete g.out;return g}
 function nRecv(x,m){if(NT!==x||!m||m.p===x.me||m.n<=x.rn)return;
-  x.rn=m.n;x.n=Math.max(x.n,m.n);let g;try{g=JSON.parse(m.d);if(g.s)g.s=nClean(nMirror(g.s))}catch(e){return}
+  const miss=m.n>Math.max(x.rn,x.n)+1;x.rn=m.n;x.n=Math.max(x.n,m.n);let g;try{g=nRead(m,false)}catch(e){return}
+  if(g.k==='re'||g.k==='bye'){x[g.k]=1;if(!S.over&&miss)nFin(g);else if(g.k==='re'&&x.want)nAccept(x);else nAgain();return}
+  if(g.k==='start'){if(x.want&&S.over){x.room={...x.room,m};nStart(x)}return}
   x.q.push(g);nPump()}
 /* le azioni aspettano che il telefono abbia finito di mostrare quella prima; abbandono e tempo valgono subito */
 async function nPump(){const x=NT;if(!x||!ONL()||S.over)return;
   const e=x.q.find(g=>g.k==='quit'||g.k==='claim'||g.k==='out');
-  if(e&&(e.k!=='out'||x.wait)){x.q=[];nOver(e.k==='claim'?0:1,e.k);return}
+  if(e&&(e.k!=='out'||x.wait)){x.q=[];if(e.away)x.bye=1;/* se n'è andata: niente rivincita */nOver(e.k==='claim'?0:1,e.k);return}
   if(x.pl||!x.wait||!x.q.length)return;
   x.pl=1;x.wait=false;const g=x.q.shift();try{await nPlay(g,1)}catch(err){console.error(err)}x.pl=0;if(NT===x&&x.q.length)nPump()}
 const nMove=m=>{const t=m&&m[0],K=k=>k==='r'||k==='c',i=v=>v===0||v===1||v===2,d=(k,v)=>(k==='r'?['>','<']:['v','^']).includes(v);
@@ -7714,12 +7726,14 @@ async function nOver(p,why){
 
 /* ---------- stanza ---------- */
 function nClose(){const x=NT;NT=null;if(x){clearTimeout(x.rt);x.sid=-1;if(x.es)x.es.close();x.es=null}}
-const nNew=(code,me,room)=>({code,me,room,n:0,rn:-1,q:[],out:[]});
+const nNew=(code,me,room)=>({code,me,room,w:[0,0],n:0,rn:-1,q:[],out:[]});
 const nMe=()=>{try{return nName(readProf().name)}catch(e){return 'Avversario'}};
+/* partita nuova e lancio iniziale; a è il dado di chi la prepara */
+function nCoin(diff){const s=newState();let a,b;do{a=roll();b=roll()}while(a===b);s.cur=a>b?0:1;s.diff=diff;s.rs=Math.floor(Math.random()*4294967296);
+  if(diff!=='easy'){const c=diff==='hard'?420:300;s.clk=[c,c]}return {s,a,b}}
 async function nCreate(diff){
   const a=await nTok();if(!a)return 'Non riesco a collegarmi. Riprova.';
-  const s=newState();let d0,d1;do{d0=roll();d1=roll()}while(d0===d1);s.cur=d0>d1?0:1;s.diff=diff;s.rs=Math.floor(Math.random()*4294967296);
-  if(diff!=='easy'){const c=diff==='hard'?420:300;s.clk=[c,c]}
+  const {s,a:d0,b:d1}=nCoin(diff);
   for(let k=0;k<4;k++){const code=Array.from({length:5},()=>NAB[Math.floor(Math.random()*NAB.length)]).join('');
     const room={v:NVER,u0:a.uid,n0:nMe(),diff,t:{'.sv':'timestamp'},m:{n:0,p:0,d:JSON.stringify({k:'start',a:d0,b:d1,s:nSnap(s)})}};
     const r=await nReq('rooms/'+code,'PUT',room);
@@ -7741,26 +7755,43 @@ function nBegin(x){
   if($('home').classList.contains('show')){closeOv('netov');NH.leaving=false;nhPlay({click:()=>nStart(x)})}else nStart(x)}
 function nStart(x){
   if(NT!==x)return;const m=x.room.m,mine=m.p===x.me;let g;
-  try{g=JSON.parse(m.d);if(g.s)g.s=nClean(mine?g.s:nMirror(g.s))}catch(e){console.error(e);nClose();nSet({code:null});return}
+  try{g=nRead(m,mine)}catch(e){console.error(e);nClose();nSet({code:null});return}
   ac();GEN++;SEEN={};MODE='cpu';RUN0=null;CSUP=null;applyLen('full');const s=newState();S=s;
   const df=DRULE[x.room.diff]?x.room.diff:'easy',R=DRULE[df];
   Object.assign(S,{diff:df,tgt:R.t,noK:!R.k,noD:!R.d,tp:2,net:{n:nName(x.me?x.room.n0:x.room.n1),me:x.me}});TARGET=R.t;
-  if(g.s){S.lab[0]=[null,null,null];nLoad(g.s);S.ms=g.s.ms||0}x.n=m.n;x.rn=m.p===x.me?-1:m.n;x.q=[];x.wait=false;x.pl=0;x.ck=null;
+  if(g.s){S.lab[0]=[null,null,null];nLoad(g.s);S.ms=g.s.ms||0}x.n=m.n;x.rn=m.n;x.q=[];x.w=g.w;x.want=x.re=x.bye=0;nSet({code:x.code});closeOv('end');x.wait=false;x.pl=0;x.ck=null;
   PREV.pts=S.pts.slice();PREV.kc=S.kc;HOLD=false;BUSY=true;musGame();
   const h=$('home');if(h.classList.contains('show')){h.classList.add('out');setTimeout(()=>{h.classList.remove('show','out')},280)}
-  const st=g.k==='start',mi=x.me?1:0;if(st){logTo(`Inizia ${NAME(S.cur)}`,{k:'start',p:S.cur,a:mi?g.b:g.a,b:mi?g.a:g.b});S.log[0].t=0}
+  const st=g.k==='start',mi=mine?0:1;if(st){logTo(`Inizia ${NAME(S.cur)}`,{k:'start',p:S.cur,a:mi?g.b:g.a,b:mi?g.a:g.b});S.log[0].t=0}
   render();try{centerGame()}catch(e){}runStart();const g0=GEN;
   dealIn(st).then(async()=>{if(g0!==GEN||NT!==x)return;
-    if(g.k==='quit'||g.k==='claim'||g.k==='out'){nOver(g.k==='claim'?(mine?1:0):mine?0:1,g.k);return}
+    if(g.k==='re'||g.k==='bye'){if(mine)x.want=g.k==='re'?1:0;else x[g.k]=1;nFin(g);return}
+    if(g.k==='quit'||g.k==='claim'||g.k==='out'){if(g.away&&!mine)x.bye=1;nOver(g.k==='claim'?(mine?1:0):mine?0:1,g.k);return}
     if(st){if(S.cur===1){nWait()}else{BUSY=false;render()}}
     else{x.pl=1;try{await nPlay(g,mine?0:1)}catch(e){console.error(e)}x.pl=0;if(NT===x)nPump()}
     if(NT===x&&x.room)nRecv(x,x.room.m)})}
 /* una partita in sospeso si lascia prima di farne un'altra: chi la giocava lo viene a sapere */
 async function nLeave(){const c=nGet().code,a=c&&await nTok();if(!a)return;const r=await nReq('rooms/'+c),m=r.j;
-  if(r.ok&&m&&m.m&&m.u1&&!/^\{"k":"(quit|claim|out)"/.test(m.m.d)){const p=m.u0===a.uid?0:m.u1===a.uid?1:-1;let s;try{s=JSON.parse(m.m.d).s;if(s&&m.m.p!==p)s=nMirror(s)}catch(e){}if(p>=0)await nReq(`rooms/${c}/m`,'PUT',{n:m.m.n+1,p,d:JSON.stringify({k:'quit',s})})}
+  if(r.ok&&m&&m.m&&m.u1&&!/^\{"k":"(quit|claim|out|re|bye)"/.test(m.m.d)){const p=m.u0===a.uid?0:m.u1===a.uid?1:-1;let s;try{s=JSON.parse(m.m.d).s;if(s&&m.m.p!==p)s=nMirror(s)}catch(e){}if(p>=0)await nReq(`rooms/${c}/m`,'PUT',{n:m.m.n+1,p,d:JSON.stringify({k:'quit',s,away:1})})}
   nDone()}
 function nFresh(f,btn){const c=nGet().code;if(!c){nDo(f,btn);return}
   SFX.click();ask('Lasciare la partita in corso?',`La partita ${c} conta come persa.`,'Lascia',()=>nDo(async()=>{await nLeave();return f()},btn))}
+/* ---------- rivincita: uno la chiede, l'altro accetta; stessa stanza, partita nuova. Le vittorie di questa serie stanno in `NT.w` ---------- */
+const nEndMsg=k=>({k,s:nSnap(S),...(S.out!=null?{out:S.out,q:S.quit?1:0}:{})});
+function nWin(w){const x=NT;if(x&&!S.wc){S.wc=1;x.w=x.w.slice();x.w[w]++}nAgain()}
+/* chi ha perso l'ultima mossa (telefono bloccato, linea giù) arriva direttamente al risultato */
+function nFin(g){const x=NT;GEN++;if(g.s)nLoad(g.s);S.over=true;S.wc=1;x.w=g.w;x.wait=false;x.q=[];if(g.out!=null){S.out=g.out;S.quit=!!g.q}S.sup=S.oPick=null;S.hide=null;CSUP=null;powOff();document.querySelectorAll('.gh.gmv').forEach(e=>e.remove());BUSY=false;render();showEnd()}
+function nAgain(){const x=NT,b=$('endOk');if(!ONL()||!S.over)return;
+  const gone=!x||x.bye;b.textContent=gone?'Nuova sfida':x.want?`Aspetto ${NAME(1)}`:x.re?'Accetta la rivincita':'Rivincita';b.disabled=!gone&&!!x.want;
+  const v=$('endW');v.hidden=!x;if(x)v.textContent=`Vittorie: ${x.w[0]} a ${x.w[1]}`;
+  const t=gone?`${NAME(1)} non c’è più.`:x.re&&!x.want?`${NAME(1)} vuole la rivincita.`:'';if(t)$('endTip').innerHTML=`<p class="einf" role="status">${t}</p>`}
+function nRe(){const x=NT;if(!x||x.bye){$('mHome').onclick();nSheet();return}
+  if(x.want)return;SFX.click();x.want=1;nAgain();if(x.re)nAccept(x);else{nSet({code:x.code});nPost(x,nEndMsg('re'))}}
+function nAccept(x){if(x.acc)return;x.acc=1;const c=nCoin(S.diff),g={k:'start',a:c.a,b:c.b,s:nSnap(c.s)};
+  /* la partita parte solo quando il messaggio è arrivato: se intanto l'altra persona è uscita, lo si vede */
+  nPost(x,g,ok=>{x.acc=0;if(NT!==x)return;if(!ok){x.want=0;nAgain();return}x.room={...x.room,m:{n:x.n,p:x.me,d:JSON.stringify({...g,w:x.w})}};nStart(x)})}
+/* si esce dal riepilogo: chi aspetta lo viene a sapere */
+function nBye(){const x=NT;if(x&&ONL()&&S.over){if(!x.bye)nPost(x,nEndMsg('bye'));nDone()}}
 /* finita: la stanza si dimentica, ma la linea resta il tempo di mandare l'ultima mossa */
 function nDone(){nSet({code:null,ck:null})}
 function nQuit(){const x=NT;if(!x||!ONL()||S.over)return;nPost(x,{k:'quit',s:nSnap(S)});nOver(0,'quit')}
