@@ -2279,6 +2279,10 @@ html:not(#z#z#z#z) body #impov #imBody{--mk:linear-gradient(#0000 calc(var(--hb,
 #nh #nhFire svg{flex:none;width:24px;height:24px;fill:#E9A814}
 /* le cifre cominciano alla stessa altezza di quelle delle coppe, sotto */
 html:not(#z#z#z) body #nh #nhFire.nh-cbox{gap:7px!important}
+/* il fulmine è più stretto della coppa: si avvicina al numero, così lo stacco che si vede è lo stesso */
+html:not(#z#z#z) body #nh #nhFire svg{transform:translateX(4px)}
+html:not(#z#z#z) body #nh#nh:not(.k3) :is(.nh-cbox,.nh-tbox){padding-left:20px!important}
+html:not(#z#z#z) body #nh.k3 #nhFire.nh-cbox{padding-left:17.6px!important}
 /* cifre lunghe: vince la centratura, icona e numero insieme al centro del box */
 html:not(#z#z#z) body #nh.k3 .nh-tbox{justify-content:center!important;padding-left:0!important;padding-right:0!important}
 html:not(#z#z#z) body #nh.k5 #nhCups{font-size:15px!important}
