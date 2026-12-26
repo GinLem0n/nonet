@@ -208,6 +208,12 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 
 **Pannelli: mai due sovrapposti** (Gioele, 26/12/2026). Ci pensa `openOv` (`ovOne`): aprirne uno nasconde quello che c'era e, chiudendolo (`ovShut`: freccia, ✕, tocco fuori, Annulla), si torna lì. Vale anche per le domande (`ask`). Le pagine intere non contano.
 
+**Gesto indietro:** su pagine e pannelli si trascina verso destra e la schermata segue il dito (modulo "gesto indietro" vicino a `NH`). Mai sulla griglia di gioco né sul carosello della home.
+
+**Barlume:** una sola sfumatura a campana, `--bell` (con `--c` colore e `--k` forza), per home, gioco, pagine, luce vagante e festeggiamenti. Niente aloni aggiunti sopra.
+
+**Nome:** finché è "Giocatore" e non è mai stato salvato (`nonet.named`), in home c'è una matita accanto al nome che apre il cambio.
+
 **Pausa:** un pannello solo con tre gruppi: da consultare (Combinazioni, Mosse, Regolamento), audio e vibrazione, azioni (Home, Nuova partita, Riprendi). I comandi audio (`#audR`) esistono una volta sola e passano da Pausa a Opzioni, che si apre dal Profilo e da Enneade. Lezioni e consigli stanno in Lezioni e Regolamento, dalla Home.
 
 **Esperti** in `.claude/agents/`: `tipografo` (testi e impaginazione), `ux` (percorsi e gesti), `gamedesign` (regole, ritmo, tutorial). Da consultare prima di chiudere una schermata o un percorso nuovo.
