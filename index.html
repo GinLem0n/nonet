@@ -2910,18 +2910,26 @@ html:not(#z#z#z) body #sbx#sbx #bMenu2#bMenu2{-webkit-backdrop-filter:none!impor
 .tss{display:flex;gap:var(--hcg,8px);height:var(--hch,119px)}
 .tsc{box-sizing:border-box;padding:var(--hct,8px) var(--hcp,10px) 0;border-radius:var(--hcr,23px);width:var(--hcb,184px);flex:none;min-width:0;order:2;color:var(--ink)}
 body:not(.pv1) .tsc.me,body.pv1 .tsc.op{width:auto;flex:1 1 0;order:1}
-.tsn{display:flex;align-items:center;gap:6px;height:18px;min-width:0}
-html:not(#z#z#z) body #sbx .tsn b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--hnf,15px)!important;line-height:18px;font-weight:700!important;letter-spacing:-.01em;transition:opacity .25s}
-.tsl{flex:none;width:15px;height:15px;display:block}.tsl[hidden]{display:none}.tsl svg{display:block;width:100%;height:100%}
-.tsr{display:flex;align-items:baseline;gap:8px;height:var(--hrh,24px);margin-top:var(--hrg,3px)}
-.tsk{font-size:13px;line-height:var(--hrh,24px);font-weight:600;color:color-mix(in srgb,var(--ink) 72%,transparent);font-variant-numeric:tabular-nums;white-space:nowrap}.tsk[hidden]{display:none}
+/* a sinistra due righe strette (nome, coppe e secondari), a destra il punteggio centrato su tutte e due:
+   la colonna del punteggio tiene sempre tre cifre, così il nome non cambia misura durante la partita */
+.tst{display:flex;align-items:center;gap:var(--hcx,6px);height:var(--hth,38px)}
+.tsi{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:var(--hrg,5px)}
+.tsn{display:flex;align-items:center;gap:5px;height:17px;min-width:0}
+html:not(#z#z#z) body #sbx .tsn b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px!important;line-height:17px;font-weight:700!important;letter-spacing:-.01em;transition:opacity .25s}
+html:not(#z#z#z) body #sbx .tsn b.s{font-size:12.5px!important;letter-spacing:-.02em}
+/* senza coppe (Versus sullo stesso telefono) il nome sta da solo accanto al punteggio */
+body:not(.pv1) .tsc.me .tsr:has(>.tsk[hidden]),body.pv1 .tsc.op .tsr:has(>.tsk[hidden]),.hudx .tsc.me .tsr:has(>.tsk:not([hidden])){display:none}
+.tst:has(.tsk[hidden]){gap:3px}
+.tsl{flex:none;width:14px;height:14px;display:block}.tsl[hidden]{display:none}.tsl svg{display:block;width:100%;height:100%}
+.tsr{display:flex;align-items:baseline;gap:8px;height:16px}
+.tsk{font-size:12.5px;line-height:16px;font-weight:600;color:color-mix(in srgb,var(--ink) 72%,transparent);font-variant-numeric:tabular-nums;white-space:nowrap}.tsk[hidden]{display:none}
 /* la coppa poggia sulla linea delle cifre: il disegno sta tra 3,5 e 22,2 di una tela da 24, quindi si abbassa di quanto resta vuoto sotto */
-.tsk .tro-ic{display:inline-block;vertical-align:-1.8px;margin:0 6px 0 .5px;opacity:1}
+.tsk .tro-ic{display:inline-block;vertical-align:-1.8px;margin:0 5px 0 0;opacity:1}
 .tsk .tro-ic svg{display:block;width:100%;height:100%}
 .tsu{display:inline-flex;gap:3px;flex:none}.tsu i{display:block;width:10px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--ink) 16%,transparent);transition:background .3s}.tsu i.y{background:var(--c)}
-html:not(#z#z#z) body #sbx .tsr em{margin-left:auto;min-width:2ch;text-align:right;font-style:normal;font-size:var(--hsf,30px);line-height:var(--hrh,24px);font-weight:700!important;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);opacity:1;transition:opacity .25s;transform-origin:100% 60%}
-.tsr em.bump{animation:sbump .5s cubic-bezier(.2,1.5,.4,1)}
-.tsc:not(.on) .tsn b{opacity:.75}html:not(#z#z#z) body #sbx .tsc:not(.on) .tsr em{opacity:.6}.tsc:not(.on) .tsk{color:color-mix(in srgb,var(--ink) 58%,transparent)}
+html:not(#z#z#z) body #sbx .tst em{flex:none;min-width:1.86em;text-align:right;font-style:normal;font-size:var(--hsf,30px);line-height:var(--hth,38px);font-weight:700!important;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);opacity:1;transition:opacity .25s;transform-origin:100% 50%}
+.tst em.bump{animation:sbump .5s cubic-bezier(.2,1.5,.4,1)}
+.tsc:not(.on) .tsn b{opacity:.75}html:not(#z#z#z) body #sbx .tsc:not(.on) .tst em{opacity:.6}.tsc:not(.on) .tsk{color:color-mix(in srgb,var(--ink) 58%,transparent)}
 /* fascia bassa di chi muove: i suoi secondari, il traguardo e quanto manca */
 .tsw{display:none;flex-direction:column;justify-content:center;gap:9px;box-sizing:border-box;height:var(--hps,50px);margin-top:var(--hwg,6px);padding:0 11px;border-radius:calc(var(--hps,50px)*.27);background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .tsw>div{display:flex;align-items:center;justify-content:space-between}
@@ -2930,8 +2938,8 @@ html:not(#z#z#z) body #sbx .tsr em{margin-left:auto;min-width:2ch;text-align:rig
 .tsp i{display:block;height:100%;width:0;border-radius:3px;background:var(--ink);opacity:.9;transition:width .5s cubic-bezier(.2,.8,.25,1)}
 body:not(.pv1) .tsc.me .tsw,body.pv1 .tsc.op .tsw{display:flex}
 body:not(.pv1) .tsc.me .tsr .tsu,body.pv1 .tsc.op .tsr .tsu{display:none}
-.hudc .tsc.me .tsk,.hudc .tsw small{display:none}.hudc .tsl{width:13px;height:13px}.hudc .tsn{height:16px;gap:4px}.hudc .tsu i{width:9px;height:9px;border-radius:2.7px}.hudc .tsu{gap:2px}.hudc .tsr{gap:6px}.hudc .tsk{font-size:12px}
-.hudx .tsl,.hudx #hbT .ht{display:none!important}.hudx .tsw{padding:0 8px}
+.hudc .tsw small{display:none}.hudc .tsl{width:13px;height:13px}.hudc .tsn{gap:4px}.hudc .tsu i{width:9px;height:9px;border-radius:2.7px}.hudc .tsu{gap:2px}.hudc .tsr{gap:6px}.hudc .tsk{font-size:12px}.hudc .tsk .tro-ic{margin-right:4px}
+.hudx .tsc.me .tsk,.hudx .tsl,.hudx #hbT .ht{display:none!important}.hudx .tsw{padding:0 8px}
 /* il laboratorio piccolo sta nella fascia bassa del riquadro largo */
 html:not(#z#z#z) body.sb:not(.chal) #app #z1#z1{--ps:var(--hps,50px)!important;--d:var(--hps,50px)!important;margin-top:calc(-1*(var(--hps,50px) + var(--hcp,10px) + 8px))!important;height:calc(var(--hps,50px) + var(--hcp,10px));display:flex!important;justify-content:flex-end;flex-direction:row!important;pointer-events:none;gap:0!important}
 html:not(#z#z#z) body.sb:not(.chal) #app #z1#z1>#pn1{display:none!important}
@@ -2957,11 +2965,11 @@ html:not(#z#z#z) body.sb:not(.chal) #app #z1#z1 #d1#d1 .die{width:var(--hps,50px
   <div id="sbx" hidden>
     <div class="tsb" id="hb"><b id="hbT"></b><span id="hbC" hidden></span><span class="mtm" id="mtm" hidden aria-label="Tempo per la mossa"><u></u><b>1:00</b></span><button type="button" id="bMenu2" aria-label="Menu"><i></i><i></i><i></i></button></div>
     <div class="tss" role="group" aria-label="Punteggio">
-    <div class="tsc me"><div class="tsn"><i class="tsl" hidden></i><b></b></div>
-      <div class="tsr"><span class="tsk" hidden></span><span class="tsu" aria-hidden="true"><i data-c="O"></i><i data-c="G"></i><i data-c="V"></i></span><em id="sp0">0</em></div>
+    <div class="tsc me"><div class="tst"><div class="tsi"><div class="tsn"><i class="tsl" hidden></i><b></b></div>
+      <div class="tsr"><span class="tsk" hidden></span><span class="tsu" aria-hidden="true"><i data-c="O"></i><i data-c="G"></i><i data-c="V"></i></span></div></div><em id="sp0">0</em></div>
       <div class="tsw"><div><span class="tsu" aria-hidden="true"><i data-c="O"></i><i data-c="G"></i><i data-c="V"></i></span><small></small></div><span class="tsp"><i></i></span></div></div>
-    <div class="tsc op"><div class="tsn"><i class="tsl" hidden></i><b></b></div>
-      <div class="tsr"><span class="tsk" hidden></span><span class="tsu" aria-hidden="true"><i data-c="O"></i><i data-c="G"></i><i data-c="V"></i></span><em id="sp1">0</em></div>
+    <div class="tsc op"><div class="tst"><div class="tsi"><div class="tsn"><i class="tsl" hidden></i><b></b></div>
+      <div class="tsr"><span class="tsk" hidden></span><span class="tsu" aria-hidden="true"><i data-c="O"></i><i data-c="G"></i><i data-c="V"></i></span></div></div><em id="sp1">0</em></div>
       <div class="tsw"><div><span class="tsu" aria-hidden="true"><i data-c="O"></i><i data-c="G"></i><i data-c="V"></i></span><small></small></div><span class="tsp"><i></i></span></div></div>
     </div></div>
   <section class="zone" id="z1">
@@ -7147,9 +7155,9 @@ const lgFace=i=>{const v=LEAGUES[i].v,L=27,M=50,R=73,p=[[],[[M,M]],[[L,L],[R,R]]
   return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="27" fill="${lgHex(i)}"/>${p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="10.5" fill="#fff"/>`).join('')}</svg>`};
 /* misure della testata, dalla larghezza della griglia: dadi dell'avversario mai sotto 44 px (meno solo sugli schermi da 320, dove il mio riquadro tiene almeno 76 px) */
 function hudFit(){const w=$('sbx').offsetWidth;if(!w)return;const c=w<290,P=c?8:10,g=c?5:7,d=Math.round(Math.max(Math.min(44,(w-6-2*P-2*g-76)/3),Math.min(w*.1475,(w*.575-2*P-2*g)/3))),R=document.documentElement,
-  hrh=c?18:24,top=c?7:10,nm=c?16:18,rg=c?2:4,wg=c?6:9;
-  const V={hps:d,hdg:g,hcp:P,hct:top,hcb:3*d+2*g+2*P,hcg:c?6:8,hbh:c?32:36,hbg:c?6:8,hrh,hrg:rg,hwg:wg,hch:top+nm+rg+hrh+wg+d+P,hcr:Math.round(d*.27+P),hsf:c?24:30,hnf:c?13:15};
-  for(const k in V){const v=V[k]+'px';if(R.style.getPropertyValue('--'+k)!==v)R.style.setProperty('--'+k,v)}$('sbx').classList.toggle('hudc',c);$('sbx').classList.toggle('hudx',w<240)}
+  x=w<240,rg=c?2:5,th=17+rg+16,top=c?8:11,wg=c?8:11;
+  const V={hps:d,hdg:g,hcp:P,hct:top,hcb:3*d+2*g+2*P,hcg:c?6:8,hbh:c?32:36,hbg:c?6:8,hrg:rg,hth:th,hwg:wg,hch:top+th+wg+d+P,hcr:Math.round(d*.27+P),hsf:x?20:c?24:30,hcx:c?4:6};
+  for(const k in V){const v=V[k]+'px';if(R.style.getPropertyValue('--'+k)!==v)R.style.setProperty('--'+k,v)}$('sbx').classList.toggle('hudc',c);$('sbx').classList.toggle('hudx',x)}
 function pbarRender(){
   /* tabellone unico contro la CPU: tu a sinistra, la CPU a destra */
   {const x=$('sbx');if(x){const on=MODE==='cpu'||(MODE==='two'&&!MIRROR);x.hidden=!on;
@@ -7474,9 +7482,21 @@ vpFix();addEventListener('resize',vpFix);
   /* a app ferma si rifanno le misure una volta, così quelle giuste si possono bloccare */
   setTimeout(()=>dispatchEvent(new Event('resize')),3200);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chk,60)})})();
 
-/* i nomi della testata: se "Giocatore 1" non ci sta intero diventa G1, uguale per tutti e due; gli altri nomi finiscono con i puntini */
-function nameFit(){const bs=[...document.querySelectorAll('#sbx .tsn b')];if(!bs.length||!bs[0].offsetWidth)return;const m=b=>/^Giocatore (\d)$/.exec(b._n||'');
-  bs.forEach(b=>{if(m(b))b.textContent=b._n});if(bs.some(b=>m(b)&&b.scrollWidth>b.clientWidth+1))bs.forEach(b=>{const q=m(b);if(q)b.textContent='G'+q[1]})}
+/* i nomi della testata: prima un filo più piccoli, poi il mio diventa "Tu" e "Giocatore 1" diventa G1;
+   quello dell'altra persona finisce con i puntini e si legge intero toccando il riquadro (hudTip) */
+function nameFit(){const bs=[...document.querySelectorAll('#sbx .tsn b')];if(!bs.length||!bs[0].offsetWidth)return;
+  const over=b=>b.scrollWidth>b.clientWidth,g=b=>/^Giocatore (\d)$/.exec(b._n||'');
+  bs.forEach(b=>{b.classList.remove('s');if(b.textContent!==b._n)b.textContent=b._n});
+  if(bs.some(over))bs.forEach(b=>b.classList.add('s'));
+  if(bs.some(b=>g(b)&&over(b)))bs.forEach(b=>{const q=g(b);if(q)b.textContent='G'+q[1]});
+  if(MODE==='cpu'&&over(bs[0]))bs[0].textContent='Tu';
+  /* se i nomi accorciati stanno nella misura piena, la riprendono */
+  if(!bs.some(over)){bs.forEach(b=>b.classList.remove('s'));if(bs.some(over))bs.forEach(b=>b.classList.add('s'))}}
+/* tocco su un riquadro: per un paio di secondi la Cronaca dice chi è, in che lega sta e quante coppe ha */
+function hudTip(q){const c=hudCups(q);if(c==null||!S||S.over||S.sup||LES())return;const n=hudName(q).replace(/[&<>"]/g,x=>'&#'+x.charCodeAt(0)+';');
+  CRON.tip={s:S,h:`<span class="cr-s"><b>${n}</b> ${LEAGUES[leagueOf(c)].name}</span>${CUP(14)}<span class="cr-s">${c}</span>`};clearTimeout(CRON.tt);SFX.click();cronDraw('new');
+  CRON.tt=setTimeout(()=>{CRON.tip=null;cronDraw('new')},2200)}
+document.querySelectorAll('#sbx .tsc').forEach((h,q)=>h.addEventListener('click',()=>hudTip(q)));
 try{new ResizeObserver(()=>requestAnimationFrame(nameFit)).observe(document.getElementById('sbx'))}catch(e){}
 function centerGame(){
   /* distanze responsive, uguali in tutte le schermate:
