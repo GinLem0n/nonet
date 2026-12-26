@@ -225,3 +225,10 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 
 - **Versione per amici e parenti (22/12/2026):** questa. Tolti The Time, Sensei, monete, codice giocatore, classifiche online ed esportazione dei dati. I dati vecchi salvati sul telefono non vengono cancellati.
 - **Rimandati:** gioco online, modalità per daltonici (va provata con una persona daltonica), dadi Bomba ed Elettrico, Versus su due telefoni vicini (Wi-Fi con codice QR).
+
+## Testi: parole e impaginazione
+- **Parole fisse:** fila = una riga o una colonna; numero (mai "cifra"); combinazione (mai "combo" o "composto" nelle frasi); numeri consecutivi (mai "in fila"); dadi identici; macchia; dado energia; Cronaca e registro delle mosse (mai "telecronaca"); "le coppe restano tue, il moltiplicatore torna a ×1". Testi neutri, senza genere.
+- **Regole da non dimenticare nei testi:** in griglia la scala vuole i numeri in ordine, nel laboratorio no; di due combinazioni con un dado in comune vale solo quella con più punti; la partita finisce appena qualcuno arriva al traguardo.
+- **Niente parole sole a capo:** `noSola` (chiamata da `openOv`) lega le ultime due parole con uno spazio indivisibile; in CSS `text-wrap:pretty`.
+- I like ai consigli si riconoscono dai primi 18 caratteri (`tkey`): se si ritocca un consiglio, lasciare uguale l'inizio.
+- Messaggio di sfida (`netH`): "Gioca a Nonet! / *Sfida Versus* - Modalità X. / Codice d'accesso: *CODICE*", con gli asterischi del grassetto di WhatsApp e senza link.
