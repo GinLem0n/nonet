@@ -2742,6 +2742,8 @@ html:not(#z#z#z) body #statBody #hist .hr .bd{flex:none;width:36px;height:36px;b
 #statBody #hist .hr .bd svg{width:60%;height:60%}
 #statBody #hist .hm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 #statBody #hist .hr .tt{font-size:16px;font-weight:600}
+/* nomi lunghi: una riga sola, un filo più piccoli */
+#statBody #hist .hr .tt.lg{font-size:14px;letter-spacing:-.01em;line-height:19px;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis}
 #statBody #hist .hr .sb{font-size:13px;font-weight:500;color:var(--mute);margin:0}
 #statBody #hist .hr .sc{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 #statBody #hist .hr .sc b{font-size:16px;font-weight:600}
@@ -6301,7 +6303,7 @@ async function showEnd(){
   $('endSt').innerHTML='';
   let rew=null;
   if(MODE==='cpu'&&!on&&(s.diff||DIFF)!=='easy'){if(!s.rew)s.rew=settleRewards(w===0);rew=s.rew}
-  if(on&&NT){const x=NT;rew=vsSettle(w===0,`${x.code}:${x.w[0]+x.w[1]+(s.wc?0:1)}`,s.diff)}
+  if(on&&NT){const x=NT,k=`${x.code}:${x.w[0]+x.w[1]+(s.wc?0:1)}`;rew=vsSettle(w===0,k,s.diff);addHistNet(s,w,k,s.net&&s.net.n,rew&&!rew.lost?rew.n:0)}
   renderRewards(rew);
   if(!on){addHist(w,rew);
   try{progGame(w)}catch(e){console.error(e)}}
@@ -6376,29 +6378,40 @@ function actRead(){let o={};try{o=JSON.parse(localStorage.getItem(ACTK)||'{}')||
 function actAdd(){try{const o=actRead(),k=dyKey();o[k]=(o[k]|0)+1;localStorage.setItem(ACTK,JSON.stringify(o))}catch(e){}}
 function addHist(w,rew){
   actAdd();
+  if(MODE!=='cpu')return; /* il Versus sullo stesso telefono non va nello storico (Gioele, 26/12/2026); conta solo come giorno di gioco */
   try{
     const a=readHist();
-    a.unshift({t:Date.now(),mode:MODE,diff:S.diff||DF(),...(MODE==='two'?{vm:1}:{}),pts:S.pts.slice(),w,tn:S.tn,kc:S.kc,kb:S.kby[0]||0,ms:S.ms||0,len:LEN,tro:rew?rew.n:null});
+    a.unshift({t:Date.now(),mode:MODE,diff:S.diff||DF(),pts:S.pts.slice(),w,tn:S.tn,kc:S.kc,kb:S.kby[0]||0,ms:S.ms||0,len:LEN,tro:rew?rew.n:null});
+    localStorage.setItem(HIST,JSON.stringify(a.slice(0,50)));
+  }catch(e){}
+}
+/* Versus online: `k` è la chiave della partita (stanza e numero), così una partita riaperta non si scrive due volte; `on` è il nome dell'altro */
+function addHistNet(s,w,k,on,tro){
+  try{
+    const a=readHist();if(a.some(x=>x.k===k))return;actAdd();
+    a.unshift({t:Date.now(),mode:'net',diff:s.diff,pts:s.pts.slice(),w,tn:s.tn|0,ms:s.ms||0,on:String(on||'').slice(0,14),k,tro:tro||null});
     localStorage.setItem(HIST,JSON.stringify(a.slice(0,50)));
   }catch(e){}
 }
 let HALL=false;
 function renderHist(){
   /* storico delle partite: un'unica scheda, una riga per partita (esito, modalità e data, punteggio e coppe) */
-  const a=readHist(), h=$('hist');if(!h)return;h.innerHTML='';
+  const a=readHist().filter(x=>x.mode!=='two'), h=$('hist'); /* le vecchie partite sullo stesso telefono restano salvate ma non si mostrano */
+  if(!h)return;h.innerHTML='';
   $('hClr').style.display=a.length?'':'none';$('hMore').hidden=true;
-  if(!a.length){h.innerHTML='<div class="empty"><b>Ancora nessuna partita</b><small>Le partite contro la CPU e a due giocatori compariranno qui.</small></div>';return}
+  if(!a.length){h.innerHTML='<div class="empty"><b>Ancora nessuna partita</b><small>Le partite contro la CPU e quelle online compariranno qui.</small></div>';return}
   const fmt=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  /* la tessera dice due cose: il simbolo è la modalità, il colore l'esito (verde vinta, rossa persa). Sullo stesso telefono conta il Giocatore 1 */
+  /* la tessera dice due cose: il simbolo è la modalità, il colore l'esito (verde vinta, rossa persa) */
   const ic=k=>p2svg(k).replace('0 0 24 24',P2VB[k]);
   const N=HALL?a.length:8;$('hMore').hidden=HALL||a.length<=N;
   h.innerHTML=a.slice(0,N).map(x=>{
     const cpuM=x.mode==='cpu', win=x.w===0, k=win?'win':'loss';
-    const tt=cpuM?(win?'Vittoria':'Sconfitta'):`Vince il Giocatore ${(x.w|0)+1}`;
-    const sb=`${cpuM?(DNAME[x.diff]||'CPU'):x.vm&&DNAME[x.diff]||'Versus'} · <span style="white-space:nowrap">${fmt.format(new Date(x.t))}</span>`;
+    const on=x.mode==='net'&&(x.on&&!/^(Giocatore|Avversario)$/.test(x.on)?p2esc(x.on):'');
+    const tt=x.mode==='net'?(on?(win?'Vittoria su ':'Sconfitta con ')+on:win?'Vittoria online':'Sconfitta online'):win?'Vittoria':'Sconfitta';
+    const sb=`${DNAME[x.diff]||(cpuM?'CPU':'Versus')} · <span style="white-space:nowrap">${fmt.format(new Date(x.t))}</span>`;
     const t=x.tro!=null&&x.tro!==0?`<small class="${x.tro>0?'pos':'neg'}">${x.tro>0?'+':'−'}${Math.abs(x.tro)}${TROI}</small>`
       :`<small>${x.ms?Math.max(1,Math.round(x.ms/60000))+' min':(x.tn|0)+' turni'}</small>`;
-    return `<div class="hr ${k}"><span class="bd" aria-hidden="true">${ic(cpuM?'cpu':'bolt')}</span><span class="hm"><b class="tt">${tt}</b><small class="sb">${sb}</small></span><span class="sc"><b>${x.pts[0]}–${x.pts[1]}</b>${t}</span></div>`}).join('');
+    return `<div class="hr ${k}"><span class="bd" aria-hidden="true">${ic(cpuM?'cpu':'bolt')}</span><span class="hm"><b class="tt${tt.length>22?' lg':''}">${tt}</b><small class="sb">${sb}</small></span><span class="sc"><b>${x.pts[0]}–${x.pts[1]}</b>${t}</span></div>`}).join('');
 }
 const LEAGUES=[
   {c:'R',v:1,name:'Novizio',col:'Rosso',at:0},
@@ -8039,7 +8052,9 @@ function nStart(x){
 async function nLeave(){const c=nGet().code,a=c&&await nTok();if(!a)return;const r=await nReq('rooms/'+c),m=r.j;
   if(r.ok&&m&&m.m&&m.u1&&!/^\{"k":"(quit|claim|out|re|bye)"/.test(m.m.d)){const p=m.u0===a.uid?0:m.u1===a.uid?1:-1;let s;try{s=JSON.parse(m.m.d).s;if(s&&m.m.p!==p)s=nMirror(s)}catch(e){}if(p>=0)await nReq(`rooms/${c}/m`,'PUT',{n:m.m.n+1,p,d:JSON.stringify({k:'quit',s,away:1})})}
   /* lasciata, o persa per tempo mentre l'app era chiusa: il moltiplicatore riparte */
-  if(r.ok&&m&&m.m&&m.u1&&!/^\{"k":"(quit|out|re|bye)"/.test(m.m.d)){const o=vsRead();o.n=0;vsPut(o)}
+  if(r.ok&&m&&m.m&&m.u1&&!/^\{"k":"(quit|out|re|bye)"/.test(m.m.d)){const o=vsRead();o.n=0;vsPut(o);
+    /* nello storico è una partita persa, con il punteggio a cui era arrivata */
+    const p=m.u0===a.uid?0:m.u1===a.uid?1:-1;try{let s=JSON.parse(m.m.d).s;if(s&&p>=0){if(m.m.p!==p)s=nMirror(s);s=nClean(s);addHistNet(s,1,c+':via'+m.m.n,nName(p?m.n0:m.n1))}}catch(e){}}
   nDone()}
 function nFresh(f,btn){const c=nGet().code;if(!c){nDo(f,btn);return}
   SFX.click();ask('Lasciare la partita in corso?',`La partita ${c} conta come persa. Le tue coppe restano, ma il moltiplicatore torna a ×1.`,'Lascia',()=>nDo(async()=>{await nLeave();return f()},btn))}
