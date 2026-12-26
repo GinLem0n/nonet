@@ -6388,7 +6388,8 @@ function addHist(w,rew){
 /* Versus online: `k` è la chiave della partita (stanza e numero), così una partita riaperta non si scrive due volte; `on` è il nome dell'altro */
 function addHistNet(s,w,k,on,tro){
   try{
-    const a=readHist();if(a.some(x=>x.k===k))return;actAdd();
+    const a=readHist(),T=stRead(),win=w===0;if(T.nk===k||a.some(x=>x.k===k))return;actAdd();
+    stNet(T,s.diff,s.pts,win);T.ws=win?(T.ws|0)+1:0;T.wsb=Math.max(T.wsb|0,T.ws);T.ms+=s.ms||0;T.nk=k;stWrite(T);
     a.unshift({t:Date.now(),mode:'net',diff:s.diff,pts:s.pts.slice(),w,tn:s.tn|0,ms:s.ms||0,on:String(on||'').slice(0,14),k,tro:tro||null});
     localStorage.setItem(HIST,JSON.stringify(a.slice(0,50)));
   }catch(e){}
@@ -6576,23 +6577,24 @@ function renderStats(){
 /* contenuto della scheda scelta (Riepilogo o Partite): si ridisegna solo questo, la parte sopra resta ferma */
 function pfPane(){
   const P=readProf(),T=stRead(),i=leagueOf(P.tro);
-  const cp=T.cpu.easy.p+T.cpu.normal.p+T.cpu.hard.p, W=stWins(T), dy=dyRead(), dDone=Object.keys(dy.days||{}).length, sk=dyStreak(dy);
-  const pc=cp?Math.round(W/cp*100):0;
+  const cp=stSum(T.cpu,'p'), cw=stSum(T.cpu,'w'), np=stSum(T.net,'p'), nw=stSum(T.net,'w'), tp=cp+np, W=cw+nw, dy=dyRead(), dDone=Object.keys(dy.days||{}).length, sk=dyStreak(dy);
+  const pct=(w,p)=>p?Math.round(w/p*100):0;
   let h='';
   if(PFTAB==='sum'){
     /* quattro numeri: tessera, etichetta, numero grande, nota */
     const fav=CBK.map(n=>[n,T.cb[n]||0]).sort((a,b)=>b[1]-a[1])[0];
     const card=(ic,c,l,v,n,x)=>`<div class="p2-gl p2-c">${p2tile(ic,c)}<small>${l}</small><b>${v}</b>${x||''}<em>${n}</em></div>`;
     h+=`<h4 class="p2-sh">Statistiche</h4><section class="p2-cards">`+
-      card('star','#1FBFA2','Vittorie',W,cp?`su ${cp} ${cp===1?'partita':'partite'} · ${pc}%`:'nessuna partita')+
+      card('star','#1FBFA2','Vittorie',W,tp?`su ${tp} ${tp===1?'partita':'partite'} · ${pct(W,tp)}%`:'nessuna partita')+
       card('flame','#F58B3D','Serie migliore',T.wsb||0,(T.ws|0)?`in corso: ${T.ws} di fila`:'vittorie di fila')+
       card('bolt','#4C8DF6','Punti record',T.hi||'–',T.mg?`scarto migliore +${T.mg}`:'in una partita')+
-      card('gray','#8E8E96','Grigi creati',T.k|0,fav&&fav[1]?`preferita: ${fav[0].toLowerCase().replace('tris ','')}`:'crea il primo')+`</section>`;
+      card('gray','#8E8E96','Grigi creati',T.k|0,fav&&fav[1]?/^Scala/.test(fav[0])?`<span style="font-size:.94em;letter-spacing:-.02em">spesso ${fav[0].toLowerCase()}</span>`:`<span${/sec/.test(fav[0])?' style="font-size:.94em;letter-spacing:-.02em"':''}>preferita: ${fav[0].toLowerCase().replace('tris ','')}</span>`:'crea il primo')+`</section>`;
     /* le modalità: una riga ciascuna, a destra il numero che conta */
-    const dd=['easy','normal','hard'].filter(d=>T.cpu[d].p).map(d=>`<span>${DNAME[d]} ${T.cpu[d].w}/${T.cpu[d].p}</span>`).join(' ');
+    const dd=M=>['easy','normal','hard'].filter(d=>M[d].p).map(d=>`<span>${DNAME[d]} ${M[d].w}/${M[d].p}</span>`).join(' ')||'Nessuna partita';
     const row=(id,t,sub,v,cap,cls)=>`<div class="p2-row"><i class="pf-mi" data-m="${id}"></i><span class="p2-t"><b>${t}</b><small>${sub}</small></span><span class="p2-v${cls?' '+cls:''}"><b>${v}</b><small>${cap}</small></span></div>`;
     h+=`<h4 class="p2-sh">Modalità</h4><section class="p2-gl p2-list">`+
-      row('hHero','Sfida la CPU',cp?(dd||`${W} vinte su ${cp}`):'Nessuna partita',cp?pc+'%':'–','vinte',cp?'':'off')+
+      row('hDuoS','Versus online',dd(T.net),np?pct(nw,np)+'%':'–','vinte',np?'':'off')+
+      row('hHero','Sfida la CPU',dd(T.cpu),cp?pct(cw,cp)+'%':'–','vinte',cp?'':'off')+
       row('hDayS','Enneade',dDone?`${dDone} ${dDone===1?'schema risolto':'schemi risolti'}`:'Nessuno schema',`${sk}${p2svg('flame','p2-fl'+(sk?' on':''))}`,sk===1?'giorno':'giorni',sk?'':'off')+`</section>`;
     /* attività: un quadratino per giorno, nel colore della lega */
     const A=actGrid(),tm=p2dur(T.ms);
@@ -6600,10 +6602,10 @@ function pfPane(){
       <section class="p2-gl p2-heat"><div class="pv-hm" style="grid-template-columns:repeat(${A.WK},minmax(0,1fr))" role="img" aria-label="Giorni di gioco nelle ultime ${A.WK} settimane: ${A.days}">${A.cells}</div>
       <div class="pv-lgd"><small>Ultime ${A.WK} settimane</small><span aria-hidden="true"><small>meno</small><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><small>più</small></span></div></section>`;
   }else{
-    /* forma recente: le ultime partite contro la CPU, un pallino ciascuna */
-    const rc=readHist().filter(x=>x.mode==='cpu').slice(0,10).reverse();
+    /* andamento: le ultime dieci partite, contro la CPU e online, un segno ciascuna */
+    const rc=readHist().filter(x=>x.mode!=='two').slice(0,10).reverse();
     if(rc.length){const v=rc.filter(x=>x.w===0).length;
-      h+=`<section class="p2-gl p2-form"><span class="p2-t"><b>Andamento</b><small>${v} vinte su ${rc.length} · Sfida la CPU</small></span><span class="p2-dots" aria-hidden="true">${rc.map(x=>`<i class="${x.w===0?'w':'l'}"></i>`).join('')}</span></section>`}
+      h+=`<section class="p2-gl p2-form"><span class="p2-t"><b>Andamento</b><small>${rc.length===1?(v?'Una partita, vinta':'Una partita, persa'):`${v} ${v===1?'vinta':'vinte'} nelle ultime ${rc.length}`}</small></span><span class="p2-dots" aria-hidden="true">${rc.map(x=>`<i class="${x.w===0?'w':'l'}"></i>`).join('')}</span></section>`}
     h+=`<section class="p2-gl p2-hist"><div id="hist"></div></section><div class="pf-more p2-more"><button class="big sec" id="hMore" hidden>Mostra tutte</button><button type="button" class="big ghost" id="hClr" style="display:none">Cancella lo storico</button></div>`;
   }
   const B=$('pfPane');B.innerHTML=h;p2mi(B);
@@ -7037,14 +7039,19 @@ const STK='complementary.stats2';
 const CBK=['Tris primario','Tris secondario','Tris cromatico','Scala primaria','Scala secondaria'];
 function stRead(){
   let o={};try{o=JSON.parse(localStorage.getItem(STK)||'{}')||{}}catch(e){}
-  const D={cpu:{easy:{p:0,w:0},normal:{p:0,w:0},hard:{p:0,w:0}},two:0,cb:{},kc:0,k:0,fu:0,pow:{O:0,G:0,V:0},
+  const D={cpu:{easy:{p:0,w:0},normal:{p:0,w:0},hard:{p:0,w:0}},net:null,two:0,cb:{},kc:0,k:0,fu:0,pow:{O:0,G:0,V:0},
     pts:0,ms:0,mg:0,hi:0,ws:0,wsb:0};
   for(const k in D){if(o[k]==null)o[k]=D[k];else if(typeof D[k]==='object'&&!Array.isArray(D[k]))o[k]=Object.assign({},D[k],o[k])}
-  for(const d of ['easy','normal','hard'])o.cpu[d]=Object.assign({p:0,w:0},o.cpu[d]);
+  /* `net`: Versus online. La prima volta si riparte dalle partite online già scritte nello storico */
+  const nw=!o.net;if(nw)o.net={};
+  for(const d of ['easy','normal','hard']){o.cpu[d]=Object.assign({p:0,w:0},o.cpu[d]);o.net[d]=Object.assign({p:0,w:0},o.net[d])}
+  if(nw)readHist().forEach(x=>{if(x.mode==='net'&&o.net[x.diff])stNet(o,x.diff,x.pts,x.w===0)});
   return o;
 }
 function stWrite(o){try{localStorage.setItem(STK,JSON.stringify(o))}catch(e){}}
-const stWins=T=>T.cpu.easy.w+T.cpu.normal.w+T.cpu.hard.w;
+const stSum=(M,k)=>M.easy[k]+M.normal[k]+M.hard[k];
+/* una partita online nelle statistiche: vinte, giocate, punti record e scarto. La serie si aggiorna in addHistNet */
+function stNet(T,d,pts,win){T.net[d].p++;if(win){T.net[d].w++;T.mg=Math.max(T.mg,pts[0]-pts[1])}T.pts+=pts[0];T.hi=Math.max(T.hi,pts[0])}
 
 /* ---------- notifiche in alto, una alla volta ---------- */
 const TQ=[];let TQON=false,TQT=0,TQK=false;
@@ -7080,10 +7087,13 @@ function toastNext(){
 function toast(t){toastQ(`<span><b>${t}</b></span>`)}
 
 /* ---------- eventi della partita (dal registro mosse): statistiche ---------- */
+let NEV=null;
 function progEv(ev){
   if(!ev||!S||LES())return;
-  if(MODE==='two'||ONL()||ev.p!==0)return;
+  if(MODE==='two'||ev.p!==0)return;
   const T=stRead();
+  /* online chi rientra rivede l'ultima mossa: i turni già contati non si contano di nuovo */
+  if(ONL()){if(!NT)return;const g=`${NT.code}:${NT.w[0]+NT.w[1]}`,l=T.nt||{};if(!NEV||NEV.g!==g)NEV={g,b:l.g===g?l.t:-1};if(S.tn<=NEV.b)return;T.nt={g,t:S.tn}}
   if(ev.k==='pts'&&ev.dice){const n=presaName(ev.dice);T.cb[n]=(T.cb[n]||0)+1;if(ev.dice.some(d=>d.c==='K'))T.kc++}
   if(ev.k==='fuse'){T.fu++;if(ev.r&&ev.r.c==='K')T.k++;}
   if(ev.k==='pow')T.pow[ev.c]=(T.pow[ev.c]||0)+1;
@@ -7907,7 +7917,7 @@ function nClean(o){
   return r}
 /* i miei dadi restano nell'ordine in cui li tengo io; se niente è diverso la partita non si tocca */
 const nDk=d=>d?d.c+d.v+(d.e||''):'',nSame=o=>{const x=JSON.parse(JSON.stringify(o));delete x.clk;delete x.ms;x.lab=x.lab.map(l=>l.map(nDk).sort());return JSON.stringify(NF.map(k=>x[k]??null))};
-function nLoad(o){
+function nLoad(o){NEV=null;
   const mio=S.lab[0].map(nDk).sort().join(),l0=S.lab[0],same=nSame(nClean(nSnap(S)))===nSame(o);
   if(same){S.lab[1]=o.lab[1];if(o.clk)S.clk=o.clk;return}
   const keep=o.lab[0].map(nDk).sort().join()===mio;
