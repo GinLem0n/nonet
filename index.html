@@ -2279,6 +2279,13 @@ html:not(#z#z#z#z) body #impov #imBody{--mk:linear-gradient(#0000 calc(var(--hb,
 #nh #nhFire svg{flex:none;width:24px;height:24px;fill:#E9A814}
 /* le cifre cominciano alla stessa altezza di quelle delle coppe, sotto */
 html:not(#z#z#z) body #nh #nhFire.nh-cbox{gap:7px!important}
+/* cifre lunghe: vince la centratura, icona e numero insieme al centro del box */
+html:not(#z#z#z) body #nh.k3 .nh-tbox{justify-content:center!important;padding-left:0!important;padding-right:0!important}
+html:not(#z#z#z) body #nh.k5 #nhCups{font-size:15px!important}
+html:not(#z#z#z) body #nh.k5 .nh-tcup{gap:5px!important}
+/* schermi bassi: la colonna della home è stretta, i nomi interi contano più delle tessere */
+@media (max-height:700px) and (max-width:500px){html:not(#z#z#z) body #nh :is(#nhAv,.nh-track .nh-rank){display:none!important}html:not(#z#z#z) body #nh :is(.nh-r1>.nh-id,.nh-r2>.nh-track){padding:0 12px 0 14px!important}}
+@media (max-width:340px){html:not(#z#z#z) body #nh .nh-opt.diff button{font-size:12px!important;padding:0 2px!important}html:not(#z#z#z) body #nh :is(#nhName,#nhLg){font-size:14px!important;letter-spacing:-.02em!important}#lgBody .p2-w{display:none}#lgBody .p2-t small{letter-spacing:-.02em}}
 html:not(#z#z#z) body.tutg :is(#sbx,#z1,.cardG,#turnRing){visibility:hidden!important;pointer-events:none!important}
 html:not(#z#z#z) body.tutg #z1 *{visibility:hidden!important;pointer-events:none!important}
 html:not(#z#z#z) body.tutg #cron{display:none!important}
@@ -6489,15 +6496,15 @@ function lgPane(){
   let h='';
     /* il percorso: le leghe dalla più alta, unite da trattini che si colorano fin dove sei arrivato */
     h+=`<section class="p2-gl p2-road">`+LEAGUES.map((l,k)=>({l,k})).reverse().map(({l,k})=>{const st=k<i?'done':k===i?'cur':'lock';
-      const sub=st==='cur'?`Sei qui · ${P.tro} coppe`:st==='done'?'Raggiunta':`Mancano ${l.at-P.tro} coppe`;
+      const sub=st==='cur'?`Sei qui · ${P.tro}<span class="p2-w"> coppe</span>`:st==='done'?'Raggiunta':`Mancano ${l.at-P.tro}<span class="p2-w"> coppe</span>`;
       return `<div class="p2-st ${st}" style="--lc:${lgHex(k)}"><span class="p2-node"><span class="pf-lb" data-k="${k}"></span></span><span class="p2-t"><b>${l.name}</b><small>${sub}</small></span><span class="p2-at">${st==='done'?p2svg('check','p2-ok'):''}<b>${l.at}</b>${TROI}</span></div>`}).join('')+`</section>`;
     /* come si guadagnano: i valori veri del gioco */
     const g=(ic,t,sub,v)=>`<div class="p2-row">${ic}<span class="p2-t"><b>${t}</b><small>${sub}</small></span><span class="p2-pm">${v}</span></div>`;
     const pm=(a,b)=>`<b class="pos">+${a}</b>${b?`<b class="neg">−${b}</b>`:''}`;
     h+=`<h4 class="p2-sh">Come si guadagnano le coppe</h4><section class="p2-gl p2-list p2-earn">`+
-      g('<i class="pf-mi" data-m="hDuoS"></i>','Versus online','nelle tre modalità',`<b class="pos">+${VSC.easy}</b><b class="pos">+${VSC.normal}</b><b class="pos">+${VSC.hard}</b>`)+
+      g('<i class="pf-mi" data-m="hDuoS"></i>','Versus online','per modalità',`<b class="pos">+${VSC.easy}</b><b class="pos">+${VSC.normal}</b><b class="pos">+${VSC.hard}</b>`)+
       g('<i class="pf-mi" data-m="hDuoS"></i>','Vittorie di fila','Versus online, fino a',`<b class="pos">×${VSX}</b>`)+
-      g('<i class="pf-mi" data-m="hDayS"></i>','Enneade','ogni giorno / 7 di fila',`<b class="pos">+${DYP.day}</b><b class="pos">+${DYP.week}</b>`)+
+      g('<i class="pf-mi" data-m="hDayS"></i>','Enneade','giorno / 7 di fila',`<b class="pos">+${DYP.day}</b><b class="pos">+${DYP.week}</b>`)+
       g('<i class="pf-mi" data-m="hHero"></i>','Sfida la CPU','Classica / Strategica',`<b class="pos">+${winT('normal')}</b><b class="pos">+${winT('hard')}</b>`)+
       `</section><p class="p2-foot">Le coppe non si perdono mai. In Versus chi perde o abbandona riparte da ×1.</p>`;
   const B=$('lgPane');B.innerHTML=h;
@@ -7188,7 +7195,7 @@ function nhProfile(){
     const P=readProf(),i=leagueOf(P.tro),L=LEAGUES[i];
     $('nhAv').innerHTML='<span class="mono">'+((P.name||'G').trim()[0]||'G').toUpperCase()+'</span>';$('nhAv').hidden=false;$('nhAv').classList.toggle('hasface',!!P.face);
     $('nhName').textContent=P.name;$('nhLg').textContent=L.name;$('nhLg').style.color=lgHex(i);
-    nhCount('nhCups',P.tro,'cups');
+    $('nh').classList.toggle('k3',P.tro>99);$('nh').classList.toggle('k5',P.tro>9999);nhCount('nhCups',P.tro,'cups');
     {const N=LEAGUES[i+1];if(N){const pc=Math.max(0,Math.min(1,(P.tro-L.at)/(N.at-L.at)));$('nhBar').style.width=(pc*100).toFixed(1)+'%';$('nhBar').style.background=`linear-gradient(90deg,${lgHex(i)},${lgHex(i+1)})`;
       }else{$('nhBar').style.width='100%';$('nhBar').style.background=lgHex(i)}
       $('nhTrack').style.setProperty('--lgc',lgHex(i))}
