@@ -2277,6 +2277,8 @@ html:not(#z#z#z#z) body #impov #imBody{--mk:linear-gradient(#0000 calc(var(--hb,
 #imBody .im-ch{flex:none;width:20px;height:20px;opacity:.4}
 /* serie di vittorie in home */
 #nh #nhFire svg{flex:none;width:24px;height:24px;fill:#E9A814}
+/* le cifre cominciano alla stessa altezza di quelle delle coppe, sotto */
+html:not(#z#z#z) body #nh #nhFire.nh-cbox{gap:7px!important}
 html:not(#z#z#z) body.tutg :is(#sbx,#z1,.cardG,#turnRing){visibility:hidden!important;pointer-events:none!important}
 html:not(#z#z#z) body.tutg #z1 *{visibility:hidden!important;pointer-events:none!important}
 html:not(#z#z#z) body.tutg #cron{display:none!important}
@@ -2769,12 +2771,11 @@ html:not(#z#z#z) body #statBody #hist .empty{display:flex;flex-direction:column;
 #lgBody .p2-road{margin-top:12px;padding:6px 12px}
 #lgBody .p2-st{position:relative;display:flex;align-items:center;gap:12px;min-height:62px;padding:0 6px}
 #lgBody .p2-node{flex:none;position:relative;width:32px;align-self:stretch;display:grid;place-items:center}
-#lgBody .p2-road .p2-node::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;border-radius:2px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
-#lgBody .p2-road .p2-st:first-child .p2-node::before{top:50%}
-#lgBody .p2-road .p2-st:last-child .p2-node::before{bottom:50%}
-#lgBody .p2-road .p2-st.done .p2-node::before{background:color-mix(in srgb,var(--lc) 70%,transparent)}
-#lgBody .p2-road .p2-st.cur .p2-node::before{top:50%;background:color-mix(in srgb,var(--lc) 70%,transparent)}
-#lgBody .p2-road .p2-st.cur:last-child .p2-node::before{display:none}
+/* un trattino nello spazio tra un dado e l'altro, mai sotto i dadi né sul bordo della lega attuale; colorato fin dove sei arrivato */
+#lgBody .p2-road .p2-st:not(:last-child) .p2-node::before{content:"";position:absolute;left:50%;top:calc(100% - 6px);width:4px;height:12px;margin-left:-2px;border-radius:2px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+#lgBody .p2-road .p2-st:has(+.cur) .p2-node::before{top:calc(100% - 10.5px)}
+#lgBody .p2-road .p2-st.cur .p2-node::before{top:calc(100% - 1.5px)}
+#lgBody .p2-road .p2-st:is(.cur,.done) .p2-node::before{background:var(--lc)}
 #lgBody .p2-node .pf-lb{position:relative;z-index:1;display:grid;place-items:center}
 #lgBody .p2-st.lock .pf-lb{filter:saturate(.25);opacity:.55}
 #lgBody .p2-st.lock .p2-t b{color:var(--mute)}
@@ -6486,7 +6487,7 @@ function renderLeagues(){
 function lgPane(){
   const P=readProf(),i=leagueOf(P.tro),L=LEAGUES[i];
   let h='';
-    /* il percorso: le leghe dalla più alta, unite da una linea che si colora fin dove sei arrivato */
+    /* il percorso: le leghe dalla più alta, unite da trattini che si colorano fin dove sei arrivato */
     h+=`<section class="p2-gl p2-road">`+LEAGUES.map((l,k)=>({l,k})).reverse().map(({l,k})=>{const st=k<i?'done':k===i?'cur':'lock';
       const sub=st==='cur'?`Sei qui · ${P.tro} coppe`:st==='done'?'Raggiunta':`Mancano ${l.at-P.tro} coppe`;
       return `<div class="p2-st ${st}" style="--lc:${lgHex(k)}"><span class="p2-node"><span class="pf-lb" data-k="${k}"></span></span><span class="p2-t"><b>${l.name}</b><small>${sub}</small></span><span class="p2-at">${st==='done'?p2svg('check','p2-ok'):''}<b>${l.at}</b>${TROI}</span></div>`}).join('')+`</section>`;
