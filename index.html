@@ -7678,7 +7678,7 @@ const nSet=o=>{const x={...nGet(),...o};for(const k in x)if(x[k]==null)delete x[
 /* il nome dell'altra persona finisce nella pagina: niente caratteri che possano diventare codice */
 const nName=v=>String(v||'').replace(/[<>&"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,14)||'Avversario';
 const nFetch=async(u,o)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);
-  try{const r=await fetch(u,{...o,signal:c.signal});let j=null;try{j=await r.json()}catch(e){}return {ok:r.ok,st:r.status,j}}catch(e){return {ok:false,st:0,j:null}}finally{clearTimeout(t)}};
+  try{const r=await fetch(u,{...o,signal:c.signal});let j=null;try{j=await r.json()}catch(e){if(r.ok)return {ok:false,st:0,j:null}/* risposta troncata: è un errore di rete, si riprova */}return {ok:r.ok,st:r.status,j}}catch(e){return {ok:false,st:0,j:null}}finally{clearTimeout(t)}};
 /* accesso anonimo: niente email né password, solo un numero che riconosce questo telefono */
 let NTOK=null;
 function nTok(force){return NTOK||(NTOK=(async()=>{
@@ -7724,15 +7724,15 @@ function nLoad(o){
 /* ---------- mandare ---------- */
 function nSend(g){const x=NT;if(!x||!ONL())return;if(x.rep){x.rep=0;return}
   nClk();x.ck=null;nPost(x,{...g,s:nSnap(S)})}
-function nPost(x,g,cb){x.n++;g={...g,w:x.w};x.out.push({m:{n:x.n,p:x.me,d:JSON.stringify(g)},k:g.k,cb});if(!x.fl)nFlush(x)}
+function nPost(x,g,cb){x.n++;g={...g,w:x.w};x.out.push({m:{n:x.n,p:x.me,d:JSON.stringify(g)},k:g.k,cb,rn:x.rn});if(!x.fl)nFlush(x)}
 async function nFlush(x){x.fl=1;let k=0;
   while(x.out.length){const o=x.out[0],r=await nReq(`rooms/${x.code}/m`,'PUT',o.m);
     if(r.ok){k=0;nNet(x,true);x.out.shift();if(o.cb)o.cb(true);continue}
     if(r.st>=400&&r.st<500){const c=await nReq(`rooms/${x.code}/m`);
       if(c.ok&&c.j&&c.j.n===o.m.n&&c.j.p===o.m.p&&c.j.d===o.m.d){x.out.shift();if(o.cb)o.cb(true);continue}
-      if(c.ok&&(!c.j||c.j.n>=o.m.n)){/* l'altro telefono è arrivato prima */x.out.shift();/* rivincita chiesta insieme: la partita nuova, già in coda, resta buona */const ok=q=>c.j&&q.k==='start'&&q.m.n===c.j.n+1,rest=x.out.filter(q=>!ok(q));x.out=x.out.filter(ok);
+      if(c.ok&&(!c.j||c.j.n>=o.m.n)){/* l'altro telefono è arrivato prima */x.out.shift();/* resta buono ciò che in coda è stato scritto dopo aver ricevuto quel messaggio (la risposta di prima si era persa, o la rivincita è stata chiesta insieme) */const ok=q=>c.j&&q.rn>=c.j.n,rest=x.out.filter(q=>!ok(q));x.out=x.out.filter(ok);
         if(!c.j)break;x.n=c.j.n+x.out.length;if(o.k==='quit'){nPost(x,JSON.parse(o.m.d));continue}
-        if(o.cb)o.cb(false);rest.forEach(q=>q.cb&&q.cb(false));nRecv(x,c.j);continue}}
+        /* la mia partita nuova era arrivata, e l'altra persona ha già mosso */if(o.cb)o.cb(o.k==='start'&&c.j.n>o.m.n&&c.j.p!==x.me);rest.forEach(q=>q.cb&&q.cb(false));nRecv(x,c.j);continue}}
     nNet(x,false);if(NT!==x&&++k>12)break;await sleep(Math.min(8000,1200*(1+(x.bad|0))))}
   x.fl=0}
 /* avviso solo se la linea manca davvero, e quando torna */
@@ -7830,7 +7830,7 @@ async function nEnter(code){
   if(m.v!==NVER)return 'Chiudi e riapri Nonet per aggiornarlo, poi riprova.';
   let me=m.u0===a.uid?0:m.u1===a.uid?1:-1;
   if(me<0){if(m.u1)return 'Questa partita ha già due giocatori.';
-    const j=await nReq('rooms/'+code,'PATCH',{u1:a.uid,n1:nMe()});if(!j.ok)return 'Questa partita ha già due giocatori.';me=1}
+    const j=await nReq('rooms/'+code,'PATCH',{u1:a.uid,n1:nMe()});if(!j.ok&&!j.st)return 'Non riesco a collegarmi. Riprova.';if(!j.ok)return 'Questa partita ha già due giocatori.';me=1}
   nClose();NT=nNew(code,me,null);nSet({code});nOpen(NT);return ''}
 /* i due telefoni ci sono: la scheda si chiude e la partita comincia, o riprende da dov'era */
 function nBegin(x){
@@ -7871,7 +7871,7 @@ function nRe(){const x=NT;if(!x||x.bye){$('mHome').onclick();nSheet();return}
   if(x.want)return;SFX.click();x.want=1;nAgain();if(x.re)nAccept(x);else{nSet({code:x.code});nPost(x,nEndMsg('re'))}}
 function nAccept(x){if(x.acc)return;x.acc=1;const c=nCoin(S.diff),g={k:'start',a:c.a,b:c.b,s:nSnap(c.s)};
   /* la partita parte solo quando il messaggio è arrivato: se intanto l'altra persona è uscita, lo si vede */
-  nPost(x,g,ok=>{x.acc=0;if(NT!==x)return;if(!ok){x.want=0;nAgain();return}x.room={...x.room,m:{n:x.n,p:x.me,d:JSON.stringify({...g,w:x.w})}};nStart(x)})}
+  nPost(x,g,ok=>{x.acc=0;if(NT!==x)return;if(!ok){x.want=0;nAgain();return}x.room={...x.room,m:{n:sn,p:x.me,d:JSON.stringify({...g,w:x.w})}};nStart(x)});const sn=x.n}
 /* si esce dal riepilogo: chi aspetta lo viene a sapere */
 function nBye(){const x=NT;if(x&&ONL()&&S.over){if(!x.bye)nPost(x,nEndMsg('bye'));nDone()}}
 /* finita: la stanza si dimentica, ma la linea resta il tempo di mandare l'ultima mossa */
