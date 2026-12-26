@@ -2276,9 +2276,7 @@ html:not(#z#z#z#z) body #impov #imBody{--mk:linear-gradient(#0000 calc(var(--hb,
 #imBody .im-nx{flex:none;padding:8px 14px;border-radius:9px;background:var(--ink);color:var(--on-ink);font-size:14px;font-weight:600}
 #imBody .im-ch{flex:none;width:20px;height:20px;opacity:.4}
 /* serie di vittorie in home */
-#nh #nhFire svg{flex:none;width:24px;height:24px;fill:color-mix(in srgb,var(--ink) 22%,transparent)}
-#nh #nhFire .fl-in{fill:none}
-#nh #nhFire.on svg{fill:#FF7A1A}
+#nh #nhFire svg{flex:none;width:24px;height:24px;fill:#E9A814}
 html:not(#z#z#z) body.tutg :is(#sbx,#z1,.cardG,#turnRing){visibility:hidden!important;pointer-events:none!important}
 html:not(#z#z#z) body.tutg #z1 *{visibility:hidden!important;pointer-events:none!important}
 html:not(#z#z#z) body.tutg #cron{display:none!important}
@@ -2885,7 +2883,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
   <header class="nh-top">
     <div class="nh-r1">
       <button type="button" class="nh-id" id="nhIdB" aria-label="Apri il profilo"><span class="nh-av" id="nhAv" hidden></span><span class="nh-idt"><b id="nhName">Giocatore</b></span></button>
-      <span class="nh-cbox" id="nhFire" role="img" title="Moltiplicatore di Versus"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.6"/><circle cx="16.8" cy="9" r="3"/><path d="M2 19.6a6.5 6.5 0 0 1 13 0zM14.6 19.6a8 8 0 0 0-1.7-5 5.2 5.2 0 0 1 9.1 5z"/></svg><b id="nhSer">×1</b></span>
+      <span class="nh-cbox" id="nhFire" role="img" title="Moltiplicatore di Versus"><svg viewBox="2.6 2.6 18.8 18.8" aria-hidden="true"><path d="M13.4 3.9a.6.6 0 0 1 1.05.5l-1.55 6.1h4.6a.7.7 0 0 1 .55 1.13l-7.5 8.5a.6.6 0 0 1-1.05-.5l1.55-6.1H6.45a.7.7 0 0 1-.55-1.13Z"/></svg><b id="nhSer">×1</b></span>
     </div>
     <div class="nh-r2">
     <div class="nh-track" id="nhTrack" role="group" aria-label="Lega">
@@ -7193,7 +7191,7 @@ function nhProfile(){
     {const N=LEAGUES[i+1];if(N){const pc=Math.max(0,Math.min(1,(P.tro-L.at)/(N.at-L.at)));$('nhBar').style.width=(pc*100).toFixed(1)+'%';$('nhBar').style.background=`linear-gradient(90deg,${lgHex(i)},${lgHex(i+1)})`;
       }else{$('nhBar').style.width='100%';$('nhBar').style.background=lgHex(i)}
       $('nhTrack').style.setProperty('--lgc',lgHex(i))}
-    {const x=vsX();$('nhSer').textContent='×'+x;$('nhFire').classList.toggle('on',x>1);$('nhFire').setAttribute('aria-label',`Moltiplicatore di Versus: ×${x}`)}
+    {const x=vsX();$('nhSer').textContent='×'+x;$('nhFire').setAttribute('aria-label',`Moltiplicatore di Versus: ×${x}`)}
     
   }catch(e){console.error(e)}
 }
