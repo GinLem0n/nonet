@@ -200,8 +200,9 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 **Musica** (`MTH`, generata): `home`, `game` (Classica, Strategica, Versus, lezioni), `chal` (riserva di Enneade). **Zen** ed **Enneade** usano i brani scelti da Gioele (`TRK`), in `audio/zen-0…7.mp3` e `audio/enneade-0…7.mp3`: otto parti tagliate senza ricomprimere, unite da `zenPlay`/`zenStart` con una dissolvenza tra fine e inizio. Senza rete parte quella generata (`MTH.zen`, `MTH.chal`). `musGame()` sceglie la musica della partita.
 
 **Icone:** una libreria sola, `#ico` in cima alla pagina, richiamata con `PH('nome')` (o `<use href="#i-nome">`). Stesso scopo = stesso nome, mai un secondo disegno. Due famiglie:
-- **disegnate per Nonet**, tela 24: corona, fulmine, coppa, leghe, enneade, lezioni, stella, fiamma, scudo, dado, le Super (rilancia, scambio, goccia) e fondi. Le forme non si toccano (Gioele, 26/12/2026);
+- **disegnate per Nonet**, tela 24: cpu (dado da due con due piedini per angolo, al posto della corona dal 26/12/2026), fulmine, coppa, leghe, enneade, lezioni, stella, fiamma, scudo, dado, le Super (rilancia, scambio, goccia) e fondi. Le forme non si toccano (Gioele, 26/12/2026);
 - **generiche** (navigazione, opzioni, audio, libro…): Phosphor Icons, piene per gli oggetti e "bold" per i segni, con un contorno di 7/256 che le arrotonda come le nostre; l'ingranaggio è di Ionicons. Entrambi i set sono MIT. Gli SF Symbols di Apple non si possono usare in un gioco web.
+- **Peso ottico:** nelle tessere il simbolo sta in un riquadro del 60% e il suo `viewBox` (`P2VB`, `.kmode`, `#nhRank`) lo ritaglia in modo che tutti pesino uguale a occhio. Un simbolo nuovo va misurato con la stessa regola, senza toccarne la forma.
 - Il colore viene dal testo (`currentColor`); il CSS non mette mai `stroke` sulle icone.
 
 **Pannelli: mai due sovrapposti** (Gioele, 26/12/2026). Ci pensa `openOv` (`ovOne`): aprirne uno nasconde quello che c'era e, chiudendolo (`ovShut`: freccia, ✕, tocco fuori, Annulla), si torna lì. Vale anche per le domande (`ask`). Le pagine intere non contano.
