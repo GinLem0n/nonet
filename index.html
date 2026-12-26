@@ -3058,7 +3058,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
   <header><h2>Serie e premi</h2><button class="ib" data-close aria-label="Chiudi">✕</button></header>
   <div class="body">
     <div id="dpP"></div><p id="dpI"></p>
-    <ul class="dpl"><li><span>Ogni schema risolto</span><b>+1</b></li><li><span>7 giorni di fila</span><b>+10</b></li><li><span>Quarta settimana di fila</span><b>+30</b></li></ul>
+    <ul class="dpl"><li><span>Ogni schema risolto</span><b>+5</b></li><li><span>7 giorni di fila</span><b>+20</b></li><li><span>Quarta settimana di fila</span><b>+50</b></li></ul>
     <p class="dpt"><b>Salvaserie.</b> Se salti un giorno si usa da solo e la serie resta dov’è. Senza, la serie riparte da capo: coppe e stelle restano tue. Le stelle si guadagnano risolvendo con poche mosse.</p>
     <p class="dpt" id="dpS" aria-live="polite"></p>
     <button class="big" id="dpB"></button>
@@ -3156,7 +3156,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
     </section>
     <section class="rs"><div class="rh"><span class="rn">8</span><h3>Enneade</h3></div>
       <p>La sfida del giorno: uno schema 3×3 di dadi, uguale per tutti.</p>
-      <ul class="rli"><li>Si muove solo <b>scorrendo</b> righe e colonne: niente laboratorio, niente fusioni.</li><li>È risolto quando <b>ogni dado</b> fa parte di un tris o di una scala, in riga o in colonna. Il tris cromatico qui non vale. I dadi già composti hanno il bordo chiaro.</li><li>In alto vedi le mosse fatte sul minimo per finire, per esempio <b>0/4</b>. Hai due mosse in più; se finiscono, ricominci senza costi.</li><li>Stelle: <b>3</b> con il minimo, <b>2</b> con una in più, <b>1</b> con due in più.</li><li>Ogni giorno arriva uno schema nuovo e vale <b>1 coppa</b>. Ogni <b>7 giorni di fila</b> ne prendi altre <b>10</b>, alla quarta settimana di fila <b>30</b>.</li><li>Con <b>15 stelle</b> prendi un <b>salvaserie</b> (al massimo due): se salti un giorno si usa da solo e la serie resta dov’è. Senza, riparte da capo.</li></ul>
+      <ul class="rli"><li>Si muove solo <b>scorrendo</b> righe e colonne: niente laboratorio, niente fusioni.</li><li>È risolto quando <b>ogni dado</b> fa parte di un tris o di una scala, in riga o in colonna. Il tris cromatico qui non vale. I dadi già composti hanno il bordo chiaro.</li><li>In alto vedi le mosse fatte sul minimo per finire, per esempio <b>0/4</b>. Hai due mosse in più; se finiscono, ricominci senza costi.</li><li>Stelle: <b>3</b> con il minimo, <b>2</b> con una in più, <b>1</b> con due in più.</li><li>Ogni giorno arriva uno schema nuovo e vale <b>5 coppe</b>. Ogni <b>7 giorni di fila</b> ne prendi altre <b>20</b>, alla quarta settimana di fila <b>50</b>.</li><li>Con <b>15 stelle</b> prendi un <b>salvaserie</b> (al massimo due): se salti un giorno si usa da solo e la serie resta dov’è. Senza, riparte da capo.</li></ul>
     </section>
     <section class="rs"><div class="rh"><span class="rn">9</span><h3>Modalità, coppe e leghe</h3></div>
       <ul class="rli"><li><b>Zen</b>: 100 punti, senza tempo, con primari, secondari e qualche grigio che esce a caso. Contro la CPU non dà coppe.</li><li><b>Classica</b>: 200 punti, 30 secondi a mossa, con il grigio da creare e fino a due dadi d’oro. Una vittoria vale <b>1 coppa</b>.</li><li><b>Strategica</b>: 300 punti, 1 minuto a mossa, con il grigio, fino a due dadi d’oro, i dadi energia e le Super. Una vittoria vale <b>2 coppe</b>.</li><li><b>Lezioni e Regolamento</b>: lezioni, situazioni da risolvere e una partita guidata. Senza tempo e senza coppe.</li><li><b>Versus</b>: due giocatori, sullo stesso telefono o su due telefoni con un codice, con le stesse tre modalità e gli stessi traguardi: 100, 200 e 300 punti. In Zen non c’è tempo. In Classica avete <b>5 minuti a testa</b>, in Strategica <b>7</b>: il tempo scorre solo nel proprio turno e, come negli scacchi, chi lo finisce perde, qualunque sia il punteggio.</li><li><b>Coppe in Versus</b>: su due telefoni, chi vince prende <b>1</b> coppa in Zen, <b>3</b> in Classica, <b>5</b> in Strategica. Ogni vittoria di fila aumenta il moltiplicatore, da <b>×2</b> fino a <b>×5</b>. Chi perde non lascia coppe, ma riparte da ×1. Sullo stesso telefono non ci sono coppe.</li><li>Contro la CPU, in Classica e Strategica, se il tempo della mossa finisce, il turno passa all’avversario.</li><li>Le coppe fanno salire di <b>lega</b>. Le coppe non si perdono mai.</li></ul>
@@ -5062,9 +5062,9 @@ function dyPrevKey(k){const [y,m,d]=k.split('-').map(Number),t=new Date(y,m-1,d-
 function dyRead(){try{const o=JSON.parse(localStorage.getItem(DY_KEY)||'null');if(o&&typeof o==='object'&&o.days)return o}catch(e){}return {days:{},streak:0,last:null}}
 function dyWrite(o){try{localStorage.setItem(DY_KEY,JSON.stringify(o))}catch(e){}}
 /* serie in corso: vale solo se l'ultima sfida risolta è di oggi o di ieri */
-/* premi: +1 coppa a schema; ogni 7 giorni di fila +10, alla quarta settimana di fila +30.
+/* premi: +5 coppe a schema (come una vittoria Strategica in Versus: è un rompicapo impegnativo); ogni 7 giorni di fila +20, alla quarta settimana di fila +50.
    Salvaserie: si prende con 15 stelle (al massimo due), si usa da solo e tiene ferma la serie: il giorno saltato non conta */
-const DYP={day:1,week:10,month:30,save:15,max:2};
+const DYP={day:5,week:20,month:50,save:15,max:2};
 const dyPrize=n=>n>0&&n%28===0?DYP.month:n>0&&n%7===0?DYP.week:0;
 const dyStars=o=>Math.max(0,Object.values(o.days).reduce((a,d)=>a+(d&&d.st|0),0)-(o.sp|0));
 /* il giorno nuovo: se ne manca qualcuno si usano i salvaserie, altrimenti la serie finisce. Solo dalla home e all'inizio, mai a schema aperto */
@@ -5253,7 +5253,7 @@ async function dyWin(){
   await sleep(900);
   const sk=dyStreak(o);
   if(first)await celebrate({ic:`<span class="dyst">${[0,1,2].map(i=>`<i class="${i<st?'on':''}">${STAR}</i>`).join('')}</span>`,w:['#F7C948'],h:st===3?'Da maestro!':'Tutto composto!',
-    sub:big?`${sk===7?'Una settimana':`${sk/7} settimane`} di fila: <b>+${got}</b> coppe`:`<b>+${got}</b> coppa · ${sk} ${sk===1?'giorno':'giorni'} di fila`});
+    sub:big?`${sk===7?'Una settimana':`${sk/7} settimane`} di fila: <b>+${got}</b> coppe`:`<b>+${got}</b> ${got===1?'coppa':'coppe'} · ${sk} ${sk===1?'giorno':'giorni'} di fila`});
   if(rw&&rw.promo!=null)await celebrateTro(rw);
   $('cheH').textContent='Enneade';
   $('cheN').innerHTML=`<span class="dywin">${dyMini(S.grid.map(d=>d.c),'qbig')}<span class="dyst dbig">${[0,1,2].map(i=>`<i class="${i<st?'on':''}">${STAR}</i>`).join('')}</span></span>`;
@@ -6303,7 +6303,7 @@ const lgConv=t=>{const A=[0,100,250,500,800,1200,1700],B=LEAGUES.map(l=>l.at);le
 (()=>{try{if(localStorage.getItem('nonet.lgv'))return;const o=JSON.parse(localStorage.getItem(PKEY)||'null');
   if(o&&typeof o==='object'){['tro','floor','peak'].forEach(k=>{if(o[k]!=null)o[k]=lgConv(Math.max(0,o[k]|0))});localStorage.setItem(PKEY,JSON.stringify(o))}
   localStorage.setItem('nonet.lgv','2')}catch(e){}})();
-/* coppe contro la CPU: Facile 0, Normale +5/−5, Difficile +10/−10 (vittoria/sconfitta o ritiro) */
+/* coppe contro la CPU, solo se si vince: Zen 0, Classica +1, Strategica +2 */
 const TRO_D={easy:[0],normal:[1],hard:[2]};
 const winT=d=>(TRO_D[d||DIFF]||TRO_D.normal)[0];
 /* la coppa della home, identica */
