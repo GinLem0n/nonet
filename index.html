@@ -6262,12 +6262,19 @@ function renderHist(){
 const LEAGUES=[
   {c:'R',v:1,name:'Novizio',col:'Rosso',at:0},
   {c:'Y',v:2,name:'Apprendista',col:'Giallo',at:100},
-  {c:'B',v:3,name:'Esperto',col:'Blu',at:250},
-  {c:'O',v:4,name:'Alchimista',col:'Arancione',at:500},
-  {c:'G',v:5,name:'Maestro',col:'Verde',at:800},
-  {c:'V',v:6,name:'Gran Maestro',col:'Viola',at:1200},
-  {c:'D',v:6,name:'Completista',col:'Oro',at:1700}];
+  {c:'B',v:3,name:'Esperto',col:'Blu',at:300},
+  {c:'O',v:4,name:'Alchimista',col:'Arancione',at:700},
+  {c:'G',v:5,name:'Maestro',col:'Verde',at:1500},
+  {c:'V',v:6,name:'Gran Maestro',col:'Viola',at:3000},
+  {c:'D',v:6,name:'Completista',col:'Oro',at:6000}];
 const PKEY='complementary.prof', MOVE_T=60, CLKLOW=60;
+/* soglie del 26/12/2026: ogni lega chiede circa il doppio di quella prima. Le coppe di chi giocava già si convertono una volta sola,
+   in proporzione: stessa lega e stessa parte di strada fatta */
+const lgConv=t=>{const A=[0,100,250,500,800,1200,1700],B=LEAGUES.map(l=>l.at);let i=0;A.forEach((a,k)=>{if(t>=a)i=k});
+  return i===6?B[6]+t-A[6]:Math.min(B[i+1]-1,B[i]+Math.floor((t-A[i])/(A[i+1]-A[i])*(B[i+1]-B[i])))};
+(()=>{try{if(localStorage.getItem('nonet.lgv'))return;const o=JSON.parse(localStorage.getItem(PKEY)||'null');
+  if(o&&typeof o==='object'){['tro','floor','peak'].forEach(k=>{if(o[k]!=null)o[k]=lgConv(Math.max(0,o[k]|0))});localStorage.setItem(PKEY,JSON.stringify(o))}
+  localStorage.setItem('nonet.lgv','2')}catch(e){}})();
 /* coppe contro il Re dei dadi: Facile 0, Normale +5/−5, Difficile +10/−10 (vittoria/sconfitta o ritiro) */
 const TRO_D={easy:[0,0],normal:[5,5],hard:[10,10]};
 const winT=d=>(TRO_D[d||DIFF]||TRO_D.normal)[0], lossT=d=>(TRO_D[d||DIFF]||TRO_D.normal)[1];
