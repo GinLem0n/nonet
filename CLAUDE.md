@@ -231,4 +231,5 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - **Regole da non dimenticare nei testi:** in griglia la scala vuole i numeri in ordine, nel laboratorio no; di due combinazioni con un dado in comune vale solo quella con più punti; la partita finisce appena qualcuno arriva al traguardo.
 - **Niente parole sole a capo:** `noSola` (chiamata da `openOv`) lega le ultime due parole con uno spazio indivisibile; in CSS `text-wrap:pretty`.
 - I like ai consigli si riconoscono dai primi 18 caratteri (`tkey`): se si ritocca un consiglio, lasciare uguale l'inizio.
+- Musica: in partita e nelle lezioni suona sempre il brano di Zen (`musGame`), in Enneade il suo, la musica ritmata solo in home. Un tocco su un dado energia in griglia dice nella Cronaca, per due secondi, quale Super dà (`supTip`), senza sceglierlo.
 - Messaggio di sfida (`netH`): "Gioca a Nonet! / *Sfida Versus* - Modalità X. / Codice d'accesso: *CODICE*", con gli asterischi del grassetto di WhatsApp e senza link.

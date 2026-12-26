@@ -3511,8 +3511,8 @@ function musStop(){
   g.gain.cancelScheduledValues(a.currentTime);g.gain.setValueAtTime(g.gain.value,a.currentTime);g.gain.linearRampToValueAtTime(0,a.currentTime+.9);
   setTimeout(()=>{try{g.disconnect()}catch(e){}if(z)z.src.forEach(x=>{try{x.stop()}catch(e){}})},1500);
 }
-/* musica della partita: in Zen la sua, altrimenti quella di sempre */
-const musGame=()=>musTheme(RE2()&&((S&&!S.over&&S.diff)||DF())==='easy'?'zen':'game');
+/* musica della partita: il brano di Zen, più adatto a concentrarsi, in ogni modalità. La musica ritmata resta solo in home (Gioele) */
+const musGame=()=>musTheme('zen');
 /* cambio di tema con dissolvenza */
 function musTheme(th){
   if(MUS.th===th&&(!MUS.g||MUS.cur===th))return;
@@ -4806,7 +4806,7 @@ function imOpen(hard){
 function imStage(show){
   document.body.classList.add('tutg');TGHT=0;
   const h=$('home');if(h.classList.contains('show')){h.classList.add('out');setTimeout(()=>{h.classList.remove('show','out')},280)}
-  closeAll();document.body.classList.toggle('tgen',ENL_());musTheme(ENL_()?'chal':'game');BUSY=true;render();show();try{centerGame()}catch(e){}
+  closeAll();document.body.classList.toggle('tgen',ENL_());musTheme(ENL_()?'chal':'zen');BUSY=true;render();show();try{centerGame()}catch(e){}
   /* partita guidata: si comincia quando si tocca il pulsante, nel frattempo la griglia è ferma */
   const g=GEN;dealIn(false).then(()=>{if(g===GEN&&S){BUSY=!!S.im;render()}})}
 function startTutGame(kind,play,hub){const k=TL[kind]?kind:'L';
@@ -5335,6 +5335,7 @@ function crBody(text,ev){
   }
   return `<span>${text}</span>`}
 function cronPush(text,ev){
+  CRON.tip=null;/* una mossa nuova vince sulla spiegazione */
   try{const el=$('cron');if(!el||(MODE!=='cpu'&&MODE!=='two')||!ev)return;
     if(CRON.s!==S){CRON.s=S;CRON.e=null;CRON.lp=0}
     const e=CRON.e,same=e&&e.t===S.tn&&e.p===ev.p;
@@ -5349,6 +5350,11 @@ function cronPush(text,ev){
     if(same&&(ev.k==='draw'||ev.k==='nodraw'||/^sp/.test(ev.k)||ev.k==='unl'))return;
     if(/^sp/.test(ev.k)||ev.k==='unl'||ev.k==='chg')return;
     CRON.e={t:S.tn,p:ev.p,h:crBody(text,ev),x:text,v:0};cronDraw('new')}catch(err){console.error(err)}}
+/* un tocco su un dado energia in griglia dice per due secondi, nella Cronaca, quale Super dà. Il dado non si sceglie */
+const SUPD={O:'rilancia una fila',G:'un dado con l’avversario',V:'cambia colore a una macchia'};
+function supTip(d){if(!d||!d.e||!POW[d.c]||LES()||S.sup||S.over||MODE==='chal')return;
+  CRON.tip={s:S,h:`<span class="cr-s"><b>${POW[d.c].n}:</b> ${SUPD[d.c]}</span>`};clearTimeout(CRON.tt);SFX.click();cronDraw('new');
+  CRON.tt=setTimeout(()=>{CRON.tip=null;cronDraw('new')},2200)}
 function cronDraw(anim){
   const el=$('cron');if(!el||CRON.rb)return;
   /* partita ripresa (o caricata): la telecronaca si ricostruisce dal registro, così mostra l'ultima mossa o chi ha iniziato */
@@ -5356,7 +5362,7 @@ function cronDraw(anim){
   const e=CRON.e;
   const tm=el.querySelector('.mtm');/* il tempo sta nella Cronaca: ridisegnando la frase resta dov'è */
   if(!e){el.innerHTML=`<div class="cr-r idle"><span class="cr-t"><span>Qui leggi le mosse della partita</span></span></div>`;if(tm)el.prepend(tm);return}
-  el.innerHTML=`<div class="cr-r ${ME(e.p)?'me':'op'}" aria-label="${e.x.replace(/"/g,'&quot;')}"><span class="cr-t">${CSUP&&CSUP.g===GEN&&!LES()?`<span>${NAME(CSUP.p)} usa ${POW[CSUP.k].n}</span>`:S.sup&&human(S.sup.p)&&!LES()?`<span class="cr-s"><b>${SUPC[S.sup.k][0]}</b> ${SUPC[S.sup.k][1]}</span>`:e.h}</span></div>`;
+  el.innerHTML=`<div class="cr-r ${ME(e.p)?'me':'op'}" aria-label="${e.x.replace(/"/g,'&quot;')}"><span class="cr-t">${CSUP&&CSUP.g===GEN&&!LES()?`<span>${NAME(CSUP.p)} usa ${POW[CSUP.k].n}</span>`:CRON.tip&&CRON.tip.s===S?CRON.tip.h:S.sup&&human(S.sup.p)&&!LES()?`<span class="cr-s"><b>${SUPC[S.sup.k][0]}</b> ${SUPC[S.sup.k][1]}</span>`:e.h}</span></div>`;
   if(tm)el.prepend(tm);
   /* punti appena fatti: prendono il posto del tempo per CRPT ms, poi il tempo torna; senza tempo (Zen) gli ultimi punti fatti restano e cambiano quando se ne fanno altri */
   const timed=!S.over&&(S.diff||DF())!=='easy',pv=e.v||(timed?0:CRON.lp|0),lf=pv?(timed?e.pu-performance.now():1):0;
@@ -5925,7 +5931,7 @@ function bindSlide(e,idx){
   e.addEventListener('pointerdown',ev=>{
     if(ENL_()&&!S.tg.end&&tgSt().grp){ev.preventDefault();enTap(idx);return}
     if(S&&S.oPick&&S.oPick.p===S.cur&&!BUSY&&!S.over&&human(S.cur)){ev.preventDefault();oPickStart(idx,ev);return}
-    if(BUSY||S.over||!human(S.cur)||!S.grid[idx]||S.swap!=null)return;
+    if(BUSY||S.over||!human(S.cur)||!S.grid[idx]||S.swap!=null){supTip(S.grid[idx]);return}
     if(SD)slideAbort();
     ac();SD={idx,el:e,x0:ev.clientX,y0:ev.clientY,id:ev.pointerId,on:false,snap:S.grid.slice(),mv,up};
     try{e.setPointerCapture(ev.pointerId)}catch(_){}
@@ -5958,7 +5964,7 @@ function bindSlide(e,idx){
     const D=SD;if(!D||D.el!==e||(ev.pointerId!=null&&ev.pointerId!==D.id))return;
     window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);
     SD=null;try{e.releasePointerCapture(D.id)}catch(_){}
-    if(!D.on){if(ev.type==='pointerup')clrTap(D.idx);return}
+    if(!D.on){if(ev.type==='pointerup'){clrTap(D.idx);supTip(S.grid[D.idx])}return}
     slideEnd(D,ev.type==='pointerup'&&Math.abs(D.t)>=D.step*.4&&!BUSY&&!S.over);
   };
 }
