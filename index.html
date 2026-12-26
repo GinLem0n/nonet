@@ -2886,6 +2886,58 @@ html:not(#z#z#z) body #menu .krow .kbtn{min-width:0}
 html:not(#z#z#z) body #end #endDuo>div{padding:12px 8px 10px}html:not(#z#z#z) body #end #endDuo b{font-size:40px;line-height:40px}html:not(#z#z#z) body #end .ecup{padding:12px}
 .dpw{gap:3px;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.6fr)}.dpw i{font-size:11.5px}.dpw i.wk7 svg{display:none}}
 @media (max-height:700px){body.daily #dyCal .dpw i{height:24px}body.daily #dyCal{padding:6px 12px;gap:4px}}
+
+/* ===== testata della partita =====
+   Una barra gemella della Cronaca (modalità, tempo di chi aspetta, menu) e due riquadri con tre linee in comune:
+   nome · coppe, secondari e punteggio (stessa linea di base, stessa misura) · fascia bassa (i dadi dell'avversario, il cammino verso il traguardo per chi muove).
+   Il riquadro largo è sempre quello con il laboratorio piccolo: in Versus sullo stesso telefono cambia a ogni turno (pv1).
+   Le misure --h* le calcola hudFit dalla larghezza della griglia. */
+html:not(#z#z#z) body.sb:not(.chal) #sbx#sbx:not([hidden]){display:block!important;height:auto!important;width:var(--w)}
+html:not(#z#z#z) #mtit{display:none!important}
+.tsb{position:relative;display:flex;align-items:center;gap:12px;box-sizing:border-box;height:var(--hbh,36px);margin-bottom:var(--hbg,8px);padding:0 calc(var(--hbh,36px)*.5);border-radius:calc(var(--hbh,36px)*.5);
+  background:var(--gnoise),var(--glass);box-shadow:inset 0 1px 0 var(--rimA),inset 0 0 0 1px color-mix(in srgb,var(--rimB) 55%,transparent);font-size:14px;line-height:1;color:var(--ink)}
+html:not(#z#z#z) body #sbx .tsb>b{font-weight:600!important;white-space:nowrap}
+/* il traguardo sta accanto al mio cammino; nella barra solo dove lì non c'è posto */
+#sbx:not(.hudc) #hbT .ht{display:none}
+#hbT span{font-weight:500;color:var(--mute);margin-left:7px}
+#hbC{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums;color:var(--mute)}
+#hbC.low{color:#E5484D}#hbC[hidden]{display:none}
+.tsb>.mtm:not([hidden]){margin-left:auto}
+html:not(#z#z#z) body #sbx #bMenu2{display:flex!important;flex-direction:column;justify-content:center;align-items:center;gap:3px;position:absolute;right:calc(var(--hbh,36px)*.5 - 14px);top:50%;width:44px;height:44px;margin:-22px 0 0;padding:0;border:0;background:none!important;box-shadow:none!important;color:var(--ink);cursor:pointer}
+#hbC{margin-right:28px}
+html:not(#z#z#z) body #sbx#sbx #bMenu2#bMenu2{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html:not(#z#z#z) body #sbx#sbx #bMenu2#bMenu2::before,html:not(#z#z#z) body #sbx#sbx #bMenu2#bMenu2::after{display:none!important}
+#bMenu2 i{display:block;width:16px;height:2px;border-radius:1px;background:currentColor}
+.tss{display:flex;gap:var(--hcg,8px);height:var(--hch,119px)}
+.tsc{box-sizing:border-box;padding:var(--hct,8px) var(--hcp,10px) 0;border-radius:var(--hcr,23px);width:var(--hcb,184px);flex:none;min-width:0;order:2;color:var(--ink)}
+body:not(.pv1) .tsc.me,body.pv1 .tsc.op{width:auto;flex:1 1 0;order:1}
+.tsn{display:flex;align-items:center;gap:6px;height:18px;min-width:0}
+html:not(#z#z#z) body #sbx .tsn b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--hnf,15px)!important;line-height:18px;font-weight:700!important;letter-spacing:-.01em;transition:opacity .25s}
+.tsl{flex:none;width:15px;height:15px;display:block}.tsl[hidden]{display:none}.tsl svg{display:block;width:100%;height:100%}
+.tsr{display:flex;align-items:baseline;gap:8px;height:var(--hrh,24px);margin-top:var(--hrg,3px)}
+.tsk{font-size:13px;line-height:var(--hrh,24px);font-weight:600;color:color-mix(in srgb,var(--ink) 72%,transparent);font-variant-numeric:tabular-nums;white-space:nowrap}.tsk[hidden]{display:none}
+/* la coppa poggia sulla linea delle cifre: il disegno sta tra 3,5 e 22,2 di una tela da 24, quindi si abbassa di quanto resta vuoto sotto */
+.tsk .tro-ic{display:inline-block;vertical-align:-1.8px;margin:0 6px 0 .5px;opacity:1}
+.tsk .tro-ic svg{display:block;width:100%;height:100%}
+.tsu{display:inline-flex;gap:3px;flex:none}.tsu i{display:block;width:10px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--ink) 16%,transparent);transition:background .3s}.tsu i.y{background:var(--c)}
+html:not(#z#z#z) body #sbx .tsr em{margin-left:auto;min-width:2ch;text-align:right;font-style:normal;font-size:var(--hsf,30px);line-height:var(--hrh,24px);font-weight:700!important;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink);opacity:1;transition:opacity .25s;transform-origin:100% 60%}
+.tsr em.bump{animation:sbump .5s cubic-bezier(.2,1.5,.4,1)}
+.tsc:not(.on) .tsn b{opacity:.75}html:not(#z#z#z) body #sbx .tsc:not(.on) .tsr em{opacity:.6}.tsc:not(.on) .tsk{color:color-mix(in srgb,var(--ink) 58%,transparent)}
+/* fascia bassa di chi muove: i suoi secondari, il traguardo e quanto manca */
+.tsw{display:none;flex-direction:column;justify-content:center;gap:9px;box-sizing:border-box;height:var(--hps,50px);margin-top:var(--hwg,6px);padding:0 11px;border-radius:calc(var(--hps,50px)*.27);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.tsw>div{display:flex;align-items:center;justify-content:space-between}
+.tsw small{font-size:12px;line-height:12px;font-weight:600;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tsp{display:block;height:6px;border-radius:3px;background:color-mix(in srgb,var(--ink) 13%,transparent);overflow:hidden}
+.tsp i{display:block;height:100%;width:0;border-radius:3px;background:var(--ink);opacity:.9;transition:width .5s cubic-bezier(.2,.8,.25,1)}
+body:not(.pv1) .tsc.me .tsw,body.pv1 .tsc.op .tsw{display:flex}
+body:not(.pv1) .tsc.me .tsr .tsu,body.pv1 .tsc.op .tsr .tsu{display:none}
+.hudc .tsc.me .tsk,.hudc .tsw small{display:none}.hudc .tsl{width:13px;height:13px}.hudc .tsn{height:16px;gap:4px}.hudc .tsu i{width:9px;height:9px;border-radius:2.7px}.hudc .tsu{gap:2px}.hudc .tsr{gap:6px}.hudc .tsk{font-size:12px}
+.hudx .tsl,.hudx #hbT .ht{display:none!important}.hudx .tsw{padding:0 8px}
+/* il laboratorio piccolo sta nella fascia bassa del riquadro largo */
+html:not(#z#z#z) body.sb:not(.chal) #app #z1#z1{--ps:var(--hps,50px)!important;--d:var(--hps,50px)!important;margin-top:calc(-1*(var(--hps,50px) + var(--hcp,10px) + 8px))!important;height:calc(var(--hps,50px) + var(--hcp,10px));display:flex!important;justify-content:flex-end;flex-direction:row!important;pointer-events:none;gap:0!important}
+html:not(#z#z#z) body.sb:not(.chal) #app #z1#z1>#pn1{display:none!important}
+html:not(#z#z#z) body.sb:not(.chal) #app #z1#z1>#lab1#lab1{pointer-events:auto;flex:none!important;width:var(--hcb,184px)!important;height:100%!important;padding:0 var(--hcp,10px) var(--hcp,10px)!important;border-radius:0 0 var(--hcr,23px) var(--hcr,23px)!important;justify-content:center}
+html:not(#z#z#z) body.sb:not(.chal) #app #z1#z1 #d1#d1{gap:var(--hdg,7px)!important}
+html:not(#z#z#z) body.sb:not(.chal) #app #z1#z1 #d1#d1 .die{width:var(--hps,50px)!important;height:var(--hps,50px)!important}
 </style>
 <div id="gbg" aria-hidden="true"><i class="R"><b></b></i><i class="Y"><b></b></i><i class="B"><b></b></i><i class="O"><b></b></i><i class="G"><b></b></i><i class="V"><b></b></i></div>
 <div id="bgl" aria-hidden="true"><div class="bgs"></div></div>
@@ -2902,9 +2954,16 @@ html:not(#z#z#z) body #end #endDuo>div{padding:12px 8px 10px}html:not(#z#z#z) bo
   <div id="sb" hidden><div class="sbc"></div><div class="phs" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><em id="phL">Apertura</em></div></div>
 
   <div id="rot" aria-live="polite"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><b>Gira il telefono</b><span>Nonet si gioca in verticale.</span></div></div>
-  <div id="sbx" hidden><div class="sbp" role="group" aria-label="Punteggio">
-    <span class="sd me"><i class="dot"></i><b>Tu</b><span class="ulk" aria-hidden="true"><i data-c="O"></i><i data-c="G"></i><i data-c="V"></i></span><em id="sp0">0</em></span><i class="sep" aria-hidden="true"></i><span class="mtm" id="mtm" hidden aria-label="Tempo per la mossa"><u></u><b>1:00</b></span><span class="sd op"><em id="sp1">0</em><span class="ulk" aria-hidden="true"><i data-c="O"></i><i data-c="G"></i><i data-c="V"></i></span><b>CPU</b><i class="dot"></i></span>
-  </div><button class="ib" id="bMenu2" aria-label="Menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 5h12M3 9h12M3 13h12"/></svg></button></div>
+  <div id="sbx" hidden>
+    <div class="tsb" id="hb"><b id="hbT"></b><span id="hbC" hidden></span><span class="mtm" id="mtm" hidden aria-label="Tempo per la mossa"><u></u><b>1:00</b></span><button type="button" id="bMenu2" aria-label="Menu"><i></i><i></i><i></i></button></div>
+    <div class="tss" role="group" aria-label="Punteggio">
+    <div class="tsc me"><div class="tsn"><i class="tsl" hidden></i><b></b></div>
+      <div class="tsr"><span class="tsk" hidden></span><span class="tsu" aria-hidden="true"><i data-c="O"></i><i data-c="G"></i><i data-c="V"></i></span><em id="sp0">0</em></div>
+      <div class="tsw"><div><span class="tsu" aria-hidden="true"><i data-c="O"></i><i data-c="G"></i><i data-c="V"></i></span><small></small></div><span class="tsp"><i></i></span></div></div>
+    <div class="tsc op"><div class="tsn"><i class="tsl" hidden></i><b></b></div>
+      <div class="tsr"><span class="tsk" hidden></span><span class="tsu" aria-hidden="true"><i data-c="O"></i><i data-c="G"></i><i data-c="V"></i></span><em id="sp1">0</em></div>
+      <div class="tsw"><div><span class="tsu" aria-hidden="true"><i data-c="O"></i><i data-c="G"></i><i data-c="V"></i></span><small></small></div><span class="tsp"><i></i></span></div></div>
+    </div></div>
   <section class="zone" id="z1">
     <div class="msg" id="msg1"></div>
     <section class="lab" id="lab1"><div class="dice" id="d1"></div><div class="acts" id="a1"><button type="button">Pesca</button></div></section>
@@ -4897,7 +4956,7 @@ function cardPlace(force){
   /* durante l'entrata e l'uscita i vetri dei box restano dove sono e si muovono con la stessa animazione dei box: niente sfasamenti */
   if(!force&&(b.classList.contains('genter')||b.classList.contains('gexit')))return;
   const on=b.classList.contains('sb')&&!b.classList.contains('chal')&&(!home||force==='game');
-  const tops=[...document.querySelectorAll('#sbx .sd')],lows=[...document.querySelectorAll('#z1>.pnorm,#z1>#lab1')];
+  const tops=[...document.querySelectorAll('#sbx .tsc')],lows=[$('lab1')];
   for(let k=0;k<2;k++){
     let c=document.getElementById('cardG'+k);if(!c){c=document.createElement('div');c.id='cardG'+k;c.className='cardG';c.setAttribute('aria-hidden','true');document.body.appendChild(c)}
     const t=tops[k];if(!on||!t){c.classList.remove('on');lows.forEach(e=>e.style.clipPath='');continue}
@@ -4916,16 +4975,12 @@ function lslotSync(){for(const p of [0,1]){const d=$('d'+p),lab=$('lab'+p);if(!d
   let w=lab.querySelector(':scope>.lslot');if(!w){w=document.createElement('div');w.className='lslot';w.setAttribute('aria-hidden','true');w.innerHTML='<i></i><i></i><i></i>';lab.insertBefore(w,lab.firstChild)}
   [...d.children].slice(0,3).forEach((e,i)=>{const v=`left:${e.offsetLeft}px;top:${e.offsetTop}px;width:${e.offsetWidth}px;height:${e.offsetHeight}px;border-radius:${getComputedStyle(e).borderRadius}`,x=w.children[i];if(x._v!==v){x._v=v;x.style.cssText=v}})}}
 const clkT=x=>{const s=Math.ceil(x);return `${s/60|0}:${String(s%60).padStart(2,'0')}`};
-function clkSync(e){
-  let o=e.querySelector('.oc');if(!(MODE==='two'||ONL())||S.over||S.diff==='easy'){if(o)o.remove();return}
-  if(!o){o=document.createElement('span');o.className='oc';e.appendChild(o)}
-  const q=1-S.cur,x=clkOf()[q],t=clkT(x),r=(innerWidth-$('grid').getBoundingClientRect().right+10).toFixed(0)+'px';
-  if(o.textContent!==t){o.textContent=t;o.setAttribute('aria-label',`Tempo di ${NAME(q)}: ${t}`)}o.classList.toggle('low',x<=CLKLOW);if(o.style.right!==r)o.style.right=r}
-function titSync(){const e=$('mtit');if(!e)return;const on=S&&S.grid&&MODE!=='chal'&&!LES(),h=on?`<b>${DNAME[S.diff||DF()]}</b> · ${S.tp===1?clkMax()/60+(innerWidth<=340?' min':' minuti'):TARGET+(MODE==='two'&&innerWidth<=340?'':' punti')}`:'';
-  if(e._h!==h){e._h=h;e.innerHTML=h}if(!on)return;clkSync(e);
-  const c=[...document.querySelectorAll('.cardG')].find(x=>x.offsetWidth);if(!c)return;const r=c.getBoundingClientRect();
-  /* Versus, turno del secondo giocatore: i box sono in basso, girati verso di lui, e il titolo li segue */
-  const fl=r.top>$('grid').getBoundingClientRect().top,t=(fl?r.bottom+8:r.top-24).toFixed(1)+'px',ro=fl?'180deg':'';if(e.style.top!==t)e.style.top=t;if(e.style.rotate!==ro)e.style.rotate=ro}
+/* il tempo di chi aspetta, nella barra in alto accanto al menu */
+function clkSync(){
+  const o=$('hbC'),on=(MODE==='two'||ONL())&&!S.over&&S.diff!=='easy';if(o.hidden!==!on)o.hidden=!on;if(!on)return;
+  const q=1-S.cur,x=clkOf()[q],t=clkT(x);if(o.textContent!==t){o.textContent=t;o.setAttribute('aria-label',`Tempo di ${NAME(q)}: ${t}`)}o.classList.toggle('low',x<=CLKLOW)}
+function titSync(){if(!S||!S.grid||MODE==='chal'||LES())return;const e=$('hbT'),h=DNAME[S.diff||DF()]+(S.tp===1?`<span>${clkMax()/60} minuti</span>`:`<span class="ht">${TARGET} punti</span>`);
+  if(e._h!==h){e._h=h;e.innerHTML=h}clkSync()}
 function gslotSync(){try{titSync();lslotSync();const g=$('grid'),s=$('gslot');if(!g||!s)return;const d=g.querySelector('.die');if(!g.offsetWidth||!d)return;const c=getComputedStyle(g);
   Object.assign(s.style,{left:g.offsetLeft+'px',top:g.offsetTop+'px',width:g.offsetWidth+'px',height:g.offsetHeight+'px',padding:c.padding,gap:c.gap,gridTemplateColumns:c.gridTemplateColumns,gridTemplateRows:c.gridTemplateRows});
   s.style.setProperty('--sd',d.offsetWidth+'px');s.style.setProperty('--sr',getComputedStyle(d).borderRadius)}catch(e){}}
@@ -4934,7 +4989,7 @@ function ringPlace(){
   try{cardPlace()}catch(e){}
   let r=document.getElementById('turnRing');if(!r){r=document.createElement('div');r.id='turnRing';r.setAttribute('aria-hidden','true');document.body.appendChild(r)}
   const b=document.body,home=$('home')&&$('home').classList.contains('show');
-  const sd=document.querySelector('#sbx .sd.on'),lo=document.querySelector('#z1>.pnorm.on,#z1>#lab1.on');
+  const sd=null,lo=null;
   if(!b.classList.contains('sb')||b.classList.contains('chal')||home||!sd||!lo){r.classList.remove('on');return}
   const A=sd.getBoundingClientRect(),B=lo.getBoundingClientRect();if(!A.width||!B.width){r.classList.remove('on');return}
   const L=Math.min(A.left,B.left),T=Math.min(A.top,B.top),R=Math.max(A.right,B.right),Bo=Math.max(A.bottom,B.bottom);
@@ -6697,6 +6752,8 @@ $('askYes').onclick=()=>{const f=ASK;ASK=null;ASKNO=null;closeOv('ask');if(f)f()
 function inPlay(){return S&&!S.over&&S.tn>0}
 function modeCol(){return MODE==='chal'?KM.hDayS.c:MODE==='two'?KM.hDuoS.c:KM.hHero.c}
 function syncMenu(){document.body.style.setProperty('--mc',modeCol());
+  /* online il tempo non si ferma e non si ricomincia da soli: il menu lo dice */
+  {const o=ONL()&&S&&!S.over;document.querySelector('#menu .kt').textContent=o?(S.diff==='easy'?'Menu':'Il tempo continua'):'Pausa';$('mNew').querySelector('span').textContent=o?'Abbandona':'Nuova partita';$('mNew').querySelector('svg').style.visibility=o?'hidden':''}
   document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===MODE));
   $('mSnd').setAttribute('aria-checked',String(!muted));
   $('mMir').setAttribute('aria-checked',String(MIRROR));
@@ -7040,11 +7097,7 @@ function mtActive(){return (MODE==='cpu'||MODE==='two')&&S&&!S.over&&!LES()&&(S.
 /* il cronometro sta nella pillola dei punti; a due giocatori, nella scheda di chi deve muovere */
 function mtPlace(el){
   {const c=$('cron');if(c&&c.classList.contains('ok')){if(el.parentNode!==c)c.prepend(el);return}}
-  const sbx=$('sbx'),host=MODE==='two'&&(!sbx||!sbx.offsetParent)?$('c'+S.cur):el.dataset.home?document.querySelector(el.dataset.home):null;
-  if(!el.dataset.home)el.dataset.home='#'+el.parentNode.closest('[id]').id+' .sbp';
-  if(!(MODE==='two'&&(!sbx||!sbx.offsetParent))){const sd=document.querySelector('#sbx .sd.'+(S.cur===0?'me':'op')),nb=sd&&sd.querySelector('b');
-    if(sd&&nb){if(S.cur===0){if(nb.nextSibling!==el)nb.after(el)}else if(nb.previousSibling!==el)nb.before(el);return}}
-  const want=host||document.querySelector(el.dataset.home)||el.parentNode;if(want&&el.parentNode!==want)want.appendChild(el)}
+  const b=$('hb');if(el.parentNode!==b)b.insertBefore(el,$('bMenu2'))}
 const MTE=$('mtm');
 function mtTick(){
   const el=MTE;if(!el)return;
@@ -7086,22 +7139,33 @@ async function mtExpire(){
 setInterval(()=>{try{mtTick()}catch(e){}},250);
 
 /* tabellone e menu del giocatore */
+/* nella testata il mio nome è quello del profilo; altrove resta "Tu", che regge i verbi della Cronaca */
+const hudName=q=>{if(MODE==='cpu'&&q===0){try{const n=readProf().name;if(n&&n!=='Giocatore')return n}catch(e){}}return NAME(q)};
+const hudCups=q=>{if(MODE!=='cpu')return null;if(q===0){try{return readProf().tro|0}catch(e){return null}}return ONL()&&NT&&NT.c&&NT.c[1]!=null?NT.c[1]:null};
+/* faccia del dado della lega, piccola e nitida */
+const lgFace=i=>{const v=LEAGUES[i].v,L=27,M=50,R=73,p=[[],[[M,M]],[[L,L],[R,R]],[[L,L],[M,M],[R,R]],[[L,L],[R,L],[L,R],[R,R]],[[L,L],[R,L],[M,M],[L,R],[R,R]],[[L,24],[R,24],[L,M],[R,M],[L,76],[R,76]]][v]||[];
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="27" fill="${lgHex(i)}"/>${p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="10.5" fill="#fff"/>`).join('')}</svg>`};
+/* misure della testata, dalla larghezza della griglia: dadi dell'avversario mai sotto 44 px (meno solo sugli schermi da 320, dove il mio riquadro tiene almeno 76 px) */
+function hudFit(){const w=$('sbx').offsetWidth;if(!w)return;const c=w<290,P=c?8:10,g=c?5:7,d=Math.round(Math.max(Math.min(44,(w-6-2*P-2*g-76)/3),Math.min(w*.1475,(w*.575-2*P-2*g)/3))),R=document.documentElement,
+  hrh=c?18:24,top=c?7:10,nm=c?16:18,rg=c?2:4,wg=c?6:9;
+  const V={hps:d,hdg:g,hcp:P,hct:top,hcb:3*d+2*g+2*P,hcg:c?6:8,hbh:c?32:36,hbg:c?6:8,hrh,hrg:rg,hwg:wg,hch:top+nm+rg+hrh+wg+d+P,hcr:Math.round(d*.27+P),hsf:c?24:30,hnf:c?13:15};
+  for(const k in V){const v=V[k]+'px';if(R.style.getPropertyValue('--'+k)!==v)R.style.setProperty('--'+k,v)}$('sbx').classList.toggle('hudc',c);$('sbx').classList.toggle('hudx',w<240)}
 function pbarRender(){
   /* tabellone unico contro la CPU: tu a sinistra, la CPU a destra */
   {const x=$('sbx');if(x){const on=MODE==='cpu'||(MODE==='two'&&!MIRROR);x.hidden=!on;
     if(on){
-      const nm=x.querySelectorAll('.sd > b');/* solo i nomi: dentro il box c'è anche il timer, con il suo <b> */nm[0].textContent=NAME(0);nm[1].textContent=NAME(1);
-      /* se il box è stretto e il nome non ci sta intero, "Giocatore 1" diventa "G1" */
-      if(VSHORT===innerWidth)nm.forEach(b=>{b.classList.add('nsm');const m=/^Giocatore (\d)$/.exec(b.textContent);if(m)b.textContent='G'+m[1]});
-      nameFit();
-      
-      /* secondari sbloccati: tre dadini accanto al nome, si accendono con il loro colore */
-      x.querySelectorAll('.ulk').forEach((u,q)=>[...u.children].forEach(i=>{const c=i.dataset.c,y=!!(S.unl[q]&&S.unl[q][c]),was=i.classList.contains('y');i.style.setProperty('--c',COL[c].hex);i.classList.toggle('y',y);
-        if(y&&!was&&S._ulk===S._sid)i.animate([{transform:'scale(.4)'},{transform:'scale(1.5)',offset:.5},{transform:'scale(1)'}],{duration:480,easing:'cubic-bezier(.2,.9,.25,1.2)'})}));S._ulk=S._sid;
-      ([0,1]).forEach(q=>spSet($('sp'+q),q,S.pts[q]));setTimeout(nameFit,350);if(ONL())setTimeout(nameFit,900);
-      x.querySelector('.me').classList.toggle('on',S.cur===0&&!S.over);x.querySelector('.op').classList.toggle('on',S.cur===1&&!S.over);
-      x.querySelector('.me').classList.toggle('lead',S.pts[0]>S.pts[1]);x.querySelector('.op').classList.toggle('lead',S.pts[1]>S.pts[0]);
-      x.querySelector('.sbp').setAttribute('aria-label',`${NAME(0)} ${S.pts[0]}, ${NAME(1)} ${S.pts[1]}, ${S.tp===1?'vince chi ha più punti quando scade il tempo':'si vince a '+TARGET}`)}}}
+      x.querySelectorAll('.tsc').forEach((h,q)=>{const on=S.cur===q&&!S.over,b=h.querySelector('.tsn b'),nm=hudName(q);if(b._n!==nm){b._n=nm;b.textContent=nm}
+        h.classList.toggle('on',on);
+        /* lega e coppe: le mie sempre (non in Versus sullo stesso telefono), quelle dell'altra persona quando arrivano; la CPU non ne ha */
+        const c=hudCups(q),l=h.querySelector('.tsl'),k=h.querySelector('.tsk');l.hidden=k.hidden=c==null;
+        if(c!=null&&k._c!==c){k._c=c;const L=leagueOf(c);l.innerHTML=lgFace(L);l.setAttribute('aria-label',LEAGUES[L].name);k.innerHTML=CUP(14)+c;k.setAttribute('aria-label',`${c} coppe`)}
+        /* secondari sbloccati: tre dadini che si accendono con il loro colore */
+        h.querySelectorAll('.tsu i').forEach(i=>{const c=i.dataset.c,y=!!(S.unl[q]&&S.unl[q][c]),was=i.classList.contains('y');i.style.setProperty('--c',COL[c].hex);i.classList.toggle('y',y);
+          if(y&&!was&&S._ulk===S._sid&&i.offsetWidth)i.animate([{transform:'scale(.4)'},{transform:'scale(1.5)',offset:.5},{transform:'scale(1)'}],{duration:480,easing:'cubic-bezier(.2,.9,.25,1.2)'})});
+        /* il cammino verso il traguardo; nelle partite vecchie a tempo, la mia parte dei punti */
+        const T=S.pts[0]+S.pts[1],tp=S.tp===1;h.querySelector('.tsw small').textContent=tp?'':`su ${TARGET}`;h.querySelector('.tsp i').style.width=(tp?(T?S.pts[q]/T*100:50):Math.min(100,S.pts[q]/TARGET*100)).toFixed(1)+'%';
+        spSet($('sp'+q),q,S.pts[q])});S._ulk=S._sid;nameFit();
+      x.querySelector('.tss').setAttribute('aria-label',`${hudName(0)} ${S.pts[0]}, ${hudName(1)} ${S.pts[1]}, ${S.tp===1?'vince chi ha più punti quando scade il tempo':'si vince a '+TARGET}`)}}}
   /* box del giocatore: Home, Ricomincia, Opzioni */
   {const sup=supOn();document.body.classList.toggle('supl',sup);const m=$('pn1');if(m)m.hidden=!sup;
    const gt=$('gtl');if(gt)gt.hidden=sup;
@@ -7410,18 +7474,9 @@ vpFix();addEventListener('resize',vpFix);
   /* a app ferma si rifanno le misure una volta, così quelle giuste si possono bloccare */
   setTimeout(()=>dispatchEvent(new Event('resize')),3200);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(chk,60)})})();
 
-/* i nomi nei box dei punteggi che non ci stanno interi passano alla forma breve (Giocatore 1 → G1) */
-function nameFit(){const bs=[...document.querySelectorAll('#sbx .sd > b')],over=b=>b.scrollWidth>b.clientWidth+1;
-  /* i nomi brevi (Tu, CPU, G1) non si stringono mai: al loro posto cedono i quadratini dei secondari */
-  const brv=()=>bs.forEach(b=>b.classList.toggle('brv',b.textContent.length<4));brv();
-  /* prima un corpo un po' più piccolo per entrambi i nomi, poi la forma breve */
-  if(bs.some(over))bs.forEach(b=>b.classList.add('nsm'));
-  bs.forEach(b=>{if(!over(b))return;const m=/^Giocatore (\d)$/.exec(b.textContent);if(m)VSHORT=innerWidth});
-  /* i due giocatori hanno sempre la stessa forma del nome */
-  if(VSHORT===innerWidth)bs.forEach(b=>{const m=/^Giocatore (\d)$/.exec(b.textContent);if(m)b.textContent='G'+m[1]});
-  /* online il nome dell'altra persona può essere lungo: prima si stringono i suoi quadratini, poi il nome */
-  {const b=bs[1],u=b&&b.parentNode;if(u){b.style.removeProperty('font-size');u.classList.remove('ust');const ov=()=>{const g=document.createRange();g.selectNodeContents(b);return b.scrollWidth>b.clientWidth||g.getBoundingClientRect().width>b.getBoundingClientRect().width+.05};if(ONL()&&ov()){u.classList.add('ust');let f=16;while(f>11&&ov())b.style.setProperty('font-size',--f+'px','important');/* un filo di margine: basta mezzo pixel per i puntini */b.style.setProperty('font-size',Math.max(11,f-1)+'px','important')}}}
-  brv()}
+/* i nomi della testata: se "Giocatore 1" non ci sta intero diventa G1, uguale per tutti e due; gli altri nomi finiscono con i puntini */
+function nameFit(){const bs=[...document.querySelectorAll('#sbx .tsn b')];if(!bs.length||!bs[0].offsetWidth)return;const m=b=>/^Giocatore (\d)$/.exec(b._n||'');
+  bs.forEach(b=>{if(m(b))b.textContent=b._n});if(bs.some(b=>m(b)&&b.scrollWidth>b.clientWidth+1))bs.forEach(b=>{const q=m(b);if(q)b.textContent='G'+q[1]})}
 try{new ResizeObserver(()=>requestAnimationFrame(nameFit)).observe(document.getElementById('sbx'))}catch(e){}
 function centerGame(){
   /* distanze responsive, uguali in tutte le schermate:
@@ -7459,7 +7514,7 @@ function centerGame(){
    const moving=[t,b&&b.closest('.nh-bot'),dots,d].some(x=>x&&x.getAnimations&&x.getAnimations().length);
    if(!moving&&!KBH()&&t&&t.offsetHeight&&b&&b.offsetHeight){const br=b.getBoundingClientRect(),dr=dots&&dots.offsetHeight?dots.getBoundingClientRect():null;const nb=Math.round(dr?dr.bottom-br.top:br.height);if(nb>40&&nb<320){NHM={t:t.offsetHeight,b:nb,d:d&&d.offsetHeight?d.offsetHeight:58};NHM_OK=true}}}
   const hm=NHM;
-  const meas=()=>{setDD(dd);gw0=oT(gw);gh=gw.offsetHeight;t0=oT(topEl);tb0=oT(botEl)+botEl.offsetHeight;TB=tb0-t0;LH=z0.offsetHeight;LG=oT(z0)-(gw0+gh)};
+  const meas=()=>{setDD(dd);if(!chal)hudFit();gw0=oT(gw);gh=gw.offsetHeight;t0=oT(topEl);tb0=oT(botEl)+botEl.offsetHeight;TB=tb0-t0;LH=z0.offsetHeight;LG=oT(z0)-(gw0+gh)};
   meas();
   /* la griglia sta al centro dello schermo visibile, in tutte le schermate; box sopra e sotto si dispongono intorno a distanza G.
      Se qualcosa non ci sta, i dadi si rimpiccioliscono un poco; G cresce con l'altezza dello schermo */
@@ -7472,7 +7527,7 @@ function centerGame(){
   /* solo quando iPhone sbaglia l'altezza dell'app installata (fascia sfocata in alto): l'interfaccia parte un po' più in basso */
   const Tmin2=Math.round(vp.top+Math.max(6,PGT*.6)+(document.documentElement.style.getPropertyValue('--fullh')?24:0));
   /* lo, hi = posizioni possibili della griglia perché tutti i box (home e partita) ci stiano; si sceglie la più vicina al centro */
-  let lim=g=>TUTC?[Tmin2+TUTC+g,Math.min(vp.bot-6,Db)-TAB-CR()-g-LH-g-gh]:[Tmin2+Math.max(TB,hm.t)+g,Math.min(Db-TAB-CR()-g-LH-g-gh-g,Db-hm.d-g-hm.b-g-gh)];
+  let lim=g=>TUTC?[Tmin2+TUTC+g,Math.min(vp.bot-6,Db)-TAB-CR()-g-LH-g-gh]:[Tmin2-(vp.top>40&&!chal?6:0)+Math.max(TB,hm.t+(vp.top>40&&!chal?6:0))+g,Math.min(Db-TAB-CR()-g-LH-g-gh-g,Db-hm.d-g-hm.b-g-gh)];
   /* Versus: girato verso il secondo giocatore, sopra la griglia stanno il suo laboratorio (coi puntini) e la telecronaca: la griglia resta dove ci stanno entrambi i versi */
   if(MODE==='two'){const l0=lim;lim=g=>{const r=l0(g);return [Math.max(r[0],Tmin2+LH+22+g+CR()+g),r[1]]}}
   const fits=g=>{const[l,h]=lim(g);return l<=h};
@@ -7480,7 +7535,7 @@ function centerGame(){
   /* misure bloccate: per questo telefono (schermo fisico, app installata o no, schermata) le misure giuste si calcolano
      una volta, a app ferma (caratteri caricati, home misurata a riposo), e poi si riusano sempre uguali.
      Se all'apertura iPhone dà per un attimo un'altezza diversa, non si salva niente: si torna a quelle giuste appena l'altezza è di nuovo quella. */
-  const LK='nonet.layout5',key=[screen.width,screen.height,devicePixelRatio,VW,document.documentElement.classList.contains('pwa')?1:0,MODE,chal?1:0,document.body.classList.contains('daily')?1:0,TUTC].join('x');
+  const LK='nonet.layout6',key=[screen.width,screen.height,devicePixelRatio,VW,document.documentElement.classList.contains('pwa')?1:0,MODE,chal?1:0,document.body.classList.contains('daily')?1:0,TUTC].join('x');
   let all={};try{all=JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){}
   const mem=all[key];
   const settled=NHM_OK&&performance.now()>2500&&(!document.fonts||document.fonts.status==='loaded');
@@ -7808,7 +7863,9 @@ function nLoad(o){
 /* ---------- mandare ---------- */
 function nSend(g){const x=NT;if(!x||!ONL())return;if(x.rep){x.rep=0;return}
   nClk();x.ck=null;nPost(x,{...g,s:nSnap(S)})}
-function nPost(x,g,cb){x.n++;g={...g,w:x.w};x.out.push({m:{n:x.n,p:x.me,d:JSON.stringify(g)},k:g.k,cb,rn:x.rn});if(!x.fl)nFlush(x)}
+/* c = coppe [mie, sue], solo per mostrarle nella testata */
+const nCup=v=>Number.isInteger(v)&&v>=0&&v<1e6?v:null,nMyC=()=>{try{return readProf().tro|0}catch(e){return null}};
+function nPost(x,g,cb){x.n++;g={...g,w:x.w,c:[nMyC(),x.c?x.c[1]:null]};x.out.push({m:{n:x.n,p:x.me,d:JSON.stringify(g)},k:g.k,cb,rn:x.rn});if(!x.fl)nFlush(x)}
 async function nFlush(x){x.fl=1;let k=0;
   while(x.out.length){const o=x.out[0],r=await nReq(`rooms/${x.code}/m`,'PUT',o.m);
     if(r.ok){k=0;nNet(x,true);x.out.shift();if(o.cb)o.cb(true);continue}
@@ -7842,6 +7899,7 @@ function nRoom(x){const r=x.room;if(!r||!r.m)return;
 /* un messaggio letto dal mio lato: `s` la partita, `w` le vittorie [mie, sue], `out` chi ha perso prima del traguardo */
 function nRead(m,mine){const g=JSON.parse(m.d);if(g.s)g.s=nClean(mine?g.s:nMirror(g.s));
   const w=(Array.isArray(g.w)?g.w:[0,0]).slice(0,2).map(v=>Math.max(0,Math.min(999,Math.floor(+v)||0)));g.w=mine?w:[w[1]|0,w[0]|0];
+  {const c=(Array.isArray(g.c)?g.c:[]).slice(0,2).map(nCup),o=mine?c[1]:c[0];if(o!=null&&NT){NT.c=[null,o]}}
   if(g.out===0||g.out===1)g.out=mine?g.out:1-g.out;else delete g.out;return g}
 function nRecv(x,m){if(NT!==x||!m||m.p===x.me||m.n<=x.rn)return;
   const miss=m.n>Math.max(x.rn,x.n)+1;x.rn=m.n;x.n=Math.max(x.n,m.n);let g;try{g=nRead(m,false)}catch(e){return}
@@ -7901,7 +7959,7 @@ async function nCreate(diff){
   const a=await nTok();if(!a)return 'Non riesco a collegarmi. Riprova.';
   const {s,a:d0,b:d1}=nCoin(diff);
   for(let k=0;k<4;k++){const code=Array.from({length:5},()=>NAB[Math.floor(Math.random()*NAB.length)]).join('');
-    const room={v:NVER,u0:a.uid,n0:nMe(),diff,t:{'.sv':'timestamp'},m:{n:0,p:0,d:JSON.stringify({k:'start',a:d0,b:d1,s:nSnap(s)})}};
+    const room={v:NVER,u0:a.uid,n0:nMe(),diff,t:{'.sv':'timestamp'},m:{n:0,p:0,d:JSON.stringify({k:'start',a:d0,b:d1,s:nSnap(s),c:[nMyC(),null]})}};
     const r=await nReq('rooms/'+code,'PUT',room);
     if(r.ok){nClose();NT=nNew(code,0,null);nSet({code});nOpen(NT);return ''}
     if(r.st!==401&&r.st!==403)break}
@@ -7957,7 +8015,7 @@ function nRe(){const x=NT;if(!x||x.bye){$('mHome').onclick();nSheet();return}
   if(x.want)return;SFX.click();x.want=1;nAgain();if(x.re)nAccept(x);else{nSet({code:x.code});nPost(x,nEndMsg('re'))}}
 function nAccept(x){if(x.acc)return;x.acc=1;const c=nCoin(S.diff),g={k:'start',a:c.a,b:c.b,s:nSnap(c.s)};
   /* la partita parte solo quando il messaggio è arrivato: se intanto l'altra persona è uscita, lo si vede */
-  nPost(x,g,ok=>{x.acc=0;if(NT!==x)return;if(!ok){x.want=0;nAgain();return}x.room={...x.room,m:{n:sn,p:x.me,d:JSON.stringify({...g,w:x.w})}};nStart(x)});const sn=x.n}
+  nPost(x,g,ok=>{x.acc=0;if(NT!==x)return;if(!ok){x.want=0;nAgain();return}x.room={...x.room,m:{n:sn,p:x.me,d:JSON.stringify({...g,w:x.w,c:[nMyC(),x.c?x.c[1]:null]})}};nStart(x)});const sn=x.n}
 /* si esce dal riepilogo: chi aspetta lo viene a sapere */
 function nBye(){const x=NT;if(x&&ONL()&&S.over){if(!x.bye)nPost(x,nEndMsg('bye'));nDone()}}
 /* finita: la stanza si dimentica, ma la linea resta il tempo di mandare l'ultima mossa */

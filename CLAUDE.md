@@ -112,6 +112,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - **Home (scelta di Gioele):** **Nuova** (o Gioca, se non c'è niente in sospeso) apre la scheda `netov` e chiede se giocare su questo telefono o con un codice. **Riprendi** continua subito la partita che c'è: quella online in sospeso (`nPend()`, "Riprendi online"), altrimenti quella salvata su questo telefono.
 - **Velocità:** la mossa parte subito, prima dell'animazione; chi la riceve vede solo un cenno (`cpuShow`, 160-200 ms invece dei 650-700 del Re). Le scritture sono POST con `x-http-method-override=PUT`, senza content-type JSON, per evitare la richiesta di permesso del browser.
 - **Tastiera:** mentre si scrive in un riquadro (`netov`, `nmov`) i `resize` vengono fermati (primo blocco dello script), altrimenti plancia e riquadri si stringono. L'impaginazione si rifà quando la tastiera è chiusa.
+- **Coppe nella testata:** ogni messaggio porta `c` = [coppe di chi scrive, coppe dell'altro], accanto a `w` e fuori da `s`; le versioni vecchie lo ignorano. Chi crea la partita vede le coppe dell'altra persona dalla sua prima mossa.
 - **Rivincita:** dal riepilogo, nella stessa stanza e nella stessa modalità. Uno la chiede (`re`), l'altro accetta e manda la partita nuova (`start`); chi esce lo dice (`bye`). Le **vittorie** della serie stanno in `NT.w` e viaggiano in ogni messaggio (`w`); con un codice nuovo si riparte da 0 a 0.
 - Le regole del database stanno in `firebase-regole.json`: vanno incollate nella console di Firebase. Se cambia il formato dei messaggi, aumentare `NVER`.
 
@@ -187,7 +188,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - Super: `collect` mette in `S.sq` quelle guadagnate; `finishTurn` chiama `supNext`, che fa partire `supStart` (persona, stato `S.sup`) o `cpuSuper` (Re, scelta in `supPick`); `supEnd` richiude il turno. `oPickGo`: Mescola e Tinta (`S.oPick.k`). `tintGroup`: la macchia. `doSwap`: Scambio. `S.sup` si salva: chi esce a metà la ritrova.
 
 **Layout e home**
-- `centerGame()` calcola tutto il layout della partita: dimensione dei dadi, margini `PG` e `PGV`, spazi `G`, altezza della scheda delle lezioni `TUTC` (da `tgMeasure`). Il risultato si salva in localStorage con la chiave `nonet.layout5`.
+- `centerGame()` calcola tutto il layout della partita: dimensione dei dadi, margini `PG` e `PGV`, spazi `G`, altezza della scheda delle lezioni `TUTC` (da `tgMeasure`). Il risultato si salva in localStorage con la chiave `nonet.layout6`.
 - `NH.ids`, `nhFill`, `nhMode`: carosello della home. `KM`: collegamenti di ogni modalità ai suoi pulsanti. `MINTRO`: introduzioni alle modalità.
 
 **Lezioni e testi**
@@ -207,7 +208,9 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - Partite: `complementary.save.cpu` e `complementary.save.two`. Tempo della mossa: `nonet.mt`.
 - Lezioni viste: `complementary.tutdone`, `complementary.tut.c`, `complementary.tut.d` (`TKS`). Tappe di Impara completate: `nonet.impara`. Like ai consigli: `nonet.tiplike`. Prima apertura delle regole dell'Enneade: `nonet.dyrules1`.
 - Contro il Re c'è una partita salvata **per ogni ritmo** (`complementary.save.cpu.easy/normal/hard`), e lo stesso per Versus (`complementary.save.two.*`; la vecchia partita unica passa a Strategica con i suoi 200 punti). In home il pulsante dice sempre quale partita apre ("Riprendi Strategica", "Gioca Zen"), la scheda mostra il punteggio in corso e un puntino segna i ritmi con una partita a metà.
-- In partita il titolo ("Strategica · 300 punti", `#mtit`, `titSync`) sta sopra i box, scelto da Gioele tra tre prove. Non sposta il layout; in Enneade e nelle lezioni non c'è; in Versus si gira con i box.
+- **Testata della partita** (`#sbx`, `hudFit`): una barra gemella della Cronaca (`#hb`: modalità, tempo di chi aspetta `#hbC`, un solo menu `#bMenu2` che apre `#menu`) e due riquadri `.tsc.me`/`.tsc.op` con tre linee in comune: nome; coppe, secondari e punteggio sulla stessa linea di base; fascia bassa. I due punteggi hanno la stessa misura. Il riquadro largo contiene i dadi dell'avversario (`#lab1` sale nella fascia con un margine negativo); quello stretto i miei secondari, "su 300" e la barra verso il traguardo. In Versus sullo stesso telefono i ruoli si scambiano con `pv1`.
+- La lega è solo un dadino accanto al nome, mai il colore del nome. CPU e Versus sullo stesso telefono: niente lega né coppe per chi non ha un profilo. Il mio nome nella testata viene dal profilo (`hudName`), ma `NAME(0)` resta "Tu" perché regge i verbi.
+- Sotto i 290 px di griglia la testata è compatta (`.hudc`), sotto i 240 ancora di più (`.hudx`). In Enneade, nelle lezioni e in Home non c'è.
 - Non rompere mai i salvataggi esistenti: se cambia una regola, converti i dati vecchi al caricamento.
 
 ## Come verificare prima di consegnare
