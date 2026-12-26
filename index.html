@@ -801,7 +801,6 @@ html body.daily #lab0{position:relative;box-shadow:0 1px 2px rgba(19,19,22,.05)!
 body.daily #lab0>#d0,body.daily #lab0>#a0{visibility:hidden;pointer-events:none}
 #dyCal{display:none}
 body.daily #dyCal{position:absolute;inset:0;display:flex;align-items:center;gap:calc(var(--dd)*.14);padding:0 calc(var(--dd)*.2)}
-#dyCal .dcs{flex:none;display:flex;align-items:center;padding-right:calc(var(--dd)*.16);border-right:1.5px solid var(--line);align-self:stretch;margin-block:calc(var(--dd)*.2)}
 html .dfc{display:flex;flex-direction:row;align-items:center;gap:4px;height:36px;padding:0 8px 0 10px;border-radius:calc(36px*.27);box-sizing:border-box;background:color-mix(in srgb,#FF7A1A 13%,transparent)}
 html .dfc:not(.on){background:color-mix(in srgb,var(--ink) 6%,transparent)}
 html .dfc b{line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -811,13 +810,27 @@ html .dfc.on svg .fl-in{fill:#FFD15C}
 html .dfc:not(.on) svg .fl-in{fill:transparent}
 @media (prefers-reduced-motion:reduce){html .dfc.on svg{animation:none}}
 html .dfc:not(.on) svg{fill:color-mix(in srgb,var(--ink) 22%,transparent)}
-#dyCal .dcw{flex:1;min-width:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:calc(var(--dd)*.06)}
-#dyCal .dcd{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
-#dyCal .dcd small{letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
-#dyCal .dcd i{width:100%;max-width:calc(var(--dd)*.42);aspect-ratio:1;border-radius:27%;display:grid;place-items:center;font-style:normal;font-size:calc(var(--dd)*.15);background:var(--panel2);color:var(--mute)}
-#dyCal .dcd.ok i{background:#1FBFA2;color:#fff}
-#dyCal .dcd.now:not(.ok) i{background:transparent;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
-#dyCal .dcd.now small{color:var(--ink)}
+.dpw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.75fr);gap:5px;width:100%}
+.dpw i{height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;gap:3px;font-style:normal;font-size:13px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute)}
+.dpw i b{font-weight:600}.dpw i svg{width:17px;height:17px;flex:none}
+.dpw i.wk7{color:color-mix(in srgb,#F2B32A 68%,var(--ink));background:color-mix(in srgb,#F2B32A 15%,transparent);font-size:14px}
+.dpw i.ok{background:#1FBFA2;color:#fff}.dpw i.wk7.ok{background:#F2B32A;color:#2B1D00}
+.dpw i.now{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}.dpw i.wk7.now{color:color-mix(in srgb,#F2B32A 68%,var(--ink))}
+body.daily #dyCal{flex-direction:column;justify-content:center;gap:9px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#dyCal .dph{display:flex;align-items:center;gap:14px;width:100%;color:var(--ink);font-size:14px}
+#dyCal .dph>span{display:flex;align-items:center;gap:5px;height:auto!important;padding:0!important}
+#dyCal .dph b{font-size:15px!important;font-weight:600!important;font-variant-numeric:tabular-nums;line-height:1}
+#dyCal .dph .dfc{margin-right:auto}#dyCal .dph .dfc svg{width:20px;height:20px}#dyCal .dph small{font-size:13px;color:var(--mute)}
+#dyCal .dps svg{width:18px;height:18px;fill:#F2B630}
+#dyCal .dps.can{color:color-mix(in srgb,#F2B32A 68%,var(--ink))}
+#dyCal .dpv{gap:2px!important}.dpv i{display:flex}.dpv svg{width:18px;height:18px;fill:color-mix(in srgb,var(--ink) 20%,transparent)}.dpv i.on svg{fill:#4C8DF6}
+.dypill.dp{display:inline-flex!important;gap:6px;background:none!important;color:var(--ink)!important}.dypill.dp.ok{color:#1FA971!important}.dypill.dp svg{width:18px;height:18px;color:#E9A814}
+#chend .chbb{width:100%}#chend .chbb .dpw{margin:4px 0 10px}
+@media (max-width:365px),(max-height:660px){body.daily #dyCal{gap:6px}#dyCal .dph{gap:10px}.dpw{gap:4px}.dpw i{height:27px;border-radius:8px;font-size:12px}}
+@media (max-width:350px){.dpw{gap:3px;grid-template-columns:repeat(6,minmax(0,1fr)) minmax(0,1.6fr)}.dpw i{height:25px;border-radius:7px;font-size:11px}.dpw i.wk7{font-size:12px}.dpw i.wk7 svg{display:none}.dpw i svg{width:14px;height:14px}body.daily #dyCal{gap:4px;padding-inline:9px}#dyCal .dph .dfc svg{width:16px;height:16px}#dyCal .dph b{font-size:13px!important}#dyCal .dph small{font-size:12px}#dyCal :is(.dps,.dpv) svg{width:15px;height:15px}}
+#dypov .body{display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.4}#dypov p{margin:0 4px}
+#dypov .dpl{list-style:none;margin:0;padding:2px 14px;border-radius:16px;background:var(--slotbg)}#dypov .dpl li{display:flex;justify-content:space-between;padding:10px 0}#dypov .dpl li+li{border-top:1px solid var(--line)}#dypov .dpl b{color:color-mix(in srgb,#F2B32A 68%,var(--ink))}
+#dypov .dpt{color:var(--mute)}#dypov .dpt b{color:var(--ink)}#dypov #dpI{font-weight:600}
 .qmini{display:grid;grid-template-columns:repeat(3,14px);gap:2px;padding:3px;border-radius:7px;background:var(--panel2,rgba(0,0,0,.06))}
 .qmini i{width:14px;height:14px;border-radius:4px;background:var(--c)}
 .dywin{display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -1535,7 +1548,7 @@ html body.sb:not(.chal) #app#app #sbx .sd::after,html body.sb:not(.chal) #app#ap
 #nmov .nmb,#netov .nmb{display:flex;flex-direction:column;gap:10px;padding-top:6px}
 #netov [hidden]{display:none!important}
 /* un pulsante premuto si ingrandisce un poco: chi scorre gli lascia spazio attorno, così gli angoli non vengono tagliati */
-html:not(#z#z#z#z) body :is(#netov,#nmov,#chend,#dyrov,#combo) .sheet>.body{margin-inline:-12px!important;padding-inline:12px!important;margin-bottom:-6px!important;padding-bottom:6px!important}
+html:not(#z#z#z#z) body :is(#netov,#nmov,#chend,#dyrov,#dypov,#combo) .sheet>.body{margin-inline:-12px!important;padding-inline:12px!important;margin-bottom:-6px!important;padding-bottom:6px!important}
 .ntj{display:flex;gap:10px}.ntj input{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.12em}.ntj input::placeholder{text-transform:none;letter-spacing:0;color:inherit;opacity:.45}.ntj .big{width:auto;flex:none;padding-inline:24px}
 .ntc{display:block;text-align:center;font-size:44px;font-weight:700;letter-spacing:.16em;padding:10px 0 10px .16em;user-select:all;-webkit-user-select:all}
 #nmIn,#netI{font:inherit;font-size:20px;font-weight:600;padding:14px 16px;border-radius:16px;border:0;outline:0;color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent)}
@@ -1588,7 +1601,7 @@ html body #app#app #pn1#pn1>i.used{color:#FFFFFF!important;opacity:1}
 html body #app#app #pn1#pn1>i.av{background:transparent!important}
 html body #app#app #pn1#pn1>i.arm{opacity:1; }
 html body .ov.page .seg{background:var(--gnoise),var(--glass)!important;-webkit-backdrop-filter:var(--glassf);backdrop-filter:var(--glassf);box-shadow:var(--gl-rim)!important}
-html body #nh .nh-opt .dfc,html body #nh .nh-opt .dypill,html body #app .dcs .dfc,html body #app #mtm>*,html body #app .mtm b{background:transparent!important;box-shadow:none!important}
+html body #nh .nh-opt .dfc,html body #nh .nh-opt .dypill,html body #app #dyCal .dfc,html body #app #mtm>*,html body #app .mtm b{background:transparent!important;box-shadow:none!important}
 body.homeon #bgl{display:none!important}
 html body #nh .nh-id,html body #nh .nh-r2>.nh-track,html body #nh .nh-card{background:var(--gnoise),var(--glass)!important; -webkit-backdrop-filter:var(--glassf);backdrop-filter:var(--glassf);box-shadow:none!important;position:relative}
 html body #nh .nh-r1 .nh-cbox.nh-cbox,html body #nh .nh-r2 .nh-tbox{box-shadow:none!important;position:relative}
@@ -2116,8 +2129,6 @@ html:not(#z#z) body #chz .lv b{font-size:26px!important;font-weight:700!importan
 html:not(#z#z) body #chz .lv small{font-weight:500!important;color:var(--mute)!important}
 html:not(#z#z) body #chz .tm{font-size:26px!important;font-weight:700!important;font-variant-numeric:tabular-nums}
 html:not(#z#z) body #chz .chh b{font-weight:600!important}
-html:not(#z#z) body .dcd small{font-size:11px!important;font-weight:500!important}
-html:not(#z#z) body .dcd i{font-weight:600!important}
 html:not(#z#z) body .dfc b{font-size:17px!important;font-weight:700!important}
 html:not(#z#z) body.daily #chz .g{font-size:19px!important;font-weight:600!important}
 html:not(#z#z) body.daily #chz .g .dyd{font-size:13px!important;font-weight:500!important}
@@ -2846,7 +2857,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
 
   <section class="zone" id="z0">
     <div class="msg" id="msg0"></div>
-    <section class="lab" id="lab0"><div class="dice" id="d0"></div><div class="acts" id="a0"><button type="button">Pesca</button></div><div id="dyCal" aria-label="Calendario della serie"></div></section>
+    <section class="lab" id="lab0"><div class="dice" id="d0"></div><div class="acts" id="a0"><button type="button">Pesca</button></div><div id="dyCal" role="button" tabindex="0" aria-label="Serie e premi"></div></section>
     
     <div class="prow">
       <div class="card" id="c0"><span class="who"><i class="dot"></i><span class="nm"></span></span><span class="ul"></span><span class="ptw"><b class="pt">0</b><span class="of"></span></span><div class="bar"><i></i></div></div>
@@ -3016,6 +3027,16 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
     <button class="big" id="nmOk">Salva</button>
   </div>
 </div></div>
+<div class="ov" id="dypov"><div class="sheet" role="dialog" aria-label="Serie e premi">
+  <header><h2>Serie e premi</h2><button class="ib" data-close aria-label="Chiudi">✕</button></header>
+  <div class="body">
+    <div id="dpP"></div><p id="dpI"></p>
+    <ul class="dpl"><li><span>Ogni schema risolto</span><b>+1</b></li><li><span>7 giorni di fila</span><b>+10</b></li><li><span>Quarta settimana di fila</span><b>+30</b></li></ul>
+    <p class="dpt"><b>Salvaserie.</b> Se salti un giorno si usa da solo e la serie resta dov’è. Senza, la serie riparte da capo: coppe e stelle restano tue. Le stelle si guadagnano risolvendo con poche mosse.</p>
+    <p class="dpt" id="dpS" aria-live="polite"></p>
+    <button class="big" id="dpB"></button>
+  </div>
+</div></div>
 <div class="ov" id="dyrov"><div class="sheet" role="dialog" aria-label="Come si gioca a Enneade">
   <header><button class="ib bk" data-back aria-label="Indietro" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Enneade</h2><button class="ib" data-close aria-label="Chiudi">✕</button></header>
   <div class="body cb">
@@ -3108,7 +3129,7 @@ html body .ov.shout:not(.show)>:is(.sheet,.dlg){animation:p2so .26s cubic-bezier
     </section>
     <section class="rs"><div class="rh"><span class="rn">8</span><h3>Enneade</h3></div>
       <p>La sfida del giorno: uno schema 3×3 di dadi, uguale per tutti.</p>
-      <ul class="rli"><li>Si muove solo <b>scorrendo</b> righe e colonne: niente laboratorio, niente fusioni.</li><li>È risolto quando <b>ogni dado</b> fa parte di un tris o di una scala, in riga o in colonna. Il tris cromatico qui non vale. I dadi già composti hanno il bordo chiaro.</li><li>In alto vedi le mosse fatte sul minimo per finire, per esempio <b>0/4</b>. Hai due mosse in più; se finiscono, ricominci senza costi.</li><li>Stelle: <b>3</b> con il minimo, <b>2</b> con una in più, <b>1</b> con due in più.</li><li>Ogni giorno arriva uno schema nuovo: la serie conta i giorni di fila risolti.</li></ul>
+      <ul class="rli"><li>Si muove solo <b>scorrendo</b> righe e colonne: niente laboratorio, niente fusioni.</li><li>È risolto quando <b>ogni dado</b> fa parte di un tris o di una scala, in riga o in colonna. Il tris cromatico qui non vale. I dadi già composti hanno il bordo chiaro.</li><li>In alto vedi le mosse fatte sul minimo per finire, per esempio <b>0/4</b>. Hai due mosse in più; se finiscono, ricominci senza costi.</li><li>Stelle: <b>3</b> con il minimo, <b>2</b> con una in più, <b>1</b> con due in più.</li><li>Ogni giorno arriva uno schema nuovo e vale <b>1 coppa</b>. Ogni <b>7 giorni di fila</b> ne prendi altre <b>10</b>, alla quarta settimana di fila <b>30</b>.</li><li>Con <b>15 stelle</b> prendi un <b>salvaserie</b> (al massimo due): se salti un giorno si usa da solo e la serie resta dov’è. Senza, riparte da capo.</li></ul>
     </section>
     <section class="rs"><div class="rh"><span class="rn">9</span><h3>Modalità, coppe e leghe</h3></div>
       <ul class="rli"><li><b>Zen</b>: 100 punti, senza tempo, con primari, secondari e qualche grigio che esce a caso. Non si vincono e non si perdono coppe.</li><li><b>Classica</b>: 200 punti, 30 secondi a mossa, con il grigio da creare e fino a due dadi d’oro. Vittoria <b>+5 coppe</b>, sconfitta o ritiro <b>−5</b>.</li><li><b>Strategica</b>: 300 punti, 1 minuto a mossa, con il grigio, fino a due dadi d’oro, i dadi energia e le Super. Vittoria <b>+10 coppe</b>, sconfitta o ritiro <b>−10</b>.</li><li><b>Lezioni e Regolamento</b>: lezioni, situazioni da risolvere e una partita guidata. Senza tempo e senza coppe.</li><li><b>Versus</b>: due giocatori sullo stesso telefono, con le stesse tre modalità e gli stessi traguardi: 100, 200 e 300 punti. In Zen non c’è tempo. In Classica avete <b>5 minuti a testa</b>, in Strategica <b>7</b>: il tempo scorre solo nel proprio turno e, come negli scacchi, chi lo finisce perde, qualunque sia il punteggio. Non ci sono coppe in gioco.</li><li>Contro il Re, in Classica e Strategica, se il tempo della mossa finisce, il turno passa all’avversario.</li><li>In Classica e Strategica, se vinci, ogni grigio che hai creato vale <b>1 coppa</b> in più.</li><li>Le coppe fanno salire di <b>lega</b>. Una lega raggiunta non si perde.</li></ul>
@@ -5014,6 +5035,26 @@ function dyPrevKey(k){const [y,m,d]=k.split('-').map(Number),t=new Date(y,m-1,d-
 function dyRead(){try{const o=JSON.parse(localStorage.getItem(DY_KEY)||'null');if(o&&typeof o==='object'&&o.days)return o}catch(e){}return {days:{},streak:0,last:null}}
 function dyWrite(o){try{localStorage.setItem(DY_KEY,JSON.stringify(o))}catch(e){}}
 /* serie in corso: vale solo se l'ultima sfida risolta è di oggi o di ieri */
+/* premi: +1 coppa a schema; ogni 7 giorni di fila +10, alla quarta settimana di fila +30.
+   Salvaserie: si prende con 15 stelle (al massimo due), si usa da solo e tiene ferma la serie: il giorno saltato non conta */
+const DYP={day:1,week:10,month:30,save:15,max:2};
+const dyPrize=n=>n>0&&n%28===0?DYP.month:n>0&&n%7===0?DYP.week:0;
+const dyStars=o=>Math.max(0,Object.values(o.days).reduce((a,d)=>a+(d&&d.st|0),0)-(o.sp|0));
+/* il giorno nuovo: se ne manca qualcuno si usano i salvaserie, altrimenti la serie finisce. Solo dalla home e all'inizio, mai a schema aperto */
+function dySync(){
+  const o=dyRead(),t=dyKey(),y=dyPrevKey(t);if(!o.last||!(o.streak|0)||o.last>=y)return o;
+  const u=k=>{const [a,b,c]=k.split('-').map(Number);return Date.UTC(a,b-1,c)/864e5},miss=u(y)-u(o.last);
+  if(miss<=(o.sv|0)){o.sv-=miss;o.last=y;o.msg={k:t,t:miss>1?`${miss} salvaserie hanno tenuto la tua serie`:'Il salvaserie ha tenuto la tua serie'}}
+  else{o.msg={k:t,t:o.streak>1?`Serie finita a ${o.streak}: oggi si riparte`:''};o.streak=0;o.last=null}
+  dyWrite(o);return o}
+/* a che punto è la settimana: quante caselle fatte, qual è la prossima, cosa vale */
+function dyWeek(o){const sk=dyStreak(o),t=!!o.days[dyKey()],base=t&&sk>0?sk-1-((sk-1)%7):sk-(sk%7),big=dyPrize(base+7);
+  return {sk,t,done:sk-base,big,next:DYP.day+dyPrize(sk+1),left:7-(sk%7),lbig:dyPrize(sk-(sk%7)+7)}}
+/* la strada della settimana: fatte, oggi, prossime, e il premio in fondo */
+function dyPath(o){const w=dyWeek(o);
+  return `<span class="dpw" role="img" aria-label="${w.done} schemi su 7: in fondo ${w.big} coppe in più">${[1,2,3,4,5,6,7].map(i=>{const ok=i<=w.done,now=!w.t&&i===w.done+1;
+    return `<i class="${ok?'ok':''}${now?' now':''}${i===7?' wk7':''}">${i===7?TROI:''}${ok&&i<7?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5l4.3 4.3 8.7-9.3"/></svg>':`<b>+${i===7?w.big:DYP.day}</b>`}</i>`}).join('')}</span>`}
+const SHLD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l7.6 2.7v6c0 4.800-3.200 8.400-7.600 10.100-4.400-1.700-7.600-5.300-7.600-10.100v-6z"/></svg>';
 function dyStreak(o){o=o||dyRead();const t=dyKey();return o.last===t||o.last===dyPrevKey(t)?o.streak|0:0}
 /* generatore pseudo-casuale con seme: stessa data, stesso rompicapo per tutti */
 function dySeed(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
@@ -5094,7 +5135,7 @@ async function startDaily(){
   musTheme('chal');ac();GEN++;BUSY=false;MODE='chal';HOLD=false;
   const h=$('home');if(h.classList.contains('show')){h.classList.add('out');setTimeout(()=>{h.classList.remove('show','out')},280)}
   closeAll();
-  const key=dyKey();let z=dyCached(key);
+  dySync();const key=dyKey();let z=dyCached(key);
   if(!z){z=eLevel(key,key);if(z){try{localStorage.setItem(DY_CACHE,JSON.stringify(z))}catch(e){}}}
   if(!z){toastQ('<span><small>Enneade</small><b>Non sono riuscito a prepararlo, riprova</b></span>');$('mHome').onclick();return}
   z.start={g:z.g};
@@ -5125,13 +5166,22 @@ async function dyAfter(){
   BUSY=false;render();chHud();
 }
 const FLAME='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6c.5 2.7 2.1 4.6 3.9 6.4 1.9 1.9 3.6 3.9 3.6 6.9A7.5 7.5 0 0 1 12 23.4a7.5 7.5 0 0 1-7.5-7.5c0-2.2.9-3.9 2.1-5.2.3 1.6 1.2 2.7 2.4 3.1-.4-4.4 1.2-8.3 3-11.2Z"/><path class="fl-in" d="M12 13.2c.9 1.3 2.4 2.4 2.4 4.3a2.4 2.4 0 0 1-4.8 0c0-1.7 1.3-2.9 2.4-4.3Z"/></svg>';
-/* calendario della serie: gli ultimi sette giorni, oggi in fondo; pieno se risolto, oro con tre stelle */
+/* sotto la griglia, sempre in vista: serie, stelle, salvaserie e la strada dei premi. Un tocco apre "Serie e premi" */
 function dyCal(){
-  const el=$('dyCal');if(!el)return;const o=dyRead(),sk=dyStreak(o),t=new Date(),W=['D','L','M','M','G','V','S'];
-  const days=[];for(let k=6;k>=0;k--){const d=new Date(t.getFullYear(),t.getMonth(),t.getDate()-k),key=dyKey(d),r=o.days[key];
-    days.push(`<span class="dcd${r?' ok s'+(r.st|0):''}${k===0?' now':''}" aria-label="${d.getDate()}: ${r?(r.st|0)+' stelle':k===0?'oggi':'non giocato'}"><small>${W[d.getDay()]}</small><i>${d.getDate()}</i></span>`)}
-  el.innerHTML=`<span class="dcs"><span class="dfc${sk>0?' on':''}" aria-label="Serie: ${sk} ${sk===1?'giorno':'giorni'}"><b>${sk}</b>${FLAME}</span></span><span class="dcw">${days.join('')}</span>`;
+  const el=$('dyCal');if(!el)return;const o=dyRead(),w=dyWeek(o),st=dyStars(o),sv=o.sv|0,can=st>=DYP.save&&sv<DYP.max;
+  el.innerHTML=`<span class="dph"><span class="dfc${w.sk>0?' on':''}">${FLAME}<b>${w.sk}</b><small>${w.sk===1?'giorno':'giorni'}</small></span><span class="dps${can?' can':''}">${STAR}<b>${sv<DYP.max&&!can?`${st}/${DYP.save}`:st}</b></span><span class="dpv">${[0,1].map(k=>`<i class="${k<sv?'on':''}">${SHLD}</i>`).join('')}</span></span>${dyPath(o)}`;
+  el.setAttribute('aria-label',`Serie e premi: ${w.sk} ${w.sk===1?'giorno':'giorni'} di fila, ${st} stelle, ${sv} salvaserie`);
 }
+function dyPrem(){
+  const o=dyRead(),w=dyWeek(o),st=dyStars(o),sv=o.sv|0;
+  $('dpP').innerHTML=dyPath(o);
+  $('dpI').textContent=`${w.left===1?'Ancora uno schema':`Ancora ${w.left} schemi di fila`} per +${w.lbig} coppe.`;
+  $('dpS').textContent=`Hai ${st} ${st===1?'stella':'stelle'} e ${sv} salvaserie.`;
+  const b=$('dpB');b.disabled=st<DYP.save||sv>=DYP.max;b.textContent=sv>=DYP.max?'Ne hai già due':st<DYP.save?`Mancano ${DYP.save-st} stelle`:`Prendi un salvaserie · ${DYP.save} stelle`;
+}
+$('dpB').onclick=()=>{const o=dyRead();if(dyStars(o)<DYP.save||(o.sv|0)>=DYP.max)return;o.sp=(o.sp|0)+DYP.save;o.sv=(o.sv|0)+1;dyWrite(o);dyPrem();dyCal();SFX.fuse()};
+$('dyCal').onclick=()=>{SFX.click();dyPrem();openOv('dypov')};
+$('dyCal').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('dyCal').click()}};
 function dyMini(T,cls){return `<span class="qmini${cls?' '+cls:''}" aria-hidden="true">${T.map(c=>`<i style="--c:${COL[c].hex}"></i>`).join('')}</span>`}
 function dyHud(){
   const z=$('chz'),Z=CH.z;
@@ -5164,21 +5214,24 @@ async function dyWin(){
   SFX.win&&SFX.win();
   const o=dyRead(),prev=o.days[key],first=!prev;
   o.days[key]={st:Math.max(st,prev?prev.st|0:0),mv:prev?Math.min(prev.mv,CH.moves):CH.moves,h};
+  let rw=null,got=0,big=0;
   if(first){
-    o.streak=o.last===dyPrevKey(key)?(o.streak|0)+1:1;o.last=key;
+    o.streak=o.last===dyPrevKey(key)?(o.streak|0)+1:1;o.last=key;o.best=Math.max(o.best|0,o.streak);
+    big=dyPrize(o.streak);got=DYP.day+big;
   }
-  dyWrite(o);actAdd();try{nhProfile();nhMode(0)}catch(e){}
-  try{dyCal();const n=document.querySelector("#dyCal .dcd.now i");n&&n.animate([{transform:"scale(.6)"},{transform:"scale(1.15)",offset:.6},{transform:"scale(1)"}],{duration:520,easing:"cubic-bezier(.2,.9,.25,1.2)"})}catch(e){}
+  dyWrite(o);if(got)rw=troAdd(got);actAdd();try{nhProfile();nhMode(0)}catch(e){}
+  try{dyCal();const n=first&&[...document.querySelectorAll("#dyCal .dpw .ok")].pop();n&&n.animate([{transform:"scale(.6)"},{transform:"scale(1.15)",offset:.6},{transform:"scale(1)"}],{duration:520,easing:"cubic-bezier(.2,.9,.25,1.2)"})}catch(e){}
   /* la griglia composta si illumina */
   [...$('grid').children].forEach((c,i)=>c.animate([{transform:'scale(1)'},{transform:'scale(1.08)',offset:.4},{transform:'scale(1)'}],{duration:520,delay:i*45,easing:'cubic-bezier(.2,.9,.25,1.2)'}));
   await sleep(900);
   const sk=dyStreak(o);
   if(first)await celebrate({ic:`<span class="dyst">${[0,1,2].map(i=>`<i class="${i<st?'on':''}">${STAR}</i>`).join('')}</span>`,w:['#F7C948'],h:st===3?'Da maestro!':'Tutto composto!',
-    sub:`Serie: <b>${sk}</b> ${sk===1?'giorno':'giorni'} di fila`});
+    sub:big?`${sk===7?'Una settimana':`${sk/7} settimane`} di fila: <b>+${got}</b> coppe`:`<b>+${got}</b> coppa · ${sk} ${sk===1?'giorno':'giorni'} di fila`});
+  if(rw&&rw.promo!=null)await celebrateTro(rw);
   $('cheH').textContent='Enneade';
   $('cheN').innerHTML=`<span class="dywin">${dyMini(S.grid.map(d=>d.c),'qbig')}<span class="dyst dbig">${[0,1,2].map(i=>`<i class="${i<st?'on':''}">${STAR}</i>`).join('')}</span></span>`;
   $('cheT').textContent=`In ${CH.moves} ${CH.moves===1?'mossa':'mosse'} · il minimo era ${Z.min}`;
-  $('cheB').innerHTML=`<small>Serie: ${dyStreak(o)} ${dyStreak(o)===1?'giorno':'giorni'} di fila · domani uno schema nuovo</small>`;
+  {const w=dyWeek(o);$('cheB').innerHTML=`${dyPath(o)}<small>${got?`Oggi +${got} · domani`:'Domani uno schema nuovo:'} +${w.next} ${w.next===1?'coppa':'coppe'}</small>`}
   $('cheShare').hidden=false;$('cheShare').onclick=()=>{const t=dyShareText(st);try{navigator.clipboard.writeText(t).then(()=>toastQ('<span><small>Risultato copiato</small><b>Incollalo dove vuoi</b></span>'),()=>toastQ(`<span><small>Il tuo risultato</small><b>${st}★</b></span>`))}catch(e){}};
   $('cheAgain').hidden=false;$('cheAgain').textContent='Rifallo';
   openOv('chend');
@@ -6433,6 +6486,7 @@ function lgPane(){
     h+=`<h4 class="p2-sh">Come si guadagnano le coppe</h4><section class="p2-gl p2-list p2-earn">`+
       g('<i class="pf-mi" data-m="hHero"></i>',`Partita ${DNAME.normal}`,'Sfida la CPU · vinta / persa',pm(winT('normal'),lossT('normal')))+
       g('<i class="pf-mi" data-m="hHero"></i>',`Partita ${DNAME.hard}`,'Sfida la CPU · vinta / persa',pm(winT('hard'),lossT('hard')))+
+      g('<i class="pf-mi" data-m="hDayS"></i>','Enneade','ogni giorno / 7 di fila',`<b class="pos">+${DYP.day}</b><b class="pos">+${DYP.week}</b>`)+
       g(p2tile('gray','#8E8E96'),'Grigi creati','in una partita vinta, ciascuno',pm(1))+
       `</section><p class="p2-foot">Ritirarsi conta come una sconfitta. Una lega raggiunta non si perde: le coppe non scendono sotto la sua soglia.</p>`;
   const B=$('lgPane');B.innerHTML=h;
@@ -6536,7 +6590,7 @@ const NAVP={};
 /* nei pannelli a scheda la schermata di sotto resta visibile: basta "Chiudi" in fondo (o un tocco fuori), niente freccia indietro */
 function setBack(id){const b=$(id).querySelector('[data-back]');if(b)b.hidden=!NAVP[id]||!$(id).classList.contains('page')}
 /* tocco fuori dal pannello (sullo sfondo scurito): si chiude */
-document.addEventListener('click',ev=>{const o=ev.target;if(!o.classList||!o.classList.contains('ov')||!o.classList.contains('show'))return;if(!['setov','rules','combo','logov','menu','tipsov','dyrov','nmov','netov'].includes(o.id))return;try{SFX.click()}catch(e){}o.classList.remove('show')});
+document.addEventListener('click',ev=>{const o=ev.target;if(!o.classList||!o.classList.contains('ov')||!o.classList.contains('show'))return;if(!['setov','rules','combo','logov','menu','tipsov','dyrov','dypov','nmov','netov'].includes(o.id))return;try{SFX.click()}catch(e){}o.classList.remove('show')});
 /* un pannello a scheda si apre sopra la schermata da cui lo apri, che resta visibile sotto; chiudendolo (Chiudi o Indietro) si torna lì senza salti */
 function openFrom(id,parent){const sheet=!$(id).classList.contains('page');if(!sheet)closeOv(parent);openOv(id);NAVP[id]=parent;setBack(id)}
 function closeAll(){document.querySelectorAll('.ov.show').forEach(o=>o.classList.remove('show'))}
@@ -7080,7 +7134,7 @@ $('endCopy').onclick=()=>shareText(shareGame());
 /* pannelli a scheda: alla chiusura (Chiudi, ✕ o tocco fuori) restano visibili il tempo di scendere e sfumare */
 document.addEventListener('click',ev=>{const t=ev.target;if(!t||!t.closest)return;
   let ov=null;const c=t.closest('[data-close]');if(c)ov=c.closest('.ov');
-  else if(t.classList&&t.classList.contains('ov')&&['setov','rules','combo','logov','menu','tipsov','dyrov','nmov','netov'].includes(t.id))ov=t;
+  else if(t.classList&&t.classList.contains('ov')&&['setov','rules','combo','logov','menu','tipsov','dyrov','dypov','nmov','netov'].includes(t.id))ov=t;
   if(!ov||ov.classList.contains('page')||!ov.classList.contains('show'))return;
   clearTimeout(ov._shT);ov.classList.add('shout');
   const end=e=>{if(e&&e.target!==ov)return;ov.removeEventListener('animationend',end);clearTimeout(ov._shT);ov.classList.remove('shout')};
@@ -7143,8 +7197,9 @@ function nhFill(el,idx,live){
     if(live)opt.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(m==='two'){SFX.click();setVDiff(b.dataset.d);return}const t=document.querySelector(`#diffSeg button[data-d="${b.dataset.d}"]`);if(t)t.click();nhMode(0)})}
   else if(id==='hImp'){const o=imRead();opt.className='nh-opt rec info';opt.innerHTML=`<span>Lezioni fatte</span><span>${IMP.filter(k=>o[k]).length} di ${IMP.length}</span>`}
   else if(id==='hDayS'){opt.className='nh-opt rec day';
-    const o=dyRead(),t=o.days[dyKey()],sk=dyStreak(o);
-    opt.innerHTML=`<span class="dypill ${t?'ok':'no'}">${t?'Completata':'Incompleta'}</span><span class="dfc${sk>0?' on':''}" aria-label="Serie: ${sk} ${sk===1?'giorno':'giorni'}"><b>${sk}</b>${FLAME}</span>`}
+    const o=dySync(),w=dyWeek(o),t=w.t,sk=w.sk;
+    el.querySelector('.nh-d').textContent=!t&&o.msg&&o.msg.k===dyKey()&&o.msg.t||(!t&&w.left===1?`Oggi il premio da +${w.lbig} coppe`:`${w.left===1?'Ancora uno schema':`Ancora ${w.left} schemi di fila`} per +${w.lbig}`);
+    opt.innerHTML=`<span class="dypill dp ${t?'ok':''}">${t?'Fatto, domani':'Oggi'} +${w.next}${TROI}</span><span class="dfc${sk>0?' on':''}" aria-label="Serie: ${sk} ${sk===1?'giorno':'giorni'}"><b>${sk}</b>${FLAME}</span>`}
   /* partita a metà: la scheda dice quale e com'è il punteggio; contro il Re il puntino sta sul ritmo che ha la partita */
   const inPlay=k.st&&!$(k.st).hidden;el.querySelector('.nh-res').hidden=!inPlay||id==='hHero'||id==='hDuoS';
   if(id==='hDuoS')el.querySelector('.nh-d').textContent={easy:'100 punti, senza tempo',normal:'200 punti, 5 minuti a testa',hard:'300 punti, 7 minuti a testa'}[VDIFF];

@@ -118,6 +118,10 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - Un rompicapo al giorno, uguale per tutti: griglia 3×3 senza laboratorio, si muove solo scorrendo.
 - È risolto quando ogni dado fa parte di un tris di primari, un tris di secondari o una scala ordinata. Il **tris cromatico qui non vale**, e le regole lo spiegano prima di giocare.
 - Stelle in base alle mosse: 3 con il minimo, 2 con una in più, 1 con due in più. Mosse massime: minimo + 2.
+- **Premi (scelti con Gioele, `DYP`):** +1 coppa a schema; ogni 7 giorni di fila +10; alla quarta settimana di fila +30 (invece di 10). Contano i giorni di fila da quando si comincia, non il calendario. Rifare lo schema non dà coppe.
+- **Salvaserie:** costa 15 stelle (al massimo due), si usa da solo se si salta un giorno (`dySync`, solo dalla home e all'inizio): la serie resta ferma e il giorno saltato non conta tra i sette. Senza, la serie riparte da capo; coppe e stelle restano.
+- **Sempre in vista, niente banner:** sotto la griglia (`#dyCal`) serie, stelle, salvaserie e la strada dei sette giorni con il premio in fondo (`dyPath`); la stessa strada torna nel riepilogo. Un tocco apre "Serie e premi" (`#dypov`). In home: "Oggi +1" / "Fatto, domani +1" e quanto manca al premio.
+- Dati in `complementary.daily`: `days`, `streak`, `last`, `sp` (stelle spese), `sv` (salvaserie), `best`, `msg`.
 - Le regole si aprono da sole la prima volta e si riaprono dalla pillola "Regole".
 
 **Leghe e coppe** (soglie 0/100/250/500/800/1200/1700): Novizio, Apprendista, Esperto, Alchimista, Maestro, Gran Maestro, Completista. Una lega raggiunta non si perde: le coppe non scendono sotto la sua soglia.
