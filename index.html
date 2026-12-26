@@ -2739,8 +2739,8 @@ html body #statBody .p2-hist #hist{display:flex;flex-direction:column;gap:0;padd
 html:not(#z#z#z) body #statBody #hist>.hr{display:flex!important;align-items:center;gap:12px;min-height:64px;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important}
 html:not(#z#z#z) body #statBody #hist>.hr+.hr{box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent)!important}
 html:not(#z#z#z) body #statBody #hist .hr .bd{flex:none;width:36px;height:36px;border-radius:27%;display:grid;place-items:center;color:var(--on-ink);background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),color-mix(in srgb,var(--tc) 88%,transparent)!important}
-#statBody #hist .hr.win{--tc:#1FBFA2}#statBody #hist .hr.loss{--tc:#F25C5C}#statBody #hist .hr.duo{--tc:#4C8DF6}
-#statBody #hist .hr .bd svg{width:20px;height:20px}
+#statBody #hist .hr.win{--tc:#1FBFA2}#statBody #hist .hr.loss{--tc:#F25C5C}
+#statBody #hist .hr .bd svg{width:60%;height:60%}
 #statBody #hist .hm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 #statBody #hist .hr .tt{font-size:16px;font-weight:600}
 #statBody #hist .hr .sb{font-size:13px;font-weight:500;color:var(--mute);margin:0}
@@ -6384,15 +6384,16 @@ function renderHist(){
   $('hClr').style.display=a.length?'':'none';$('hMore').hidden=true;
   if(!a.length){h.innerHTML='<div class="empty"><b>Ancora nessuna partita</b><small>Le partite contro la CPU e a due giocatori compariranno qui.</small></div>';return}
   const fmt=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  const IC={win:PH('ok'),loss:PH('chiudi'),duo:PH('persone')};
+  /* la tessera dice due cose: il simbolo è la modalità, il colore l'esito (verde vinta, rossa persa). Sullo stesso telefono conta il Giocatore 1 */
+  const ic=k=>p2svg(k).replace('0 0 24 24',P2VB[k]);
   const N=HALL?a.length:8;$('hMore').hidden=HALL||a.length<=N;
   h.innerHTML=a.slice(0,N).map(x=>{
-    const cpuM=x.mode==='cpu', win=cpuM&&x.w===0, k=cpuM?(win?'win':'loss'):'duo';
+    const cpuM=x.mode==='cpu', win=x.w===0, k=win?'win':'loss';
     const tt=cpuM?(win?'Vittoria':'Sconfitta'):`Vince il Giocatore ${(x.w|0)+1}`;
-    const sb=`${cpuM?(DNAME[x.diff]||'CPU'):x.vm?'Versus '+DNAME[x.diff]:'Versus'} · ${fmt.format(new Date(x.t))}`;
+    const sb=`${cpuM?(DNAME[x.diff]||'CPU'):x.vm&&DNAME[x.diff]||'Versus'} · <span style="white-space:nowrap">${fmt.format(new Date(x.t))}</span>`;
     const t=x.tro!=null&&x.tro!==0?`<small class="${x.tro>0?'pos':'neg'}">${x.tro>0?'+':'−'}${Math.abs(x.tro)}${TROI}</small>`
       :`<small>${x.ms?Math.max(1,Math.round(x.ms/60000))+' min':(x.tn|0)+' turni'}</small>`;
-    return `<div class="hr ${k}"><span class="bd">${IC[k]}</span><span class="hm"><b class="tt">${tt}</b><small class="sb">${sb}</small></span><span class="sc"><b>${x.pts[0]}–${x.pts[1]}</b>${t}</span></div>`}).join('');
+    return `<div class="hr ${k}"><span class="bd" aria-hidden="true">${ic(cpuM?'cpu':'bolt')}</span><span class="hm"><b class="tt">${tt}</b><small class="sb">${sb}</small></span><span class="sc"><b>${x.pts[0]}–${x.pts[1]}</b>${t}</span></div>`}).join('');
 }
 const LEAGUES=[
   {c:'R',v:1,name:'Novizio',col:'Rosso',at:0},
@@ -6502,10 +6503,10 @@ function rewGo(){const g=REWB;REWB=null;if(g)g()}
 /* ===== pagine Profilo e Leghe: stesse regole della home (box di vetro larghi quanto la griglia, tessere colorate, numeri puliti) ===== */
 const p2esc=t=>String(t).replace(/[<>&"]/g,'');
 /* tessera colorata con icona piena (nera nel tema scuro, bianca nel chiaro), come le icone delle modalità */
-const p2svg=(k,cls)=>PH({star:'stella',bolt:'fulmine',gray:'dado',flame:'fiamma',cup:'coppa',users:'persone',globe:'globo',copy:'copia',check:'ok'}[k],cls);
+const p2svg=(k,cls)=>PH({cpu:'cpu',star:'stella',bolt:'fulmine',gray:'dado',flame:'fiamma',cup:'coppa',users:'persone',globe:'globo',copy:'copia',check:'ok'}[k],cls);
 /* peso ottico: ogni simbolo ha un ritaglio suo, calcolato sull'inchiostro misurato (radice di lato maggiore × radice dell'area), così nelle tessere
    pesano tutti uguale anche se riempiono la tela in modo diverso. Le stesse misure sono scritte nelle tessere delle modalità (.kmode) e della lega (#nhRank) */
-const P2VB={star:'2.85 2.55 18.3 18.3',bolt:'3.50 3.50 17 17',flame:'0.95 2.65 22.1 22.1',gray:'0.95 0.95 22.1 22.1',check:'2.30 2.80 20.2 20.2',x:'3.35 3.35 17.3 17.3'};
+const P2VB={star:'2.85 2.55 18.3 18.3',bolt:'3.50 3.50 17 17',flame:'0.95 2.65 22.1 22.1',gray:'0.95 0.95 22.1 22.1',cpu:'1.25 1.25 21.5 21.5'};
 const p2tile=(k,c)=>`<i class="p2-tile" style="--tc:${c}" aria-hidden="true">${P2VB[k]?p2svg(k).replace('0 0 24 24',P2VB[k]):p2svg(k)}</i>`;
 /* barra verso la prossima lega: sfuma dal colore della lega a quello della successiva, come in home */
 function p2bar(i,P){const L=LEAGUES[i],N=LEAGUES[i+1],pc=N?Math.max(0,Math.min(100,(P.tro-L.at)/(N.at-L.at)*100)):100;

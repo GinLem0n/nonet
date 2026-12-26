@@ -203,6 +203,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 - **disegnate per Nonet**, tela 24: cpu (dado da due con due piedini per angolo, al posto della corona dal 26/12/2026), fulmine, coppa, leghe, enneade, lezioni, stella, fiamma, scudo, dado, le Super (rilancia, scambio, goccia) e fondi. Le forme non si toccano (Gioele, 26/12/2026);
 - **generiche** (navigazione, opzioni, audio, libro…): Phosphor Icons, piene per gli oggetti e "bold" per i segni, con un contorno di 7/256 che le arrotonda come le nostre; l'ingranaggio è di Ionicons. Entrambi i set sono MIT. Gli SF Symbols di Apple non si possono usare in un gioco web.
 - **Peso ottico:** nelle tessere il simbolo sta in un riquadro del 60% e il suo `viewBox` (`P2VB`, `.kmode`, `#nhRank`) lo ritaglia in modo che tutti pesino uguale a occhio. Un simbolo nuovo va misurato con la stessa regola, senza toccarne la forma.
+- **Storico partite:** la tessera ha il simbolo della modalità (CPU o Versus), verde se vinta e rossa se persa; nel Versus sullo stesso telefono conta il Giocatore 1.
 - Il colore viene dal testo (`currentColor`); il CSS non mette mai `stroke` sulle icone.
 
 **Pannelli: mai due sovrapposti** (Gioele, 26/12/2026). Ci pensa `openOv` (`ovOne`): aprirne uno nasconde quello che c'era e, chiudendolo (`ovShut`: freccia, ✕, tocco fuori, Annulla), si torna lì. Vale anche per le domande (`ask`). Le pagine intere non contano.
