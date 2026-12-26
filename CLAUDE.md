@@ -85,15 +85,15 @@ Gioco di dadi 1 contro 1 su griglia 3×3 con fusioni di colore, ideato da Gioele
 - **Stesso aspetto e stesse regole del grigio classico** (×3, qualsiasi colore, può entrare nel laboratorio, non si fonde): scelta di Gioele, così in Classica si impara solo come crearlo.
 - Provati e tolti: grigio pieno; un dado che perdeva il colore dopo alcune mosse senza punti.
 
-**Secondari sbloccati**: tre dadini (`.ulk`: arancione, verde, viola) in orizzontale **accanto al nome** nei box dei punti, da 16 px e **appoggiati sulla linea di base del nome** (Gioele: devono vedersi bene, è un'informazione importante; più piccoli sugli schermi stretti, e se lo spazio manca si stringono loro, mai il nome), grigi appena visibili finché il colore non è sbloccato (provati e scartati da Gioele: in colonna, sotto il nome). Nel box l'avversario si chiama **Re**; la modalità resta "Re dei dadi".
+**Secondari sbloccati**: tre dadini (`.ulk`: arancione, verde, viola) in orizzontale **accanto al nome** nei box dei punti, da 16 px e **appoggiati sulla linea di base del nome** (Gioele: devono vedersi bene, è un'informazione importante; più piccoli sugli schermi stretti, e se lo spazio manca si stringono loro, mai il nome), grigi appena visibili finché il colore non è sbloccato (provati e scartati da Gioele: in colonna, sotto il nome). Nel box l'avversario si chiama **Re**; la modalità si chiama "Sfida la CPU".
 
 **Tempo per la mossa** (`#mtm`): nella **Cronaca**, tutto a **destra** (provato a sinistra, scartato da Gioele), non più nei box dei punti. Niente pallino. Gerarchia: a sinistra la mossa e poi i dettagli più leggeri, a destra tempo o punti. Rosso quando sta per finire; nel turno del Re resta al suo posto, velato. Quando si fanno punti, il **+punti** prende il suo posto per circa due secondi (`CRPT`), poi il tempo torna (idea di Gioele); in Zen, senza tempo, gli ultimi punti fatti restano lì e cambiano quando qualcuno segna di nuovo.
 
 ## Modalità
 
-**Home:** carosello in questo ordine: Re dei dadi, Enneade, Impara, Versus. Ogni modalità ha la sua griglia dimostrativa. Per il Re e per Versus la griglia racconta il ritmo (`nhShow`): **Zen** solo dadi di vetro, **Classica** sempre un grigio e un oro, **Strategica** sempre grigio, oro e un dado energia, anche con una partita in sospeso. Le prime due righe hanno la stessa griglia: box largo a sinistra, box da 96 px a destra (vittorie di fila sopra, coppe sotto).
+**Home:** carosello in questo ordine (scelta di Gioele, 26/12/2026): **Versus**, Enneade, **Sfida la CPU** (prima “Re dei dadi”), **Lezioni e Regolamento** (prima “Impara”). Si riapre sull'ultima scheda usata, salvata per nome in `nonet.home`; la prima volta su Versus. L'avversario si chiama ancora Re. Ogni modalità ha la sua griglia dimostrativa. Per il Re e per Versus la griglia racconta il ritmo (`nhShow`): **Zen** solo dadi di vetro, **Classica** sempre un grigio e un oro, **Strategica** sempre grigio, oro e un dado energia, anche con una partita in sospeso. Le prime due righe hanno la stessa griglia: box largo a sinistra, box da 96 px a destra (vittorie di fila sopra, coppe sotto).
 
-**Re dei dadi** (contro la CPU):
+**Sfida la CPU** (contro il Re dei dadi, `hHero`):
 Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta di Gioele dopo un playtest; regole in `DRULE`):
 - **Zen**, propedeutica: 100 punti, **solo primari e secondari** (`S.noK`: il grigio non si crea) più qualche **grigio** che esce a caso, niente oro, niente Super, Re medio, **senza tempo**, nessuna coppa in gioco. È la scelta iniziale.
 - **Classica** (prima si chiamava Lampo; la chiave resta `normal`): 200 punti, più **grigio** e al massimo due dadi d'oro, Re medio, 30 secondi a mossa, +5/−5 coppe.
@@ -122,7 +122,7 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 
 **Leghe e coppe** (soglie 0/100/250/500/800/1200/1700): Novizio, Apprendista, Esperto, Alchimista, Maestro, Gran Maestro, Completista. Una lega raggiunta non si perde: le coppe non scendono sotto la sua soglia.
 
-**Impara** (pagina `#impov`, `openImpara()`): sette tappe facoltative in quattro pacchetti, uno per modalità: ogni pacchetto insegna solo quello che quella modalità contiene. Senza tempo e senza coppe, più Combinazioni, Consigli e Regolamento. È la prima esperienza di chi apre il gioco: deve divertire e vendere il gioco. **Si impara facendo, non leggendo.**
+**Lezioni e Regolamento** (nel codice e qui sotto “Impara”; pagina `#impov`, `openImpara()`): sette tappe facoltative in quattro pacchetti, uno per modalità: ogni pacchetto insegna solo quello che quella modalità contiene. Senza tempo e senza coppe, più Combinazioni, Consigli e Regolamento. È la prima esperienza di chi apre il gioco: deve divertire e vendere il gioco. **Si impara facendo, non leggendo.**
 - *Zen* · **Prime mosse** (`startTutGame('L')`): nove mosse, una piccola corsa a 100 punti: insegna **tutte le mosse** (scorri, inserisci, rilancia, fondi, elimina, pesca). Al primo avvio parte subito sotto il logo, senza home e senza benvenuto. Alla fine "Gioca" apre direttamente una Zen.
 - *Zen* · **Tutti i colori** (`'Z'`): verde, tris cromatico, viola, tris di secondari, grigio.
 - *Zen* · **Partita guidata** (`startGuided()`, stato `S.im`): partita vera a 100 punti, con le regole della Zen, contro un Re gentile, con "Mostrami la mossa".
