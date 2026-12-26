@@ -199,7 +199,14 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 
 **Musica** (`MTH`, generata): `home`, `game` (Classica, Strategica, Versus, lezioni), `chal` (riserva di Enneade). **Zen** ed **Enneade** usano i brani scelti da Gioele (`TRK`), in `audio/zen-0…7.mp3` e `audio/enneade-0…7.mp3`: otto parti tagliate senza ricomprimere, unite da `zenPlay`/`zenStart` con una dissolvenza tra fine e inizio. Senza rete parte quella generata (`MTH.zen`, `MTH.chal`). `musGame()` sceglie la musica della partita.
 
-**Icone:** piene e arrotondate ovunque (`FI`, `NI`); a tratto solo i segni che sono linee (frecce, ✕, +, rilancio).
+**Icone:** una libreria sola, `#ico` in cima alla pagina, richiamata con `PH('nome')` (o `<use href="#i-nome">`). Stesso scopo = stesso nome, mai un secondo disegno. Due famiglie:
+- **disegnate per Nonet**, tela 24: corona, fulmine, coppa, leghe, enneade, lezioni, stella, fiamma, scudo, dado, le Super (rilancia, scambio, goccia) e fondi. Le forme non si toccano (Gioele, 26/12/2026);
+- **generiche** (navigazione, opzioni, audio, libro…): Phosphor Icons, piene per gli oggetti e "bold" per i segni, con un contorno di 7/256 che le arrotonda come le nostre; l'ingranaggio è di Ionicons. Entrambi i set sono MIT. Gli SF Symbols di Apple non si possono usare in un gioco web.
+- Il colore viene dal testo (`currentColor`); il CSS non mette mai `stroke` sulle icone.
+
+**Pannelli: mai due sovrapposti** (Gioele, 26/12/2026). Ci pensa `openOv` (`ovOne`): aprirne uno nasconde quello che c'era e, chiudendolo (`ovShut`: freccia, ✕, tocco fuori, Annulla), si torna lì. Vale anche per le domande (`ask`). Le pagine intere non contano.
+
+**Pausa:** un pannello solo con tre gruppi: da consultare (Combinazioni, Mosse, Regolamento), audio e vibrazione, azioni (Home, Nuova partita, Riprendi). I comandi audio (`#audR`) esistono una volta sola e passano da Pausa a Opzioni, che si apre dal Profilo e da Enneade. Lezioni e consigli stanno in Lezioni e Regolamento, dalla Home.
 
 **Esperti** in `.claude/agents/`: `tipografo` (testi e impaginazione), `ux` (percorsi e gesti), `gamedesign` (regole, ritmo, tutorial). Da consultare prima di chiudere una schermata o un percorso nuovo.
 
