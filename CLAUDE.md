@@ -127,6 +127,8 @@ Tre modalità in progressione, ognuna aggiunge qualcosa alla precedente (scelta 
 
 **Leghe e coppe** (soglie 0/100/300/700/1500/3000/6000, ognuna circa il doppio della precedente; dal 26/12/2026 le coppe vecchie si convertono una volta in proporzione, `lgConv`, chiave `nonet.lgv`): Novizio, Apprendista, Esperto, Alchimista, Maestro, Gran Maestro, Completista. Una lega raggiunta non si perde: le coppe non scendono sotto la sua soglia.
 
+**Come si guadagnano le coppe** (in fondo alle Leghe, `lgPane`): una scheda per modalità, semplice ma completa (Gioele: chi gioca deve potersi programmare gli avanzamenti). Versus con la tabella dei moltiplicatori e la riga della prossima vittoria accesa; Enneade con i premi e la strada dei sette giorni; CPU con le due vittorie che valgono.
+
 **Lezioni e Regolamento** (nel codice e qui sotto “Impara”; pagina `#impov`, `openImpara()`): sette tappe facoltative in quattro pacchetti, uno per modalità: ogni pacchetto insegna solo quello che quella modalità contiene. Senza tempo e senza coppe, più Combinazioni, Consigli e Regolamento. È la prima esperienza di chi apre il gioco: deve divertire e vendere il gioco. **Si impara facendo, non leggendo.**
 - *Zen* · **Prime mosse** (`startTutGame('L')`): nove mosse, una piccola corsa a 100 punti: insegna **tutte le mosse** (scorri, inserisci, rilancia, fondi, elimina, pesca). Al primo avvio parte subito sotto il logo, senza home e senza benvenuto. Alla fine "Gioca" apre direttamente una Zen.
 - *Zen* · **Tutti i colori** (`'Z'`): verde, tris cromatico, viola, tris di secondari, grigio.

@@ -2289,7 +2289,7 @@ html:not(#z#z#z) body #nh.k5 #nhCups{font-size:15px!important}
 html:not(#z#z#z) body #nh.k5 .nh-tcup{gap:5px!important}
 /* schermi bassi: la colonna della home è stretta, i nomi interi contano più delle tessere */
 @media (max-height:700px) and (max-width:500px){html:not(#z#z#z) body #nh :is(#nhAv,.nh-track .nh-rank){display:none!important}html:not(#z#z#z) body #nh :is(.nh-r1>.nh-id,.nh-r2>.nh-track){padding:0 12px 0 14px!important}}
-@media (max-width:340px){html:not(#z#z#z) body #nh .nh-opt.diff button{font-size:12px!important;padding:0 2px!important}html:not(#z#z#z) body #nh :is(#nhName,#nhLg){font-size:14px!important;letter-spacing:-.02em!important}#lgBody .p2-w{display:none}#lgBody .p2-t small{letter-spacing:-.02em}}
+@media (max-width:340px){#lgBody#lgBody .p2-how{padding-inline:12px}#lgBody#lgBody .p2-tb thead th{font-size:11px;letter-spacing:-.03em}#lgBody#lgBody .p2-tb tbody th{padding-left:6px;font-size:12px;letter-spacing:-.02em}#lgBody#lgBody .p2-tb tbody th em{margin-right:2px}html:not(#z#z#z) body #nh .nh-opt.diff button{font-size:12px!important;padding:0 2px!important}html:not(#z#z#z) body #nh :is(#nhName,#nhLg){font-size:14px!important;letter-spacing:-.02em!important}#lgBody .p2-w{display:none}#lgBody .p2-t small{letter-spacing:-.02em}}
 html:not(#z#z#z) body.tutg :is(#sbx,#z1,.cardG,#turnRing){visibility:hidden!important;pointer-events:none!important}
 html:not(#z#z#z) body.tutg #z1 *{visibility:hidden!important;pointer-events:none!important}
 html:not(#z#z#z) body.tutg #cron{display:none!important}
@@ -2796,11 +2796,28 @@ html:not(#z#z#z) body #statBody #hist .empty{display:flex;flex-direction:column;
 #lgBody .p2-at b{font-size:15px;font-weight:600}
 #lgBody .p2-st.lock .p2-at{opacity:.55}
 #lgBody .p2-ok{width:18px;height:18px;color:var(--good);margin-right:2px}
-/* come si guadagnano */
-#lgBody .p2-pm{flex:none;display:flex;gap:8px;align-items:baseline}
-#lgBody .p2-pm b{font-size:16px;font-weight:600}
-#lgBody .p2-pm .pos{color:var(--good)}
-#lgBody .p2-pm .neg{color:var(--mute)}
+/* come si guadagnano: una scheda per modalità */
+#lgBody .p2-how{padding:14px 16px 16px}
+#lgBody .p2-how+.p2-how{margin-top:12px}
+#lgBody .p2-hh{display:flex;align-items:center;gap:12px}
+#lgBody .p2-hh .pf-mi{flex:none;display:grid;place-items:center;width:40px;height:40px}
+#lgBody .p2-how p{margin:12px 0 0;font-size:13px;line-height:1.45;font-weight:500;color:var(--mute)}
+#lgBody .p2-how p b{font-weight:600;color:var(--ink)}
+#lgBody .p2-tb{width:100%;margin-top:12px;border-collapse:separate;border-spacing:0;table-layout:fixed;font-variant-numeric:tabular-nums}
+#lgBody .p2-tb caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#lgBody .p2-tb thead td{width:37%}
+#lgBody .p2-tb :is(th,td){padding:0;height:32px;text-align:center;font-size:15px;font-weight:600;vertical-align:middle;white-space:nowrap}
+#lgBody .p2-tb thead :is(th,td){height:24px;font-size:12.5px;font-weight:500;color:var(--mute)}
+#lgBody .p2-tb tbody th{text-align:left;padding-left:10px;font-size:13px;font-weight:500;color:var(--mute)}
+#lgBody .p2-tb tbody th em{font-style:normal;font-weight:600;color:var(--ink);float:right;margin-right:6px}
+#lgBody .p2-tb tbody tr:only-child th{padding-left:0}
+#lgBody .p2-tb tbody td{color:var(--good)}
+#lgBody .p2-tb .on>*{background:color-mix(in srgb,#E9A814 20%,transparent)}
+#lgBody .p2-tb .on th{color:var(--ink);font-weight:600;border-radius:10px 0 0 10px}
+#lgBody .p2-tb .on td:last-child{border-radius:0 10px 10px 0}
+#lgBody .p2-ln{list-style:none;margin:10px 0 12px;padding:0}
+#lgBody .p2-ln li{display:flex;justify-content:space-between;align-items:center;height:32px;font-size:14px;font-weight:500}
+#lgBody .p2-ln b{font-size:15px;font-weight:600;color:var(--good);font-variant-numeric:tabular-nums}
 #lgBody .p2-foot{margin:10px 6px 0;font-size:12.5px;font-weight:500;color:var(--mute);line-height:1.45;text-align:center}
 /* classifica (presto) */
 #lgBody .p2-st.me{min-height:64px}
@@ -6502,15 +6519,18 @@ function lgPane(){
     h+=`<section class="p2-gl p2-road">`+LEAGUES.map((l,k)=>({l,k})).reverse().map(({l,k})=>{const st=k<i?'done':k===i?'cur':'lock';
       const sub=st==='cur'?`Sei qui · ${P.tro}<span class="p2-w"> coppe</span>`:st==='done'?'Raggiunta':`Mancano ${l.at-P.tro}<span class="p2-w"> coppe</span>`;
       return `<div class="p2-st ${st}" style="--lc:${lgHex(k)}"><span class="p2-node"><span class="pf-lb" data-k="${k}"></span></span><span class="p2-t"><b>${l.name}</b><small>${sub}</small></span><span class="p2-at">${st==='done'?p2svg('check','p2-ok'):''}<b>${l.at}</b>${TROI}</span></div>`}).join('')+`</section>`;
-    /* come si guadagnano: i valori veri del gioco */
-    const g=(ic,t,sub,v)=>`<div class="p2-row">${ic}<span class="p2-t"><b>${t}</b><small>${sub}</small></span><span class="p2-pm">${v}</span></div>`;
-    const pm=(a,b)=>`<b class="pos">+${a}</b>${b?`<b class="neg">−${b}</b>`:''}`;
-    h+=`<h4 class="p2-sh">Come si guadagnano le coppe</h4><section class="p2-gl p2-list p2-earn">`+
-      g('<i class="pf-mi" data-m="hDuoS"></i>','Versus online','per modalità',`<b class="pos">+${VSC.easy}</b><b class="pos">+${VSC.normal}</b><b class="pos">+${VSC.hard}</b>`)+
-      g('<i class="pf-mi" data-m="hDuoS"></i>','Vittorie di fila','Versus online, fino a',`<b class="pos">×${VSX}</b>`)+
-      g('<i class="pf-mi" data-m="hDayS"></i>','Enneade','giorno / 7 di fila',`<b class="pos">+${DYP.day}</b><b class="pos">+${DYP.week}</b>`)+
-      g('<i class="pf-mi" data-m="hHero"></i>','Sfida la CPU','Classica / Strategica',`<b class="pos">+${winT('normal')}</b><b class="pos">+${winT('hard')}</b>`)+
-      `</section><p class="p2-foot">Le coppe non si perdono mai. In Versus chi perde o abbandona riparte da ×1.</p>`;
+    /* come si guadagnano: una scheda per modalità, con i valori veri del gioco e il punto in cui sei */
+    const D3=['easy','normal','hard'],vx=vsX(),dy=dyRead(),wk=dyWeek(dy);
+    const card=(m,t,sub,b)=>`<section class="p2-gl p2-how"><div class="p2-hh"><i class="pf-mi" data-m="${m}"></i><span class="p2-t"><b>${t}</b><small>${sub}</small></span></div>${b}</section>`;
+    const tab=(R,cap)=>`<table class="p2-tb"><caption>${cap}</caption><thead><tr><td></td>${D3.map(d=>`<th scope="col">${DNAME[d]}</th>`).join('')}</tr></thead><tbody>${R.map(([l,x,v,on])=>`<tr${on?' class="on" aria-current="true"':''}><th scope="row">${l}${x?`<em>${x}</em>`:''}</th>${v.map(n=>`<td>${n?'+'+n:'–'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    const ln=(l,v)=>`<li><span>${l}</span><b>+${v}</b></li>`,LV=['Vittoria','2ª di fila','3ª di fila','4ª di fila','5ª e oltre'];
+    h+=`<h4 class="p2-sh">Come si guadagnano le coppe</h4>`+
+      card('hDuoS','Versus online','Su due telefoni, con un codice',tab(LV.map((l,k)=>[l,'×'+(k+1),D3.map(d=>VSC[d]*(k+1)),k+1===vx]),'Coppe per vittoria in Versus online')+
+        `<p>La riga accesa è la tua <b>prossima vittoria</b>. Chi perde o abbandona non lascia coppe, ma riparte da ×1.</p>`)+
+      card('hDayS','Enneade','Uno schema nuovo ogni giorno',`<ul class="p2-ln">${ln('Schema del giorno',DYP.day)}${ln('Ogni 7 giorni di fila',DYP.week)}${ln('Alla quarta settimana di fila',DYP.month)}</ul>${dyPath(dy)}
+        <p>${wk.left===1?'Ancora <b>uno schema</b>':`Ancora <b>${wk.left} schemi di fila</b>`} per il premio da +${wk.lbig}. Se salti un giorno la serie riparte, ma un <b>salvaserie</b> la tiene ferma: costa ${DYP.save} stelle.</p>`)+
+      card('hHero','Sfida la CPU','Per allenarti',tab([['Vittoria','',D3.map(winT)]],'Coppe per vittoria contro la CPU')+`<p>Se perdi o ti ritiri non lasci coppe.</p>`)+
+      `<p class="p2-foot">Le coppe non si perdono mai. In Versus sullo stesso telefono non ci sono coppe in gioco.</p>`;
   const B=$('lgPane');B.innerHTML=h;
   B.querySelectorAll('.pf-lb').forEach(e=>e.appendChild(badge(+e.dataset.k,32)));
   p2mi(B);
